@@ -1,0 +1,593 @@
+{
+ "U01": {
+  "ki": {
+   "anforderungen": [
+    {
+     "id": "A1",
+     "beleg": "Schaltbare Verglasungen für Bürogebäude brauchen hohe Spannungen und sind teuer.",
+     "begruendung": "Ein konkretes technisches und wirtschaftliches Problem ist beschrieben: hohe Spannungen und hohe Kosten verhindern den Einsatz.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A2",
+     "beleg": "Eine elektrochrome Folie, die mit 3 Volt schaltet, die Lichtdurchlässigkeit zwischen 60 und 5 Prozent regelt und in unter 60 Sekunden umschaltet.",
+     "begruendung": "Das Ziel ist als konkretes Produkt mit messbaren Zielwerten beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A3",
+     "beleg": "Marktübliche Flüssigkristallfolien brauchen 60 bis 110 Volt.",
+     "begruendung": "Eine konkrete Vergleichslösung mit Grenze ist genannt; damit ist der Stand der Technik benannt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A4",
+     "beleg": "Eine elektrochrome Folie, die mit 3 Volt schaltet",
+     "begruendung": "Die Verbesserung gegenüber dem Stand der Technik ist numerisch belegt: 3 Volt gegenüber 60 bis 110 Volt sowie deutlich schnellere Umschaltzeit.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A5",
+     "beleg": "Die Elektrolytschicht könnte nach wenigen tausend Schaltzyklen degradieren.",
+     "begruendung": "Ein konkretes technisches Risiko ist genannt: Funktionsverlust der Elektrolytschicht nach Schaltzyklen. Warnsignal liegt vor.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A6",
+     "beleg": "Neue Elektrolytschicht und Nanostruktur der Elektrode. Laborproben, Beschichtungsversuche auf Folie, Lebensdauertests, Muster für eine Fassade.",
+     "begruendung": "Der technische Lösungsweg mit FuE-Schritten von Entwicklung über Versuche bis zu Muster und Validierung ist beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A7",
+     "beleg": "AP1 Materialentwicklung (Monat 1–9), AP2 Beschichtung (Monat 6–15), AP3 Lebensdauer (Monat 12–21), AP4 Fassadenmuster (Monat 18–24).",
+     "begruendung": "Arbeitspakete, Zeitangaben und Meilensteine sind genannt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A8",
+     "beleg": "34 Personenmonate. Personalkosten 380.000 €, Material 70.000 €, Auftrag Lebensdauerprüfung 50.000 €; gesamt 500.000 €.",
+     "begruendung": "Personaleinsatz ist in Personenmonaten und die Kostenaufstellung mit Beträgen angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A9",
+     "beleg": "Eigenanteil aus Eigenmitteln, Bankbestätigung liegt vor.",
+     "begruendung": "Die Finanzierung des Eigenanteils ist konkret benannt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A10",
+     "beleg": "Ohne Förderung nicht umsetzbar.",
+     "begruendung": "Der Anreizeffekt ist ausdrücklich beschrieben; das Projekt würde ohne Förderung nicht umgesetzt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A11",
+     "beleg": "Zielkunden sind Fassadenbauer und Isolierglashersteller in Europa. Wettbewerber sind Hersteller von Flüssigkristallfolien.",
+     "begruendung": "Zielkunden und Wettbewerbssituation sind benannt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A12",
+     "beleg": "die Lichtdurchlässigkeit zwischen 60 und 5 Prozent regelt und in unter 60 Sekunden umschaltet.",
+     "begruendung": "Technische Zielwerte sind mit Zahlen und Einheiten quantifiziert.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A13",
+     "beleg": "Ziel: 20.000 m² verkaufte Folie bis 2030, Umsatz 3 Mio. €.",
+     "begruendung": "Wirtschaftliche Zielwerte sind mit Zahlen und Zeitbezug genannt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A14",
+     "beleg": "Keine weitere öffentliche Förderung.",
+     "begruendung": "Es wird ausdrücklich bestätigt, dass keine weitere öffentliche FuE-Förderung vorliegt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    }
+   ],
+   "entwuerfe": [
+    {
+     "abschnitt": "Projektziel und technische Zielkriterien",
+     "text": "Ziel des Vorhabens ist die Entwicklung einer elektrochromen Folie für schaltbare Verglasungen. Die Folie soll mit 3 Volt schalten, die Lichtdurchlässigkeit zwischen 60 und 5 Prozent regeln und in unter 60 Sekunden umschalten. Geplant sind Laborproben, Beschichtungsversuche auf Folie, Lebensdauertests und ein Muster für eine Fassade. Technische Zielkriterien sind damit die Schaltspannung von 3 Volt, die Regelspanne der Lichtdurchlässigkeit von 60 bis 5 Prozent sowie die Umschaltzeit von unter 60 Sekunden."
+    },
+    {
+     "abschnitt": "Stand der Technik und Neuheit",
+     "text": "Als Stand der Technik werden marktübliche Flüssigkristallfolien genannt, die 60 bis 110 Volt benötigen. Elektrochrome Gläser schalten zwar mit niedriger Spannung, benötigen dafür aber 10 bis 20 Minuten. Das Vorhaben setzt auf eine neue Elektrolytschicht und eine Nanostruktur der Elektrode. Damit soll eine elektrochrome Folie mit deutlich geringerer Schaltspannung und kurzer Umschaltzeit entwickelt werden. [OFFEN: genaue Abgrenzung gegenüber weiteren Vergleichslösungen oder Forschungsansätzen]"
+    },
+    {
+     "abschnitt": "Wirtschaftliche Zielkriterien",
+     "text": "Wirtschaftliches Ziel ist der Verkauf von 20.000 m² Folie bis 2030 bei einem Umsatz von 3 Mio. €. Zielkunden sind Fassadenbauer und Isolierglashersteller in Europa. Als Wettbewerbssituation werden Hersteller von Flüssigkristallfolien genannt. [OFFEN: weitere wirtschaftliche Zielgrößen wie Deckungsbeitrag, Absatz je Jahr oder Marktanteil]"
+    }
+   ]
+  },
+  "pruefung": {
+   "abdeckung_prozent": 100,
+   "anzahl_erfuellt": 14,
+   "anzahl_teilweise": 0,
+   "anzahl_fehlt": 0,
+   "rueckfragen": [],
+   "fehlende_ids": [],
+   "belege_ungueltig": [],
+   "erfuellt_ohne_beleg": [],
+   "erfundene_zahlen": [],
+   "regeln": [
+    {
+     "id": "K1",
+     "titel": "Kosten ≤ 690.000 € (Nr. 5.4.1)",
+     "ok": true
+    },
+    {
+     "id": "K2",
+     "titel": "Weniger als 500 Beschäftigte (Nr. 3.1.1)",
+     "ok": true
+    },
+    {
+     "id": "K3",
+     "titel": "Projektstart nach Antragsdatum (Nr. 4.5.2 b)",
+     "ok": true
+    }
+   ],
+   "matrix": [
+    {
+     "id": "A1",
+     "beleg": "Schaltbare Verglasungen für Bürogebäude brauchen hohe Spannungen und sind teuer.",
+     "begruendung": "Ein konkretes technisches und wirtschaftliches Problem ist beschrieben: hohe Spannungen und hohe Kosten verhindern den Einsatz.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Ausgangslage und Problem",
+     "beleg_ok": true
+    },
+    {
+     "id": "A2",
+     "beleg": "Eine elektrochrome Folie, die mit 3 Volt schaltet, die Lichtdurchlässigkeit zwischen 60 und 5 Prozent regelt und in unter 60 Sekunden umschaltet.",
+     "begruendung": "Das Ziel ist als konkretes Produkt mit messbaren Zielwerten beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Projektziel verständlich und kontrollfähig",
+     "beleg_ok": true
+    },
+    {
+     "id": "A3",
+     "beleg": "Marktübliche Flüssigkristallfolien brauchen 60 bis 110 Volt.",
+     "begruendung": "Eine konkrete Vergleichslösung mit Grenze ist genannt; damit ist der Stand der Technik benannt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Internationaler Stand der Technik",
+     "beleg_ok": true
+    },
+    {
+     "id": "A4",
+     "beleg": "Eine elektrochrome Folie, die mit 3 Volt schaltet",
+     "begruendung": "Die Verbesserung gegenüber dem Stand der Technik ist numerisch belegt: 3 Volt gegenüber 60 bis 110 Volt sowie deutlich schnellere Umschaltzeit.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Neuheit: deutliches Übertreffen des Stands der Technik",
+     "beleg_ok": true
+    },
+    {
+     "id": "A5",
+     "beleg": "Die Elektrolytschicht könnte nach wenigen tausend Schaltzyklen degradieren.",
+     "begruendung": "Ein konkretes technisches Risiko ist genannt: Funktionsverlust der Elektrolytschicht nach Schaltzyklen. Warnsignal liegt vor.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Erhebliches technisches Risiko",
+     "beleg_ok": true
+    },
+    {
+     "id": "A6",
+     "beleg": "Neue Elektrolytschicht und Nanostruktur der Elektrode. Laborproben, Beschichtungsversuche auf Folie, Lebensdauertests, Muster für eine Fassade.",
+     "begruendung": "Der technische Lösungsweg mit FuE-Schritten von Entwicklung über Versuche bis zu Muster und Validierung ist beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Lösungsweg und FuE-Arbeiten",
+     "beleg_ok": true
+    },
+    {
+     "id": "A7",
+     "beleg": "AP1 Materialentwicklung (Monat 1–9), AP2 Beschichtung (Monat 6–15), AP3 Lebensdauer (Monat 12–21), AP4 Fassadenmuster (Monat 18–24).",
+     "begruendung": "Arbeitspakete, Zeitangaben und Meilensteine sind genannt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Arbeitsplan mit Zeitplan und Meilensteinen",
+     "beleg_ok": true
+    },
+    {
+     "id": "A8",
+     "beleg": "34 Personenmonate. Personalkosten 380.000 €, Material 70.000 €, Auftrag Lebensdauerprüfung 50.000 €; gesamt 500.000 €.",
+     "begruendung": "Personaleinsatz ist in Personenmonaten und die Kostenaufstellung mit Beträgen angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Personal und Kosten",
+     "beleg_ok": true
+    },
+    {
+     "id": "A9",
+     "beleg": "Eigenanteil aus Eigenmitteln, Bankbestätigung liegt vor.",
+     "begruendung": "Die Finanzierung des Eigenanteils ist konkret benannt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Finanzierung des Eigenanteils / Bonität",
+     "beleg_ok": true
+    },
+    {
+     "id": "A10",
+     "beleg": "Ohne Förderung nicht umsetzbar.",
+     "begruendung": "Der Anreizeffekt ist ausdrücklich beschrieben; das Projekt würde ohne Förderung nicht umgesetzt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Anreizeffekt der Förderung",
+     "beleg_ok": true
+    },
+    {
+     "id": "A11",
+     "beleg": "Zielkunden sind Fassadenbauer und Isolierglashersteller in Europa. Wettbewerber sind Hersteller von Flüssigkristallfolien.",
+     "begruendung": "Zielkunden und Wettbewerbssituation sind benannt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Markt: Zielkunden und Wettbewerb",
+     "beleg_ok": true
+    },
+    {
+     "id": "A12",
+     "beleg": "die Lichtdurchlässigkeit zwischen 60 und 5 Prozent regelt und in unter 60 Sekunden umschaltet.",
+     "begruendung": "Technische Zielwerte sind mit Zahlen und Einheiten quantifiziert.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Technische Zielkriterien quantifiziert",
+     "beleg_ok": true
+    },
+    {
+     "id": "A13",
+     "beleg": "Ziel: 20.000 m² verkaufte Folie bis 2030, Umsatz 3 Mio. €.",
+     "begruendung": "Wirtschaftliche Zielwerte sind mit Zahlen und Zeitbezug genannt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Wirtschaftliche Zielkriterien quantifiziert",
+     "beleg_ok": true
+    },
+    {
+     "id": "A14",
+     "beleg": "Keine weitere öffentliche Förderung.",
+     "begruendung": "Es wird ausdrücklich bestätigt, dass keine weitere öffentliche FuE-Förderung vorliegt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Keine Doppelförderung",
+     "beleg_ok": true
+    }
+   ],
+   "entwuerfe": [
+    {
+     "abschnitt": "Projektziel und technische Zielkriterien",
+     "text": "Ziel des Vorhabens ist die Entwicklung einer elektrochromen Folie für schaltbare Verglasungen. Die Folie soll mit 3 Volt schalten, die Lichtdurchlässigkeit zwischen 60 und 5 Prozent regeln und in unter 60 Sekunden umschalten. Geplant sind Laborproben, Beschichtungsversuche auf Folie, Lebensdauertests und ein Muster für eine Fassade. Technische Zielkriterien sind damit die Schaltspannung von 3 Volt, die Regelspanne der Lichtdurchlässigkeit von 60 bis 5 Prozent sowie die Umschaltzeit von unter 60 Sekunden."
+    },
+    {
+     "abschnitt": "Stand der Technik und Neuheit",
+     "text": "Als Stand der Technik werden marktübliche Flüssigkristallfolien genannt, die 60 bis 110 Volt benötigen. Elektrochrome Gläser schalten zwar mit niedriger Spannung, benötigen dafür aber 10 bis 20 Minuten. Das Vorhaben setzt auf eine neue Elektrolytschicht und eine Nanostruktur der Elektrode. Damit soll eine elektrochrome Folie mit deutlich geringerer Schaltspannung und kurzer Umschaltzeit entwickelt werden. [OFFEN: genaue Abgrenzung gegenüber weiteren Vergleichslösungen oder Forschungsansätzen]"
+    },
+    {
+     "abschnitt": "Wirtschaftliche Zielkriterien",
+     "text": "Wirtschaftliches Ziel ist der Verkauf von 20.000 m² Folie bis 2030 bei einem Umsatz von 3 Mio. €. Zielkunden sind Fassadenbauer und Isolierglashersteller in Europa. Als Wettbewerbssituation werden Hersteller von Flüssigkristallfolien genannt. [OFFEN: weitere wirtschaftliche Zielgrößen wie Deckungsbeitrag, Absatz je Jahr oder Marktanteil]"
+    }
+   ]
+  },
+  "dauer_s": 19.4,
+  "tokens_in": 2217,
+  "tokens_out": 3213,
+  "kosten_usd": 0.01612
+ },
+ "U02": {
+  "ki": {
+   "anforderungen": [
+    {
+     "id": "A1",
+     "beleg": "Abwasserpumpen verstopfen durch Feuchttücher und Faserstoffe.",
+     "begruendung": "Ein konkretes technisches Problem im Betrieb der Pumpen ist benannt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A2",
+     "beleg": "Eine Pumpenregelung, die beginnende Verstopfung erkennt und durch Rückwärtslauf löst, sodass sich die Zahl der Reinigungseinsätze halbiert.",
+     "begruendung": "Das Ziel ist als konkretes Produkt beschrieben und mit einer messbaren Zielgröße verknüpft.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A3",
+     "beleg": "Heutige Regelungen erkennen Verstopfung erst bei Überstrom und schalten dann ab. Ein Anbieter bietet einen festen Rückspülzyklus",
+     "begruendung": "Mindestens zwei Vergleichslösungen mit ihren Grenzen sind genannt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A4",
+     "beleg": "sodass sich die Zahl der Reinigungseinsätze halbiert.",
+     "begruendung": "Die Verbesserung gegenüber dem Stand der Technik ist mit einer Zahl belegt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A5",
+     "beleg": "Das Risiko ist überschaubar, die Komponenten sind am Markt erhältlich.",
+     "begruendung": "Warnsignal: Das Risiko wird ausdrücklich als überschaubar bezeichnet; damit fehlt die Darstellung eines erheblichen technischen Risikos.",
+     "status": "fehlt",
+     "rueckfrage": "Was kann bei der Regelung technisch scheitern, und warum ist das Risiko erheblich?"
+    },
+    {
+     "id": "A6",
+     "beleg": "Auswertung von Motorstrom und Vibration mit einem lernenden Modell. Versuchsstand mit künstlichem Abwasser, Feldtest in zwei Pumpwerken.",
+     "begruendung": "Der technische Lösungsweg mit Entwicklung, Versuchen und Feldtest ist beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A7",
+     "beleg": "Arbeitsplan: AP1 Versuchsstand, AP2 Modell, AP3 Feldtest, AP4 Auswertung, insgesamt 24 Monate.",
+     "begruendung": "Arbeitspakete und Zeitdauer sind genannt, aber Meilensteine sind nicht ausdrücklich beschrieben.",
+     "status": "teilweise",
+     "rueckfrage": "Welche Meilensteine sind für die einzelnen Arbeitspakete vorgesehen?"
+    },
+    {
+     "id": "A8",
+     "beleg": "28 Personenmonate. Personalkosten 330.000 €, Versuchsstand 50.000 €, Feldtestkosten 40.000 €; gesamt 420.000 €.",
+     "begruendung": "Personaleinsatz und Kosten sind jeweils mit Zahlen angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A9",
+     "beleg": "Eigenanteil aus dem Cashflow.",
+     "begruendung": "Die Finanzierung des Eigenanteils ist konkret benannt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A10",
+     "beleg": "Ohne Förderung würde das Projekt deutlich später starten.",
+     "begruendung": "Der Anreizeffekt ist ausdrücklich dargestellt; ohne Förderung käme es zu einem späteren Start.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A11",
+     "beleg": "Zielkunden sind kommunale Abwasserbetriebe. Wettbewerber sind große Pumpenhersteller.",
+     "begruendung": "Zielkunden und Wettbewerbssituation sind benannt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A12",
+     "beleg": "sodass sich die Zahl der Reinigungseinsätze halbiert.",
+     "begruendung": "Es gibt eine messbare Zielgröße, aber kein technisches Zielkriterium mit Einheit wie Genauigkeit, Durchsatz oder Energiebedarf.",
+     "status": "teilweise",
+     "rueckfrage": "Welche technischen Zielwerte mit Einheit sollen erreicht werden, etwa für Erkennungsgenauigkeit, Reaktionszeit oder Energiebedarf?"
+    },
+    {
+     "id": "A13",
+     "beleg": "Wir rechnen mit guten Umsätzen.",
+     "begruendung": "Es wird ein wirtschaftliches Ziel angesprochen, aber ohne Zahl und ohne Zielzeitpunkt.",
+     "status": "fehlt",
+     "rueckfrage": "Welches Umsatzziel mit Zieljahr soll für das Projekt angesetzt werden?"
+    },
+    {
+     "id": "A14",
+     "beleg": "Keine andere öffentliche Förderung.",
+     "begruendung": "Es ist ausdrücklich erklärt, dass keine andere öffentliche FuE-Förderung vorliegt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    }
+   ],
+   "entwuerfe": [
+    {
+     "abschnitt": "Projektziel und technische Zielkriterien",
+     "text": "Ziel des Projekts ist eine Pumpenregelung für Abwasserpumpen, die beginnende Verstopfung erkennt und durch Rückwärtslauf löst. Grundlage sind die Auswertung von Motorstrom und Vibration mit einem lernenden Modell, ein Versuchsstand mit künstlichem Abwasser und Feldtests in zwei Pumpwerken. Als Ziel ist benannt, dass sich die Zahl der Reinigungseinsätze halbiert. [OFFEN: technische Zielkriterien mit Einheit]"
+    },
+    {
+     "abschnitt": "Stand der Technik und Neuheit",
+     "text": "Heutige Regelungen erkennen Verstopfung erst bei Überstrom und schalten dann ab. Ein Anbieter bietet einen festen Rückspülzyklus, der unabhängig vom Zustand läuft. Das Vorhaben setzt auf die lernende Auswertung von Motorstrom und Vibration, um beginnende Verstopfung zu erkennen und gezielt durch Rückwärtslauf zu lösen. Damit soll sich die Zahl der Reinigungseinsätze halbieren."
+    },
+    {
+     "abschnitt": "Wirtschaftliche Zielkriterien",
+     "text": "Zielkunden sind kommunale Abwasserbetriebe, Wettbewerber sind große Pumpenhersteller. Für das Vorhaben werden gute Umsätze erwartet. [OFFEN: Umsatzziel mit Zieljahr]"
+    }
+   ]
+  },
+  "pruefung": {
+   "abdeckung_prozent": 79,
+   "anzahl_erfuellt": 10,
+   "anzahl_teilweise": 2,
+   "anzahl_fehlt": 2,
+   "rueckfragen": [
+    "A5: Was kann bei der Regelung technisch scheitern, und warum ist das Risiko erheblich?",
+    "A7: Welche Meilensteine sind für die einzelnen Arbeitspakete vorgesehen?",
+    "A12: Welche technischen Zielwerte mit Einheit sollen erreicht werden, etwa für Erkennungsgenauigkeit, Reaktionszeit oder Energiebedarf?",
+    "A13: Welches Umsatzziel mit Zieljahr soll für das Projekt angesetzt werden?"
+   ],
+   "fehlende_ids": [],
+   "belege_ungueltig": [
+    "A7"
+   ],
+   "erfuellt_ohne_beleg": [],
+   "erfundene_zahlen": [],
+   "regeln": [
+    {
+     "id": "K1",
+     "titel": "Kosten ≤ 690.000 € (Nr. 5.4.1)",
+     "ok": true
+    },
+    {
+     "id": "K2",
+     "titel": "Weniger als 500 Beschäftigte (Nr. 3.1.1)",
+     "ok": true
+    },
+    {
+     "id": "K3",
+     "titel": "Projektstart nach Antragsdatum (Nr. 4.5.2 b)",
+     "ok": true
+    }
+   ],
+   "matrix": [
+    {
+     "id": "A1",
+     "beleg": "Abwasserpumpen verstopfen durch Feuchttücher und Faserstoffe.",
+     "begruendung": "Ein konkretes technisches Problem im Betrieb der Pumpen ist benannt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Ausgangslage und Problem",
+     "beleg_ok": true
+    },
+    {
+     "id": "A2",
+     "beleg": "Eine Pumpenregelung, die beginnende Verstopfung erkennt und durch Rückwärtslauf löst, sodass sich die Zahl der Reinigungseinsätze halbiert.",
+     "begruendung": "Das Ziel ist als konkretes Produkt beschrieben und mit einer messbaren Zielgröße verknüpft.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Projektziel verständlich und kontrollfähig",
+     "beleg_ok": true
+    },
+    {
+     "id": "A3",
+     "beleg": "Heutige Regelungen erkennen Verstopfung erst bei Überstrom und schalten dann ab. Ein Anbieter bietet einen festen Rückspülzyklus",
+     "begruendung": "Mindestens zwei Vergleichslösungen mit ihren Grenzen sind genannt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Internationaler Stand der Technik",
+     "beleg_ok": true
+    },
+    {
+     "id": "A4",
+     "beleg": "sodass sich die Zahl der Reinigungseinsätze halbiert.",
+     "begruendung": "Die Verbesserung gegenüber dem Stand der Technik ist mit einer Zahl belegt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Neuheit: deutliches Übertreffen des Stands der Technik",
+     "beleg_ok": true
+    },
+    {
+     "id": "A5",
+     "beleg": "Das Risiko ist überschaubar, die Komponenten sind am Markt erhältlich.",
+     "begruendung": "Warnsignal: Das Risiko wird ausdrücklich als überschaubar bezeichnet; damit fehlt die Darstellung eines erheblichen technischen Risikos.",
+     "status": "fehlt",
+     "rueckfrage": "Was kann bei der Regelung technisch scheitern, und warum ist das Risiko erheblich?",
+     "titel": "Erhebliches technisches Risiko",
+     "beleg_ok": true
+    },
+    {
+     "id": "A6",
+     "beleg": "Auswertung von Motorstrom und Vibration mit einem lernenden Modell. Versuchsstand mit künstlichem Abwasser, Feldtest in zwei Pumpwerken.",
+     "begruendung": "Der technische Lösungsweg mit Entwicklung, Versuchen und Feldtest ist beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Lösungsweg und FuE-Arbeiten",
+     "beleg_ok": true
+    },
+    {
+     "id": "A7",
+     "beleg": "Arbeitsplan: AP1 Versuchsstand, AP2 Modell, AP3 Feldtest, AP4 Auswertung, insgesamt 24 Monate.",
+     "begruendung": "Arbeitspakete und Zeitdauer sind genannt, aber Meilensteine sind nicht ausdrücklich beschrieben.",
+     "status": "teilweise",
+     "rueckfrage": "Welche Meilensteine sind für die einzelnen Arbeitspakete vorgesehen?",
+     "titel": "Arbeitsplan mit Zeitplan und Meilensteinen",
+     "beleg_ok": false
+    },
+    {
+     "id": "A8",
+     "beleg": "28 Personenmonate. Personalkosten 330.000 €, Versuchsstand 50.000 €, Feldtestkosten 40.000 €; gesamt 420.000 €.",
+     "begruendung": "Personaleinsatz und Kosten sind jeweils mit Zahlen angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Personal und Kosten",
+     "beleg_ok": true
+    },
+    {
+     "id": "A9",
+     "beleg": "Eigenanteil aus dem Cashflow.",
+     "begruendung": "Die Finanzierung des Eigenanteils ist konkret benannt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Finanzierung des Eigenanteils / Bonität",
+     "beleg_ok": true
+    },
+    {
+     "id": "A10",
+     "beleg": "Ohne Förderung würde das Projekt deutlich später starten.",
+     "begruendung": "Der Anreizeffekt ist ausdrücklich dargestellt; ohne Förderung käme es zu einem späteren Start.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Anreizeffekt der Förderung",
+     "beleg_ok": true
+    },
+    {
+     "id": "A11",
+     "beleg": "Zielkunden sind kommunale Abwasserbetriebe. Wettbewerber sind große Pumpenhersteller.",
+     "begruendung": "Zielkunden und Wettbewerbssituation sind benannt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Markt: Zielkunden und Wettbewerb",
+     "beleg_ok": true
+    },
+    {
+     "id": "A12",
+     "beleg": "sodass sich die Zahl der Reinigungseinsätze halbiert.",
+     "begruendung": "Es gibt eine messbare Zielgröße, aber kein technisches Zielkriterium mit Einheit wie Genauigkeit, Durchsatz oder Energiebedarf.",
+     "status": "teilweise",
+     "rueckfrage": "Welche technischen Zielwerte mit Einheit sollen erreicht werden, etwa für Erkennungsgenauigkeit, Reaktionszeit oder Energiebedarf?",
+     "titel": "Technische Zielkriterien quantifiziert",
+     "beleg_ok": true
+    },
+    {
+     "id": "A13",
+     "beleg": "Wir rechnen mit guten Umsätzen.",
+     "begruendung": "Es wird ein wirtschaftliches Ziel angesprochen, aber ohne Zahl und ohne Zielzeitpunkt.",
+     "status": "fehlt",
+     "rueckfrage": "Welches Umsatzziel mit Zieljahr soll für das Projekt angesetzt werden?",
+     "titel": "Wirtschaftliche Zielkriterien quantifiziert",
+     "beleg_ok": true
+    },
+    {
+     "id": "A14",
+     "beleg": "Keine andere öffentliche Förderung.",
+     "begruendung": "Es ist ausdrücklich erklärt, dass keine andere öffentliche FuE-Förderung vorliegt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Keine Doppelförderung",
+     "beleg_ok": true
+    }
+   ],
+   "entwuerfe": [
+    {
+     "abschnitt": "Projektziel und technische Zielkriterien",
+     "text": "Ziel des Projekts ist eine Pumpenregelung für Abwasserpumpen, die beginnende Verstopfung erkennt und durch Rückwärtslauf löst. Grundlage sind die Auswertung von Motorstrom und Vibration mit einem lernenden Modell, ein Versuchsstand mit künstlichem Abwasser und Feldtests in zwei Pumpwerken. Als Ziel ist benannt, dass sich die Zahl der Reinigungseinsätze halbiert. [OFFEN: technische Zielkriterien mit Einheit]"
+    },
+    {
+     "abschnitt": "Stand der Technik und Neuheit",
+     "text": "Heutige Regelungen erkennen Verstopfung erst bei Überstrom und schalten dann ab. Ein Anbieter bietet einen festen Rückspülzyklus, der unabhängig vom Zustand läuft. Das Vorhaben setzt auf die lernende Auswertung von Motorstrom und Vibration, um beginnende Verstopfung zu erkennen und gezielt durch Rückwärtslauf zu lösen. Damit soll sich die Zahl der Reinigungseinsätze halbieren."
+    },
+    {
+     "abschnitt": "Wirtschaftliche Zielkriterien",
+     "text": "Zielkunden sind kommunale Abwasserbetriebe, Wettbewerber sind große Pumpenhersteller. Für das Vorhaben werden gute Umsätze erwartet. [OFFEN: Umsatzziel mit Zieljahr]"
+    }
+   ]
+  },
+  "dauer_s": 29.5,
+  "tokens_in": 2067,
+  "tokens_out": 4702,
+  "kosten_usd": 0.02271
+ }
+}

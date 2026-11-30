@@ -1,0 +1,26 @@
+{
+  "hinweis": "FIKTIVES Unternehmensdossier für die Demo. Firma, Personen und Zahlen sind erfunden. Projektwissen = einzige Quelle für Tatsachen über das Vorhaben.",
+  "stammdaten": {
+    "firma": "Prüfwerk Optronic GmbH (fiktiv)",
+    "standort": "Ilmenau",
+    "beschaeftigte": 34,
+    "projekttyp": "FuE-Einzelprojekt",
+    "geplante_kosten_eur": 450000,
+    "antragsdatum": "2027-02-15",
+    "projektstart": "2027-04-01",
+    "laufzeit_monate": 24
+  },
+  "notizen": "Erstgespräch 18.11.2026 mit Hr. Berger (GF) und Fr. Lindner (Leitung Entwicklung), ca. 60 min.\n\n- Prüfwerk baut Prüfstationen für die Endkontrolle von Drehteilen. Kunden sind vor allem Hersteller von Hydraulikkomponenten.\n- Problem beim Kunden: Kratzer und Lunker auf blanken, gedrehten Ventilkolben werden heute per Sichtprüfung durch Werker gesucht. Ein Kunde setzt laut Hr. Berger drei Werker pro Schicht nur für die Sichtprüfung ein.\n- Beim Kameratest auf blanken Metallteilen hatten wir zu viele Fehlalarme.\n- Idee: Beleuchtung aus mehreren Richtungen plus KI-Auswertung, die Glanzreflexe von echten Fehlern unterscheiden soll.\n- Anforderung des Kunden: Fehler ab 0,1 mm erkennen, Taktzeit 2 Sekunden pro Teil.\n- Hr. Berger: \"Es gibt Systeme von großen Herstellern, aber die schaffen glänzende Teile nicht.\"\n- Team: Fr. Lindner plus zwei Entwickler; für die Bildverarbeitung evtl. Auftrag an die TU Ilmenau.\n- Budget grob 450.000 EUR, Laufzeit 24 Monate, Start erst nach Antragseingang.\n- Ohne Förderung? Hr. Berger: \"Dann würden wir es kleiner machen, ohne die KI-Auswertung.\"\n- Markt: Hydraulik- und Automobilzulieferer. Hr. Berger schätzt 30 verkaufte Anlagen in fünf Jahren.\n- Keine andere Förderung für das Vorhaben beantragt.",
+  "unterlagen": [
+    {
+      "titel": "Projektskizze 'GlanzScan' (1 Seite, vom Kunden)",
+      "text": "Projekt GlanzScan – optische Inline-Prüfung blanker Drehteile.\nArbeitspakete: AP1 Beleuchtungskonzept, AP2 Aufbau eines Bilddatensatzes mit echten Fehlern, AP3 KI-Modell zur Unterscheidung von Reflex und Fehler, AP4 Prototyp an einer Kundenlinie, AP5 Validierung.\nGeplanter Aufwand: Fr. Lindner 12 Personenmonate, Entwickler A 20 Personenmonate, Entwickler B 20 Personenmonate.\nAuftrag an die TU Ilmenau (Bildverarbeitung): ca. 60.000 EUR laut erstem Angebot.\nFinanzierung Eigenanteil: aus laufendem Cashflow."
+    }
+  ],
+  "vorhandene_unterlagen": ["Handelsregisterauszug oder Gewerbeanmeldung", "Wirtschaftsidentifikationsnummer", "Nachweis Bonität / Finanzierung Eigenanteil"],
+  "demo_runde2": {
+    "hinweis": "Kundenantwort, die der Berater nach dem Erstentwurf erfasst (zweite Bearbeitungsrunde).",
+    "frage_kontext": "Fehlalarmquote und Ursache der Fehlalarme im bisherigen Kameratest",
+    "antwort": "Antwort von Fr. Lindner per E-Mail vom 25.11.2026: Im Versuch im Oktober haben wir 500 Ventilkolben geprüft. Die Fehlalarmquote lag bei 18 %, alle echten Fehler wurden gefunden. Die Ursache vermuten wir in Reflexionen an den Drehriefen, nachgewiesen ist das aber nicht – genau das wollen wir im Projekt untersuchen. Ziel sind weniger als 2 % Fehlalarme bei gleicher Erkennungsrate."
+  }
+}

@@ -1,0 +1,22 @@
+{
+ "hinweis": "FIKTIVER Testfall B mit Warnsignalen (nichts Vergleichbares, Risiko gering, parallele Förderung, Festigkeit nicht gemessen).",
+ "stammdaten": {
+  "firma": "FaserKreis GmbH (fiktiv)",
+  "standort": "Rudolstadt",
+  "beschaeftigte": 22,
+  "geplante_kosten_eur": 580000,
+  "antragsdatum": "2027-02-20",
+  "projektstart": "2027-04-15",
+  "laufzeit_monate": 24
+ },
+ "notizen": "Erstgespräch 24.11.2026 mit Fr. Wendt (GF), ca. 45 min.\n\n- FaserKreis recycelt Verbundwerkstoffe. Ausgediente Rotorblätter von Windkraftanlagen enthalten carbonfaserverstärkte Gurte, die heute meist geschreddert oder verbrannt werden.\n- Ziel: Carbonfasern aus Rotorblattgurten zurückgewinnen, mit mindestens 80 Prozent der ursprünglichen Zugfestigkeit, Durchsatz 50 kg pro Stunde.\n- Fr. Wendt: \"Nach unserer Recherche gibt es weltweit nichts Vergleichbares, wir wären die Ersten.\"\n- Verfahren: zweistufige Pyrolyse mit anschließender Oxidation der Restmatrix.\n- Fr. Wendt: \"Das technische Risiko ist gering, wir setzen auf bewährte Pyrolyse-Technik.\"\n- Laborversuche im Sommer: Fasern zurückgewonnen, Festigkeit noch nicht gemessen.\n- Markt: Rückbauunternehmen und Hersteller von Faserverbundbauteilen. Ziel ab 2030: 1.000 Tonnen pro Jahr.\n- Für die Laboranlage wurde im Herbst bereits eine Förderung aus einem Landesprogramm beantragt.\n- Eigenanteil über Gesellschafterdarlehen.",
+ "unterlagen": [
+  {
+   "titel": "Kurzbeschreibung Technikum",
+   "text": "Arbeitspakete AP1 Laborversuche (Monat 1–8), AP2 Technikumsanlage (Monat 6–16), AP3 Faserprüfung (Monat 12–20), AP4 Optimierung (Monat 18–24).\nPersonal: Fr. Wendt 6 Personenmonate, Verfahrenstechniker 24 Personenmonate, Laborant 18 Personenmonate.\nPrüfaufträge an ein Institut: ca. 50.000 EUR."
+  }
+ ],
+ "vorhandene_unterlagen": [
+  "Handelsregisterauszug oder Gewerbeanmeldung"
+ ]
+}

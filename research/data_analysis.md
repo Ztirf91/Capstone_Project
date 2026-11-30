@@ -1,6 +1,6 @@
 # Data analysis: the R&D funding landscape (Germany and Thuringia)
 
-*Glasbox, Round 1. This analysis supports [sector_research.md](sector_research.md) with project-level public data. It is the data basis for the Tableau dashboard.*
+*Glasbox, Round 1. This analysis supports [sector_research.md](sector_research.md) with project-level public data (§2.1–2.7, market) and with evidence on AI in proposal writing (§2.8, copilot business case). It is the data basis for both dashboard pages.*
 
 **Reproduce:** run `python analysis/01_prepare_data.py`, then `python analysis/02_analysis_charts.py`, then `python analysis/03_build_funding_flows.py`.
 - Charts: [analysis/figures/](../analysis/figures/)
@@ -201,6 +201,57 @@ Thuringia's share of the German volume, by programme:
 - In CORDIS, Thuringian Fraunhofer institutes are registered under the Fraunhofer-Gesellschaft in Munich, so they are missing from the Thuringia figures (noted in the monitoring itself).
 - **Conclusion:** our pipeline reproduces the official figures within a few per cent for companies and for programmes.
 
+### 2.8 Evidence for the copilot: what AI achieves in proposal writing
+
+The market data above shows *where* the demand is. Whether the **application copilot (UC1)** pays off depends on two questions:
+- How much faster is AI?
+- How good are its proposals?
+
+**External evidence: Blege (2026)**, SSRN preprint ([doi:10.2139/ssrn.7264680](https://doi.org/10.2139/ssrn.7264680)):
+- A system of six specialised agents. They read organisation profiles and funding requirements, draft, review and revise.
+- **170 drafts for 120 funding calls**, 6 organisation profiles (including companies).
+- **Average runtime 47 min per draft.**
+- **Estimated time saving of 95–97.5%** against *estimated* manual preparation times.
+- **Blind comparison:** 3 experienced grant writers rated 45 texts (15 human, 15 single agent, 15 multi-agent).
+
+| Criterion (average points) | Multi-agent AI | Human | Gap |
+|---|---:|---:|---:|
+| Overall quality | 78.2 (SD 11.3) | 87.4 (SD 8.7) | −9.2 |
+| Compliance with funding requirements | 84.6 | 89.2 | −4.6 |
+| Factual accuracy | 82.1 | 83.8 | −1.7 |
+
+*The overall scores and SDs come from the SSRN abstract. The sub-scores and the volume and time figures come from the full text and were not re-checked by us against the PDF.*
+
+**Reading:**
+- AI speeds up the **first draft** dramatically.
+- Experts are still clearly better on **overall quality**.
+- The gap is smallest on factual accuracy and largest on overall quality, i.e. on the argument, the story and the fit to the evaluators.
+- So the expert's time belongs in the argument, not in assembling text. That is the design of UC1.
+
+**Limits:**
+1. The saving is measured against *estimated*, not measured, manual times.
+2. 47 min is system runtime, not the total effort to a submission-ready proposal.
+3. No funding decisions were available yet.
+4. No equivalent results for ZIM or LIFE SAP.
+5. A preprint, not peer-reviewed.
+
+**Calculation example ZIM (assumptions, not results):**
+- Conventional process: 6 consultant days × €1,250 = **€7,500** per application.
+- Copilot target: 1 day + €100 AI = **€1,350**.
+- That is **5 days freed, €6,150 or 82% less** per application.
+- Caveats:
+  - The 6 days come from the client's recollection of an engagement.
+  - The daily rate and the AI costs are illustrative.
+  - **The 1 day is the pilot target.**
+
+**Our own measurements (POC):**
+- **PoC v1 (gap check, archived):** on 10 synthetic ZIM profiles it found **32/32 planted gaps**, with **0/108 false alarms** and **0 invented numbers**.
+- **Current PoC (application copilot, `n8n/workflow_documentation.md` §5):** a fictional case went from meeting notes to a first draft of the application package a–e with 10/10 text sections and 28 evidence items, 0 code findings and a costing calculated by code. The acceptance test "nothing invented" passed. The run cost about $0.12.
+- This measures **one step** of the workflow (gap detection), not the total human effort and not proposal quality.
+- Both are the subject of the pilot (see `use_cases.md`, UC1 evaluation).
+
+Data for the dashboard: [dashboard/copilot_case/copilot_case_data.csv](../dashboard/copilot_case/copilot_case_data.csv).
+
 ---
 
 ## 3. Combined dataset for Tableau: `data/processed/funding_flows.csv`
@@ -232,7 +283,11 @@ Thuringia's share of the German volume, by programme:
 
 ## 4. Dashboard
 
-The Tableau dashboard focuses on Thuringia (charts B, C, D: share per programme, district map, R&D by sector). Layout, data inputs and caveats: [dashboard/dashboard_documentation.md](../dashboard/dashboard_documentation.md). Live: [Tableau Public](https://public.tableau.com/app/profile/fische.two/viz/FuEFundingThuringia/FuEFundingThuringia).
+Two pages:
+- **Page 1 (Tableau): market in Thuringia**, with charts B, C, D: share per programme, district map, R&D by sector.
+- **Page 2: copilot business case**, from §2.8: study KPIs, blind-comparison dumbbell chart and the ZIM calculation example.
+
+Page 1 shows the market, but not the copilot's value, which is why page 2 was added. Layout, data inputs and caveats: [dashboard/dashboard_documentation.md](../dashboard/dashboard_documentation.md). Live: [Tableau Public](https://public.tableau.com/app/profile/fische.two/viz/FuEFundingThuringia/FuEFundingThuringia).
 
 Intermediate tables (e.g. the cleaned Förderkatalog with 109,223 projects) are re-created in `data/interim/` by `analysis/01_prepare_data.py` and are not part of the repository.
 
@@ -317,6 +372,7 @@ Institutional funding (e.g. base funding of Fraunhofer and Max Planck) is delibe
 ---
 
 ## 7. What follows for the project
+- **UC1 application copilot:** AI makes drafts fast, but experts still write better (§2.8). The copilot therefore prepares a source-grounded draft and marks where expert judgement is needed. The pilot measures whether total human effort falls from 6 days to 1 without loss of quality.
 - **UC3 client campaigns are justified by data:** 69% of company projects go to repeat recipients, and 3,084 companies have a project ending soon. Campaign screening can use the Förderkatalog end dates as a trigger.
 - **Thuringia positioning:** federal funding is average, EU funding is weak (rank 13), and business R&D is low. That makes the case for a consultant that brings SMEs into EU and national programmes.
 - **Pricing logic:** project sizes span three orders of magnitude, so the AI support should be sized differently for EIC/Innovation Fund (quality) and for national programmes (throughput).

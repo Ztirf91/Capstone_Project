@@ -1,0 +1,12 @@
+bereich;kennzahl;ki_multi_agent;mensch;einheit;quelle;hinweis
+studie;Gesamtqualität (composite);78.2;87.4;Punkte (Ø, blind, 3 Gutachter);Blege 2026, SSRN-Abstract;SD: KI 11.3, Mensch 8.7 (Abstract)
+studie;Erfüllung der Förderanforderungen;84.6;89.2;Punkte (Ø);Blege 2026, Volltext;Unterwerte aus dem Volltext, von uns nicht erneut gegen das PDF geprüft
+studie;Faktische Richtigkeit;82.1;83.8;Punkte (Ø);Blege 2026, Volltext;wie oben
+studie;Generierte Anträge;170;;Anzahl;Blege 2026;für 120 Ausschreibungen, 6 Organisationsprofile
+studie;Ø Laufzeit KI-System pro Antrag;47;;Minuten;Blege 2026;reine Rechenzeit, nicht Gesamtaufwand bis zur Einreichung
+studie;Geschätzte Zeitersparnis;95-97.5;;Prozent;Blege 2026;gegen GESCHÄTZTE manuelle Zeiten
+zim_beispiel;Beratertage pro Antrag;1;6;Tage;Praxiserfahrung (Annahme);1 Tag = Pilotziel, nicht belegt
+zim_beispiel;Tagessatz;1250;1250;EUR;Annahme;kein validierter Marktdurchschnitt
+zim_beispiel;Beraterhonorar;1250;7500;EUR;berechnet;
+zim_beispiel;KI-Kosten pro Antrag;100;0;EUR;Annahme (illustrativ);POC-Messung: ca. 0.02 USD pro Lückencheck
+zim_beispiel;Gesamt;1350;7500;EUR;berechnet;Differenz 6150 EUR = 82 %

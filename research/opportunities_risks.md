@@ -157,6 +157,7 @@ Scale: Likelihood (L) and Impact (I) 1–3; score = L × I.
 | H5 | Confidentiality is the main adoption barrier, not accuracy | R2 priority | Accuracy concerns dominate |
 | H6 | SMEs use a website quick check and accept a callback | UC2 | Visitors leave without booking; they prefer free tools |
 | H7 | CRM data is good enough for screening (project descriptions, end dates, opt-outs) | UC3 | Key fields are missing or outdated |
+| H8 | **Pilot hypothesis:** with the copilot, the total human effort for a ZIM proposal falls from about 6 consultant days to 1 at equal quality (evidence on AI drafting speed vs. expert quality: Blege 2026, `data_analysis.md` §2.8) | UC1 business case | Time logs show > 1.5 days, or blind expert scores are clearly below conventional proposals |
 
 ---
 *Market scan sources (accessed 26.11.2026, self-reported vendor claims, not independently verified):* [Grantific launch (Catalyze Group)](https://www.catalyze-group.com/catalyze-group-and-brainial-launch-new-strategic-venture-grantific-an-expert-backed-ai-powered-grant-writing-platform/) · [Wheesbee (PNO Innovation)](https://www.wheesbee.eu/) · [Innovation Pulse (PNO Innovation)](https://pno.innovation-pulse.com/) · [JMJW case study (Maybe\*)](https://www.maybetech.com/case-studies/jmjw) · [Reflecta Fördermittelkompass](https://foerdermittelkompass.reflecta.org/)

@@ -22,7 +22,7 @@ So every use case follows three rules:
 
 | Rank | Use case | Who uses it | Main benefit | Benefit per year *(hypothesis)* | Effort | Similar AI applications exist? |
 |---|---|---|---|---|---|---|
-| **1** | **Application copilot (LIFE SAP + ZIM)** | Proposal writers | Largest time block in the business; cheaper packages open new segments | ≈ 3,300 h ≈ **€250k** time + new LIFE clients | Medium–high | **Yes**, several (Grantific, Proposia, WinGrants.ai, GrantBite, Reflecta) – none with an expert review layer for these two programmes |
+| **1** | **Application copilot (LIFE SAP + ZIM)** | Proposal writers | Largest time block in the business; cheaper packages open new segments | ≈ 3,300 h ≈ **€250k** time (30% case) + new LIFE clients; pilot target: ZIM 6 → 1 consultant day | Medium–high | **Yes**, several (Grantific, Proposia, WinGrants.ai, GrantBite, Reflecta) – none with an expert review layer for these two programmes |
 | **2** | **Funding quick check for the website (lead magnet)** | SMEs (prospects) | New qualified leads; every lead gets a call from an expert | ≈ 12 extra contracts ≈ **€100k** fee revenue | Low–medium | **Yes**, many free matching tools (FörderBase, Fördermittel KI-Agent, FördermittelNAVI) – our edge is the expert callback |
 | **3** | **Client campaigns: which existing clients fit a programme** | Consultants, account managers, marketing | Follow-up projects from the existing client base; campaigns in days instead of weeks | ≈ 6 campaigns × 4 projects ≈ **€240k** fee revenue + ≈ 100 h list work | Low–medium | **Partly**: client-facing reports and alerts (PNO Innovation Pulse, Wheesbee, Reflecta), generic CRM AI (HubSpot, Salesforce) – no tool that screens a consultancy's own client base against a programme |
 
@@ -51,44 +51,116 @@ New call / programme change ──► client campaign (UC3): which clients fit? 
 ### Problem
 - Writing applications is the **largest time block** in a funding consultancy *(hypothesis H2)*. A large EU proposal takes several hundred hours.
 - **LIFE SAP** (EU Standard Action Projects for environment and climate) is attractive, but expensive to write. A practice quote is about **€36–40k plus success fee**. Many SMEs decline at that price.
+  - **Why it is expensive:** SAPs are **single-stage**. There is no short concept note first; applicants submit the **full proposal** straight away.
+    - Part B, the technical description, can run to **up to 120 pages**. It covers relevance, impact, implementation with work packages, and resources.
+    - The work plan must include a **mandatory work package** "Sustainability, replication and exploitation of project results".
+    - Source: call document LIFE-2026-SAP-ENV; application form LIFE SAP/OAG ([call document](https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/life/wp-call/2026/call-fiche_life-2026-sap-env_en.pdf), [application form](https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/life/temp-form/af/af_life-sap-oag_en.pdf)).
+    - Only the *strategic* LIFE projects (SNAP/SIP) use a two-stage procedure with a concept note.
+  - **Timing:** the 2026 SAP deadline was 22.09.2026, with results expected in February/March 2027. If the usual pattern holds, the next call opens in spring 2027 with a deadline in autumn 2027 (to be confirmed). That leaves a preparation window now.
 - **ZIM** (the federal SME innovation programme) is the opposite: standardised, high volume, smaller amounts.
   - Since **07.07.2026 new ZIM applications are stopped**. The ministry aims to reopen in **early 2027**, depending on the 2027 budget. International ZIM calls are exempt ([BTU](https://www.b-tu.de/transfer/aktuelles/ansicht/31904-zim-befristeter-antragsstopp-seit-dem-7-juli-2026), [IHK Dresden](https://www.ihk.de/dresden/servicenavigation/presse-publikationen/meldungen/antragsstopp-zim-7111058)).
   - **When ZIM reopens, the first ones ready will be served first.** A copilot lets the team prepare a backlog of near-ready ZIM drafts now.
 - Experienced writers spend much of their time on **tedious, repetitive parts**: reading the call, checking requirements, keeping budget, work packages and timeline consistent, formatting, page limits.
 
-### Solution
-The copilot does the tedious parts. The writer does the story and strategy.
+### Vision: human–AI collaboration
+The copilot **does not replace the consultant.** It produces a technically sound, source-grounded **first draft** and marks explicitly where expert judgement, extra information or a decision is needed. The consultant spends their time where it matters most for the funding decision, and **remains responsible for the final proposal.**
 
-1. **Requirements matrix from the call.** The AI reads the call text, the guide for applicants and the award criteria. It lists every mandatory section, criterion, indicator and page limit, each with a citation to the document.
-2. **Gap list against the project profile** (the information collected in the first meetings). Example: "Missing for LIFE: baseline values for KPI X, letters of support, replication plan."
-3. **Section drafts only from given facts.** Missing facts are marked `[OPEN: …]`, never invented.
-4. **Consistency check (rules in code, not AI):** budget totals, person-months per work package vs. timeline, co-financing rate, page limits.
-5. **Evaluator check.** The AI scores the draft against the *published* award criteria and points to weak passages, naming the criterion each one refers to.
-6. **Similar funded projects as evidence** for state of the art and novelty. Sources are public: the LIFE project database, CORDIS and the Förderkatalog.
+**Why this split:**
+- In a blind comparison, AI drafts were produced in an average of 47 minutes, but experts still scored clearly higher on overall quality: 87.4 vs. 78.2 points (Blege 2026, see `data_analysis.md` §2.8).
+- The gap is largest on overall quality (the argument) and smallest on factual accuracy.
 
-**Not in scope:** submitting, choosing the programme, writing the innovation story without the writer, generating numbers.
+### Target workflow (10 steps)
+| # | Step | Who | In the PoC? |
+|---|---|---|---|
+| 1 | Extract relevant information from project documents, interview transcripts and the company's technical material | AI | ✅ The editor maps free-text meeting notes, master data and documents to the outline |
+| 2 | Retrieve the applicable guideline, application template and evaluation criteria | AI, from a maintained source library | Partly: ZIM guideline 2025 (11 rules, verbatim) + working outline. FZD template, FAQ and application notes are registered but not yet read in |
+| 3 | Map the project information against the requirements | AI | ✅ Parts a–e (10 text sections + checklist + costing), every statement with source document and verbatim quote |
+| 4 | Find missing evidence, inconsistencies and open questions | AI + code | ✅ Reviewer (passage + objection + guideline rule) and code checks (quotes, numbers) |
+| 5 | Generate a structured, source-grounded first draft | AI | ✅ Full working outline; gaps as `[OFFEN]` |
+| 6 | Mark sections that need human judgement or technical clarification | AI | ✅ Objections anchored to the passage; AI ideas kept apart as suggestions for confirmation |
+| 7 | Support targeted questions to the client's technical experts | AI drafts, consultant sends | ✅ Prioritised questions with addressee. Nothing is sent automatically |
+| 8 | Incorporate the consultant's feedback and corrections | Consultant + AI | – (MVP; prototype in the archive) |
+| 9 | Re-check against the requirements and across sections | Code + AI | Partly: the code checks the evidence. The consistency check comes in the MVP |
+| 10 | Prepare the final draft for **explicit human approval** | Consultant | – (MVP) |
+
+**Example of a targeted intervention:** the evidence for the claimed technological advance is weak (ZIM requirement A4, guideline 4.1.1). The copilot shows:
+- **the affected section:** state of the art and novelty;
+- **the criterion:** clearly exceeds the international state of the art;
+- **the available evidence:** a quote from the profile;
+- **what is missing:** e.g. the benchmark of the best competing solution, with its unit;
+- **a concrete question to the client's R&D team;**
+- **the impact:** without it, the novelty criterion is at risk, and with it the funding.
+
+The consultant clarifies the point, sharpens the argument and approves the section. The AI then checks that the change is consistent with the objectives, the technical specification and the work plan.
+
+**Not in scope:** submitting, choosing the programme, writing the innovation story without the writer, generating facts or numbers.
+
+**Modular by design:**
+- The programme logic sits in exchangeable files: requirements, template structure, evaluation criteria (POC: `n8n/zim_requirements.json`).
+- LIFE SAP and other programmes are added as new rule sets, without a new architecture.
+- Start: the technical project description for ZIM.
 
 ### Human in the loop
 The writer chooses the programme and the story, edits every draft and signs off. The client confirms all facts. **The applicant is liable for every statement**: false statements can be subsidy fraud (§ 264 StGB).
 
 ### Data
-- **POC:** public call documents (LIFE call texts, ZIM guideline) plus **synthetic** project profiles. No real client data.
+- **POC:** the public ZIM guideline 2025 plus 12 **synthetic** project profiles (`data/synthetic/`). No real client data.
 - **Production:** client documents in an approved environment (see compliance).
   - Past applications belong to the clients. They can be used as examples only with consent or anonymised.
   - Own templates, checklists and evaluator feedback can be used freely.
 
 ### Value *(hypotheses to validate)*
+**Per application: ZIM calculation example** *(illustrative assumptions, client view)*
+
+| | Conventional | Copilot target |
+|---|---:|---:|
+| Consultant days per application | 6 | 1 |
+| Daily rate | €1,250 | €1,250 |
+| Consulting fee | €7,500 | €1,250 |
+| AI costs (illustrative) | €0 | €100 |
+| **Total** | **€7,500** | **€1,350** |
+
+- The result would be 5 consultant days freed and **€6,150 (82%) less** per application. That creates capacity for more applications and leaves more time for strategy and technical depth.
+- **What the assumptions are:**
+  - The 6 days come from practical experience (the client's recollection of an engagement).
+  - The daily rate and the AI costs are illustrative, not validated market averages.
+  - **1 day is the pilot target, not a result.**
+  - The PoC measured about $0.12 in AI costs for a first draft of the application package a–e (fictional case). A full proposal with several rounds costs more, but stays far below €100.
+
+**Per year: firm view** *(internal cost €75/h, conservative)*
 - **Assumptions:** about 120 ZIM-type applications at 60 h each and about 15 large EU applications at 250 h each per year. **30% time saved.**
-  - The best public anchor: a UK bid consultancy using AI agents saved **20–25% of ~160 h** per proposal (vendor case study, see `opportunities_risks.md`).
-- **Result:** ≈ 2,160 h + 1,125 h ≈ **3,300 h ≈ €250k per year**, or about 2 FTE of capacity.
+  - Public anchors:
+    - a UK bid consultancy using AI agents saved **20–25% of ~160 h** per proposal (vendor case study, see `opportunities_risks.md`);
+    - Blege (2026) estimates 95–97.5% on the *drafting* step alone, against *estimated* manual times.
+  - The 30% is therefore the cautious planning case. The 6 → 1 day target (−83%) is the upside that the pilot has to prove.
+- **Result at 30%:** ≈ 2,160 h + 1,125 h ≈ **3,300 h ≈ €250k per year**, or about 2 FTE of capacity.
 - **New segment:** a LIFE package at roughly €12–15k plus success fee becomes viable for clients who decline €36–40k.
 - **ZIM reopening:** with a ready backlog, the consultancy is among the first to submit once the stop is lifted.
 
-### Success criteria
-- The requirements matrix covers ≥ 95% of mandatory items (checked against a manual list).
-- 0 invented facts in drafts: every number is traceable to the profile or marked `[OPEN]`.
-- Writers rate ≥ 70% of drafts as "small edits needed".
-- Time per ZIM draft −30%.
+### Central hypothesis and evaluation
+> **An AI-assisted workflow reduces the total human effort for a ZIM proposal from six consultant days to one, while keeping the quality of a professionally prepared application.**
+
+- **Primary goal:** less total human effort without loss of quality.
+- **Secondary goal:** find out whether systematic AI review can even *improve* quality.
+
+| What is measured | How | POC (Round 1) | Pilot / MVP (Round 2) |
+|---|---|---|---|
+| **Total human working hours**, including information gathering, technical clarification, review and approval | Time log per application, compared with a conventional reference | – | ✅ main metric |
+| AI runtime and cost | Traces | ✅ per role (see `n8n/workflow_documentation.md` §8) | ✅ |
+| Compliance with programme requirements | Technical reviewer against guideline rules | ✅ objections with guideline reference (PoC v1: 32/32 planted gaps found) | ✅ full proposal |
+| Factual accuracy and source traceability | Code: verbatim quotes, numbers only with evidence; reviewer: does the evidence support the claim? | ✅ acceptance test "nothing invented" | ✅ |
+| Technical plausibility | Expert review | – | ✅ |
+| Consistency of goals, work packages and outcomes | Rules in code + review | Partly: hard rules | ✅ |
+| **Overall proposal quality** | **Blind expert comparison** (as in Blege 2026): copilot + 1 day vs. conventional | – | ✅ |
+| Issues correctly flagged for human intervention | Planted gaps / expert-confirmed issues | ✅ prioritised questions with addressee (PoC v1: recall 100% on synthetic data) | ✅ real cases |
+
+**Thresholds for the pilot:**
+- Total human effort ≤ 1.5 days.
+- Blind expert score not significantly below the conventional proposal.
+- 0 invented facts.
+- ≥ 90% of the issues confirmed by experts are flagged.
+
+**No savings, quality improvements or success rates in this document are verified results.** They are targets and hypotheses until the pilot has measured them.
 
 ### Competitors with similar AI applications
 | Tool | What it does | Relevance |
@@ -133,6 +205,13 @@ A writer can paste a section into a chat today, and should (see the compliance s
   - Unpublished technology, patent plans and financials are trade secrets. Their protection requires "appropriate confidentiality measures" (GeschGehG), and free consumer tools put that at risk.
   - Add an **AI clause to the consulting contract**: which tools, where, no training.
   - Consortium partners' content only with their consent.
+- **Safeguards for production** (proposals contain confidential R&D information, IP and material under NDA):
+  - only **approved model providers**, with a data processing agreement (DPA), **no training on inputs and limited or zero data retention**, EU hosting where possible;
+  - **secure document storage with role-based access** per client project, and deletion after the project;
+  - **source traceability and an audit log:** which source, which model version, who approved;
+  - **no fabricated technical claims:** numbers and claims only with a source, checked in code;
+  - **explicit human approval** before anything goes to the client or is submitted;
+  - **POC and pilot only with public, synthetic or explicitly authorised project documents.**
 
 ---
 
@@ -326,13 +405,31 @@ We write "**prepared for**" GDPR and AI Act, not "fully compliant". A final chec
 
 ## 3. What this means for the POC and MVP
 
-- **Proposed n8n POC: UC1, stage 1, for LIFE SAP.** It is the core of the MVP and has the clearest value story.
-  1. **Trigger:** a new row in a Google Sheet with a synthetic project profile.
-  2. **AI node:** builds the requirements matrix from the public call text and award criteria, with citations.
-  3. **AI node:** produces a gap list plus one section draft, using only the facts given and marking gaps `[OPEN]`.
-  4. **Output:** back to the sheet, and by e-mail to the writer.
-- **LangSmith sample:** 10 synthetic profiles. It measures the share of mandatory requirements found, the number of invented facts, and the gaps detected. Test cases are kept separate from the cases used to tune the prompt.
-- **MVP (Round 2), "one capability end to end":** profile → requirements matrix → gap list → section drafts → consistency check, for LIFE SAP, then ZIM as the second programme. UC2 and UC3 follow later.
+- **n8n PoC (built, slim version): the ZIM application copilot, UC1.**
+  - **8 nodes:** form → ZIM knowledge base → AI 1 analyst & gap analysis → AI 2 writer → AI 3 reviewer → AI 4 editor → code evidence check → result page (screenshot `n8n/screenshot_workflow.png`).
+  - **Input:** meeting notes, master data and an optional outline.
+  - **Output:** a first draft of the **application package a–e** (guideline 6.1.1).
+    - a) checklist of documents + incentive effect;
+    - b) project content in 5 sections;
+    - c) not applicable;
+    - d) staff and costs: the AI reads off, the code calculates;
+    - e) market launch concept with target criteria.
+
+    Every statement shows its source and verbatim quote, the reviewer's objections sit at the passage, and the prioritised questions say who can answer them.
+  - **Funding knowledge and project knowledge are kept apart.**
+  - **The code checks** verbatim quotes, numbers only with evidence, and the "we" form. It also calculates the costing and checks the checklist of documents.
+  - **Acceptance test "nothing invented"** (camera false alarms) passed on the real AI output.
+  - Details: [n8n/workflow_documentation.md](../n8n/workflow_documentation.md). Result page of the demo run: `n8n/demo/ergebnis.html`.
+- **LangSmith:** a trace per run (editor → reviewer); metrics measured by code. See [langsmith/README.md](../langsmith/README.md).
+- **MVP (Round 2), "one capability end to end":**
+  - Second round with the reviser (before/after, accept or reject).
+  - An interactive view. A full version already exists as a prototype in `archive/poc_v2_vollversion`.
+  - Match the outline to the official FZD field structure.
+  - Read in the FAQ and the application notes.
+  - Build a desk-research package per case for the state of the art.
+  - Add a consistency check across budget, work packages and milestones.
+  - Several dossiers with an answer key; time measurement and a blind expert comparison (central hypothesis 6 → 1 consultant day).
+  - Then LIFE SAP as the second programme.
 - **Alternative if Round 1 feedback prefers a smaller POC:** UC3 with a synthetic CRM. The planted fitting clients make precision and recall easy to test.
 
 ---
@@ -340,6 +437,7 @@ We write "**prepared for**" GDPR and AI Act, not "fully compliant". A final chec
 ## Sources
 
 - **ZIM stop:** [BTU Transfer](https://www.b-tu.de/transfer/aktuelles/ansicht/31904-zim-befristeter-antragsstopp-seit-dem-7-juli-2026), [IHK Dresden](https://www.ihk.de/dresden/servicenavigation/presse-publikationen/meldungen/antragsstopp-zim-7111058), [hib 695/2026](https://www.bundestag.de/presse/hib/kurzmeldungen-1211022), [DIHK](https://www.dihk.de/de/newsroom/antragsstopp-verunsichert-betriebe-183744)
+- **AI-generated proposals, blind expert comparison:** Blege, A. (2026), *Can AI Close the Grant Funding Gap?*, SSRN preprint, [doi:10.2139/ssrn.7264680](https://doi.org/10.2139/ssrn.7264680)
 - **AI in EU proposals:** [JRC study](https://publications.jrc.ec.europa.eu/repository/handle/JRC146131), [RVO: AI in proposals](https://english.rvo.nl/topics/horizon-europe/how-use-ai-grant-proposal-writing), [EMDESK guide](https://www.emdesk.com/horizon-2020-horizon-europe-basics-guide/horizon-europe-using-ai-in-grant-proposal-writing-responsibly), [EUACC guide](https://www.euacc.ai/guides/ai-grant-writing)
 - **Proposal and matching tools:** [GrantBite: AI application software 2026](https://www.grantbite.com/de/blog/10-beste-ki-antragssoftware-2026), [OMR: Fördermittel KI-Agent](https://omr.com/de/reviews/product/foerdermittel-ki-agent), [KI-Syndikat FörderNavi](https://www.ki-syndikat.de/tools/foerdernavi/), [b2match / WinGrants](https://www.b2match.com/e/eu-clean-industrial-deal-brokerage/opportunities/UGFydGljaXBhdGlvbk9wcG9ydHVuaXR5OjIzOTMwMQ==). Further tools, incl. PNO Innovation Pulse and Reflecta, are listed in `sector_research.md` §6.3 and `opportunities_risks.md`.
 - **Own analysis:** repeat recipients and project end dates from the Förderkatalog (`research/data_analysis.md`).

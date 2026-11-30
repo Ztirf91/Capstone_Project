@@ -1,0 +1,45 @@
+{
+  "hinweis": "Register des Förderwissens. Jede Quelle hat eine feste Rolle. Status 'eingelesen' = Inhalte sind im PoC hinterlegt; 'nicht eingelesen' = Quelle ist bekannt und vorgesehen, konnte aber nicht automatisiert abgerufen werden (zim.de blockiert automatische Abrufe mit einer Bot-Prüfung) und muss manuell ergänzt werden.",
+  "quellen": [
+    {
+      "id": "RL2025",
+      "titel": "Richtlinie zum Zentralen Innovationsprogramm Mittelstand (ZIM), Fassung 2025",
+      "version": "vom 28.11.2024, BAnz AT 11.12.2024 B1 (Ausdruck 05.12.2024), gültig ab 01.01.2025",
+      "url": "https://www.zim.de/ZIM/Redaktion/DE/Downloads/Richtlinien/richtlinie-zim-2025.pdf",
+      "rolle": "Fachlicher Prüfer: Fördervoraussetzungen, Ausschlussgründe, Kostenobergrenzen, Antragsinhalte (mit Nummer zitierbar)",
+      "status": "eingelesen (Volltext lokal ausgewertet; Auszüge in richtlinie_regeln.json)"
+    },
+    {
+      "id": "FZD-EP",
+      "titel": "Antragstellung FuE-Einzelprojekte / 'In 3 Schritten zum ZIM-Antrag' (Förderzentrale Deutschland)",
+      "version": "unbekannt",
+      "url": "https://www.zim.de (Formularcenter, Einzelprojekte)",
+      "rolle": "Redakteur: verbindliche Gliederung und Feldstruktur der Projektbeschreibung inkl. Arbeitspakete mit Aufwand und Umsetzungszeitraum",
+      "status": "nicht eingelesen – bis dahin gilt die Arbeitsgliederung in gliederung_zim_ep.json. Vor dem MVP mit einem PDF-Export aus dem FZD-Zugang abgleichen."
+    },
+    {
+      "id": "FAQ-FuE",
+      "titel": "FAQ zu ZIM-FuE-Projekten (u. a. Struktur des FuE-Antrags, technisches Risiko, prüfbare technische Parameter)",
+      "version": "unbekannt",
+      "url": "https://www.zim.de (Service/FAQ)",
+      "rolle": "Prüfer und Rückfragen-Agent: Auslegung, gute Rückfragen. Jede FAQ einzeln mit Frage und Antwort speichern.",
+      "status": "nicht eingelesen"
+    },
+    {
+      "id": "HINW-EP",
+      "titel": "Hinweise für die Antragstellung von FuE-Einzelprojekten",
+      "version": "laut Recherche 12.01, Stand 29.01.2025 (nicht selbst verifiziert)",
+      "url": "https://www.zim.de (Formularcenter, Einzelprojekte)",
+      "rolle": "Arbeitsplan, Personalstunden, Aufträge an Dritte, Plausibilität; spätere Berichtspflichten als solche markieren",
+      "status": "nicht eingelesen"
+    },
+    {
+      "id": "BEISP",
+      "titel": "Freigegebene Erfolgsbeispiele (z. B. ZIM-Projektporträts EP 067, EP 077) und Beratertipps",
+      "version": "–",
+      "url": "https://www.zim.de (Erfolgsbeispiele)",
+      "rolle": "Nur Darstellungsweise und Muster für Rückfragen. Zahlen, Risiken und Leistungsversprechen daraus dürfen NIE als Fakten des aktuellen Kunden erscheinen.",
+      "status": "optional, im PoC nicht verwendet (der PoC muss ohne Beispiele funktionieren)"
+    }
+  ]
+}

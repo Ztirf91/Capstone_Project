@@ -1,133 +1,138 @@
-# Dashboard documentation: R&D funding for Thuringian companies
+# Dashboard documentation
 
-*Glasbox – Round 1. Tableau dashboard for Chleo, CEO of a funding consultancy (~100 staff) in Thuringia.*
+*Glasbox – Round 1. Two dashboard pages for Chleo, CEO of a funding consultancy (~100 staff) in Thuringia.*
+
+| Page | Question | Role in the pitch |
+|---|---|---|
+| **1 · Market: R&D funding in Thuringia** (Tableau) | Where does the funding money come from, where is it missing, where are the clients? | Context: why there is demand |
+| **2 · Co-pilot business case** (new) | What does AI actually achieve in proposal writing, and what would it mean per ZIM application? | **Core argument for UC1**, the application copilot |
+
+**Why page 2 was added:**
+- Page 1 describes the funding *market*. It does not show the value of the copilot, which is what Chleo has to decide on.
+- Page 1 stays as context, shortened below.
+- Page 2 links external evidence (Blege 2026) to the ZIM calculation example and to our own POC measurement.
+
+---
+
+# Page 2 · Co-pilot business case: from the first AI draft to professional approval
+
+![Co-pilot business case](copilot_case/copilot_business_case.png)
 
 | | |
 |---|---|
-| **Workbook** | [glasbox_thueringen.twbx](glasbox_thueringen.twbx) (Tableau Public, packaged with data) |
-| **Live version** | [public.tableau.com/…/FuEFundingThuringia](https://public.tableau.com/app/profile/fische.two/viz/FuEFundingThuringia/FuEFundingThuringia) |
-| **Screenshot** | `TODO: dashboard_screenshot.png` |
+| **File** | [copilot_case/copilot_business_case.png](copilot_case/copilot_business_case.png) |
+| **Data** | [copilot_case/copilot_case_data.csv](copilot_case/copilot_case_data.csv) (one row per figure, with source and caveat) |
+| **Key message** | AI makes the **first draft** dramatically faster, but experts still write better proposals. So the copilot does not replace the consultant. It moves the consultant's day to where it decides the outcome. |
+
+## 2.1 Layout
+
+| Block | Content | Source |
+|---|---|---|
+| **KPI tiles** | 47 min average AI runtime per draft (170 drafts); 95–97.5% estimated time saving | Blege (2026) |
+| **Dumbbell chart** | Blind comparison, average points, AI multi-agent vs. human: overall 78.2 vs. 87.4 · funding requirements 84.6 vs. 89.2 · factual accuracy 82.1 vs. 83.8 | Blege (2026) |
+| **Method box** | 6 specialised agents; 170 drafts for 120 calls, 6 organisation profiles; 3 experienced writers, blind, 45 texts (15 human / 15 single agent / 15 multi-agent) | Blege (2026) |
+| **Workflow text** | "One consultant day for expert refinement": the copilot marks where professional judgement is needed; the consultant clarifies, sharpens and approves | Glasbox target workflow (`research/use_cases.md`, UC1) |
+| **Calculation example ZIM** | 6 days × €1,250 = €7,500 → 1 day + €100 AI = €1,350 → €6,150 less (82%) | Assumptions, see §2.3 |
+
+**Colour logic:** AI = rust red, human/target = teal. Values are labelled directly on the points, so the chart does not rely on colour alone.
+
+## 2.2 Source: Blege (2026)
+
+Blege, A. (2026): *Can AI Close the Grant Funding Gap? A Multi-Agent LLM System for Automated Grant Application Generation with Blind Expert Evaluation, Single-Agent Baseline Comparison, and Design Science Research Framework.* SSRN preprint, written 06.04.2026, posted 15.08.2026. [doi:10.2139/ssrn.7264680](https://doi.org/10.2139/ssrn.7264680)
+
+- **Checked against the SSRN abstract:** title, author, dates, blind evaluation by 3 professional writers on 45 applications, and the composite scores (human **87.4, SD 8.7**; multi-agent **78.2, SD 11.3**).
+- **From the full text, not re-checked by us against the PDF:**
+  - the sub-scores (requirements, factual accuracy);
+  - 170 drafts / 120 calls / 6 profiles;
+  - 47 min;
+  - 95–97.5%.
+
+**Limits of the study, also shown on the page:**
+1. **The time saving is compared with *estimated* manual times**, not measured ones.
+2. **47 minutes is system runtime, not the total effort** to a submission-ready proposal: review, clarification and approval are missing.
+3. **No funding decisions** were available yet, so there is no link to success rates.
+4. **The study does not establish equivalent results for ZIM or LIFE SAP.**
+5. A preprint, not peer-reviewed.
+
+## 2.3 Calculation example ZIM: assumptions
+
+| | Conventional | Copilot target |
+|---|---:|---:|
+| Consultant days per application | 6 | 1 |
+| Daily rate | €1,250 | €1,250 |
+| Consulting fee | €7,500 | €1,250 |
+| AI costs (illustrative) | €0 | €100 |
+| **Total** | **€7,500** | **€1,350** |
+
+- **6 days** is the client's recollection of a real engagement: an illustrative baseline, not a market average.
+- **€1,250** is an assumed daily rate, not validated.
+- **1 day** is the **pilot target**, not a result.
+- **€100 AI costs** is an illustrative figure.
+  - The PoC measured about **$0.12** per first draft of the application package a–e (`n8n/workflow_documentation.md` §5).
+  - A full multi-step draft costs more, but is still far below €100.
+- **Perspective:** this is the **client view** (fee per application when the saving is passed on). The internal view in `use_cases.md` (UC1 value) uses €75/h internal cost and a conservative **30%** time saving. Both are hypotheses, and the pilot measures which one holds.
+
+## 2.4 Corrections to the image before Round 1 submission
+
+| Where | Now | Should be |
+|---|---|---|
+| Method box | "The author did not report standard deviations" | **Remove.** The abstract reports SD 8.7 (human) and 11.3 (multi-agent) for the overall score. |
+| KPI tile | "95–97,5 %" | "95–97.5%" (English deck: decimal point) |
+| Third tile | "Less fees and AI costs" | e.g. "Saving per application (after AI costs)" |
+
+---
+
+# Page 1 · Market: R&D funding for Thuringian companies (Tableau)
+
+| | |
+|---|---|
+| **Workbook** | [glasbox_thueringen.twbx](glasbox_thueringen.twbx) · [Tableau Public](https://public.tableau.com/app/profile/fische.two/viz/FuEFundingThuringia/FuEFundingThuringia) |
 | **Data status** | 27.11.2026 |
-| **Target picture** | [tableau_thueringen/zielbild_dashboard.png](tableau_thueringen/zielbild_dashboard.png) |
 
 ![Dashboard](dashboard_screenshot.png)
 
----
+**Key message:**
+- Thuringian companies do little R&D themselves and depend on state and federal funding.
+- EU programmes and the R&D tax credit remain largely unused.
+- The ZIM stop removes their most important federal programme (≈ €20m per year).
+- That gap is the market for the copilot.
 
-## 1. Purpose and key message
+## 1.1 Layout
 
-**Question for Chleo:** where does the R&D and innovation money for Thuringian companies come from, where is it missing, and where are the clients?
-
-**Key message (one sentence):** Thuringian companies do little R&D themselves and rely on state and federal funding. EU programmes and the R&D tax credit (Forschungszulage) remain largely unused, and the stop of ZIM removes their most important federal programme. That gap is the market for an AI-supported funding consultancy.
-
-**How it supports the project:**
-- It quantifies the market gap behind the use cases: the EU gap and the ZIM stop for the application copilot (UC1, LIFE SAP and ZIM), and the repeat recipients and expiring projects for client campaigns (UC3).
-- It shows where in Thuringia the potential clients sit.
-
----
-
-## 2. Layout
-
-One page. Title: *"F&E- und Innovationsförderung an Thüringer Unternehmen · EU, Bund, Land · Stand 11/2026"*.
-
-| Position | Element | Shows | Message |
-|---|---|---|---|
-| top left | **B – Bars** | Thuringia's share of the German volume per programme, with a reference line at its population share (2.5%) | High in EFRE R&D/transfer (7.1%), ZIM (5.0%) and KMU-innovativ (3.9%); low in EIC Accelerator (1.7%), Forschungszulage (1.0%), Horizon Europe (1.0%) and Innovation Fund (0%) |
-| top right | **D – Pies** | R&D spending by sector 2023, Thuringia (€1,991m) vs. Germany (€132.0bn); business R&D per inhabitant in the subtitle | Business carries only **43%** of R&D in Thuringia (Germany: **69%**); €411 vs. €1,082 per inhabitant |
-| bottom | **C – Map** | Federal R&D funding to companies per district (22 districts), project start 2019–26; tooltip with number of funded firms and firms whose project ends within 24 months | Jena dominates (€141m), followed by Erfurt (€55m) and the Ilm-Kreis (€36m) |
-
-**Key figures used alongside the dashboard** (in the presentation; values in `tableau_thueringen/th_1_kennzahlen.csv`):
-
-| Figure | Value |
-|---|---|
-| R&D spending Thuringia 2024 | €2.0bn (€955 per inhabitant vs. €1,640 in Germany) |
-| Loss through the ZIM stop | ≈ €20m per year |
-| Funding to Thuringian companies (state + federal + EU, project start 2023–25) | €283m |
-| Funded firms without an EU project | 445 of 479 |
-
-**Colour logic (consistent across the dashboard):**
-- **Funding level:** Land green `#00b894`, Bund blue `#257de0`, EU orange `#f47230`.
-- **Sectors in D:** business violet `#6a4ce2`, universities and state in greys.
-  - D deliberately does not reuse blue, orange or green, so that no colour means two things.
-- **Map:** one sequential blue scale.
-- The palette was checked for colour-blind safety.
-
-**Interactions:**
-- Tooltips on every element show the values, the source and the caveat.
-- The map is fixed (no pan or zoom), so the layout stays stable.
-
----
-
-## 3. Data sources
-
-All data is public. No personal data is used: recipient names are hashed in the processing step and never shown.
-
-| Element | Source | Prepared by |
+| Element | Shows | Message |
 |---|---|---|
-| KPI 1 | BMFTR data portal / BuFI Tab. 1.1.3 (Destatis, Stifterverband); Eurostat population | `analysis/01_prepare_data.py` |
-| KPI 2 | Bundestag printed paper 20/13977 (ZIM by Land, 2021–24) | `analysis/03_build_funding_flows.py` |
-| KPI 3 | RIS-Monitoring Thüringen 2023–25 (state programme FTI-Thüringen, data from the Thüringer Aufbaubank); Förderkatalog des Bundes; CORDIS | `analysis/04_thueringen_dashboard.py` |
-| KPI 4 | Förderkatalog des Bundes; CORDIS Horizon Europe (name matching) | `analysis/04_thueringen_dashboard.py` |
-| C | Förderkatalog des Bundes (CSV export 27.11.2026); district boundaries GADM / deutschlandGeoJSON | `analysis/04_thueringen_dashboard.py` → `th_4_kreise.geojson` |
-| D | Eurostat `rd_e_gerdreg` (NUTS DEG, 2023) | → `th_5_fue_sektoren.csv` |
-| B | Förderkatalog; BT-Drs. 20/13977 (ZIM) and 21/7999 (Forschungszulage); CORDIS; EU Financial Transparency System; Kohesio (EU Commission) | `analysis/03_build_funding_flows.py` → `th_3_anteil_programme.csv` |
+| **B – Bars** | Thuringia's share of the German volume per programme, with a reference line at its population share (2.5%) | High in EFRE R&D/transfer (7.1%), ZIM (5.0%), KMU-innovativ (3.9%). Low in EIC Accelerator (1.7%), Forschungszulage (1.0%), Horizon Europe (1.0%), Innovation Fund (0%) |
+| **D – Pies** | R&D spending by sector 2023, Thuringia vs. Germany | Business carries only **43%** of R&D in Thuringia (Germany: 69%) |
+| **C – Map** | Federal R&D funding to companies per district, project start 2019–26 | Jena €141m, Erfurt €55m, Ilm-Kreis €36m |
 
-**Dashboard input files** (in `tableau_thueringen/`), one Tableau data source each:
-- `th_3_anteil_programme.csv`
-- `th_4_kreise.geojson`
-- `th_5_fue_sektoren.csv`
-- KPI values: `th_1_kennzahlen.csv`
+**Key figures alongside** (`tableau_thueringen/th_1_kennzahlen.csv`):
+- R&D spending of €955 per inhabitant (Germany: €1,640).
+- ZIM stop ≈ €20m per year.
+- 445 of 479 funded firms have no EU project.
 
-**Pipeline:** `01_prepare_data.py` → `02_analysis_charts.py` → `03_build_funding_flows.py` → `04_thueringen_dashboard.py`.
-- The full combined dataset (EU, federal and state funding for all 16 Länder) is `data/processed/funding_flows.csv`.
-- The method and all figures are documented in [research/data_analysis.md](../research/data_analysis.md).
+**Colours:** Land green, Bund blue, EU orange. Sectors in violet and greys. The map uses one blue scale, and the palette was checked for colour-blind safety.
 
-**Cross-check:** our Thuringia figures match the official RIS monitoring for 2023–25 within a few per cent:
+## 1.2 Data and method (short)
 
-| | Our data | RIS monitoring |
-|---|---|---|
-| Federal funding to companies | 371 projects / €166m | 341 projects / €163m |
-| KMU-innovativ | 62 projects / €16.0m | 63 projects / €16.3m |
+- All data is public; recipient names are hashed and never shown.
+- **Sources:**
+  - Förderkatalog des Bundes;
+  - BT-Drs. 20/13977 (ZIM) and 21/7999 (Forschungszulage);
+  - CORDIS, EU FTS, Kohesio;
+  - Eurostat `rd_e_gerdreg`;
+  - RIS monitoring Thuringia.
+- **Pipeline:** `analysis/01_prepare_data.py` → `02` → `03_build_funding_flows.py` → `04_thueringen_dashboard.py`.
+- Method and all figures: [research/data_analysis.md](../research/data_analysis.md).
+- **Cross-check against the official RIS monitoring 2023–25:** federal funding €166m (ours) vs. €163m; KMU-innovativ €16.0m vs. €16.3m.
 
----
+## 1.3 Main limitations
 
-## 4. Key definitions
+1. **Programmes are not additive** (grant, EU contribution, tax credit, total budget), so chart B compares shares, not amounts.
+2. **ZIM and Forschungszulage exist only as Land totals.** The Forschungszulage figures are heavily under-counted for recent years.
+3. **The map shows federal project funding only.** Location = executing site.
+4. **"Companies"** is a rule-based classification by legal form.
+5. **The figures describe the funding supply, not the consulting market.**
 
-- **"Companies"**: recipients with a company legal form (GmbH, AG, KG …). This is a rule-based classification, not an official one.
-- **EFRE R&D and transfer projects**: EU regional funds administered by the Land, filtered by EU intervention category.
-  - **Included:** 2021–27 codes 009–012 and 028–030; 2014–20 codes 002, 060–062, 064–065.
-  - **Excluded:** research infrastructure, SME investment (incl. loan funds), digitalisation, clusters, start-up equity funds, vouchers.
-  - Without the transfer category, Thuringia's share would be 3.8% instead of 7.1%.
-- **Share per programme**: Thuringia's amount divided by the German amount that can be assigned to a Land, within one programme and period.
-- **Leads (24 months)**: companies whose federal project ends between 27.11.2026 and 26.11.2028.
+Full list: [research/data_analysis.md §5](../research/data_analysis.md).
 
----
-
-## 5. Limitations (also shown as captions in the dashboard)
-
-1. **Programmes are not additive.** Periods and measures differ:
-   - approved grant (Förderkatalog)
-   - EU contribution (CORDIS)
-   - commitment (FTS)
-   - assessed tax credit (Forschungszulage)
-   - total budget including co-financing (Kohesio)
-
-   Chart B therefore compares shares, not amounts.
-2. **ZIM and Forschungszulage exist only as Land totals.**
-   - ZIM covers 2021–24 only.
-   - The Forschungszulage figures contain only amounts assessed by 10/2025. Firms claim 1–4 years late, so recent years are heavily under-counted.
-3. **The map shows federal project funding only.** State and EU funding per district is not available in comparable form. The location is the executing site, not the company headquarters. 2025/26 is incomplete because of the reporting lag.
-4. **EFRE is high partly by design.** East German regions receive higher EU allocations. The boundary between "R&D" and "transfer" is fuzzy; the chosen definition is documented above.
-5. **KPI 4 relies on name matching** between the Förderkatalog and CORDIS. Spelling variants can shift the number slightly.
-6. **Sector data (D) exists regionally only up to 2023.** "State & other" includes private non-profit organisations.
-7. **The figures describe the funding supply, not the consulting market.** How many projects used a consultant is not public.
-
-Sources and caveats per chart are in the tooltips and in the files' `quelle` / `hinweis` columns. Overall completeness and further caveats: [research/data_analysis.md §5–6](../research/data_analysis.md).
-
----
-
-## 6. How to update
-
-1. Re-run the four scripts in `analysis/`. The raw data downloads are described in `research/data_analysis.md §1`.
-2. In Tableau: **Data → Refresh**, or re-upload the files in the browser version.
-3. Re-publish and download the `.twbx` into this folder.
+**Update:** re-run the scripts in `analysis/`, then in Tableau use *Data → Refresh* and re-publish.

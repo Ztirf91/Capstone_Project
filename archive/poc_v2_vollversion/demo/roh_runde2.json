@@ -1,0 +1,975 @@
+{
+ "eingabe": {
+  "entwurf": {
+   "version": "zim-copilot-poc-v2",
+   "erstellt": "2026-11-30T12:43:34.767Z",
+   "gliederung": {
+    "id": "ZIM-EP-Arbeitsgliederung",
+    "version": "v1 · 30.11.2026",
+    "status": "ARBEITSGLIEDERUNG – abgeleitet aus der Richtlinie 2025 (Nr. 4, 4.1.1, 4.5.1, 4.5.2, 6.1.1). Nicht die verifizierte Feldstruktur des FZD-Portals; vor dem MVP mit dem offiziellen Formular abgleichen (Quelle FZD-EP)."
+   },
+   "quellen": [
+    {
+     "id": "RL2025",
+     "titel": "Richtlinie zum Zentralen Innovationsprogramm Mittelstand (ZIM), Fassung 2025",
+     "version": "vom 28.11.2024, BAnz AT 11.12.2024 B1 (Ausdruck 05.12.2024), gültig ab 01.01.2025",
+     "status": "eingelesen (Volltext lokal ausgewertet; Auszüge in richtlinie_regeln.json)"
+    },
+    {
+     "id": "FZD-EP",
+     "titel": "Antragstellung FuE-Einzelprojekte / 'In 3 Schritten zum ZIM-Antrag' (Förderzentrale Deutschland)",
+     "version": "unbekannt",
+     "status": "nicht eingelesen – bis dahin gilt die Arbeitsgliederung in gliederung_zim_ep.json. Vor dem MVP mit einem PDF-Export aus dem FZD-Zugang abgleichen."
+    },
+    {
+     "id": "FAQ-FuE",
+     "titel": "FAQ zu ZIM-FuE-Projekten (u. a. Struktur des FuE-Antrags, technisches Risiko, prüfbare technische Parameter)",
+     "version": "unbekannt",
+     "status": "nicht eingelesen"
+    },
+    {
+     "id": "HINW-EP",
+     "titel": "Hinweise für die Antragstellung von FuE-Einzelprojekten",
+     "version": "laut Recherche 12.01, Stand 29.01.2025 (nicht selbst verifiziert)",
+     "status": "nicht eingelesen"
+    },
+    {
+     "id": "BEISP",
+     "titel": "Freigegebene Erfolgsbeispiele (z. B. ZIM-Projektporträts EP 067, EP 077) und Beratertipps",
+     "version": "–",
+     "status": "optional, im PoC nicht verwendet (der PoC muss ohne Beispiele funktionieren)"
+    }
+   ],
+   "regeln": [
+    {
+     "id": "RL-4-anreiz",
+     "nr": "4 (Einleitung)",
+     "typ": "Fördervoraussetzung",
+     "thema": "Anreizeffekt",
+     "text": "FuE-Projekte können nach den Grundsätzen der Wirtschaftlichkeit und Sparsamkeit gefördert werden, wenn sie: – ohne Förderung nicht oder nur mit deutlichem Zeitverzug realisiert werden könnten oder – auf Grund der Förderung mit einem signifikant erweiterten Gegenstand des Projekts durchgeführt werden oder – auf Grund der Förderung mit einer signifikanten Zunahme der Gesamtausgaben des Zuwendungsempfängers für das Projekt durchgeführt werden."
+    },
+    {
+     "id": "RL-4-risiko",
+     "nr": "4 (Einleitung)",
+     "typ": "Fördervoraussetzung",
+     "thema": "Technisches Risiko und Innovationsniveau",
+     "text": "FuE-Projekte müssen zudem: – mit einem erheblichen technischen Risiko behaftet sein und – auf anspruchsvollem Innovationsniveau die Wettbewerbsfähigkeit der Unternehmen nachhaltig erhöhen und damit neue Marktchancen eröffnen und zur Erschließung von Wertschöpfungspotenzialen beitragen."
+    },
+    {
+     "id": "RL-4.1.1",
+     "nr": "4.1.1",
+     "typ": "Fördervoraussetzung",
+     "thema": "Neuheit gegenüber dem internationalen Stand der Technik",
+     "text": "Die FuE-Projekte müssen auf neue Produkte, Verfahren oder technische Dienstleistungen abzielen, die mit ihren Funktionen, Parametern oder Merkmalen die bisherigen Produkte, Verfahren oder technischen Dienstleistungen deutlich übertreffen und sich am internationalen Stand der Technik orientieren. Es müssen mindestens die Voraussetzungen der experimentellen Entwicklung erfüllt werden."
+    },
+    {
+     "id": "RL-4.5.1",
+     "nr": "4.5.1",
+     "typ": "Antragsinhalt (Pflicht)",
+     "thema": "Markteinführungskonzept und Zielkriterien",
+     "text": "Grundsätzlich ist es bei allen Projekten erforderlich, dass mit der Antragstellung ein Markteinführungskonzept für die geplanten Ergebnisse des FuE-Projekts vorgelegt wird. Dazu ist das Ziel des Projekts verständlich und kontrollfähig zu beschreiben und es sind eindeutige technische und wirtschaftliche Zielkriterien zu definieren."
+    },
+    {
+     "id": "RL-4.5.2a",
+     "nr": "4.5.2 a",
+     "typ": "Ausschlussgrund",
+     "thema": "Doppelförderung",
+     "text": "Eine Förderung ist ausgeschlossen, wenn das Projekt im Rahmen anderer FuE-Förderungen des Bundes, der Länder oder der Europäischen Kommission unterstützt wird."
+    },
+    {
+     "id": "RL-4.5.2b",
+     "nr": "4.5.2 b",
+     "typ": "Ausschlussgrund",
+     "thema": "Vorzeitiger Beginn",
+     "text": "Eine Förderung ist ausgeschlossen, wenn vor dem bestätigten Antragseingang mit dem Projekt begonnen oder Vereinbarungen zwischen den beteiligten Partnern rechtskräftig abgeschlossen worden sind."
+    },
+    {
+     "id": "RL-4.5.2e",
+     "nr": "4.5.2 e",
+     "typ": "Ausschlussgrund",
+     "thema": "Zu wenig FuE / zu geringes Risiko",
+     "text": "Eine Förderung ist ausgeschlossen, wenn es sich um Projekte handelt, denen keine technologischen Konzepte zugrunde liegen und die unzureichend auf FuE basieren, was sich unter anderem in einem zu geringen Grad an auf Erkenntnisgewinn gerichteter schöpferischer, systematischer Arbeit sowie einem zu geringen technologischen Risiko zeigt. Keine FuE ist unter anderem die weitgehend risikolose Nutzung bestehender Technologien zur Umsetzung neuer Produkte, Verfahren oder technischer Dienstleistungen."
+    },
+    {
+     "id": "RL-4.5.2f",
+     "nr": "4.5.2 f",
+     "typ": "Ausschlussgrund",
+     "thema": "Routineänderungen",
+     "text": "Eine Förderung ist ausgeschlossen, wenn die Projekte vornehmlich wiederkehrende und routinemäßige Änderungen an bestehenden Produkten, Verfahren und technischen Dienstleistungen beinhalten, nicht darauf abzielen den Stand der Technik zu übertreffen oder keinen signifikanten Anteil einer technischen Problemlösung aufweisen."
+    },
+    {
+     "id": "RL-3.1.1",
+     "nr": "3.1.1 a/b, 2.1.1",
+     "typ": "Fördervoraussetzung",
+     "thema": "Antragsberechtigung Einzelprojekt",
+     "text": "FuE-Einzelprojekte von Unternehmen im Sinne von Nummer 3.1.1 Buchstabe a und b: a) Kleine und mittlere Unternehmen (KMU) … b) Weitere mittelständische Unternehmen …, wenn sie einschließlich verbundener oder Partnerunternehmen zum Zeitpunkt der Antragstellung weniger als 500 Personen beschäftigen."
+    },
+    {
+     "id": "RL-5.4.1",
+     "nr": "5.4.1",
+     "typ": "Kostenobergrenze (kein Ausschlussgrund)",
+     "thema": "Zuwendungsfähige Kosten",
+     "text": "Für FuE-Projekte nach Nummer 2.1.1 sind unter Beachtung des EU-Beihilferechts die Kosten für das Projekt eines Unternehmens bis zu 690 000 Euro … zuwendungsfähig."
+    },
+    {
+     "id": "RL-6.1.1",
+     "nr": "6.1.1 b, d, e",
+     "typ": "Antragsinhalt (Pflicht)",
+     "thema": "Inhalte des Antrags",
+     "text": "b) Darstellung des Projektinhalts – Begründung und Beschreibung der Zielstellung des Projekts und seiner Wirkungen, – Planung des Arbeitsablaufs; d) Untersetzung der beantragten Förderung – zum Personal und zu den Kosten, – zur Bonität und Finanzierung des Eigenanteils; e) Markteinführungskonzept (nur bei FuE-Projekten)."
+    }
+   ],
+   "dokumente": [
+    {
+     "id": "M",
+     "titel": "Stammdaten",
+     "text": "firma: Prüfwerk Optronic GmbH (fiktiv)\nstandort: Ilmenau\nbeschaeftigte: 34\nprojekttyp: FuE-Einzelprojekt\ngeplante_kosten_eur: 450000\nantragsdatum: 2027-02-15\nprojektstart: 2027-04-01\nlaufzeit_monate: 24"
+    },
+    {
+     "id": "N1",
+     "titel": "Gesprächsnotizen Erstgespräch",
+     "text": "Erstgespräch 18.11.2026 mit Hr. Berger (GF) und Fr. Lindner (Leitung Entwicklung), ca. 60 min.\n\n- Prüfwerk baut Prüfstationen für die Endkontrolle von Drehteilen. Kunden sind vor allem Hersteller von Hydraulikkomponenten.\n- Problem beim Kunden: Kratzer und Lunker auf blanken, gedrehten Ventilkolben werden heute per Sichtprüfung durch Werker gesucht. Ein Kunde setzt laut Hr. Berger drei Werker pro Schicht nur für die Sichtprüfung ein.\n- Beim Kameratest auf blanken Metallteilen hatten wir zu viele Fehlalarme.\n- Idee: Beleuchtung aus mehreren Richtungen plus KI-Auswertung, die Glanzreflexe von echten Fehlern unterscheiden soll.\n- Anforderung des Kunden: Fehler ab 0,1 mm erkennen, Taktzeit 2 Sekunden pro Teil.\n- Hr. Berger: \"Es gibt Systeme von großen Herstellern, aber die schaffen glänzende Teile nicht.\"\n- Team: Fr. Lindner plus zwei Entwickler; für die Bildverarbeitung evtl. Auftrag an die TU Ilmenau.\n- Budget grob 450.000 EUR, Laufzeit 24 Monate, Start erst nach Antragseingang.\n- Ohne Förderung? Hr. Berger: \"Dann würden wir es kleiner machen, ohne die KI-Auswertung.\"\n- Markt: Hydraulik- und Automobilzulieferer. Hr. Berger schätzt 30 verkaufte Anlagen in fünf Jahren.\n- Keine andere Förderung für das Vorhaben beantragt."
+    },
+    {
+     "id": "U1",
+     "titel": "Projektskizze 'GlanzScan' (1 Seite, vom Kunden)",
+     "text": "Projekt GlanzScan – optische Inline-Prüfung blanker Drehteile.\nArbeitspakete: AP1 Beleuchtungskonzept, AP2 Aufbau eines Bilddatensatzes mit echten Fehlern, AP3 KI-Modell zur Unterscheidung von Reflex und Fehler, AP4 Prototyp an einer Kundenlinie, AP5 Validierung.\nFinanzierung Eigenanteil: aus laufendem Cashflow."
+    }
+   ],
+   "stammdaten": {
+    "firma": "Prüfwerk Optronic GmbH (fiktiv)",
+    "standort": "Ilmenau",
+    "beschaeftigte": 34,
+    "projekttyp": "FuE-Einzelprojekt",
+    "geplante_kosten_eur": 450000,
+    "antragsdatum": "2027-02-15",
+    "projektstart": "2027-04-01",
+    "laufzeit_monate": 24
+   },
+   "pruefhinweise": [
+    {
+     "id": "K1",
+     "stufe": "ok",
+     "text": "Geplante Kosten 450.000 € innerhalb der zuwendungsfähigen Obergrenze von 690.000 € (Nr. 5.4.1).",
+     "regel": "RL-5.4.1"
+    },
+    {
+     "id": "K2",
+     "stufe": "ok",
+     "text": "34 Beschäftigte – unter 500 (Nr. 3.1.1); verbundene/Partnerunternehmen mitzählen.",
+     "regel": "RL-3.1.1"
+    },
+    {
+     "id": "K3",
+     "stufe": "ok",
+     "text": "Projektstart 2027-04-01 nach geplantem Antragsdatum 2027-02-15 (Nr. 4.5.2 b).",
+     "regel": "RL-4.5.2b"
+    }
+   ],
+   "abschnitte": [
+    {
+     "id": "1",
+     "titel": "Ausgangssituation und Problemstellung",
+     "text": "Prüfwerk Optronic GmbH entwickelt Prüfstationen für die Endkontrolle von Drehteilen. Die Kunden sind vor allem Hersteller von Hydraulikkomponenten. Bei blanken, gedrehten Ventilkolben werden Kratzer und Lunker heute per Sichtprüfung durch Werker gesucht. Beim bisherigen Kameratest auf blanken Metallteilen traten nach Angaben des Unternehmens zu viele Fehlalarme auf. [OFFEN: weitere Begründung der technischen und wirtschaftlichen Grenzen der vorhandenen Mittel].",
+     "aussagen": [
+      {
+       "satz": "Prüfwerk Optronic GmbH entwickelt Prüfstationen für die Endkontrolle von Drehteilen.",
+       "quelle_dok": "N1",
+       "zitat": "Prüfwerk baut Prüfstationen für die Endkontrolle von Drehteilen.",
+       "art": "Kundenangabe",
+       "rechnung": {
+        "ausdruck": "",
+        "ergebnis": ""
+       },
+       "ok": true,
+       "befunde": []
+      },
+      {
+       "satz": "Die Kunden sind vor allem Hersteller von Hydraulikkomponenten.",
+       "quelle_dok": "N1",
+       "zitat": "Kunden sind vor allem Hersteller von Hydraulikkomponenten.",
+       "art": "Kundenangabe",
+       "rechnung": {
+        "ausdruck": "",
+        "ergebnis": ""
+       },
+       "ok": true,
+       "befunde": []
+      },
+      {
+       "satz": "Bei blanken, gedrehten Ventilkolben werden Kratzer und Lunker heute per Sichtprüfung durch Werker gesucht.",
+       "quelle_dok": "N1",
+       "zitat": "Problem beim Kunden: Kratzer und Lunker auf blanken, gedrehten Ventilkolben werden heute per Sichtprüfung durch Werker gesucht.",
+       "art": "Kundenangabe",
+       "rechnung": {
+        "ausdruck": "",
+        "ergebnis": ""
+       },
+       "ok": true,
+       "befunde": []
+      },
+      {
+       "satz": "Beim bisherigen Kameratest auf blanken Metallteilen traten nach Angaben des Unternehmens zu viele Fehlalarme auf.",
+       "quelle_dok": "N1",
+       "zitat": "Beim Kameratest auf blanken Metallteilen hatten wir zu viele Fehlalarme.",
+       "art": "eigene Vorarbeit",
+       "rechnung": {
+        "ausdruck": "",
+        "ergebnis": ""
+       },
+       "ok": true,
+       "befunde": []
+      }
+     ],
+     "offene_punkte": [
+      "Weitere Begründung, warum die vorhandenen Mittel das Problem nicht lösen.",
+      "Wirtschaftliche Auswirkungen der bisherigen Sichtprüfung."
+     ],
+     "vorschlaege": [],
+     "zahlen_ohne_beleg": [],
+     "manuell_bearbeitet": false
+    },
+    {
+     "id": "2",
+     "titel": "Stand der Technik und eigene Vorarbeiten",
+     "text": "Nach Angaben von Hr. Berger gibt es Systeme von großen Herstellern, aber die schaffen glänzende Teile nicht. Beim Kameratest auf blanken Metallteilen traten nach Angaben des Unternehmens zu viele Fehlalarme auf. [OFFEN: externe Quelle(n) zum internationalen Stand der Technik mit Leistungsgrenzen].",
+     "aussagen": [
+      {
+       "satz": "Nach Angaben von Hr. Berger gibt es Systeme von großen Herstellern, aber die schaffen glänzende Teile nicht.",
+       "quelle_dok": "N1",
+       "zitat": "Es gibt Systeme von großen Herstellern, aber die schaffen glänzende Teile nicht.",
+       "art": "Kundenangabe",
+       "rechnung": {
+        "ausdruck": "",
+        "ergebnis": ""
+       },
+       "ok": true,
+       "befunde": []
+      },
+      {
+       "satz": "Beim Kameratest auf blanken Metallteilen traten nach Angaben des Unternehmens zu viele Fehlalarme auf.",
+       "quelle_dok": "N1",
+       "zitat": "Beim Kameratest auf blanken Metallteilen hatten wir zu viele Fehlalarme.",
+       "art": "eigene Vorarbeit",
+       "rechnung": {
+        "ausdruck": "",
+        "ergebnis": ""
+       },
+       "ok": true,
+       "befunde": []
+      }
+     ],
+     "offene_punkte": [
+      "Externe Quelle(n) zum internationalen Stand der Technik.",
+      "Belastbare Angaben zu Funktionsgrenzen vergleichbarer Systeme.",
+      "Weitere eigene Vorarbeiten oder Messungen des Unternehmens."
+     ],
+     "vorschlaege": [],
+     "zahlen_ohne_beleg": [],
+     "manuell_bearbeitet": false
+    },
+    {
+     "id": "3",
+     "titel": "Projektziel und Innovationsgehalt",
+     "text": "Entstehen soll eine optische Inline-Prüfung blanker Drehteile mit Beleuchtung aus mehreren Richtungen und KI-Auswertung, die Glanzreflexe von echten Fehlern unterscheiden soll. Das Vorhaben zielt auf die optische Prüfung blanker, gedrehter Ventilkolben. [OFFEN: belastbarer Vergleich zum internationalen Stand der Technik und Nachweis der deutlichen Überlegenheit].",
+     "aussagen": [
+      {
+       "satz": "Entstehen soll eine optische Inline-Prüfung blanker Drehteile mit Beleuchtung aus mehreren Richtungen und KI-Auswertung, die Glanzreflexe von echten Fehlern unterscheiden soll.",
+       "quelle_dok": "U1",
+       "zitat": "Projekt GlanzScan – optische Inline-Prüfung blanker Drehteile. Arbeitspakete: AP1 Beleuchtungskonzept, AP2 Aufbau eines Bilddatensatzes mit echten Fehlern, AP3 KI-Modell zur Unterscheidung von Reflex und Fehler, AP4 Prototyp an einer Kundenlinie, AP5 Validierung.",
+       "art": "Kundenangabe",
+       "rechnung": {
+        "ausdruck": "",
+        "ergebnis": ""
+       },
+       "ok": true,
+       "befunde": []
+      },
+      {
+       "satz": "Das Vorhaben zielt auf die optische Prüfung blanker, gedrehter Ventilkolben.",
+       "quelle_dok": "N1",
+       "zitat": "Prüfwerk baut Prüfstationen für die Endkontrolle von Drehteilen. Kunden sind vor allem Hersteller von Hydraulikkomponenten. Problem beim Kunden: Kratzer und Lunker auf blanken, gedrehten Ventilkolben werden heute per Sichtprüfung durch Werker gesucht.",
+       "art": "Kundenangabe",
+       "rechnung": {
+        "ausdruck": "",
+        "ergebnis": ""
+       },
+       "ok": false,
+       "befunde": [
+        "Zitat steht nicht wörtlich in N1"
+       ]
+      }
+     ],
+     "offene_punkte": [
+      "Abgrenzung zum internationalen Stand der Technik.",
+      "Belastbarer Nachweis, welche Merkmale deutlich übertroffen werden.",
+      "Exakte Beschreibung des entstehenden Produkts oder Verfahrens."
+     ],
+     "vorschlaege": [],
+     "zahlen_ohne_beleg": [],
+     "manuell_bearbeitet": false
+    },
+    {
+     "id": "4",
+     "titel": "Technische Zielparameter",
+     "text": "Als technische Zielwerte sollen Fehler ab 0,1 mm erkannt und eine Taktzeit von 2 Sekunden pro Teil erreicht werden. Die Überprüfung ist über einen Prototyp an einer Kundenlinie und die anschließende Validierung vorgesehen. [OFFEN: genaue Prüfmethode und Abnahmekriterien].",
+     "aussagen": [
+      {
+       "satz": "Als technische Zielwerte sollen Fehler ab 0,1 mm erkannt und eine Taktzeit von 2 Sekunden pro Teil erreicht werden.",
+       "quelle_dok": "N1",
+       "zitat": "Anforderung des Kunden: Fehler ab 0,1 mm erkennen, Taktzeit 2 Sekunden pro Teil.",
+       "art": "Kundenangabe",
+       "rechnung": {
+        "ausdruck": "",
+        "ergebnis": ""
+       },
+       "ok": true,
+       "befunde": []
+      },
+      {
+       "satz": "Die Überprüfung ist über einen Prototyp an einer Kundenlinie und die anschließende Validierung vorgesehen.",
+       "quelle_dok": "U1",
+       "zitat": "Arbeitspakete: ... AP4 Prototyp an einer Kundenlinie, AP5 Validierung.",
+       "art": "Kundenangabe",
+       "rechnung": {
+        "ausdruck": "",
+        "ergebnis": ""
+       },
+       "ok": false,
+       "befunde": [
+        "Zitat steht nicht wörtlich in U1"
+       ]
+      }
+     ],
+     "offene_punkte": [
+      "Genaue Prüfmethode zur Erreichung der Zielwerte.",
+      "Abnahmekriterien für Fehlererkennung und Taktzeit.",
+      "Messaufbau und Testbedingungen der Validierung."
+     ],
+     "vorschlaege": [],
+     "zahlen_ohne_beleg": [],
+     "manuell_bearbeitet": false
+    },
+    {
+     "id": "5",
+     "titel": "Lösungsweg und FuE-Arbeiten",
+     "text": "Geplant sind AP1 Beleuchtungskonzept, AP2 Aufbau eines Bilddatensatzes mit echten Fehlern, AP3 KI-Modell zur Unterscheidung von Reflex und Fehler, AP4 Prototyp an einer Kundenlinie und AP5 Validierung. Die experimentelle Entwicklung liegt damit in der schrittweisen Erprobung von Beleuchtung, Datenbasis und Auswertealgorithmus unter realen Prüfbedingungen. [OFFEN: konkrete Versuchsreihen, Musterstände und Validierungskriterien].",
+     "aussagen": [
+      {
+       "satz": "Geplant sind AP1 Beleuchtungskonzept, AP2 Aufbau eines Bilddatensatzes mit echten Fehlern, AP3 KI-Modell zur Unterscheidung von Reflex und Fehler, AP4 Prototyp an einer Kundenlinie und AP5 Validierung.",
+       "quelle_dok": "U1",
+       "zitat": "Arbeitspakete: AP1 Beleuchtungskonzept, AP2 Aufbau eines Bilddatensatzes mit echten Fehlern, AP3 KI-Modell zur Unterscheidung von Reflex und Fehler, AP4 Prototyp an einer Kundenlinie, AP5 Validierung.",
+       "art": "Kundenangabe",
+       "rechnung": {
+        "ausdruck": "",
+        "ergebnis": ""
+       },
+       "ok": true,
+       "befunde": []
+      },
+      {
+       "satz": "Die experimentelle Entwicklung liegt damit in der schrittweisen Erprobung von Beleuchtung, Datenbasis und Auswertealgorithmus unter realen Prüfbedingungen.",
+       "quelle_dok": "U1",
+       "zitat": "Arbeitspakete: AP1 Beleuchtungskonzept, AP2 Aufbau eines Bilddatensatzes mit echten Fehlern, AP3 KI-Modell zur Unterscheidung von Reflex und Fehler, AP4 Prototyp an einer Kundenlinie, AP5 Validierung.",
+       "art": "Kundenangabe",
+       "rechnung": {
+        "ausdruck": "",
+        "ergebnis": ""
+       },
+       "ok": true,
+       "befunde": []
+      }
+     ],
+     "offene_punkte": [
+      "Konkrete Versuchsreihen und Musterstände.",
+      "Validierungskriterien je Arbeitspaket.",
+      "Abgrenzung der experimentellen Entwicklung gegenüber Routinearbeiten."
+     ],
+     "vorschlaege": [],
+     "zahlen_ohne_beleg": [],
+     "manuell_bearbeitet": false
+    },
+    {
+     "id": "6",
+     "titel": "Technische Risiken",
+     "text": "Ein konkretes technisches Risiko besteht darin, dass die Bildauswertung Glanzreflexe nicht zuverlässig von echten Fehlern unterscheidet. Beim bisherigen Kameratest auf blanken Metallteilen traten nach Angaben des Unternehmens zu viele Fehlalarme auf. [OFFEN: Folgen für Zielerreichung und Gegenmaßnahmen].",
+     "aussagen": [
+      {
+       "satz": "Ein konkretes technisches Risiko besteht darin, dass die Bildauswertung Glanzreflexe nicht zuverlässig von echten Fehlern unterscheidet.",
+       "quelle_dok": "N1",
+       "zitat": "Idee: Beleuchtung aus mehreren Richtungen plus KI-Auswertung, die Glanzreflexe von echten Fehlern unterscheiden soll.",
+       "art": "Kundenangabe",
+       "rechnung": {
+        "ausdruck": "",
+        "ergebnis": ""
+       },
+       "ok": true,
+       "befunde": []
+      },
+      {
+       "satz": "Beim bisherigen Kameratest auf blanken Metallteilen traten nach Angaben des Unternehmens zu viele Fehlalarme auf.",
+       "quelle_dok": "N1",
+       "zitat": "Beim Kameratest auf blanken Metallteilen hatten wir zu viele Fehlalarme.",
+       "art": "eigene Vorarbeit",
+       "rechnung": {
+        "ausdruck": "",
+        "ergebnis": ""
+       },
+       "ok": true,
+       "befunde": []
+      }
+     ],
+     "offene_punkte": [
+      "Konkrete Folgen eines Scheiterns auf dem Lösungsweg.",
+      "Technische Gegenmaßnahmen zu Fehlalarmen und Reflexen.",
+      "Weitere Risiken, insbesondere zu Datenqualität, Beleuchtung und Taktzeit."
+     ],
+     "vorschlaege": [],
+     "zahlen_ohne_beleg": [],
+     "manuell_bearbeitet": false
+    },
+    {
+     "id": "7",
+     "titel": "Arbeitsplan: Arbeitspakete, Aufwand, Zeitraum, Meilensteine",
+     "text": "Der Projektstart ist für 01.04.2027 vorgesehen, die Laufzeit beträgt 24 Monate. Die Arbeit gliedert sich in AP1 bis AP5 gemäß Projektskizze. [OFFEN: Personenmonate je Arbeitspaket, terminierte Meilensteine und Zuordnung der Arbeitsschritte zum Kalenderplan].",
+     "aussagen": [
+      {
+       "satz": "Der Projektstart ist für 01.04.2027 vorgesehen, die Laufzeit beträgt 24 Monate.",
+       "quelle_dok": "M",
+       "zitat": "projektstart: 2027-04-01 ... laufzeit_monate: 24",
+       "art": "Stammdaten",
+       "rechnung": {
+        "ausdruck": "",
+        "ergebnis": ""
+       },
+       "ok": false,
+       "befunde": [
+        "Zitat steht nicht wörtlich in M"
+       ]
+      },
+      {
+       "satz": "Die Arbeit gliedert sich in AP1 bis AP5 gemäß Projektskizze.",
+       "quelle_dok": "U1",
+       "zitat": "Arbeitspakete: AP1 Beleuchtungskonzept, AP2 Aufbau eines Bilddatensatzes mit echten Fehlern, AP3 KI-Modell zur Unterscheidung von Reflex und Fehler, AP4 Prototyp an einer Kundenlinie, AP5 Validierung.",
+       "art": "Kundenangabe",
+       "rechnung": {
+        "ausdruck": "",
+        "ergebnis": ""
+       },
+       "ok": true,
+       "befunde": []
+      }
+     ],
+     "offene_punkte": [
+      "Personenmonate je Arbeitspaket.",
+      "Terminierte Meilensteine.",
+      "Kalenderliche Zuordnung der Arbeitsschritte."
+     ],
+     "vorschlaege": [],
+     "zahlen_ohne_beleg": [
+      "20270401",
+      "24"
+     ],
+     "manuell_bearbeitet": false
+    },
+    {
+     "id": "8",
+     "titel": "Personal, Aufträge an Dritte und Kosten",
+     "text": "Das Projektteam besteht nach der Gesprächsnotiz aus Fr. Lindner und zwei Entwicklern. Für die Bildverarbeitung ist gegebenenfalls ein Auftrag an die TU Ilmenau vorgesehen. Die geplanten Kosten betragen 450000 EUR. Der Eigenanteil soll aus laufendem Cashflow finanziert werden. [OFFEN: Aufteilung der Kosten auf Personal, Dritte und Sachkosten].",
+     "aussagen": [
+      {
+       "satz": "Das Projektteam besteht nach der Gesprächsnotiz aus Fr. Lindner und zwei Entwicklern.",
+       "quelle_dok": "N1",
+       "zitat": "Team: Fr. Lindner plus zwei Entwickler;",
+       "art": "Kundenangabe",
+       "rechnung": {
+        "ausdruck": "",
+        "ergebnis": ""
+       },
+       "ok": true,
+       "befunde": []
+      },
+      {
+       "satz": "Für die Bildverarbeitung ist gegebenenfalls ein Auftrag an die TU Ilmenau vorgesehen.",
+       "quelle_dok": "N1",
+       "zitat": "für die Bildverarbeitung evtl. Auftrag an die TU Ilmenau.",
+       "art": "Kundenangabe",
+       "rechnung": {
+        "ausdruck": "",
+        "ergebnis": ""
+       },
+       "ok": true,
+       "befunde": []
+      },
+      {
+       "satz": "Die geplanten Kosten betragen 450000 EUR.",
+       "quelle_dok": "M",
+       "zitat": "geplante_kosten_eur: 450000",
+       "art": "Stammdaten",
+       "rechnung": {
+        "ausdruck": "",
+        "ergebnis": ""
+       },
+       "ok": true,
+       "befunde": []
+      },
+      {
+       "satz": "Der Eigenanteil soll aus laufendem Cashflow finanziert werden.",
+       "quelle_dok": "U1",
+       "zitat": "Finanzierung Eigenanteil: aus laufendem Cashflow.",
+       "art": "Kundenangabe",
+       "rechnung": {
+        "ausdruck": "",
+        "ergebnis": ""
+       },
+       "ok": true,
+       "befunde": []
+      }
+     ],
+     "offene_punkte": [
+      "Aufteilung der Kosten auf Personal, Dritte und Sachkosten.",
+      "Konkrete Personaleinsatzplanung.",
+      "Verbindlicher Umfang eines Drittauftrags an die TU Ilmenau."
+     ],
+     "vorschlaege": [],
+     "zahlen_ohne_beleg": [],
+     "manuell_bearbeitet": false
+    },
+    {
+     "id": "9",
+     "titel": "Markteinführungskonzept und wirtschaftliche Zielkriterien",
+     "text": "Zielmärkte sind Hydraulik- und Automobilzulieferer. Nach Einschätzung von Hr. Berger könnten in fünf Jahren 30 Anlagen verkauft werden. [OFFEN: Preis- und Umsatzannahmen, Wettbewerbsvergleich und zeitlicher Einführungsplan].",
+     "aussagen": [
+      {
+       "satz": "Zielmärkte sind Hydraulik- und Automobilzulieferer.",
+       "quelle_dok": "N1",
+       "zitat": "Markt: Hydraulik- und Automobilzulieferer.",
+       "art": "Einschätzung des Kunden",
+       "rechnung": {
+        "ausdruck": "",
+        "ergebnis": ""
+       },
+       "ok": true,
+       "befunde": []
+      },
+      {
+       "satz": "Nach Einschätzung von Hr. Berger könnten in fünf Jahren 30 Anlagen verkauft werden.",
+       "quelle_dok": "N1",
+       "zitat": "Hr. Berger schätzt 30 verkaufte Anlagen in fünf Jahren.",
+       "art": "Einschätzung des Kunden",
+       "rechnung": {
+        "ausdruck": "",
+        "ergebnis": ""
+       },
+       "ok": true,
+       "befunde": []
+      }
+     ],
+     "offene_punkte": [
+      "Preisannahmen und Umsatzplanung.",
+      "Wettbewerbsvergleich.",
+      "Zeitplan zur Markteinführung."
+     ],
+     "vorschlaege": [],
+     "zahlen_ohne_beleg": [],
+     "manuell_bearbeitet": false
+    },
+    {
+     "id": "10",
+     "titel": "Förderrechtliche Angaben: Anreizeffekt und Abgrenzung",
+     "text": "Der Projektstart soll erst nach Antragseingang liegen. Nach Angaben des Unternehmens wurde für das Vorhaben keine andere Förderung beantragt. Ohne Förderung würde das Unternehmen das Vorhaben kleiner umsetzen und die KI-Auswertung weglassen. [OFFEN: konkrete Auswirkungen auf Startzeitpunkt, Umfang und Gesamtausgaben in messbarer Form].",
+     "aussagen": [
+      {
+       "satz": "Der Projektstart soll erst nach Antragseingang liegen.",
+       "quelle_dok": "N1",
+       "zitat": "Start erst nach Antragseingang.",
+       "art": "Kundenangabe",
+       "rechnung": {
+        "ausdruck": "",
+        "ergebnis": ""
+       },
+       "ok": true,
+       "befunde": []
+      },
+      {
+       "satz": "Nach Angaben des Unternehmens wurde für das Vorhaben keine andere Förderung beantragt.",
+       "quelle_dok": "N1",
+       "zitat": "Keine andere Förderung für das Vorhaben beantragt.",
+       "art": "Kundenangabe",
+       "rechnung": {
+        "ausdruck": "",
+        "ergebnis": ""
+       },
+       "ok": true,
+       "befunde": []
+      },
+      {
+       "satz": "Ohne Förderung würde das Unternehmen das Vorhaben kleiner umsetzen und die KI-Auswertung weglassen.",
+       "quelle_dok": "N1",
+       "zitat": "Dann würden wir es kleiner machen, ohne die KI-Auswertung.",
+       "art": "Kundenangabe",
+       "rechnung": {
+        "ausdruck": "",
+        "ergebnis": ""
+       },
+       "ok": true,
+       "befunde": []
+      }
+     ],
+     "offene_punkte": [
+      "Konkrete Auswirkungen ohne Förderung auf Startzeitpunkt.",
+      "Konkrete Auswirkungen ohne Förderung auf Umfang und Gesamtausgaben.",
+      "Abgrenzung zu weiteren öffentlichen FuE-Förderungen."
+     ],
+     "vorschlaege": [],
+     "zahlen_ohne_beleg": [],
+     "manuell_bearbeitet": false
+    }
+   ],
+   "einwaende": [
+    {
+     "nr": 1,
+     "abschnitt_id": "2",
+     "textstelle": "Nach Angaben von Hr. Berger gibt es Systeme von großen Herstellern, aber die schaffen glänzende Teile nicht.",
+     "kategorie": "Beleg trägt Aussage nicht",
+     "einwand": "Die Aussage stützt den internationalen Stand der Technik nur auf eine interne Kundenaussage; ohne externe Quelle bleibt offen, welche Systeme am Markt tatsächlich existieren und worin ihre Leistungsgrenzen liegen.",
+     "was_fehlt": "Externe Quellen zum internationalen Stand der Technik mit vergleichbaren Leistungsdaten (z. B. Detektionsrate, Fehlalarmrate, Taktzeit) und ein eindeutiger Vergleichsmaßstab.",
+     "regel_id": "RL-4.1.1",
+     "schwere": "hoch",
+     "fundstelle_ok": true
+    },
+    {
+     "nr": 2,
+     "abschnitt_id": "3",
+     "textstelle": "[OFFEN: belastbarer Vergleich zum internationalen Stand der Technik und Nachweis der deutlichen Überlegenheit].",
+     "kategorie": "Förderanforderung nicht erfüllt",
+     "einwand": "Der Text behauptet eine neue Inline-Prüfung, zeigt aber nicht, dass sie die bisherigen Systeme mit vergleichbaren Kennwerten deutlich übertrifft; der geforderte Nachweis der Überlegenheit fehlt.",
+     "was_fehlt": "Vergleichende Daten zum Stand der Technik mit denselben Messgrößen und ein benannter Zielwert, der die Überlegenheit belegt.",
+     "regel_id": "RL-4.1.1",
+     "schwere": "hoch",
+     "fundstelle_ok": true
+    },
+    {
+     "nr": 3,
+     "abschnitt_id": "4",
+     "textstelle": "Als technische Zielwerte sollen Fehler ab 0,1 mm erkannt und eine Taktzeit von 2 Sekunden pro Teil erreicht werden.",
+     "kategorie": "Förderanforderung nicht erfüllt",
+     "einwand": "Fehlergröße und Taktzeit sind genannt, aber als Zielkriterien nicht prüfbar festgelegt, weil Messmethode, Prüfumfang, Akzeptanzgrenzen und Randbedingungen fehlen.",
+     "was_fehlt": "Konkrete Prüfmethode, Messbedingungen, Stichprobenumfang und Abnahmekriterien für 0,1 mm und 2 s.",
+     "regel_id": "RL-4.5.1",
+     "schwere": "hoch",
+     "fundstelle_ok": true
+    },
+    {
+     "nr": 4,
+     "abschnitt_id": "6",
+     "textstelle": "[OFFEN: Folgen für Zielerreichung und Gegenmaßnahmen].",
+     "kategorie": "fehlende Information",
+     "einwand": "Das Risiko wird zwar benannt, aber es bleibt offen, in welchen Versuchsbedingungen die Trennung von Reflex und Fehler scheitert und welche Gegenmaßnahmen technisch geprüft werden.",
+     "was_fehlt": "Konkrete Ursachen des Risikos, betroffene Prozessschritte und geplante Gegenmaßnahmen oder Alternativen.",
+     "regel_id": "RL-4-risiko",
+     "schwere": "mittel",
+     "fundstelle_ok": true
+    },
+    {
+     "nr": 5,
+     "abschnitt_id": "7",
+     "textstelle": "Der Projektstart ist für 01.04.2027 vorgesehen, die Laufzeit beträgt 24 Monate. Die Arbeit gliedert sich in AP1 bis AP5 gemäß Projektskizze. [OFFEN: Personenmonate je Arbeitspaket, terminierte Meilensteine und Zuordnung der Arbeitsschritte zum Kalenderplan].",
+     "kategorie": "fehlende Information",
+     "einwand": "Der Arbeitsplan nennt nur fünf AP und eine Laufzeit; die für die Prüfung nötige Untersetzung in Personenmonaten, Meilensteinen und terminierter Reihenfolge fehlt.",
+     "was_fehlt": "PM je Arbeitspaket, kalendergenaue Meilensteine und Zuordnung der Arbeitsschritte zum Projektverlauf.",
+     "regel_id": "RL-6.1.1",
+     "schwere": "hoch",
+     "fundstelle_ok": true
+    },
+    {
+     "nr": 6,
+     "abschnitt_id": "8",
+     "textstelle": "Für die Bildverarbeitung ist gegebenenfalls ein Auftrag an die TU Ilmenau vorgesehen. Die geplanten Kosten betragen 450000 EUR. Der Eigenanteil soll aus laufendem Cashflow finanziert werden. [OFFEN: Aufteilung der Kosten auf Personal, Dritte und Sachkosten].",
+     "kategorie": "fehlende Information",
+     "einwand": "Die Finanzierung und Kostenuntersetzung bleiben offen: Es fehlt die Aufteilung in Personal-, Dritt- und Sachkosten sowie eine belastbare Darstellung, dass der Eigenanteil aus Cashflow gesichert ist.",
+     "was_fehlt": "Kostenplan mit Einzelpositionen und Nachweis bzw. Erklärung der Finanzierung des Eigenanteils.",
+     "regel_id": "RL-6.1.1",
+     "schwere": "hoch",
+     "fundstelle_ok": true
+    },
+    {
+     "nr": 7,
+     "abschnitt_id": "9",
+     "textstelle": "Zielmärkte sind Hydraulik- und Automobilzulieferer. Nach Einschätzung von Hr. Berger könnten in fünf Jahren 30 Anlagen verkauft werden. [OFFEN: Preis- und Umsatzannahmen, Wettbewerbsvergleich und zeitlicher Einführungsplan].",
+     "kategorie": "fehlende Information",
+     "einwand": "Der Marktteil zeigt nur Zielbranchen und eine grobe Absatzschätzung, aber kein Markteinführungskonzept mit Preis, Wettbewerb, Vertriebsweg und zeitlicher Einführung.",
+     "was_fehlt": "Markteinführungskonzept mit Preis-/Umsatzannahmen, Konkurrenzvergleich, Zielkundenansprache und Rollout-Zeitplan.",
+     "regel_id": "RL-4.5.1",
+     "schwere": "hoch",
+     "fundstelle_ok": true
+    },
+    {
+     "nr": 8,
+     "abschnitt_id": "10",
+     "textstelle": "Ohne Förderung würde das Unternehmen das Vorhaben kleiner umsetzen und die KI-Auswertung weglassen. [OFFEN: konkrete Auswirkungen auf Startzeitpunkt, Umfang und Gesamtausgaben in messbarer Form].",
+     "kategorie": "Förderanforderung nicht erfüllt",
+     "einwand": "Der Anreizeffekt ist noch nicht konkret genug beschrieben: 'kleiner' und 'ohne die KI-Auswertung' lässt offen, wie sich Startzeitpunkt, Umfang und Gesamtausgaben ohne Förderung tatsächlich ändern.",
+     "was_fehlt": "Konkrete Gegenüberstellung mit und ohne Förderung: welche Arbeitspakete entfallen, um wie viel später gestartet würde und wie hoch die Kostenunterschiede sind.",
+     "regel_id": "RL-4-anreiz",
+     "schwere": "hoch",
+     "fundstelle_ok": true
+    }
+   ],
+   "fragen": [
+    {
+     "id": "F1",
+     "frage": "Haben Sie den bisherigen Kameratest auf blanken Metallteilen quantitativ gemessen: Wie hoch war die Fehlalarmrate bzw. der Anteil unbrauchbarer Bilder, und unter welchen Versuchsbedingungen lief der Test? Ist die Ursache dafür bereits bekannt, oder soll sie erst im FuE-Projekt untersucht werden?",
+     "adressat": "Kunde: Entwicklung/Technik",
+     "prioritaet": 1,
+     "betrifft_abschnitte": [
+      "2",
+      "6"
+     ],
+     "einwand_nr": [
+      4
+     ],
+     "warum": "Klärt die gesicherte eigene Vorarbeit und trennt bekannte Ursache von offenem FuE-Risiko; das ist für Stand der Technik, Risiken und Abgrenzung zentral."
+    },
+    {
+     "id": "F2",
+     "frage": "Welche extern belegten Systeme sollen wir als Stand der Technik heranziehen? Bitte je System eine belastbare Quelle mit vergleichbaren Kennwerten nennen, insbesondere Detektionsrate, Fehlalarmrate und Taktzeit.",
+     "adressat": "Recherche",
+     "prioritaet": 1,
+     "betrifft_abschnitte": [
+      "2",
+      "3"
+     ],
+     "einwand_nr": [
+      1,
+      2
+     ],
+     "warum": "Ohne externe Quellen bleibt der Stand der Technik und der Vergleich zur Überlegenheit nicht prüfbar; diese Angaben tragen mehrere Abschnitte zugleich."
+    },
+    {
+     "id": "F3",
+     "frage": "Wie genau wird die Zielerreichung von 0,1 mm Fehlergröße und 2 Sekunden Taktzeit geprüft? Bitte Messaufbau, Prüfumfang, Stichprobenumfang, Randbedingungen und Abnahmekriterien benennen.",
+     "adressat": "Kunde: Entwicklung/Technik",
+     "prioritaet": 1,
+     "betrifft_abschnitte": [
+      "4",
+      "5"
+     ],
+     "einwand_nr": [
+      3
+     ],
+     "warum": "Die Zielwerte sind nur dann förderfähig, wenn Messmethode und Akzeptanzgrenzen eindeutig festgelegt sind."
+    },
+    {
+     "id": "F4",
+     "frage": "Was würde sich ohne Förderung an Startzeitpunkt, Umfang oder Ausgaben ändern? Bitte konkret angeben, welche Arbeitspakete entfallen oder reduziert würden, wie viel später gestartet würde und wie hoch die Kostenunterschiede wären.",
+     "adressat": "Kunde: Geschäftsführung",
+     "prioritaet": 1,
+     "betrifft_abschnitte": [
+      "10"
+     ],
+     "einwand_nr": [
+      8
+     ],
+     "warum": "Der Anreizeffekt ist eine Fördervoraussetzung und muss in messbarer Form dargestellt werden."
+    },
+    {
+     "id": "F5",
+     "frage": "Welche konkreten Folgen hat ein Scheitern der Trennung von Reflex und Fehler für das Vorhaben? Bitte die betroffenen Prozessschritte, die wahrscheinlichen Ursachen und die technisch geplanten Gegenmaßnahmen oder Alternativen benennen.",
+     "adressat": "Kunde: Entwicklung/Technik",
+     "prioritaet": 2,
+     "betrifft_abschnitte": [
+      "6"
+     ],
+     "einwand_nr": [
+      4
+     ],
+     "warum": "Der technische Risikoteil braucht nachvollziehbare Ursachen und Gegenmaßnahmen, damit die Entwicklungslinie plausibel bleibt."
+    },
+    {
+     "id": "F6",
+     "frage": "Bitte nennen Sie die Personenmonate je Arbeitspaket, die kalendergenauen Meilensteine und die Zuordnung der Arbeitsschritte zum Projektverlauf. Welche AP laufen parallel und welche nacheinander?",
+     "adressat": "Kunde: Entwicklung/Technik",
+     "prioritaet": 2,
+     "betrifft_abschnitte": [
+      "7"
+     ],
+     "einwand_nr": [
+      5
+     ],
+     "warum": "Ohne Aufwand und Terminplan ist der Arbeitsplan für die Prüfung zu grob und nicht belastbar."
+    },
+    {
+     "id": "F7",
+     "frage": "Wie setzen sich die geplanten 450.000 EUR auf Personal, Dritte und Sachkosten zusammen? Bitte auch den Umfang des möglichen Auftrags an die TU Ilmenau und die Sicherung des Eigenanteils aus dem Cashflow konkretisieren.",
+     "adressat": "Kunde: Geschäftsführung",
+     "prioritaet": 2,
+     "betrifft_abschnitte": [
+      "8"
+     ],
+     "einwand_nr": [
+      6
+     ],
+     "warum": "Die Kostenuntersetzung und die Finanzierung des Eigenanteils sind offen und müssen für die Förderprüfung belastbar sein."
+    },
+    {
+     "id": "F8",
+     "frage": "Welche Preis- und Umsatzannahmen liegen der Markteinführung zugrunde, und wie sieht der Zeitplan bis zum Vertrieb aus? Bitte auch Zielkundenansprache und den geplanten Rollout der ersten Anlagen nennen.",
+     "adressat": "Kunde: Geschäftsführung",
+     "prioritaet": 2,
+     "betrifft_abschnitte": [
+      "9"
+     ],
+     "einwand_nr": [
+      7
+     ],
+     "warum": "Der Marktteil braucht ein konkretes Markteinführungskonzept statt nur Zielbranchen und Stückzahlschätzung."
+    },
+    {
+     "id": "F9",
+     "frage": "Welche wirtschaftlichen Nachteile verursacht die bisherige Sichtprüfung heute konkret? Bitte nennen Sie z. B. Ausschuss, Nacharbeit, Prüfzeit oder Personalaufwand pro Teil oder pro Schicht.",
+     "adressat": "Kunde: Geschäftsführung",
+     "prioritaet": 2,
+     "betrifft_abschnitte": [
+      "1"
+     ],
+     "einwand_nr": [],
+     "warum": "Damit lässt sich die Problemstellung wirtschaftlich belegen und die Grenze der vorhandenen Mittel nachvollziehbar darstellen."
+    },
+    {
+     "id": "F10",
+     "frage": "Wurde für dieses Vorhaben bereits eine weitere öffentliche FuE-Förderung beantragt oder bewilligt? Falls ja, bitte die Abgrenzung zum beantragten ZIM-Vorhaben angeben.",
+     "adressat": "Kunde: Geschäftsführung",
+     "prioritaet": 2,
+     "betrifft_abschnitte": [
+      "10"
+     ],
+     "einwand_nr": [],
+     "warum": "Die Abgrenzung zu anderen Förderungen gehört zu den förderrechtlichen Angaben und sollte eindeutig geklärt sein."
+    }
+   ],
+   "checks": {
+    "abschnitte_vollstaendig": "10/10",
+    "aussagen_gesamt": 25,
+    "aussagen_mit_befund": 3,
+    "zahlen_ohne_beleg": 2,
+    "einwaende": 8,
+    "einwaende_fundstelle_nicht_gefunden": 0,
+    "offene_platzhalter": 10
+   },
+   "usage": {
+    "redakteur": {
+     "completion_tokens": 11489,
+     "prompt_tokens": 3431,
+     "total_tokens": 14920,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 8123,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": null,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+     }
+    },
+    "pruefer": {
+     "completion_tokens": 7260,
+     "prompt_tokens": 5088,
+     "total_tokens": 12348,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 5977,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": null,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+     }
+    },
+    "rueckfragen": {
+     "completion_tokens": 3225,
+     "prompt_tokens": 3418,
+     "total_tokens": 6643,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 2048,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": null,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+     }
+    }
+   },
+   "laufzeit_s": 131.8
+  },
+  "antwort": {
+   "frage_id": "F1",
+   "frage": "Haben Sie den bisherigen Kameratest auf blanken Metallteilen quantitativ gemessen: Wie hoch war die Fehlalarmrate bzw. der Anteil unbrauchbarer Bilder, und unter welchen Versuchsbedingungen lief der Test? Ist die Ursache dafür bereits bekannt, oder soll sie erst im FuE-Projekt untersucht werden?",
+   "text": "Antwort von Fr. Lindner per E-Mail vom 25.11.2026: Im Versuch im Oktober haben wir 500 Ventilkolben geprüft. Die Fehlalarmquote lag bei 18 %, alle echten Fehler wurden gefunden. Die Ursache vermuten wir in Reflexionen an den Drehriefen, nachgewiesen ist das aber nicht – genau das wollen wir im Projekt untersuchen. Ziel sind weniger als 2 % Fehlalarme bei gleicher Erkennungsrate."
+  }
+ },
+ "antworten": {
+  "4 Überarbeiter": {
+   "id": "chatcmpl-Epv1ERL22UL36z36jqwOMtK4pRv7a",
+   "choices": [
+    {
+     "finish_reason": "stop",
+     "index": 0,
+     "logprobs": null,
+     "message": {
+      "content": "{\"aenderungen\":[{\"abschnitt_id\":\"1\",\"vorher\":\"Beim bisherigen Kameratest auf blanken Metallteilen traten nach Angaben des Unternehmens zu viele Fehlalarme auf.\",\"nachher\":\"Beim bisherigen Kameratest auf blanken Metallteilen wurden im Oktober 500 Ventilkolben geprüft; die Fehlalarmquote lag bei 18 %, alle echten Fehler wurden gefunden. Das Unternehmen vermutet die Ursache in Reflexionen an den Drehriefen, nachgewiesen ist dies jedoch nicht.\",\"begruendung\":\"Die neue bestätigte Antwort konkretisiert den bisherigen Test quantitativ und beschreibt zugleich die vermutete, aber noch nicht belegte Ursache. Das ist für die Ausgangssituation und die Abgrenzung der technischen Vorarbeiten relevant.\",\"aussagen\":[{\"satz\":\"Beim bisherigen Kameratest auf blanken Metallteilen wurden im Oktober 500 Ventilkolben geprüft; die Fehlalarmquote lag bei 18 %, alle echten Fehler wurden gefunden.\",\"quelle_dok\":\"A1\",\"zitat\":\"Im Versuch im Oktober haben wir 500 Ventilkolben geprüft. Die Fehlalarmquote lag bei 18 %, alle echten Fehler wurden gefunden.\",\"art\":\"bestätigte Antwort\",\"rechnung\":{\"ausdruck\":\"\",\"ergebnis\":\"\"}},{\"satz\":\"Das Unternehmen vermutet die Ursache in Reflexionen an den Drehriefen, nachgewiesen ist dies jedoch nicht.\",\"quelle_dok\":\"A1\",\"zitat\":\"Die Ursache vermuten wir in Reflexionen an den Drehriefen, nachgewiesen ist das aber nicht – genau das wollen wir im Projekt untersuchen.\",\"art\":\"bestätigte Antwort\",\"rechnung\":{\"ausdruck\":\"\",\"ergebnis\":\"\"}}]},{\"abschnitt_id\":\"2\",\"vorher\":\"Beim Kameratest auf blanken Metallteilen traten nach Angaben des Unternehmens zu viele Fehlalarme auf.\",\"nachher\":\"Beim Kameratest auf blanken Metallteilen wurden im Oktober 500 Ventilkolben geprüft; die Fehlalarmquote lag bei 18 %, alle echten Fehler wurden gefunden. Das Unternehmen vermutet Reflexionen an den Drehriefen als Ursache, will dies aber erst im Projekt untersuchen.\",\"begruendung\":\"Der Abschnitt zum Stand der Technik und zu den Vorarbeiten sollte die belastbare Vorarbeit mit Quantifizierung enthalten. Gleichzeitig muss klar bleiben, dass die Ursache lediglich vermutet wird und Gegenstand des FuE-Projekts ist.\",\"aussagen\":[{\"satz\":\"Beim Kameratest auf blanken Metallteilen wurden im Oktober 500 Ventilkolben geprüft; die Fehlalarmquote lag bei 18 %, alle echten Fehler wurden gefunden.\",\"quelle_dok\":\"A1\",\"zitat\":\"Im Versuch im Oktober haben wir 500 Ventilkolben geprüft. Die Fehlalarmquote lag bei 18 %, alle echten Fehler wurden gefunden.\",\"art\":\"bestätigte Antwort\",\"rechnung\":{\"ausdruck\":\"\",\"ergebnis\":\"\"}},{\"satz\":\"Das Unternehmen vermutet Reflexionen an den Drehriefen als Ursache, will dies aber erst im Projekt untersuchen.\",\"quelle_dok\":\"A1\",\"zitat\":\"Die Ursache vermuten wir in Reflexionen an den Drehriefen, nachgewiesen ist das aber nicht – genau das wollen wir im Projekt untersuchen.\",\"art\":\"bestätigte Antwort\",\"rechnung\":{\"ausdruck\":\"\",\"ergebnis\":\"\"}}]},{\"abschnitt_id\":\"3\",\"vorher\":\"Entstehen soll eine optische Inline-Prüfung blanker Drehteile mit Beleuchtung aus mehreren Richtungen und KI-Auswertung, die Glanzreflexe von echten Fehlern unterscheiden soll.\",\"nachher\":\"Entstehen soll eine optische Inline-Prüfung blanker Drehteile mit Beleuchtung aus mehreren Richtungen und KI-Auswertung, die Glanzreflexe von echten Fehlern unterscheiden soll. Ziel ist eine Fehlalarmquote von unter 2 % bei gleicher Erkennungsrate wie im bisherigen Versuch.\",\"begruendung\":\"Die bestätigte Antwort präzisiert das Projektziel um einen messbaren Qualitätsparameter. Dieser Zielwert gehört in den Innovations- und Zielabschnitt.\",\"aussagen\":[{\"satz\":\"Ziel ist eine Fehlalarmquote von unter 2 % bei gleicher Erkennungsrate wie im bisherigen Versuch.\",\"quelle_dok\":\"A1\",\"zitat\":\"Ziel sind weniger als 2 % Fehlalarme bei gleicher Erkennungsrate.\",\"art\":\"bestätigte Antwort\",\"rechnung\":{\"ausdruck\":\"\",\"ergebnis\":\"\"}}]},{\"abschnitt_id\":\"4\",\"vorher\":\"Als technische Zielwerte sollen Fehler ab 0,1 mm erkannt und eine Taktzeit von 2 Sekunden pro Teil erreicht werden.\",\"nachher\":\"Als technische Zielwerte sollen Fehler ab 0,1 mm erkannt, eine Taktzeit von 2 Sekunden pro Teil erreicht und die Fehlalarmquote auf unter 2 % bei gleicher Erkennungsrate gesenkt werden.\",\"begruendung\":\"Die bestätigte Antwort ergänzt die technischen Zielparameter um einen quantitativen Zielwert zur Fehlalarmquote. Das ist für die technische Zielsystematik notwendig.\",\"aussagen\":[{\"satz\":\"Als technische Zielwerte sollen Fehler ab 0,1 mm erkannt, eine Taktzeit von 2 Sekunden pro Teil erreicht und die Fehlalarmquote auf unter 2 % bei gleicher Erkennungsrate gesenkt werden.\",\"quelle_dok\":\"A1\",\"zitat\":\"Ziel sind weniger als 2 % Fehlalarme bei gleicher Erkennungsrate.\",\"art\":\"bestätigte Antwort\",\"rechnung\":{\"ausdruck\":\"\",\"ergebnis\":\"\"}}]},{\"abschnitt_id\":\"5\",\"vorher\":\"Die experimentelle Entwicklung liegt damit in der schrittweisen Erprobung von Beleuchtung, Datenbasis und Auswertealgorithmus unter realen Prüfbedingungen.\",\"nachher\":\"Die experimentelle Entwicklung liegt damit in der schrittweisen Erprobung von Beleuchtung, Datenbasis und Auswertealgorithmus unter realen Prüfbedingungen. Dabei soll insbesondere untersucht werden, ob Reflexionen an den Drehriefen die Fehlalarme verursachen und wie diese von echten Fehlern getrennt werden können.\",\"begruendung\":\"Die neue Antwort macht den Untersuchungsgegenstand des Projekts konkret. Dieser Zusammenhang sollte im Lösungsweg beschrieben werden, weil er die FuE-Logik der Arbeitspakete stützt.\",\"aussagen\":[{\"satz\":\"Dabei soll insbesondere untersucht werden, ob Reflexionen an den Drehriefen die Fehlalarme verursachen und wie diese von echten Fehlern getrennt werden können.\",\"quelle_dok\":\"A1\",\"zitat\":\"Die Ursache vermuten wir in Reflexionen an den Drehriefen, nachgewiesen ist das aber nicht – genau das wollen wir im Projekt untersuchen.\",\"art\":\"bestätigte Antwort\",\"rechnung\":{\"ausdruck\":\"\",\"ergebnis\":\"\"}}]},{\"abschnitt_id\":\"6\",\"vorher\":\"Ein konkretes technisches Risiko besteht darin, dass die Bildauswertung Glanzreflexe nicht zuverlässig von echten Fehlern unterscheidet.\",\"nachher\":\"Ein konkretes technisches Risiko besteht darin, dass die Bildauswertung Glanzreflexe nicht zuverlässig von echten Fehlern unterscheidet und dadurch die Fehlalarmquote über dem Zielwert von 2 % bleibt. Nach Angaben des Unternehmens soll die Ursache hierfür im Projekt erst geklärt werden.\",\"begruendung\":\"Der Risikoabschnitt sollte die nun quantifizierte Zielverfehlung und den offenen Ursache-Wirkungs-Zusammenhang abbilden. Das erhöht die Konsistenz zwischen Vorarbeiten, Ziel und Risiko.\",\"aussagen\":[{\"satz\":\"Ein konkretes technisches Risiko besteht darin, dass die Bildauswertung Glanzreflexe nicht zuverlässig von echten Fehlern unterscheidet und dadurch die Fehlalarmquote über dem Zielwert von 2 % bleibt.\",\"quelle_dok\":\"A1\",\"zitat\":\"Ziel sind weniger als 2 % Fehlalarme bei gleicher Erkennungsrate.\",\"art\":\"bestätigte Antwort\",\"rechnung\":{\"ausdruck\":\"\",\"ergebnis\":\"\"}},{\"satz\":\"Nach Angaben des Unternehmens soll die Ursache hierfür im Projekt erst geklärt werden.\",\"quelle_dok\":\"A1\",\"zitat\":\"Die Ursache vermuten wir in Reflexionen an den Drehriefen, nachgewiesen ist das aber nicht – genau das wollen wir im Projekt untersuchen.\",\"art\":\"bestätigte Antwort\",\"rechnung\":{\"ausdruck\":\"\",\"ergebnis\":\"\"}}]}],\"weiterhin_offen\":[\"F2\",\"F3\",\"F4\",\"F5\",\"F6\",\"F7\",\"F8\",\"F9\",\"F10\"],\"beantwortet\":[\"F1\"]}",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": [],
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null
+     }
+    }
+   ],
+   "created": 1796042616,
+   "model": "gpt-5.4-mini-2026-03-17",
+   "object": "chat.completion",
+   "metadata": null,
+   "moderation": null,
+   "service_tier": "default",
+   "system_fingerprint": null,
+   "usage": {
+    "completion_tokens": 2256,
+    "prompt_tokens": 3000,
+    "total_tokens": 5256,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 512,
+     "rejected_prediction_tokens": 0,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": null,
+     "cached_tokens": 0,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "_dauer_s": 12.6
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "zeitpunkt": "20261130_1216",
+ "modell": "gpt-5.4-mini",
+ "split": "tuning",
+ "profile": 2,
+ "luecken_gefunden": "2/4",
+ "luecken_recall": 0.5,
+ "fehlalarme": "0/22",
+ "erfundene_zahlen_gesamt": 0,
+ "ungueltige_belege_gesamt": 0,
+ "status_exakt_mittel": 0.895,
+ "regeln_korrekt": "2/2",
+ "dauer_s_mittel": 7.9,
+ "kosten_usd_gesamt": 0.0153,
+ "langsmith": false
+}

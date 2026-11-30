@@ -1,0 +1,278 @@
+{
+ "id": "ZIM-EP-Antragsschema (abgeleitet)",
+ "version": "v4 · 30.11.2026",
+ "vorlage": "vorlage/ZIM_Einzelprojekt_Arbeitsvorlage.docx",
+ "status": "ABGELEITETES ANTRAGSSCHEMA – kein verifiziertes aktuelles Einzelprojektformular. Gliederung = Word-Arbeitsvorlage (Grundlage: RL 2025 Nr. 6.1.1, Antragsformular Kooperationsprojekte TU Clausthal 31.01.2025, Anlagen 4/5); Argumentationsgerüst = interne Qualitätskriterien [Q]. Vor Einreichung mit Richtlinie und Onlineformular abgleichen.",
+ "projekttyp": "FuE-Einzelprojekt (Richtlinie Nr. 2.1.1)",
+ "teile": [
+  {
+   "id": "A",
+   "titel": "Projektbeschreibung",
+   "wer": "Redakteur"
+  },
+  {
+   "id": "B",
+   "titel": "Markteinführungskonzept",
+   "wer": "Redakteur"
+  },
+  {
+   "id": "C",
+   "titel": "Arbeitspakete und Personalaufwand",
+   "wer": "Redakteur (Text) · Code (Personalaufwand rechnen)"
+  },
+  {
+   "id": "D",
+   "titel": "Interne Prüfliste",
+   "wer": "Code aus Prüfer, Belegprüfung und Checkliste – vor Abgabe entfernen"
+  }
+ ],
+ "abschnitte": [
+  {
+   "id": "A1",
+   "teil": "A",
+   "platzhalter": "ausgangssituation",
+   "titel": "1 Ausgangssituation und Marktbedarf",
+   "leitfragen": [
+    "Welches konkrete technische oder wirtschaftliche Problem besteht, bei wem, und warum reicht das Vorhandene nicht?"
+   ],
+   "argumentation": [
+    "Problem beim Kunden/Anwender konkret (wer, was, Folge)",
+    "Warum heutige Lösungen/Vorgehen nicht reichen",
+    "Marktbedarf (Kundengruppe)"
+   ]
+  },
+  {
+   "id": "A2",
+   "teil": "A",
+   "platzhalter": "entwicklungsziel",
+   "titel": "2 Technologisches Entwicklungsziel",
+   "leitfragen": [
+    "Welches Produkt, Verfahren oder welche technische Dienstleistung soll entstehen?"
+   ],
+   "argumentation": [
+    "Was entsteht (Produkt/Verfahren/Dienstleistung) in einem Satz",
+    "Neue Funktion gegenüber heute",
+    "Einsatzumgebung"
+   ]
+  },
+  {
+   "id": "A3",
+   "teil": "A",
+   "platzhalter": "loesungsweg",
+   "titel": "3 Technische Zielparameter und Lösungsweg",
+   "leitfragen": [
+    "Welche technischen Zielwerte (Größe, Einheit, Zielwert) und wie werden sie geprüft?",
+    "Welche FuE-Schritte (Entwicklung, Versuche, Muster, Validierung)?"
+   ],
+   "argumentation": [
+    "Tabelle/Liste der Zielparameter: Größe – Einheit – Zielwert – Prüfmethode",
+    "Lösungsweg in FuE-Schritten (Entwicklung, Versuche, Muster, Validierung)"
+   ]
+  },
+  {
+   "id": "A4",
+   "teil": "A",
+   "platzhalter": "technische_risiken",
+   "titel": "4 Technische Entwicklungsrisiken",
+   "leitfragen": [
+    "Welches konkrete technische Problem kann auf dem Lösungsweg auftreten, und warum ist der Ausgang offen (Richtlinie Nr. 4: erhebliches technisches Risiko)?"
+   ],
+   "argumentation": [
+    "Konkretes technisches Problem auf dem Lösungsweg",
+    "Warum der Ausgang offen ist (Vorarbeiten, Unbekannte)",
+    "Wie das Projekt es untersucht",
+    "Alternative/Entscheidungskriterium"
+   ]
+  },
+  {
+   "id": "A5",
+   "teil": "A",
+   "platzhalter": "wirtschaftliche_risiken",
+   "titel": "5 Wirtschaftliche Risiken",
+   "leitfragen": [
+    "Welche wirtschaftlichen Risiken bestehen (Markt, Kosten, Zeit), und wie wird ihnen begegnet?"
+   ],
+   "argumentation": [
+    "Markt-, Kosten- und Zeitrisiken",
+    "Gegenmaßnahmen"
+   ]
+  },
+  {
+   "id": "A6",
+   "teil": "A",
+   "platzhalter": "stand_der_technik",
+   "titel": "6 Stand der Technik und Wettbewerbsvergleich",
+   "leitfragen": [
+    "Welche Lösungen gibt es international (mit externer Quelle) und wo liegen ihre Grenzen?",
+    "Eigene Vorarbeiten sind kein Beleg für den externen Stand der Technik."
+   ],
+   "argumentation": [
+    "Bestehende Lösungen mit externer Quelle und ihren Grenzen",
+    "Eigene Vorarbeiten getrennt davon (Versuch, Ergebnis, Bezugsgröße)"
+   ]
+  },
+  {
+   "id": "A7",
+   "teil": "A",
+   "platzhalter": "innovationskern",
+   "titel": "7 Innovationskern und Abgrenzung",
+   "leitfragen": [
+    "Welche Funktionen/Parameter übertreffen den Stand der Technik deutlich (Nr. 4.1.1) – mit vergleichbaren Größen?"
+   ],
+   "argumentation": [
+    "Vergleich Stand der Technik vs. Ziel an gleichartigen Parametern",
+    "Worin die Neuheit genau besteht",
+    "Abgrenzung zu Routineentwicklung"
+   ]
+  },
+  {
+   "id": "A8",
+   "teil": "A",
+   "platzhalter": "umsetzungskompetenz",
+   "titel": "8 Umsetzungskompetenz und Ressourcen",
+   "leitfragen": [
+    "Welches Team, welche Kompetenzen, welche Partner (Aufträge an Dritte), welche Finanzierung des Eigenanteils?"
+   ],
+   "argumentation": [
+    "Team und Kompetenzen",
+    "Aufträge an Dritte (Leistung, Partner)",
+    "Finanzierung des Eigenanteils"
+   ]
+  },
+  {
+   "id": "A9",
+   "teil": "A",
+   "platzhalter": "schutzrechte",
+   "titel": "9 Schutzrechte und Patentsituation",
+   "leitfragen": [
+    "Eigene Schutzrechte, geplante Anmeldungen, Schutzrechte Dritter (Freedom to operate)?"
+   ],
+   "argumentation": [
+    "Eigene Schutzrechte/Anmeldungen",
+    "Schutzrechte Dritter (Freedom to operate)"
+   ]
+  },
+  {
+   "id": "B1",
+   "teil": "B",
+   "platzhalter": "zielmaerkte",
+   "titel": "1 Zielmärkte und angestrebte Marktanteile",
+   "leitfragen": [
+    "Welche Zielmärkte und Kundengruppen, welcher angestrebte Marktanteil?"
+   ],
+   "argumentation": [
+    "Zielmärkte und Kundengruppen",
+    "angestrebte Marktanteile/Stückzahlen mit Zeitpunkt"
+   ]
+  },
+  {
+   "id": "B2",
+   "teil": "B",
+   "platzhalter": "markteintritt",
+   "titel": "2 Markteintrittsbarrieren und Strategien",
+   "leitfragen": [
+    "Welche Barrieren (Zertifizierung, Wettbewerb, Vertrieb) und wie werden sie überwunden?"
+   ],
+   "argumentation": [
+    "Markteintrittsbarrieren (Wettbewerb, Zertifizierung, Vertrieb)",
+    "Strategie zur Überwindung"
+   ]
+  },
+  {
+   "id": "B3",
+   "teil": "B",
+   "platzhalter": "markteinfuehrung",
+   "titel": "3 Maßnahmen zur Markteinführung",
+   "leitfragen": [
+    "Welche Schritte (Pilotkunden, Vertrieb, Messen) und wann?"
+   ],
+   "argumentation": [
+    "Maßnahmen (Pilotkunden, Vertrieb, Messen) mit Zeitplan"
+   ]
+  },
+  {
+   "id": "B4",
+   "teil": "B",
+   "platzhalter": "erfolgsziele",
+   "titel": "4 Quantitative Erfolgsziele und Meilensteine",
+   "leitfragen": [
+    "Eindeutige technische und wirtschaftliche Zielkriterien mit Zahl und Zeitpunkt (Nr. 4.5.1) – werden in Zwischenberichten und Verwendungsnachweis wieder abgefragt."
+   ],
+   "argumentation": [
+    "Technische und wirtschaftliche Zielkriterien mit Zahl und Zeitpunkt",
+    "Meilensteine bis zur Markteinführung"
+   ]
+  },
+  {
+   "id": "C",
+   "teil": "C",
+   "platzhalter": "arbeitsplan",
+   "titel": "C Arbeitspakete und Personalaufwand",
+   "leitfragen": [
+    "Welche Arbeitspakete mit Inhalt, Zeitraum und Meilensteinen? Wer arbeitet wie viele Personenmonate?"
+   ],
+   "argumentation": [
+    "Arbeitspakete mit Inhalt, Zeitraum, Meilenstein",
+    "Personenmonate je Person/AP",
+    "Aufträge an Dritte"
+   ]
+  }
+ ],
+ "checkliste_a": [
+  {
+   "id": "darstellung",
+   "kurz": "Darstellung des Antragstellers",
+   "titel": "Darstellung des Antragstellers",
+   "rl": "6.1.1 a"
+  },
+  {
+   "id": "erklaerungen",
+   "kurz": "Verbindliche Erklärungen",
+   "titel": "Verbindliche Erklärungen",
+   "rl": "6.1.1 a"
+  },
+  {
+   "id": "wid",
+   "kurz": "Wirtschaftsidentifikationsnummer",
+   "titel": "Wirtschaftsidentifikationsnummer",
+   "rl": "6.1.1 a"
+  },
+  {
+   "id": "foerderungen",
+   "kurz": "Förderungen der letzten drei Jahre",
+   "titel": "Auflistung der Förderungen der letzten drei Jahre",
+   "rl": "6.1.1 a"
+  },
+  {
+   "id": "hr",
+   "kurz": "Handelsregisterauszug oder Gewerbeanmeldung",
+   "titel": "Aktueller Handelsregisterauszug oder Gewerbeanmeldung",
+   "rl": "6.1.1 a"
+  },
+  {
+   "id": "anreiz",
+   "kurz": "Erklärung zum Anreizeffekt",
+   "titel": "Erklärung zum Anreizeffekt der Förderung",
+   "rl": "6.1.1 a"
+  },
+  {
+   "id": "kmu",
+   "kurz": "KMU-Erklärung / Erklärung antragsberechtigtes Unternehmen",
+   "titel": "Erklärung zur Einstufung als KMU",
+   "rl": "6.1.1 a, 3.1.1"
+  },
+  {
+   "id": "bonitaet",
+   "kurz": "Nachweis Bonität / Finanzierung Eigenanteil",
+   "titel": "Nachweis zur Bonität und Finanzierung des Eigenanteils",
+   "rl": "6.1.1 d"
+  },
+  {
+   "id": "auftraege",
+   "kurz": "Angebote / Vertragsentwurf für Aufträge an Dritte",
+   "titel": "Angebote bzw. FuE-Vertragsentwurf für Aufträge an Dritte (mit Termin- und Zahlungsplan)",
+   "rl": "4.1.4",
+   "nur_wenn": "auftraege"
+  }
+ ]
+}

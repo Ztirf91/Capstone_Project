@@ -1,0 +1,20 @@
+{
+ "hinweis": "Program Knowledge – Quellenregister. Nur öffentliche Quellen. 'abgerufen' = Inhalt liegt im PoC vor und ist mit Fundstelle hinterlegt. 'nicht abrufbar' = Abruf technisch gescheitert; Inhalte daraus wurden NICHT erfunden.",
+ "quellen": [
+  {"id": "RL2025", "typ": "verbindlich", "titel": "Richtlinie zum Zentralen Innovationsprogramm Mittelstand (ZIM) 2025",
+   "url": "https://www.zim.de/ZIM/Redaktion/DE/Downloads/Richtlinien/richtlinie-zim-2025.pdf?__blob=publicationFile&v=7",
+   "stand": "vom 28.11.2024, BAnz AT 11.12.2024, gültig ab 01.01.2025 (lokal ausgewertete Fassung v6, Ausdruck 05.12.2024)",
+   "status": "abgerufen – Volltext ausgewertet; Regeln mit Nummer in zim_rules.md"},
+  {"id": "FAQ-FuE", "typ": "offizielle Erläuterung", "titel": "FAQ ZIM – FuE-Projekte",
+   "url": "https://www.zim.de/ZIM/Redaktion/DE/FAQ/FuE-Projekte/fue-projekte.html",
+   "status": "NICHT ABRUFBAR (30.11.2026): Bot-Schutz (Radware) blockiert automatischen Abruf. Keine Inhalte übernommen. Manuell im Browser öffnen und in zim_rules.md (Abschnitt 'Offizielle Erläuterungen') ergänzen."},
+  {"id": "DOSSIER-EP", "typ": "offizielle Erläuterung", "titel": "ZIM – Einzelprojekte (Dossier)",
+   "url": "https://www.zim.de/ZIM/Redaktion/DE/Dossiers/einzelprojekte.html",
+   "status": "NICHT ABRUFBAR (30.11.2026): Bot-Schutz (Radware). Keine Inhalte übernommen."},
+  {"id": "VORLAGE", "typ": "interne Arbeitsvorlage", "titel": "Word-Arbeitsvorlage 'ZIM FuE Einzelprojekt – Projektbeschreibung und Arbeitsplan'",
+   "url": "knowledge/foerderwissen/vorlage/ZIM_Einzelprojekt_Arbeitsvorlage.docx",
+   "status": "vorhanden – kein amtlicher Vordruck; Gliederung abgeleitet (Richtlinie 6.1.1, Antragsformular Kooperationsprojekte TU Clausthal 31.01.2025, Anlagen 4/5)"},
+  {"id": "BLEGE2026", "typ": "Methodik", "titel": "Blege, A. (2026): Can AI Close the Grant Funding Gap? SSRN preprint",
+   "url": "https://doi.org/10.2139/ssrn.7264680", "status": "Vorbild für die Rollenaufteilung (Analyse – Schreiben – Begutachten – Überarbeiten), auf vier Rollen reduziert"}
+ ]
+}

@@ -1,0 +1,3 @@
+﻿profil;zweck;luecken_soll;luecken_gefunden;luecken_recall;uebersehen;fehlalarme;fehlalarm_ids;status_exakt;erfundene_zahlen;erfundene_zahlen_liste;ungueltige_belege;fehlende_ids;regeln_korrekt;abdeckung_prozent;dauer_s;tokens_in;tokens_out;kosten_usd
+U01;Tuning: vollständig;0;0;;;0;;1.0;0;;0;0;True;100;19.4;2217;3213;0.01612
+U02;Tuning: Risiko 'überschaubar', keine Meilensteine, keine Zahlen im Markt;4;4;1.0;;0;;1.0;0;;1;0;True;79;29.5;2067;4702;0.02271

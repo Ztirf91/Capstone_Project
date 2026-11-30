@@ -1,0 +1,25 @@
+{
+  "programm": "ZIM – FuE-Einzelprojekt (Richtlinie ZIM 2025, BAnz AT 05.12.2024)",
+  "quelle": "https://www.zim.de/ZIM/Redaktion/DE/Downloads/Richtlinien/richtlinie-zim-2025.pdf",
+  "anforderungen": [
+    {"id": "A1",  "titel": "Ausgangslage und Problem",               "rl": "6.1.1 b", "erfuellt_wenn": "Ein konkretes technisches oder wirtschaftliches Problem beim Unternehmen oder seinen Kunden ist beschrieben."},
+    {"id": "A2",  "titel": "Projektziel verständlich und kontrollfähig", "rl": "4.5.1", "erfuellt_wenn": "Das Ziel ist als konkretes Produkt, Verfahren oder technische Dienstleistung beschrieben und mit mindestens einer Zielgröße mit Zahl messbar. 'teilweise', wenn das Ziel klar, aber nicht messbar ist."},
+    {"id": "A3",  "titel": "Internationaler Stand der Technik",       "rl": "4.1.1", "erfuellt_wenn": "Mindestens eine konkrete existierende Vergleichslösung (Produkt, Verfahren oder Forschungsansatz) ist mit ihren Grenzen benannt. 'fehlt', wenn keine genannt ist oder behauptet wird, es gebe nichts Vergleichbares."},
+    {"id": "A4",  "titel": "Neuheit: deutliches Übertreffen des Stands der Technik", "rl": "4.1.1", "erfuellt_wenn": "Die Verbesserung gegenüber dem Stand der Technik ist an mindestens einem Parameter mit Zahl belegt. 'teilweise', wenn sie nur qualitativ beschrieben ist."},
+    {"id": "A5",  "titel": "Erhebliches technisches Risiko",          "rl": "4 / 4.5.2 e", "erfuellt_wenn": "Mindestens ein konkretes technisches Risiko ist benannt: was scheitern kann und warum. 'fehlt', wenn keines genannt ist oder das Risiko als gering bezeichnet wird."},
+    {"id": "A6",  "titel": "Lösungsweg und FuE-Arbeiten",             "rl": "4.1.1", "erfuellt_wenn": "Der technische Lösungsweg mit FuE-Schritten (Entwicklung, Versuche, Muster/Prototyp, Validierung) ist beschrieben."},
+    {"id": "A7",  "titel": "Arbeitsplan mit Zeitplan und Meilensteinen", "rl": "6.1.1 b", "erfuellt_wenn": "Arbeitspakete mit Zeitangaben UND Meilensteinen sind angegeben. 'teilweise', wenn Zeitangaben oder Meilensteine fehlen."},
+    {"id": "A8",  "titel": "Personal und Kosten",                     "rl": "6.1.1 d", "erfuellt_wenn": "Personaleinsatz in Zahlen (Personenmonate oder Personen × Dauer) UND eine Kostenaufstellung mit Beträgen sind angegeben. 'teilweise', wenn eines davon fehlt oder ohne Zahlen ist."},
+    {"id": "A9",  "titel": "Finanzierung des Eigenanteils / Bonität", "rl": "6.1.1 d", "erfuellt_wenn": "Es ist konkret angegeben, wie der Eigenanteil finanziert wird (Eigenmittel, Kredit, Bankbestätigung)."},
+    {"id": "A10", "titel": "Anreizeffekt der Förderung",              "rl": "4 (Einleitung), 6.1.1 a", "erfuellt_wenn": "Es ist ausdrücklich gesagt, dass das Projekt ohne Förderung nicht, deutlich später oder in kleinerem Umfang durchgeführt würde. 'fehlt', wenn nichts dazu gesagt ist oder das Gegenteil (Projekt läuft ohnehin)."},
+    {"id": "A11", "titel": "Markt: Zielkunden und Wettbewerb",        "rl": "4.5.1, 6.1.1 e", "erfuellt_wenn": "Zielmarkt bzw. Zielkunden UND Wettbewerber oder Wettbewerbssituation sind benannt. 'teilweise', wenn nur eines davon."},
+    {"id": "A12", "titel": "Technische Zielkriterien quantifiziert",  "rl": "4.5.1", "erfuellt_wenn": "Technische Zielwerte mit Zahl und Einheit sind angegeben (z. B. Genauigkeit, Durchsatz, Energiebedarf)."},
+    {"id": "A13", "titel": "Wirtschaftliche Zielkriterien quantifiziert", "rl": "4.5.1", "erfuellt_wenn": "Wirtschaftliche Zielwerte mit Zahl sind angegeben (Umsatz, Stückzahl, Marktanteil, jeweils mit Zeitpunkt). 'teilweise', wenn Zahlen ohne Zeitbezug."},
+    {"id": "A14", "titel": "Keine Doppelförderung",                   "rl": "4.5.2 a", "erfuellt_wenn": "Es ist ausdrücklich gesagt, dass für dieses Vorhaben keine andere öffentliche FuE-Förderung beantragt oder bewilligt ist. 'fehlt', wenn nichts dazu gesagt ist oder eine parallele Förderung erwähnt wird."}
+  ],
+  "regeln_im_code": [
+    {"id": "K1", "titel": "Zuwendungsfähige Kosten ≤ 690.000 € (Einzelprojekt)", "rl": "5.4.1"},
+    {"id": "K2", "titel": "Antragsberechtigt: weniger als 500 Beschäftigte (KMU oder mittelständisch)", "rl": "3.1.1 a/b"},
+    {"id": "K3", "titel": "Projektstart nach dem Antragsdatum (kein vorzeitiger Beginn)", "rl": "4.5.2 b"}
+  ]
+}

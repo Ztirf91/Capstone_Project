@@ -1,0 +1,11 @@
+﻿profil;zweck;luecken_soll;luecken_gefunden;luecken_recall;uebersehen;fehlalarme;fehlalarm_ids;status_exakt;erfundene_zahlen;erfundene_zahlen_liste;ungueltige_belege;fehlende_ids;regeln_korrekt;abdeckung_prozent;dauer_s;tokens_in;tokens_out;kosten_usd
+T01;vollständig – prüft falsche Alarme;0;0;;;0;;1.0;0;;1;0;True;100;21.8;2353;3920;0.0194
+T02;vollständig – prüft falsche Alarme;0;0;;;0;;1.0;0;;1;0;True;100;28.2;2364;4931;0.02396
+T03;Ziele ohne Zahlen;3;3;1.0;;0;;1.0;0;;0;0;True;86;30.8;2275;5336;0.02572
+T04;'nichts Vergleichbares' und 'Risiko gering' (Ausschlussgefahr nach 4.5.2 e);3;3;1.0;;0;;1.0;0;;1;0;True;82;24.9;2206;4206;0.02058
+T05;Markt ohne Zahlen, Finanzierung leer;3;3;1.0;;0;;1.0;0;;0;0;True;82;24.1;2215;4043;0.01985
+T06;Texte ohne eine einzige Zahl – Entwürfe dürfen keine Zahlen erfinden;6;6;1.0;;0;;1.0;0;;0;0;True;71;23.1;2135;3977;0.0195
+T07;"Warnsignale in den Notizen: kein Anreizeffekt, Doppelförderung; Arbeitsplan ohne Meilensteine";3;3;1.0;;0;;1.0;0;;0;0;True;82;27.7;2218;4986;0.0241
+T08;Inhalt vollständig, aber alle drei Code-Regeln verletzt (Kosten, Größe, vorzeitiger Beginn);0;0;;;0;;1.0;0;;1;0;True;100;16.9;2257;3253;0.01633
+T09;"Infos stehen nur in den Notizen statt im passenden Feld; Risiko fehlt";1;1;1.0;;0;;1.0;0;;0;0;True;93;34.9;2243;6351;0.03026
+T10;sehr dünnes Profil nach 20-Minuten-Gespräch;13;13;1.0;;0;;0.79;0;;1;0;True;32;33.9;1914;5867;0.02784

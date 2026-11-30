@@ -1,0 +1,243 @@
+{
+ "neues_dokument": {
+  "id": "A1",
+  "titel": "Bestätigte Antwort: Haben Sie den bisherigen Kameratest auf blanken Metallteilen quantitativ gemessen: Wie hoch war die Fehlalarmrate bzw. der Anteil unbrauchbarer Bilder, und unter welchen Versuchsbedingungen lief der Test? Ist die Ursache dafür bereits bekannt, oder soll sie erst im FuE-Projekt untersucht werden?",
+  "text": "Antwort von Fr. Lindner per E-Mail vom 25.11.2026: Im Versuch im Oktober haben wir 500 Ventilkolben geprüft. Die Fehlalarmquote lag bei 18 %, alle echten Fehler wurden gefunden. Die Ursache vermuten wir in Reflexionen an den Drehriefen, nachgewiesen ist das aber nicht – genau das wollen wir im Projekt untersuchen. Ziel sind weniger als 2 % Fehlalarme bei gleicher Erkennungsrate."
+ },
+ "beantwortete_frage": "F1",
+ "aenderungen": [
+  {
+   "nr": 1,
+   "abschnitt_id": "1",
+   "vorher": "Beim bisherigen Kameratest auf blanken Metallteilen traten nach Angaben des Unternehmens zu viele Fehlalarme auf.",
+   "nachher": "Beim bisherigen Kameratest auf blanken Metallteilen wurden im Oktober 500 Ventilkolben geprüft; die Fehlalarmquote lag bei 18 %, alle echten Fehler wurden gefunden. Das Unternehmen vermutet die Ursache in Reflexionen an den Drehriefen, nachgewiesen ist dies jedoch nicht.",
+   "begruendung": "Die neue bestätigte Antwort konkretisiert den bisherigen Test quantitativ und beschreibt zugleich die vermutete, aber noch nicht belegte Ursache. Das ist für die Ausgangssituation und die Abgrenzung der technischen Vorarbeiten relevant.",
+   "aussagen": [
+    {
+     "satz": "Beim bisherigen Kameratest auf blanken Metallteilen wurden im Oktober 500 Ventilkolben geprüft; die Fehlalarmquote lag bei 18 %, alle echten Fehler wurden gefunden.",
+     "quelle_dok": "A1",
+     "zitat": "Im Versuch im Oktober haben wir 500 Ventilkolben geprüft. Die Fehlalarmquote lag bei 18 %, alle echten Fehler wurden gefunden.",
+     "art": "bestätigte Antwort",
+     "rechnung": {
+      "ausdruck": "",
+      "ergebnis": ""
+     },
+     "ok": true,
+     "befunde": []
+    },
+    {
+     "satz": "Das Unternehmen vermutet die Ursache in Reflexionen an den Drehriefen, nachgewiesen ist dies jedoch nicht.",
+     "quelle_dok": "A1",
+     "zitat": "Die Ursache vermuten wir in Reflexionen an den Drehriefen, nachgewiesen ist das aber nicht – genau das wollen wir im Projekt untersuchen.",
+     "art": "bestätigte Antwort",
+     "rechnung": {
+      "ausdruck": "",
+      "ergebnis": ""
+     },
+     "ok": true,
+     "befunde": []
+    }
+   ],
+   "abschnitt_titel": "Ausgangssituation und Problemstellung",
+   "manuell_bearbeitet": false,
+   "vorher_gefunden": true,
+   "zahlen_ohne_beleg": [],
+   "pruefung_ok": true
+  },
+  {
+   "nr": 2,
+   "abschnitt_id": "2",
+   "vorher": "Beim Kameratest auf blanken Metallteilen traten nach Angaben des Unternehmens zu viele Fehlalarme auf.",
+   "nachher": "Beim Kameratest auf blanken Metallteilen wurden im Oktober 500 Ventilkolben geprüft; die Fehlalarmquote lag bei 18 %, alle echten Fehler wurden gefunden. Das Unternehmen vermutet Reflexionen an den Drehriefen als Ursache, will dies aber erst im Projekt untersuchen.",
+   "begruendung": "Der Abschnitt zum Stand der Technik und zu den Vorarbeiten sollte die belastbare Vorarbeit mit Quantifizierung enthalten. Gleichzeitig muss klar bleiben, dass die Ursache lediglich vermutet wird und Gegenstand des FuE-Projekts ist.",
+   "aussagen": [
+    {
+     "satz": "Beim Kameratest auf blanken Metallteilen wurden im Oktober 500 Ventilkolben geprüft; die Fehlalarmquote lag bei 18 %, alle echten Fehler wurden gefunden.",
+     "quelle_dok": "A1",
+     "zitat": "Im Versuch im Oktober haben wir 500 Ventilkolben geprüft. Die Fehlalarmquote lag bei 18 %, alle echten Fehler wurden gefunden.",
+     "art": "bestätigte Antwort",
+     "rechnung": {
+      "ausdruck": "",
+      "ergebnis": ""
+     },
+     "ok": true,
+     "befunde": []
+    },
+    {
+     "satz": "Das Unternehmen vermutet Reflexionen an den Drehriefen als Ursache, will dies aber erst im Projekt untersuchen.",
+     "quelle_dok": "A1",
+     "zitat": "Die Ursache vermuten wir in Reflexionen an den Drehriefen, nachgewiesen ist das aber nicht – genau das wollen wir im Projekt untersuchen.",
+     "art": "bestätigte Antwort",
+     "rechnung": {
+      "ausdruck": "",
+      "ergebnis": ""
+     },
+     "ok": true,
+     "befunde": []
+    }
+   ],
+   "abschnitt_titel": "Stand der Technik und eigene Vorarbeiten",
+   "manuell_bearbeitet": false,
+   "vorher_gefunden": true,
+   "zahlen_ohne_beleg": [],
+   "pruefung_ok": true
+  },
+  {
+   "nr": 3,
+   "abschnitt_id": "3",
+   "vorher": "Entstehen soll eine optische Inline-Prüfung blanker Drehteile mit Beleuchtung aus mehreren Richtungen und KI-Auswertung, die Glanzreflexe von echten Fehlern unterscheiden soll.",
+   "nachher": "Entstehen soll eine optische Inline-Prüfung blanker Drehteile mit Beleuchtung aus mehreren Richtungen und KI-Auswertung, die Glanzreflexe von echten Fehlern unterscheiden soll. Ziel ist eine Fehlalarmquote von unter 2 % bei gleicher Erkennungsrate wie im bisherigen Versuch.",
+   "begruendung": "Die bestätigte Antwort präzisiert das Projektziel um einen messbaren Qualitätsparameter. Dieser Zielwert gehört in den Innovations- und Zielabschnitt.",
+   "aussagen": [
+    {
+     "satz": "Ziel ist eine Fehlalarmquote von unter 2 % bei gleicher Erkennungsrate wie im bisherigen Versuch.",
+     "quelle_dok": "A1",
+     "zitat": "Ziel sind weniger als 2 % Fehlalarme bei gleicher Erkennungsrate.",
+     "art": "bestätigte Antwort",
+     "rechnung": {
+      "ausdruck": "",
+      "ergebnis": ""
+     },
+     "ok": true,
+     "befunde": []
+    }
+   ],
+   "abschnitt_titel": "Projektziel und Innovationsgehalt",
+   "manuell_bearbeitet": false,
+   "vorher_gefunden": true,
+   "zahlen_ohne_beleg": [],
+   "pruefung_ok": true
+  },
+  {
+   "nr": 4,
+   "abschnitt_id": "4",
+   "vorher": "Als technische Zielwerte sollen Fehler ab 0,1 mm erkannt und eine Taktzeit von 2 Sekunden pro Teil erreicht werden.",
+   "nachher": "Als technische Zielwerte sollen Fehler ab 0,1 mm erkannt, eine Taktzeit von 2 Sekunden pro Teil erreicht und die Fehlalarmquote auf unter 2 % bei gleicher Erkennungsrate gesenkt werden.",
+   "begruendung": "Die bestätigte Antwort ergänzt die technischen Zielparameter um einen quantitativen Zielwert zur Fehlalarmquote. Das ist für die technische Zielsystematik notwendig.",
+   "aussagen": [
+    {
+     "satz": "Als technische Zielwerte sollen Fehler ab 0,1 mm erkannt, eine Taktzeit von 2 Sekunden pro Teil erreicht und die Fehlalarmquote auf unter 2 % bei gleicher Erkennungsrate gesenkt werden.",
+     "quelle_dok": "A1",
+     "zitat": "Ziel sind weniger als 2 % Fehlalarme bei gleicher Erkennungsrate.",
+     "art": "bestätigte Antwort",
+     "rechnung": {
+      "ausdruck": "",
+      "ergebnis": ""
+     },
+     "ok": false,
+     "befunde": [
+      "Zahl 0,1 steht nicht im Zitat"
+     ]
+    }
+   ],
+   "abschnitt_titel": "Technische Zielparameter",
+   "manuell_bearbeitet": false,
+   "vorher_gefunden": true,
+   "zahlen_ohne_beleg": [],
+   "pruefung_ok": false
+  },
+  {
+   "nr": 5,
+   "abschnitt_id": "5",
+   "vorher": "Die experimentelle Entwicklung liegt damit in der schrittweisen Erprobung von Beleuchtung, Datenbasis und Auswertealgorithmus unter realen Prüfbedingungen.",
+   "nachher": "Die experimentelle Entwicklung liegt damit in der schrittweisen Erprobung von Beleuchtung, Datenbasis und Auswertealgorithmus unter realen Prüfbedingungen. Dabei soll insbesondere untersucht werden, ob Reflexionen an den Drehriefen die Fehlalarme verursachen und wie diese von echten Fehlern getrennt werden können.",
+   "begruendung": "Die neue Antwort macht den Untersuchungsgegenstand des Projekts konkret. Dieser Zusammenhang sollte im Lösungsweg beschrieben werden, weil er die FuE-Logik der Arbeitspakete stützt.",
+   "aussagen": [
+    {
+     "satz": "Dabei soll insbesondere untersucht werden, ob Reflexionen an den Drehriefen die Fehlalarme verursachen und wie diese von echten Fehlern getrennt werden können.",
+     "quelle_dok": "A1",
+     "zitat": "Die Ursache vermuten wir in Reflexionen an den Drehriefen, nachgewiesen ist das aber nicht – genau das wollen wir im Projekt untersuchen.",
+     "art": "bestätigte Antwort",
+     "rechnung": {
+      "ausdruck": "",
+      "ergebnis": ""
+     },
+     "ok": true,
+     "befunde": []
+    }
+   ],
+   "abschnitt_titel": "Lösungsweg und FuE-Arbeiten",
+   "manuell_bearbeitet": false,
+   "vorher_gefunden": true,
+   "zahlen_ohne_beleg": [],
+   "pruefung_ok": true
+  },
+  {
+   "nr": 6,
+   "abschnitt_id": "6",
+   "vorher": "Ein konkretes technisches Risiko besteht darin, dass die Bildauswertung Glanzreflexe nicht zuverlässig von echten Fehlern unterscheidet.",
+   "nachher": "Ein konkretes technisches Risiko besteht darin, dass die Bildauswertung Glanzreflexe nicht zuverlässig von echten Fehlern unterscheidet und dadurch die Fehlalarmquote über dem Zielwert von 2 % bleibt. Nach Angaben des Unternehmens soll die Ursache hierfür im Projekt erst geklärt werden.",
+   "begruendung": "Der Risikoabschnitt sollte die nun quantifizierte Zielverfehlung und den offenen Ursache-Wirkungs-Zusammenhang abbilden. Das erhöht die Konsistenz zwischen Vorarbeiten, Ziel und Risiko.",
+   "aussagen": [
+    {
+     "satz": "Ein konkretes technisches Risiko besteht darin, dass die Bildauswertung Glanzreflexe nicht zuverlässig von echten Fehlern unterscheidet und dadurch die Fehlalarmquote über dem Zielwert von 2 % bleibt.",
+     "quelle_dok": "A1",
+     "zitat": "Ziel sind weniger als 2 % Fehlalarme bei gleicher Erkennungsrate.",
+     "art": "bestätigte Antwort",
+     "rechnung": {
+      "ausdruck": "",
+      "ergebnis": ""
+     },
+     "ok": true,
+     "befunde": []
+    },
+    {
+     "satz": "Nach Angaben des Unternehmens soll die Ursache hierfür im Projekt erst geklärt werden.",
+     "quelle_dok": "A1",
+     "zitat": "Die Ursache vermuten wir in Reflexionen an den Drehriefen, nachgewiesen ist das aber nicht – genau das wollen wir im Projekt untersuchen.",
+     "art": "bestätigte Antwort",
+     "rechnung": {
+      "ausdruck": "",
+      "ergebnis": ""
+     },
+     "ok": true,
+     "befunde": []
+    }
+   ],
+   "abschnitt_titel": "Technische Risiken",
+   "manuell_bearbeitet": false,
+   "vorher_gefunden": true,
+   "zahlen_ohne_beleg": [],
+   "pruefung_ok": true
+  }
+ ],
+ "weiterhin_offen": [
+  "F2",
+  "F3",
+  "F4",
+  "F5",
+  "F6",
+  "F7",
+  "F8",
+  "F9",
+  "F10"
+ ],
+ "beantwortet": [
+  "F1"
+ ],
+ "usage": {
+  "completion_tokens": 2256,
+  "prompt_tokens": 3000,
+  "total_tokens": 5256,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 0,
+   "audio_tokens": 0,
+   "reasoning_tokens": 512,
+   "rejected_prediction_tokens": 0,
+   "text_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": null,
+   "cached_tokens": 0,
+   "image_tokens": null,
+   "text_tokens": null
+  }
+ },
+ "antwort": {
+  "frage_id": "F1",
+  "frage": "Haben Sie den bisherigen Kameratest auf blanken Metallteilen quantitativ gemessen: Wie hoch war die Fehlalarmrate bzw. der Anteil unbrauchbarer Bilder, und unter welchen Versuchsbedingungen lief der Test? Ist die Ursache dafür bereits bekannt, oder soll sie erst im FuE-Projekt untersucht werden?",
+  "text": "Antwort von Fr. Lindner per E-Mail vom 25.11.2026: Im Versuch im Oktober haben wir 500 Ventilkolben geprüft. Die Fehlalarmquote lag bei 18 %, alle echten Fehler wurden gefunden. Die Ursache vermuten wir in Reflexionen an den Drehriefen, nachgewiesen ist das aber nicht – genau das wollen wir im Projekt untersuchen. Ziel sind weniger als 2 % Fehlalarme bei gleicher Erkennungsrate."
+ },
+ "laufzeit_s": 12.8
+}

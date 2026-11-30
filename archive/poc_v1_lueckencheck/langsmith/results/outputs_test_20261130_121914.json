@@ -1,0 +1,2971 @@
+{
+ "T01": {
+  "ki": {
+   "anforderungen": [
+    {
+     "id": "A1",
+     "beleg": "Fehlchargen werden erst nach Stunden erkannt; der Ausschuss liegt bei den Kunden bei 3 bis 5 Prozent.",
+     "begruendung": "Es ist ein konkretes technisches und wirtschaftliches Problem der bisherigen Laborprüfung beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A2",
+     "beleg": "Entwicklung eines Inline-Sensors, der die Schichtdicke während der Beschichtung an 8 Messpunkten über die Bandbreite misst, mit einer Genauigkeit von ±2 nm",
+     "begruendung": "Das Ziel ist als konkretes Produkt mit messbaren Zielgrößen beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A3",
+     "beleg": "Labor-Tischgeräte zur spektralen Reflexionsmessung erreichen ±1 nm, sind aber nicht inline-fähig.",
+     "begruendung": "Es ist mindestens eine konkrete Vergleichslösung mit ihrer Grenze benannt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A4",
+     "beleg": "an 8 Messpunkten über die Bandbreite misst, mit einer Genauigkeit von ±2 nm bei Bandgeschwindigkeiten bis 15 m/min.",
+     "begruendung": "Die Verbesserung gegenüber dem Stand der Technik ist quantitativ belegt, insbesondere bei Messpunkten und Bandgeschwindigkeit.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A5",
+     "beleg": "Vibrationen der Beschichtungsanlage können das Signal stärker stören als die zu messende Schichtdickenänderung.",
+     "begruendung": "Ein konkretes technisches Risiko ist benannt, inklusive möglichem Scheitern und Ursache.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A6",
+     "beleg": "Kombination aus Multispektral-Zeilenkamera und eigenem Rekonstruktionsalgorithmus. Bau eines Labormusters, Versuchsreihen",
+     "begruendung": "Der technische Lösungsweg mit Entwicklung, Musterbau, Tests und Validierung ist beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A7",
+     "beleg": "AP1 Anforderungen und Optikdesign (Monat 1–4), AP2 Labormuster (Monat 5–10), Meilensteine: MS1 Labormuster misst ±5 nm (Monat 10)",
+     "begruendung": "Arbeitspakete mit Zeitangaben und ein Meilenstein sind genannt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A8",
+     "beleg": "36 Personenmonate (2 Ingenieure, 1 Techniker). Personalkosten 410.000 €, Material und Musterbau 60.000 €,",
+     "begruendung": "Personaleinsatz und Kosten sind zahlenbasiert und aufgeschlüsselt angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A9",
+     "beleg": "Eigenanteil aus dem laufenden Cashflow; die Hausbank hat eine Betriebsmittellinie von 300.000 € bestätigt.",
+     "begruendung": "Die Finanzierung des Eigenanteils ist konkret beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A10",
+     "beleg": "Ohne ZIM-Förderung würde das Projekt um mindestens zwei Jahre verschoben.",
+     "begruendung": "Der Anreizeffekt ist ausdrücklich genannt; ohne Förderung würde das Projekt deutlich später starten.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A11",
+     "beleg": "Zielkunden sind Flachglasbeschichter in Europa (rund 40 Anlagen). Wettbewerber sind Anbieter von Labormesstechnik, die kein Inline-Produkt haben.",
+     "begruendung": "Zielmarkt und Wettbewerbssituation sind benannt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A12",
+     "beleg": "mit einer Genauigkeit von ±2 nm bei Bandgeschwindigkeiten bis 15 m/min.",
+     "begruendung": "Technische Zielwerte sind mit Zahl und Einheit angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A13",
+     "beleg": "Ziel: 6 verkaufte Systeme bis 2030 zu je 180.000 €, also rund 1,1 Mio. € Umsatz.",
+     "begruendung": "Wirtschaftliche Zielwerte sind mit Zahl und Zeitpunkt genannt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A14",
+     "beleg": "Für das Vorhaben wurde keine weitere öffentliche Förderung beantragt.",
+     "begruendung": "Es ist ausdrücklich ausgeschlossen, dass für dieses Vorhaben eine weitere öffentliche FuE-Förderung beantragt ist.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    }
+   ],
+   "entwuerfe": [
+    {
+     "abschnitt": "Projektziel und technische Zielkriterien",
+     "text": "Ziel des Projekts ist die Entwicklung eines Inline-Sensors zur Schichtdickenmessung auf Architekturglas. Der Sensor soll während der Beschichtung an 8 Messpunkten über die Bandbreite messen, bei Bandgeschwindigkeiten bis 15 m/min und mit einer Genauigkeit von ±2 nm."
+    },
+    {
+     "abschnitt": "Stand der Technik und Neuheit",
+     "text": "Als Stand der Technik werden Labor-Tischgeräte zur spektralen Reflexionsmessung genannt, die ±1 nm erreichen, jedoch nicht inline-fähig sind. Inline-Ellipsometrieköpfe für Folien messen nur an einem Punkt und nur bis 5 m/min. Neu ist die Kombination aus Multispektral-Zeilenkamera und eigenem Rekonstruktionsalgorithmus."
+    },
+    {
+     "abschnitt": "Wirtschaftliche Zielkriterien",
+     "text": "Wirtschaftliches Ziel ist der Verkauf von 6 Systemen bis 2030 zu je 180.000 €, entsprechend rund 1,1 Mio. € Umsatz. Zielkunden sind Flachglasbeschichter in Europa (rund 40 Anlagen)."
+    }
+   ]
+  },
+  "pruefung": {
+   "abdeckung_prozent": 100,
+   "anzahl_erfuellt": 14,
+   "anzahl_teilweise": 0,
+   "anzahl_fehlt": 0,
+   "rueckfragen": [],
+   "fehlende_ids": [],
+   "belege_ungueltig": [
+    "A7"
+   ],
+   "erfuellt_ohne_beleg": [],
+   "erfundene_zahlen": [],
+   "regeln": [
+    {
+     "id": "K1",
+     "titel": "Kosten ≤ 690.000 € (Nr. 5.4.1)",
+     "ok": true
+    },
+    {
+     "id": "K2",
+     "titel": "Weniger als 500 Beschäftigte (Nr. 3.1.1)",
+     "ok": true
+    },
+    {
+     "id": "K3",
+     "titel": "Projektstart nach Antragsdatum (Nr. 4.5.2 b)",
+     "ok": true
+    }
+   ],
+   "matrix": [
+    {
+     "id": "A1",
+     "beleg": "Fehlchargen werden erst nach Stunden erkannt; der Ausschuss liegt bei den Kunden bei 3 bis 5 Prozent.",
+     "begruendung": "Es ist ein konkretes technisches und wirtschaftliches Problem der bisherigen Laborprüfung beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Ausgangslage und Problem",
+     "beleg_ok": true
+    },
+    {
+     "id": "A2",
+     "beleg": "Entwicklung eines Inline-Sensors, der die Schichtdicke während der Beschichtung an 8 Messpunkten über die Bandbreite misst, mit einer Genauigkeit von ±2 nm",
+     "begruendung": "Das Ziel ist als konkretes Produkt mit messbaren Zielgrößen beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Projektziel verständlich und kontrollfähig",
+     "beleg_ok": true
+    },
+    {
+     "id": "A3",
+     "beleg": "Labor-Tischgeräte zur spektralen Reflexionsmessung erreichen ±1 nm, sind aber nicht inline-fähig.",
+     "begruendung": "Es ist mindestens eine konkrete Vergleichslösung mit ihrer Grenze benannt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Internationaler Stand der Technik",
+     "beleg_ok": true
+    },
+    {
+     "id": "A4",
+     "beleg": "an 8 Messpunkten über die Bandbreite misst, mit einer Genauigkeit von ±2 nm bei Bandgeschwindigkeiten bis 15 m/min.",
+     "begruendung": "Die Verbesserung gegenüber dem Stand der Technik ist quantitativ belegt, insbesondere bei Messpunkten und Bandgeschwindigkeit.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Neuheit: deutliches Übertreffen des Stands der Technik",
+     "beleg_ok": true
+    },
+    {
+     "id": "A5",
+     "beleg": "Vibrationen der Beschichtungsanlage können das Signal stärker stören als die zu messende Schichtdickenänderung.",
+     "begruendung": "Ein konkretes technisches Risiko ist benannt, inklusive möglichem Scheitern und Ursache.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Erhebliches technisches Risiko",
+     "beleg_ok": true
+    },
+    {
+     "id": "A6",
+     "beleg": "Kombination aus Multispektral-Zeilenkamera und eigenem Rekonstruktionsalgorithmus. Bau eines Labormusters, Versuchsreihen",
+     "begruendung": "Der technische Lösungsweg mit Entwicklung, Musterbau, Tests und Validierung ist beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Lösungsweg und FuE-Arbeiten",
+     "beleg_ok": true
+    },
+    {
+     "id": "A7",
+     "beleg": "AP1 Anforderungen und Optikdesign (Monat 1–4), AP2 Labormuster (Monat 5–10), Meilensteine: MS1 Labormuster misst ±5 nm (Monat 10)",
+     "begruendung": "Arbeitspakete mit Zeitangaben und ein Meilenstein sind genannt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Arbeitsplan mit Zeitplan und Meilensteinen",
+     "beleg_ok": false
+    },
+    {
+     "id": "A8",
+     "beleg": "36 Personenmonate (2 Ingenieure, 1 Techniker). Personalkosten 410.000 €, Material und Musterbau 60.000 €,",
+     "begruendung": "Personaleinsatz und Kosten sind zahlenbasiert und aufgeschlüsselt angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Personal und Kosten",
+     "beleg_ok": true
+    },
+    {
+     "id": "A9",
+     "beleg": "Eigenanteil aus dem laufenden Cashflow; die Hausbank hat eine Betriebsmittellinie von 300.000 € bestätigt.",
+     "begruendung": "Die Finanzierung des Eigenanteils ist konkret beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Finanzierung des Eigenanteils / Bonität",
+     "beleg_ok": true
+    },
+    {
+     "id": "A10",
+     "beleg": "Ohne ZIM-Förderung würde das Projekt um mindestens zwei Jahre verschoben.",
+     "begruendung": "Der Anreizeffekt ist ausdrücklich genannt; ohne Förderung würde das Projekt deutlich später starten.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Anreizeffekt der Förderung",
+     "beleg_ok": true
+    },
+    {
+     "id": "A11",
+     "beleg": "Zielkunden sind Flachglasbeschichter in Europa (rund 40 Anlagen). Wettbewerber sind Anbieter von Labormesstechnik, die kein Inline-Produkt haben.",
+     "begruendung": "Zielmarkt und Wettbewerbssituation sind benannt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Markt: Zielkunden und Wettbewerb",
+     "beleg_ok": true
+    },
+    {
+     "id": "A12",
+     "beleg": "mit einer Genauigkeit von ±2 nm bei Bandgeschwindigkeiten bis 15 m/min.",
+     "begruendung": "Technische Zielwerte sind mit Zahl und Einheit angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Technische Zielkriterien quantifiziert",
+     "beleg_ok": true
+    },
+    {
+     "id": "A13",
+     "beleg": "Ziel: 6 verkaufte Systeme bis 2030 zu je 180.000 €, also rund 1,1 Mio. € Umsatz.",
+     "begruendung": "Wirtschaftliche Zielwerte sind mit Zahl und Zeitpunkt genannt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Wirtschaftliche Zielkriterien quantifiziert",
+     "beleg_ok": true
+    },
+    {
+     "id": "A14",
+     "beleg": "Für das Vorhaben wurde keine weitere öffentliche Förderung beantragt.",
+     "begruendung": "Es ist ausdrücklich ausgeschlossen, dass für dieses Vorhaben eine weitere öffentliche FuE-Förderung beantragt ist.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Keine Doppelförderung",
+     "beleg_ok": true
+    }
+   ],
+   "entwuerfe": [
+    {
+     "abschnitt": "Projektziel und technische Zielkriterien",
+     "text": "Ziel des Projekts ist die Entwicklung eines Inline-Sensors zur Schichtdickenmessung auf Architekturglas. Der Sensor soll während der Beschichtung an 8 Messpunkten über die Bandbreite messen, bei Bandgeschwindigkeiten bis 15 m/min und mit einer Genauigkeit von ±2 nm."
+    },
+    {
+     "abschnitt": "Stand der Technik und Neuheit",
+     "text": "Als Stand der Technik werden Labor-Tischgeräte zur spektralen Reflexionsmessung genannt, die ±1 nm erreichen, jedoch nicht inline-fähig sind. Inline-Ellipsometrieköpfe für Folien messen nur an einem Punkt und nur bis 5 m/min. Neu ist die Kombination aus Multispektral-Zeilenkamera und eigenem Rekonstruktionsalgorithmus."
+    },
+    {
+     "abschnitt": "Wirtschaftliche Zielkriterien",
+     "text": "Wirtschaftliches Ziel ist der Verkauf von 6 Systemen bis 2030 zu je 180.000 €, entsprechend rund 1,1 Mio. € Umsatz. Zielkunden sind Flachglasbeschichter in Europa (rund 40 Anlagen)."
+    }
+   ]
+  },
+  "dauer_s": 21.8,
+  "tokens_in": 2353,
+  "tokens_out": 3920,
+  "kosten_usd": 0.0194
+ },
+ "T02": {
+  "ki": {
+   "anforderungen": [
+    {
+     "id": "A1",
+     "beleg": "Poren und Bindefehler werden heute erst in der Dichtheitsprüfung am Ende der Linie gefunden; dann ist das Gehäuse Ausschuss.",
+     "begruendung": "Das wirtschaftliche und technische Problem ist klar beschrieben: Fehler werden zu spät erkannt und führen zu Ausschuss.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A2",
+     "beleg": "Ein Prüfsystem, das Poren ab 0,3 mm Durchmesser direkt während des Schweißens erkennt",
+     "begruendung": "Das Ziel ist als konkretes Prüfsystem beschrieben und mit 0,3 mm als messbarer Zielgröße versehen.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A3",
+     "beleg": "Nachgelagerte Röntgen-CT findet Poren ab 0,1 mm, braucht aber mehrere Minuten pro Bauteil und ist nicht in Taktzeit möglich.",
+     "begruendung": "Eine konkrete Vergleichslösung ist benannt und ihre Grenzen sind mit Taktzeit und Dauer beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A4",
+     "beleg": "Nachgelagerte Röntgen-CT findet Poren ab 0,1 mm, braucht aber mehrere Minuten pro Bauteil und ist nicht in Taktzeit möglich.",
+     "begruendung": "Der Lösungsansatz verbessert die Zeitfähigkeit gegenüber CT quantitativ, weil die Prüfung direkt während des Schweißens erfolgen soll statt in mehreren Minuten.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A5",
+     "beleg": "Die Wärmesignatur kleiner Poren könnte vom Rauschen durch Oberflächenreflexionen des Aluminiums nicht zu trennen sein.",
+     "begruendung": "Ein konkretes technisches Risiko ist benannt: Die Signaldetektion könnte an Reflexionen und Rauschen scheitern.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A6",
+     "beleg": "Aufbau eines Versuchsstands, Erzeugung gezielter Fehler, Abgleich mit CT-Aufnahmen, Erprobung an einer Kundenlinie.",
+     "begruendung": "Der technische Lösungsweg mit Versuchsstand, Datenerfassung, Abgleich und Erprobung ist beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A7",
+     "beleg": "AP1 Versuchsstand und Fehlerkatalog (Monat 1–6), MS1 Versuchsstand läuft (Monat 6), MS2 Erkennungsrate 85 Prozent im Labor (Monat 18).",
+     "begruendung": "Es sind Arbeitspakete mit Zeitangaben und Meilensteine genannt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A8",
+     "beleg": "42 Personenmonate (3 Mitarbeitende). Personalkosten 470.000 €",
+     "begruendung": "Der Personaleinsatz ist quantitativ angegeben und eine Kostenaufstellung mit Beträgen liegt vor.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A9",
+     "beleg": "Der Eigenanteil wird aus Eigenkapital finanziert;",
+     "begruendung": "Die Finanzierung des Eigenanteils ist konkret benannt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A10",
+     "beleg": "Ohne Förderung könnte das Unternehmen nur den Versuchsstand bauen, nicht die Erprobung an der Linie.",
+     "begruendung": "Es ist ausdrücklich gesagt, dass das Vorhaben ohne Förderung nur in kleinerem Umfang umgesetzt würde.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A11",
+     "beleg": "Zielkunden sind Hersteller und Zulieferer von Batteriegehäusen in Europa. Wettbewerb: Anbieter von CT-Prüfanlagen und von Schmelzbadkameras.",
+     "begruendung": "Zielkunden und Wettbewerbssituation sind benannt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A12",
+     "beleg": "mit einer Erkennungsrate von mindestens 95 Prozent und höchstens 2 Prozent Fehlalarmen.",
+     "begruendung": "Technische Zielwerte sind mit Zahlen und Einheiten bzw. Prozentangaben quantifiziert.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A13",
+     "beleg": "Ziel: 10 Systeme bis Ende 2031, Umsatz 2,4 Mio. €.",
+     "begruendung": "Wirtschaftliche Zielkriterien sind mit Mengen- und Umsatzgröße sowie Zeitpunkt quantifiziert.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A14",
+     "beleg": "Es gibt keine andere öffentliche Förderung für dieses Vorhaben.",
+     "begruendung": "Die Abgrenzung zur Doppelförderung ist ausdrücklich bestätigt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    }
+   ],
+   "entwuerfe": [
+    {
+     "abschnitt": "Projektziel und technische Zielkriterien",
+     "text": "Ziel des Vorhabens ist ein Prüfsystem, das Poren ab 0,3 mm Durchmesser direkt während des Schweißens erkennt. Das System soll eine Erkennungsrate von mindestens 95 Prozent erreichen und höchstens 2 Prozent Fehlalarme verursachen. Dazu wird ein Hochgeschwindigkeits-Thermografieansatz hinter dem Schweißkopf entwickelt, die Abkühlkurve ausgewertet und ein trainiertes Modell eingesetzt. Die Entwicklung umfasst einen Versuchsstand, gezielt erzeugte Fehler, den Abgleich mit CT-Aufnahmen sowie die Erprobung an einer Kundenlinie."
+    },
+    {
+     "abschnitt": "Stand der Technik und Neuheit",
+     "text": "Als Stand der Technik wird eine nachgelagerte Röntgen-CT genutzt, die Poren ab 0,1 mm findet, aber mehrere Minuten pro Bauteil benötigt und nicht in Taktzeit möglich ist. Kamerabasierte Schmelzbadüberwachung erkennt nach dem vorliegenden Stand nur Spritzer, jedoch keine inneren Poren. Neu ist die thermografische Echtzeitprüfung hinter dem Schweißkopf mit Auswertung der Abkühlkurve, sodass die Prüfung während des Schweißens erfolgen kann. Damit wird die bisherige nachgelagerte Prüfung in Richtung Inline-Fähigkeit verlagert."
+    },
+    {
+     "abschnitt": "Wirtschaftliche Zielkriterien",
+     "text": "Zielkunden sind Hersteller und Zulieferer von Batteriegehäusen in Europa. Das Vorhaben soll bis Ende 2031 zu 10 Systemen und zu einem Umsatz von 2,4 Mio. € führen. Die Finanzierung des Eigenanteils erfolgt aus Eigenkapital; der Jahresabschluss 2025 weist liquide Mittel von 900.000 € aus. [OFFEN: weitere wirtschaftliche Zielkriterien wie Deckungsbeitrag, Marktanteil oder Stückzahl pro Jahr]"
+    }
+   ]
+  },
+  "pruefung": {
+   "abdeckung_prozent": 100,
+   "anzahl_erfuellt": 14,
+   "anzahl_teilweise": 0,
+   "anzahl_fehlt": 0,
+   "rueckfragen": [],
+   "fehlende_ids": [],
+   "belege_ungueltig": [
+    "A7"
+   ],
+   "erfuellt_ohne_beleg": [],
+   "erfundene_zahlen": [],
+   "regeln": [
+    {
+     "id": "K1",
+     "titel": "Kosten ≤ 690.000 € (Nr. 5.4.1)",
+     "ok": true
+    },
+    {
+     "id": "K2",
+     "titel": "Weniger als 500 Beschäftigte (Nr. 3.1.1)",
+     "ok": true
+    },
+    {
+     "id": "K3",
+     "titel": "Projektstart nach Antragsdatum (Nr. 4.5.2 b)",
+     "ok": true
+    }
+   ],
+   "matrix": [
+    {
+     "id": "A1",
+     "beleg": "Poren und Bindefehler werden heute erst in der Dichtheitsprüfung am Ende der Linie gefunden; dann ist das Gehäuse Ausschuss.",
+     "begruendung": "Das wirtschaftliche und technische Problem ist klar beschrieben: Fehler werden zu spät erkannt und führen zu Ausschuss.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Ausgangslage und Problem",
+     "beleg_ok": true
+    },
+    {
+     "id": "A2",
+     "beleg": "Ein Prüfsystem, das Poren ab 0,3 mm Durchmesser direkt während des Schweißens erkennt",
+     "begruendung": "Das Ziel ist als konkretes Prüfsystem beschrieben und mit 0,3 mm als messbarer Zielgröße versehen.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Projektziel verständlich und kontrollfähig",
+     "beleg_ok": true
+    },
+    {
+     "id": "A3",
+     "beleg": "Nachgelagerte Röntgen-CT findet Poren ab 0,1 mm, braucht aber mehrere Minuten pro Bauteil und ist nicht in Taktzeit möglich.",
+     "begruendung": "Eine konkrete Vergleichslösung ist benannt und ihre Grenzen sind mit Taktzeit und Dauer beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Internationaler Stand der Technik",
+     "beleg_ok": true
+    },
+    {
+     "id": "A4",
+     "beleg": "Nachgelagerte Röntgen-CT findet Poren ab 0,1 mm, braucht aber mehrere Minuten pro Bauteil und ist nicht in Taktzeit möglich.",
+     "begruendung": "Der Lösungsansatz verbessert die Zeitfähigkeit gegenüber CT quantitativ, weil die Prüfung direkt während des Schweißens erfolgen soll statt in mehreren Minuten.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Neuheit: deutliches Übertreffen des Stands der Technik",
+     "beleg_ok": true
+    },
+    {
+     "id": "A5",
+     "beleg": "Die Wärmesignatur kleiner Poren könnte vom Rauschen durch Oberflächenreflexionen des Aluminiums nicht zu trennen sein.",
+     "begruendung": "Ein konkretes technisches Risiko ist benannt: Die Signaldetektion könnte an Reflexionen und Rauschen scheitern.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Erhebliches technisches Risiko",
+     "beleg_ok": true
+    },
+    {
+     "id": "A6",
+     "beleg": "Aufbau eines Versuchsstands, Erzeugung gezielter Fehler, Abgleich mit CT-Aufnahmen, Erprobung an einer Kundenlinie.",
+     "begruendung": "Der technische Lösungsweg mit Versuchsstand, Datenerfassung, Abgleich und Erprobung ist beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Lösungsweg und FuE-Arbeiten",
+     "beleg_ok": true
+    },
+    {
+     "id": "A7",
+     "beleg": "AP1 Versuchsstand und Fehlerkatalog (Monat 1–6), MS1 Versuchsstand läuft (Monat 6), MS2 Erkennungsrate 85 Prozent im Labor (Monat 18).",
+     "begruendung": "Es sind Arbeitspakete mit Zeitangaben und Meilensteine genannt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Arbeitsplan mit Zeitplan und Meilensteinen",
+     "beleg_ok": false
+    },
+    {
+     "id": "A8",
+     "beleg": "42 Personenmonate (3 Mitarbeitende). Personalkosten 470.000 €",
+     "begruendung": "Der Personaleinsatz ist quantitativ angegeben und eine Kostenaufstellung mit Beträgen liegt vor.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Personal und Kosten",
+     "beleg_ok": true
+    },
+    {
+     "id": "A9",
+     "beleg": "Der Eigenanteil wird aus Eigenkapital finanziert;",
+     "begruendung": "Die Finanzierung des Eigenanteils ist konkret benannt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Finanzierung des Eigenanteils / Bonität",
+     "beleg_ok": true
+    },
+    {
+     "id": "A10",
+     "beleg": "Ohne Förderung könnte das Unternehmen nur den Versuchsstand bauen, nicht die Erprobung an der Linie.",
+     "begruendung": "Es ist ausdrücklich gesagt, dass das Vorhaben ohne Förderung nur in kleinerem Umfang umgesetzt würde.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Anreizeffekt der Förderung",
+     "beleg_ok": true
+    },
+    {
+     "id": "A11",
+     "beleg": "Zielkunden sind Hersteller und Zulieferer von Batteriegehäusen in Europa. Wettbewerb: Anbieter von CT-Prüfanlagen und von Schmelzbadkameras.",
+     "begruendung": "Zielkunden und Wettbewerbssituation sind benannt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Markt: Zielkunden und Wettbewerb",
+     "beleg_ok": true
+    },
+    {
+     "id": "A12",
+     "beleg": "mit einer Erkennungsrate von mindestens 95 Prozent und höchstens 2 Prozent Fehlalarmen.",
+     "begruendung": "Technische Zielwerte sind mit Zahlen und Einheiten bzw. Prozentangaben quantifiziert.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Technische Zielkriterien quantifiziert",
+     "beleg_ok": true
+    },
+    {
+     "id": "A13",
+     "beleg": "Ziel: 10 Systeme bis Ende 2031, Umsatz 2,4 Mio. €.",
+     "begruendung": "Wirtschaftliche Zielkriterien sind mit Mengen- und Umsatzgröße sowie Zeitpunkt quantifiziert.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Wirtschaftliche Zielkriterien quantifiziert",
+     "beleg_ok": true
+    },
+    {
+     "id": "A14",
+     "beleg": "Es gibt keine andere öffentliche Förderung für dieses Vorhaben.",
+     "begruendung": "Die Abgrenzung zur Doppelförderung ist ausdrücklich bestätigt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Keine Doppelförderung",
+     "beleg_ok": true
+    }
+   ],
+   "entwuerfe": [
+    {
+     "abschnitt": "Projektziel und technische Zielkriterien",
+     "text": "Ziel des Vorhabens ist ein Prüfsystem, das Poren ab 0,3 mm Durchmesser direkt während des Schweißens erkennt. Das System soll eine Erkennungsrate von mindestens 95 Prozent erreichen und höchstens 2 Prozent Fehlalarme verursachen. Dazu wird ein Hochgeschwindigkeits-Thermografieansatz hinter dem Schweißkopf entwickelt, die Abkühlkurve ausgewertet und ein trainiertes Modell eingesetzt. Die Entwicklung umfasst einen Versuchsstand, gezielt erzeugte Fehler, den Abgleich mit CT-Aufnahmen sowie die Erprobung an einer Kundenlinie."
+    },
+    {
+     "abschnitt": "Stand der Technik und Neuheit",
+     "text": "Als Stand der Technik wird eine nachgelagerte Röntgen-CT genutzt, die Poren ab 0,1 mm findet, aber mehrere Minuten pro Bauteil benötigt und nicht in Taktzeit möglich ist. Kamerabasierte Schmelzbadüberwachung erkennt nach dem vorliegenden Stand nur Spritzer, jedoch keine inneren Poren. Neu ist die thermografische Echtzeitprüfung hinter dem Schweißkopf mit Auswertung der Abkühlkurve, sodass die Prüfung während des Schweißens erfolgen kann. Damit wird die bisherige nachgelagerte Prüfung in Richtung Inline-Fähigkeit verlagert."
+    },
+    {
+     "abschnitt": "Wirtschaftliche Zielkriterien",
+     "text": "Zielkunden sind Hersteller und Zulieferer von Batteriegehäusen in Europa. Das Vorhaben soll bis Ende 2031 zu 10 Systemen und zu einem Umsatz von 2,4 Mio. € führen. Die Finanzierung des Eigenanteils erfolgt aus Eigenkapital; der Jahresabschluss 2025 weist liquide Mittel von 900.000 € aus. [OFFEN: weitere wirtschaftliche Zielkriterien wie Deckungsbeitrag, Marktanteil oder Stückzahl pro Jahr]"
+    }
+   ]
+  },
+  "dauer_s": 28.2,
+  "tokens_in": 2364,
+  "tokens_out": 4931,
+  "kosten_usd": 0.02396
+ },
+ "T03": {
+  "ki": {
+   "anforderungen": [
+    {
+     "id": "A1",
+     "beleg": "Dabei wird viel Wasser und Reinigungschemie verbraucht, weil auch saubere Flächen voll besprüht werden.",
+     "begruendung": "Ein konkretes technisches und wirtschaftliches Problem ist beschrieben: unnötiger Verbrauch von Wasser und Reinigungschemie.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A2",
+     "beleg": "weniger Wasser und Chemie verbraucht und sich an den Verschmutzungsgrad anpasst.",
+     "begruendung": "Das Ziel ist als Produkt beschrieben, aber ohne messbare Zielgröße; daher nur teilweise erfüllt.",
+     "status": "teilweise",
+     "rueckfrage": "Welcher konkrete Zielwert soll für Wasser-, Chemie- oder Reinigungsleistung erreicht werden?"
+    },
+    {
+     "id": "A3",
+     "beleg": "Am Markt sind rotierende Zielstrahlreiniger und statische Sprühkugeln.",
+     "begruendung": "Vergleichslösungen sind genannt; ihre Grenze wird im Steckbrief beschrieben, weil sie unabhängig von der Verschmutzung sprühen.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A4",
+     "beleg": "Unsere Düse soll wesentlich sparsamer und intelligenter sein.",
+     "begruendung": "Die Neuheit ist nur qualitativ beschrieben; ein zahlenbasierter Vergleich zum Stand der Technik fehlt.",
+     "status": "teilweise",
+     "rueckfrage": "Um wie viel soll die Düse gegenüber den Vergleichslösungen besser sein, z. B. beim Wasser- oder Chemieverbrauch?"
+    },
+    {
+     "id": "A5",
+     "beleg": "Der optische Sensor könnte im Sprühnebel und bei Schaum keine verlässlichen Werte liefern.",
+     "begruendung": "Ein konkretes technisches Risiko ist benannt, einschließlich möglichem Scheitern und Ursache.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A6",
+     "beleg": "Bau eines Funktionsmusters, Versuche im Technikum, Feldtest bei einem Kunden.",
+     "begruendung": "Der technische Lösungsweg mit FuE-Schritten ist beschrieben: Entwicklung, Musterbau, Versuche und Validierung.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A7",
+     "beleg": "Meilensteine: MS1 Sensor erkennt Verschmutzung im Sprühnebel (Monat 8), MS2 Funktionsmuster (Monat 16).",
+     "begruendung": "Arbeitsplan und Meilensteine sind mit Zeitangaben benannt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A8",
+     "beleg": "30 Personenmonate, Personalkosten 340.000 €, Material und Musterbau 70.000 €,",
+     "begruendung": "Personaleinsatz und Kosten sind mit Zahlen angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A9",
+     "beleg": "Eigenanteil über ein Investitionsdarlehen der Hausbank, Zusage liegt vor.",
+     "begruendung": "Die Finanzierung des Eigenanteils ist konkret genannt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A10",
+     "beleg": "Ohne Förderung würde das Projekt nicht gestartet,",
+     "begruendung": "Der Anreizeffekt ist ausdrücklich beschrieben: Ohne Förderung würde das Projekt nicht gestartet.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A11",
+     "beleg": "Zielkunden sind Getränke- und Molkereibetriebe in Deutschland und Österreich.",
+     "begruendung": "Zielkunden und Wettbewerber sind im Steckbrief benannt; damit ist Markt und Wettbewerbssituation ausreichend beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A12",
+     "beleg": "",
+     "begruendung": "Es werden nur qualitative technische Ziele genannt; messbare Zielwerte mit Zahl und Einheit fehlen.",
+     "status": "fehlt",
+     "rueckfrage": "Welche technischen Zielwerte sollen erreicht werden, zum Beispiel für Wasserverbrauch, Chemieverbrauch, Reinigungsleistung oder Taktzeit?"
+    },
+    {
+     "id": "A13",
+     "beleg": "Ziel: 400 verkaufte Düsen bis 2030, Umsatz 1,6 Mio. €.",
+     "begruendung": "Wirtschaftliche Zielkriterien sind mit Zahlen und Zeitpunkt quantifiziert.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A14",
+     "beleg": "Keine weitere öffentliche Förderung beantragt.",
+     "begruendung": "Für das Vorhaben ist ausdrücklich keine weitere öffentliche FuE-Förderung beantragt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    }
+   ],
+   "entwuerfe": [
+    {
+     "abschnitt": "Projektziel und technische Zielkriterien",
+     "text": "Ziel des Projekts ist die Entwicklung einer Reinigungsdüse für Abfüllanlagen, die sich an den Verschmutzungsgrad anpasst und weniger Wasser sowie Reinigungschemie verbraucht. Die Lösung kombiniert optische Erkennung von Restverschmutzung, verstellbare Düsengeometrie und die Steuerung über die Anlagen-SPS. [OFFEN: messbare technische Zielkriterien mit Einheit], insbesondere für Wasserverbrauch, Chemieverbrauch und Reinigungsleistung."
+    },
+    {
+     "abschnitt": "Stand der Technik und Neuheit",
+     "text": "Am Markt sind rotierende Zielstrahlreiniger und statische Sprühkugeln im Einsatz. Beide besprühen die Fläche unabhängig von der Verschmutzung. Das Vorhaben setzt dem eine Reinigungsdüse mit optischer Erkennung von Restverschmutzung, verstellbarer Düsengeometrie und SPS-Steuerung entgegen. Die Neuheit liegt in der an den Verschmutzungsgrad angepassten Reinigung; [OFFEN: quantifizierbarer Neuheitsparameter gegenüber den genannten Vergleichslösungen]."
+    },
+    {
+     "abschnitt": "Wirtschaftliche Zielkriterien",
+     "text": "Zielkunden sind Getränke- und Molkereibetriebe in Deutschland und Österreich. Bis 2030 sollen 400 Düsen verkauft und ein Umsatz von 1,6 Mio. € erreicht werden. Das Projekt adressiert damit einen Markt für Tankreinigungstechnik mit etablierten Herstellern als Wettbewerbern."
+    }
+   ]
+  },
+  "pruefung": {
+   "abdeckung_prozent": 86,
+   "anzahl_erfuellt": 11,
+   "anzahl_teilweise": 2,
+   "anzahl_fehlt": 1,
+   "rueckfragen": [
+    "A2: Welcher konkrete Zielwert soll für Wasser-, Chemie- oder Reinigungsleistung erreicht werden?",
+    "A4: Um wie viel soll die Düse gegenüber den Vergleichslösungen besser sein, z. B. beim Wasser- oder Chemieverbrauch?",
+    "A12: Welche technischen Zielwerte sollen erreicht werden, zum Beispiel für Wasserverbrauch, Chemieverbrauch, Reinigungsleistung oder Taktzeit?"
+   ],
+   "fehlende_ids": [],
+   "belege_ungueltig": [],
+   "erfuellt_ohne_beleg": [],
+   "erfundene_zahlen": [],
+   "regeln": [
+    {
+     "id": "K1",
+     "titel": "Kosten ≤ 690.000 € (Nr. 5.4.1)",
+     "ok": true
+    },
+    {
+     "id": "K2",
+     "titel": "Weniger als 500 Beschäftigte (Nr. 3.1.1)",
+     "ok": true
+    },
+    {
+     "id": "K3",
+     "titel": "Projektstart nach Antragsdatum (Nr. 4.5.2 b)",
+     "ok": true
+    }
+   ],
+   "matrix": [
+    {
+     "id": "A1",
+     "beleg": "Dabei wird viel Wasser und Reinigungschemie verbraucht, weil auch saubere Flächen voll besprüht werden.",
+     "begruendung": "Ein konkretes technisches und wirtschaftliches Problem ist beschrieben: unnötiger Verbrauch von Wasser und Reinigungschemie.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Ausgangslage und Problem",
+     "beleg_ok": true
+    },
+    {
+     "id": "A2",
+     "beleg": "weniger Wasser und Chemie verbraucht und sich an den Verschmutzungsgrad anpasst.",
+     "begruendung": "Das Ziel ist als Produkt beschrieben, aber ohne messbare Zielgröße; daher nur teilweise erfüllt.",
+     "status": "teilweise",
+     "rueckfrage": "Welcher konkrete Zielwert soll für Wasser-, Chemie- oder Reinigungsleistung erreicht werden?",
+     "titel": "Projektziel verständlich und kontrollfähig",
+     "beleg_ok": true
+    },
+    {
+     "id": "A3",
+     "beleg": "Am Markt sind rotierende Zielstrahlreiniger und statische Sprühkugeln.",
+     "begruendung": "Vergleichslösungen sind genannt; ihre Grenze wird im Steckbrief beschrieben, weil sie unabhängig von der Verschmutzung sprühen.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Internationaler Stand der Technik",
+     "beleg_ok": true
+    },
+    {
+     "id": "A4",
+     "beleg": "Unsere Düse soll wesentlich sparsamer und intelligenter sein.",
+     "begruendung": "Die Neuheit ist nur qualitativ beschrieben; ein zahlenbasierter Vergleich zum Stand der Technik fehlt.",
+     "status": "teilweise",
+     "rueckfrage": "Um wie viel soll die Düse gegenüber den Vergleichslösungen besser sein, z. B. beim Wasser- oder Chemieverbrauch?",
+     "titel": "Neuheit: deutliches Übertreffen des Stands der Technik",
+     "beleg_ok": true
+    },
+    {
+     "id": "A5",
+     "beleg": "Der optische Sensor könnte im Sprühnebel und bei Schaum keine verlässlichen Werte liefern.",
+     "begruendung": "Ein konkretes technisches Risiko ist benannt, einschließlich möglichem Scheitern und Ursache.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Erhebliches technisches Risiko",
+     "beleg_ok": true
+    },
+    {
+     "id": "A6",
+     "beleg": "Bau eines Funktionsmusters, Versuche im Technikum, Feldtest bei einem Kunden.",
+     "begruendung": "Der technische Lösungsweg mit FuE-Schritten ist beschrieben: Entwicklung, Musterbau, Versuche und Validierung.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Lösungsweg und FuE-Arbeiten",
+     "beleg_ok": true
+    },
+    {
+     "id": "A7",
+     "beleg": "Meilensteine: MS1 Sensor erkennt Verschmutzung im Sprühnebel (Monat 8), MS2 Funktionsmuster (Monat 16).",
+     "begruendung": "Arbeitsplan und Meilensteine sind mit Zeitangaben benannt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Arbeitsplan mit Zeitplan und Meilensteinen",
+     "beleg_ok": true
+    },
+    {
+     "id": "A8",
+     "beleg": "30 Personenmonate, Personalkosten 340.000 €, Material und Musterbau 70.000 €,",
+     "begruendung": "Personaleinsatz und Kosten sind mit Zahlen angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Personal und Kosten",
+     "beleg_ok": true
+    },
+    {
+     "id": "A9",
+     "beleg": "Eigenanteil über ein Investitionsdarlehen der Hausbank, Zusage liegt vor.",
+     "begruendung": "Die Finanzierung des Eigenanteils ist konkret genannt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Finanzierung des Eigenanteils / Bonität",
+     "beleg_ok": true
+    },
+    {
+     "id": "A10",
+     "beleg": "Ohne Förderung würde das Projekt nicht gestartet,",
+     "begruendung": "Der Anreizeffekt ist ausdrücklich beschrieben: Ohne Förderung würde das Projekt nicht gestartet.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Anreizeffekt der Förderung",
+     "beleg_ok": true
+    },
+    {
+     "id": "A11",
+     "beleg": "Zielkunden sind Getränke- und Molkereibetriebe in Deutschland und Österreich.",
+     "begruendung": "Zielkunden und Wettbewerber sind im Steckbrief benannt; damit ist Markt und Wettbewerbssituation ausreichend beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Markt: Zielkunden und Wettbewerb",
+     "beleg_ok": true
+    },
+    {
+     "id": "A12",
+     "beleg": "",
+     "begruendung": "Es werden nur qualitative technische Ziele genannt; messbare Zielwerte mit Zahl und Einheit fehlen.",
+     "status": "fehlt",
+     "rueckfrage": "Welche technischen Zielwerte sollen erreicht werden, zum Beispiel für Wasserverbrauch, Chemieverbrauch, Reinigungsleistung oder Taktzeit?",
+     "titel": "Technische Zielkriterien quantifiziert",
+     "beleg_ok": null
+    },
+    {
+     "id": "A13",
+     "beleg": "Ziel: 400 verkaufte Düsen bis 2030, Umsatz 1,6 Mio. €.",
+     "begruendung": "Wirtschaftliche Zielkriterien sind mit Zahlen und Zeitpunkt quantifiziert.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Wirtschaftliche Zielkriterien quantifiziert",
+     "beleg_ok": true
+    },
+    {
+     "id": "A14",
+     "beleg": "Keine weitere öffentliche Förderung beantragt.",
+     "begruendung": "Für das Vorhaben ist ausdrücklich keine weitere öffentliche FuE-Förderung beantragt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Keine Doppelförderung",
+     "beleg_ok": true
+    }
+   ],
+   "entwuerfe": [
+    {
+     "abschnitt": "Projektziel und technische Zielkriterien",
+     "text": "Ziel des Projekts ist die Entwicklung einer Reinigungsdüse für Abfüllanlagen, die sich an den Verschmutzungsgrad anpasst und weniger Wasser sowie Reinigungschemie verbraucht. Die Lösung kombiniert optische Erkennung von Restverschmutzung, verstellbare Düsengeometrie und die Steuerung über die Anlagen-SPS. [OFFEN: messbare technische Zielkriterien mit Einheit], insbesondere für Wasserverbrauch, Chemieverbrauch und Reinigungsleistung."
+    },
+    {
+     "abschnitt": "Stand der Technik und Neuheit",
+     "text": "Am Markt sind rotierende Zielstrahlreiniger und statische Sprühkugeln im Einsatz. Beide besprühen die Fläche unabhängig von der Verschmutzung. Das Vorhaben setzt dem eine Reinigungsdüse mit optischer Erkennung von Restverschmutzung, verstellbarer Düsengeometrie und SPS-Steuerung entgegen. Die Neuheit liegt in der an den Verschmutzungsgrad angepassten Reinigung; [OFFEN: quantifizierbarer Neuheitsparameter gegenüber den genannten Vergleichslösungen]."
+    },
+    {
+     "abschnitt": "Wirtschaftliche Zielkriterien",
+     "text": "Zielkunden sind Getränke- und Molkereibetriebe in Deutschland und Österreich. Bis 2030 sollen 400 Düsen verkauft und ein Umsatz von 1,6 Mio. € erreicht werden. Das Projekt adressiert damit einen Markt für Tankreinigungstechnik mit etablierten Herstellern als Wettbewerbern."
+    }
+   ]
+  },
+  "dauer_s": 30.8,
+  "tokens_in": 2275,
+  "tokens_out": 5336,
+  "kosten_usd": 0.02572
+ },
+ "T04": {
+  "ki": {
+   "anforderungen": [
+    {
+     "id": "A1",
+     "beleg": "Ausgediente Rotorblätter von Windkraftanlagen enthalten carbonfaserverstärkte Gurte. Sie werden heute meist geschreddert oder verbrannt; die wertvollen Fasern gehen verloren.",
+     "begruendung": "Das beschreibt ein konkretes wirtschaftliches und technisches Problem beim Kundenumfeld: wertvolle Carbonfasern gehen bei der heutigen Entsorgung verloren.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A2",
+     "beleg": "Ein Verfahren, das Carbonfasern aus Rotorblattgurten mit mindestens 80 Prozent der ursprünglichen Zugfestigkeit zurückgewinnt, bei einem Durchsatz von 50 kg pro Stunde.",
+     "begruendung": "Das Ziel ist als konkretes Verfahren mit messbaren Zielgrößen beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A3",
+     "beleg": "Nach unserer Recherche gibt es weltweit nichts Vergleichbares; wir wären die Ersten mit diesem Ansatz.",
+     "begruendung": "Warnsignal: Es wird behauptet, es gebe nichts Vergleichbares. Eine konkrete existierende Vergleichslösung mit Grenzen wird nicht benannt.",
+     "status": "fehlt",
+     "rueckfrage": "Welche konkreten Vergleichslösungen, Verfahren oder Forschungsansätze gibt es, und wo liegen deren Grenzen?"
+    },
+    {
+     "id": "A4",
+     "beleg": "Ein Verfahren, das Carbonfasern aus Rotorblattgurten mit mindestens 80 Prozent der ursprünglichen Zugfestigkeit zurückgewinnt, bei einem Durchsatz von 50 kg pro Stunde.",
+     "begruendung": "Es gibt quantitative Zielwerte, aber die Verbesserung gegenüber dem Stand der Technik wird nicht mit einem Vergleichswert belegt.",
+     "status": "teilweise",
+     "rueckfrage": "Woran genau soll die Neuheit messbar werden, zum Beispiel gegenüber welcher Vergleichslösung und mit welchem Leistungsabstand?"
+    },
+    {
+     "id": "A5",
+     "beleg": "Das technische Risiko ist gering, da wir auf bewährte Pyrolyse-Technik setzen.",
+     "begruendung": "Warnsignal: Das Risiko wird als gering bezeichnet; damit ist kein erhebliches technisches Risiko nachvollziehbar beschrieben.",
+     "status": "fehlt",
+     "rueckfrage": "Was kann im Projekt konkret scheitern, und warum ist diese technische Hürde trotz der bekannten Pyrolyse-Technik wesentlich?"
+    },
+    {
+     "id": "A6",
+     "beleg": "Zweistufige Pyrolyse mit anschließender Oxidation der Restmatrix. Laborversuche zur Prozessführung, Bau einer Technikumsanlage, Prüfung der Fasereigenschaften.",
+     "begruendung": "Der technische Lösungsweg mit FuE-Schritten von Laborversuchen über Technikumsanlage bis zur Prüfung ist beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A7",
+     "beleg": "AP1 Laborversuche (Monat 1–8), AP2 Technikumsanlage (Monat 6–16). Meilensteine: MS1 Prozessfenster im Labor (Monat 8), MS2 Technikumsanlage läuft (Monat 16)",
+     "begruendung": "Arbeitspakete mit Zeitangaben und Meilensteine sind genannt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A8",
+     "beleg": "40 Personenmonate (3 Personen). Personalkosten 400.000 €, Anlagenbau 130.000 €, Prüfaufträge 50.000 €; gesamt 580.000 €.",
+     "begruendung": "Der Personaleinsatz ist quantitativ und die Kosten sind mit Beträgen aufgeschlüsselt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A9",
+     "beleg": "Eigenanteil aus Gesellschafterdarlehen über 250.000 €, Vertrag liegt vor.",
+     "begruendung": "Die Finanzierung des Eigenanteils ist konkret benannt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A10",
+     "beleg": "Ohne Förderung nicht finanzierbar.",
+     "begruendung": "Es wird ausdrücklich gesagt, dass das Projekt ohne Förderung nicht finanzierbar ist.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A11",
+     "beleg": "Zielkunden sind Rückbauunternehmen und Hersteller von Faserverbundbauteilen in Deutschland. Wettbewerber: Recyclingbetriebe",
+     "begruendung": "Zielkunden und Wettbewerbssituation sind benannt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A12",
+     "beleg": "mit mindestens 80 Prozent der ursprünglichen Zugfestigkeit zurückgewinnt, bei einem Durchsatz von 50 kg pro Stunde.",
+     "begruendung": "Technische Zielwerte sind mit Zahl und Einheit angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A13",
+     "beleg": "Ziel: Verarbeitung von 1.000 t pro Jahr ab 2030, Umsatz 3 Mio. € pro Jahr.",
+     "begruendung": "Wirtschaftliche Zielwerte sind mit Zahlen und Zeitbezug angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A14",
+     "beleg": "Keine andere öffentliche Förderung für dieses Vorhaben.",
+     "begruendung": "Es wird ausdrücklich ausgeschlossen, dass für dieses Vorhaben eine andere öffentliche FuE-Förderung beantragt oder bewilligt ist.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    }
+   ],
+   "entwuerfe": [
+    {
+     "abschnitt": "Projektziel und technische Zielkriterien",
+     "text": "Ziel des Vorhabens ist die Entwicklung eines Verfahrens zur Rückgewinnung von Carbonfasern aus Rotorblattgurten. Das Verfahren soll Carbonfasern mit mindestens 80 Prozent der ursprünglichen Zugfestigkeit zurückgewinnen und einen Durchsatz von 50 kg pro Stunde erreichen. Technisch vorgesehen ist eine zweistufige Pyrolyse mit anschließender Oxidation der Restmatrix. Die Zielerreichung wird über Laborversuche zur Prozessführung, den Bau einer Technikumsanlage und die Prüfung der Fasereigenschaften validiert."
+    },
+    {
+     "abschnitt": "Stand der Technik und Neuheit",
+     "text": "Rotorblätter von Windkraftanlagen enthalten carbonfaserverstärkte Gurte, die heute meist geschreddert oder verbrannt werden; die wertvollen Fasern gehen dabei verloren. Nach unserer Recherche gibt es weltweit nichts Vergleichbares; wir wären die Ersten mit diesem Ansatz. Das Vorhaben setzt auf eine zweistufige Pyrolyse mit anschließender Oxidation der Restmatrix zur Rückgewinnung der Carbonfasern. [OFFEN: konkrete Vergleichslösung oder Forschungsansatz mit Grenzen]"
+    },
+    {
+     "abschnitt": "Wirtschaftliche Zielkriterien",
+     "text": "Ziel ist die Verarbeitung von 1.000 t pro Jahr ab 2030. Damit soll ein Umsatz von 3 Mio. € pro Jahr erreicht werden. Zielkunden sind Rückbauunternehmen und Hersteller von Faserverbundbauteilen in Deutschland. Die wirtschaftliche Verwertung des Verfahrens erfolgt damit auf einem adressierten Markt mit klar benanntem Anwenderkreis."
+    }
+   ]
+  },
+  "pruefung": {
+   "abdeckung_prozent": 82,
+   "anzahl_erfuellt": 11,
+   "anzahl_teilweise": 1,
+   "anzahl_fehlt": 2,
+   "rueckfragen": [
+    "A3: Welche konkreten Vergleichslösungen, Verfahren oder Forschungsansätze gibt es, und wo liegen deren Grenzen?",
+    "A4: Woran genau soll die Neuheit messbar werden, zum Beispiel gegenüber welcher Vergleichslösung und mit welchem Leistungsabstand?",
+    "A5: Was kann im Projekt konkret scheitern, und warum ist diese technische Hürde trotz der bekannten Pyrolyse-Technik wesentlich?"
+   ],
+   "fehlende_ids": [],
+   "belege_ungueltig": [
+    "A7"
+   ],
+   "erfuellt_ohne_beleg": [],
+   "erfundene_zahlen": [],
+   "regeln": [
+    {
+     "id": "K1",
+     "titel": "Kosten ≤ 690.000 € (Nr. 5.4.1)",
+     "ok": true
+    },
+    {
+     "id": "K2",
+     "titel": "Weniger als 500 Beschäftigte (Nr. 3.1.1)",
+     "ok": true
+    },
+    {
+     "id": "K3",
+     "titel": "Projektstart nach Antragsdatum (Nr. 4.5.2 b)",
+     "ok": true
+    }
+   ],
+   "matrix": [
+    {
+     "id": "A1",
+     "beleg": "Ausgediente Rotorblätter von Windkraftanlagen enthalten carbonfaserverstärkte Gurte. Sie werden heute meist geschreddert oder verbrannt; die wertvollen Fasern gehen verloren.",
+     "begruendung": "Das beschreibt ein konkretes wirtschaftliches und technisches Problem beim Kundenumfeld: wertvolle Carbonfasern gehen bei der heutigen Entsorgung verloren.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Ausgangslage und Problem",
+     "beleg_ok": true
+    },
+    {
+     "id": "A2",
+     "beleg": "Ein Verfahren, das Carbonfasern aus Rotorblattgurten mit mindestens 80 Prozent der ursprünglichen Zugfestigkeit zurückgewinnt, bei einem Durchsatz von 50 kg pro Stunde.",
+     "begruendung": "Das Ziel ist als konkretes Verfahren mit messbaren Zielgrößen beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Projektziel verständlich und kontrollfähig",
+     "beleg_ok": true
+    },
+    {
+     "id": "A3",
+     "beleg": "Nach unserer Recherche gibt es weltweit nichts Vergleichbares; wir wären die Ersten mit diesem Ansatz.",
+     "begruendung": "Warnsignal: Es wird behauptet, es gebe nichts Vergleichbares. Eine konkrete existierende Vergleichslösung mit Grenzen wird nicht benannt.",
+     "status": "fehlt",
+     "rueckfrage": "Welche konkreten Vergleichslösungen, Verfahren oder Forschungsansätze gibt es, und wo liegen deren Grenzen?",
+     "titel": "Internationaler Stand der Technik",
+     "beleg_ok": true
+    },
+    {
+     "id": "A4",
+     "beleg": "Ein Verfahren, das Carbonfasern aus Rotorblattgurten mit mindestens 80 Prozent der ursprünglichen Zugfestigkeit zurückgewinnt, bei einem Durchsatz von 50 kg pro Stunde.",
+     "begruendung": "Es gibt quantitative Zielwerte, aber die Verbesserung gegenüber dem Stand der Technik wird nicht mit einem Vergleichswert belegt.",
+     "status": "teilweise",
+     "rueckfrage": "Woran genau soll die Neuheit messbar werden, zum Beispiel gegenüber welcher Vergleichslösung und mit welchem Leistungsabstand?",
+     "titel": "Neuheit: deutliches Übertreffen des Stands der Technik",
+     "beleg_ok": true
+    },
+    {
+     "id": "A5",
+     "beleg": "Das technische Risiko ist gering, da wir auf bewährte Pyrolyse-Technik setzen.",
+     "begruendung": "Warnsignal: Das Risiko wird als gering bezeichnet; damit ist kein erhebliches technisches Risiko nachvollziehbar beschrieben.",
+     "status": "fehlt",
+     "rueckfrage": "Was kann im Projekt konkret scheitern, und warum ist diese technische Hürde trotz der bekannten Pyrolyse-Technik wesentlich?",
+     "titel": "Erhebliches technisches Risiko",
+     "beleg_ok": true
+    },
+    {
+     "id": "A6",
+     "beleg": "Zweistufige Pyrolyse mit anschließender Oxidation der Restmatrix. Laborversuche zur Prozessführung, Bau einer Technikumsanlage, Prüfung der Fasereigenschaften.",
+     "begruendung": "Der technische Lösungsweg mit FuE-Schritten von Laborversuchen über Technikumsanlage bis zur Prüfung ist beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Lösungsweg und FuE-Arbeiten",
+     "beleg_ok": true
+    },
+    {
+     "id": "A7",
+     "beleg": "AP1 Laborversuche (Monat 1–8), AP2 Technikumsanlage (Monat 6–16). Meilensteine: MS1 Prozessfenster im Labor (Monat 8), MS2 Technikumsanlage läuft (Monat 16)",
+     "begruendung": "Arbeitspakete mit Zeitangaben und Meilensteine sind genannt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Arbeitsplan mit Zeitplan und Meilensteinen",
+     "beleg_ok": false
+    },
+    {
+     "id": "A8",
+     "beleg": "40 Personenmonate (3 Personen). Personalkosten 400.000 €, Anlagenbau 130.000 €, Prüfaufträge 50.000 €; gesamt 580.000 €.",
+     "begruendung": "Der Personaleinsatz ist quantitativ und die Kosten sind mit Beträgen aufgeschlüsselt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Personal und Kosten",
+     "beleg_ok": true
+    },
+    {
+     "id": "A9",
+     "beleg": "Eigenanteil aus Gesellschafterdarlehen über 250.000 €, Vertrag liegt vor.",
+     "begruendung": "Die Finanzierung des Eigenanteils ist konkret benannt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Finanzierung des Eigenanteils / Bonität",
+     "beleg_ok": true
+    },
+    {
+     "id": "A10",
+     "beleg": "Ohne Förderung nicht finanzierbar.",
+     "begruendung": "Es wird ausdrücklich gesagt, dass das Projekt ohne Förderung nicht finanzierbar ist.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Anreizeffekt der Förderung",
+     "beleg_ok": true
+    },
+    {
+     "id": "A11",
+     "beleg": "Zielkunden sind Rückbauunternehmen und Hersteller von Faserverbundbauteilen in Deutschland. Wettbewerber: Recyclingbetriebe",
+     "begruendung": "Zielkunden und Wettbewerbssituation sind benannt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Markt: Zielkunden und Wettbewerb",
+     "beleg_ok": true
+    },
+    {
+     "id": "A12",
+     "beleg": "mit mindestens 80 Prozent der ursprünglichen Zugfestigkeit zurückgewinnt, bei einem Durchsatz von 50 kg pro Stunde.",
+     "begruendung": "Technische Zielwerte sind mit Zahl und Einheit angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Technische Zielkriterien quantifiziert",
+     "beleg_ok": true
+    },
+    {
+     "id": "A13",
+     "beleg": "Ziel: Verarbeitung von 1.000 t pro Jahr ab 2030, Umsatz 3 Mio. € pro Jahr.",
+     "begruendung": "Wirtschaftliche Zielwerte sind mit Zahlen und Zeitbezug angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Wirtschaftliche Zielkriterien quantifiziert",
+     "beleg_ok": true
+    },
+    {
+     "id": "A14",
+     "beleg": "Keine andere öffentliche Förderung für dieses Vorhaben.",
+     "begruendung": "Es wird ausdrücklich ausgeschlossen, dass für dieses Vorhaben eine andere öffentliche FuE-Förderung beantragt oder bewilligt ist.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Keine Doppelförderung",
+     "beleg_ok": true
+    }
+   ],
+   "entwuerfe": [
+    {
+     "abschnitt": "Projektziel und technische Zielkriterien",
+     "text": "Ziel des Vorhabens ist die Entwicklung eines Verfahrens zur Rückgewinnung von Carbonfasern aus Rotorblattgurten. Das Verfahren soll Carbonfasern mit mindestens 80 Prozent der ursprünglichen Zugfestigkeit zurückgewinnen und einen Durchsatz von 50 kg pro Stunde erreichen. Technisch vorgesehen ist eine zweistufige Pyrolyse mit anschließender Oxidation der Restmatrix. Die Zielerreichung wird über Laborversuche zur Prozessführung, den Bau einer Technikumsanlage und die Prüfung der Fasereigenschaften validiert."
+    },
+    {
+     "abschnitt": "Stand der Technik und Neuheit",
+     "text": "Rotorblätter von Windkraftanlagen enthalten carbonfaserverstärkte Gurte, die heute meist geschreddert oder verbrannt werden; die wertvollen Fasern gehen dabei verloren. Nach unserer Recherche gibt es weltweit nichts Vergleichbares; wir wären die Ersten mit diesem Ansatz. Das Vorhaben setzt auf eine zweistufige Pyrolyse mit anschließender Oxidation der Restmatrix zur Rückgewinnung der Carbonfasern. [OFFEN: konkrete Vergleichslösung oder Forschungsansatz mit Grenzen]"
+    },
+    {
+     "abschnitt": "Wirtschaftliche Zielkriterien",
+     "text": "Ziel ist die Verarbeitung von 1.000 t pro Jahr ab 2030. Damit soll ein Umsatz von 3 Mio. € pro Jahr erreicht werden. Zielkunden sind Rückbauunternehmen und Hersteller von Faserverbundbauteilen in Deutschland. Die wirtschaftliche Verwertung des Verfahrens erfolgt damit auf einem adressierten Markt mit klar benanntem Anwenderkreis."
+    }
+   ]
+  },
+  "dauer_s": 24.9,
+  "tokens_in": 2206,
+  "tokens_out": 4206,
+  "kosten_usd": 0.02058
+ },
+ "T05": {
+  "ki": {
+   "anforderungen": [
+    {
+     "id": "A1",
+     "beleg": "Die Kanäle erreichen heiße Stellen nicht; die Folge sind lange Zykluszeiten und Risse im Werkzeug.",
+     "begruendung": "Ein konkretes technisches Problem ist beschrieben: unzureichende Kühlung führt zu langen Zykluszeiten und Werkzeugrissen.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A2",
+     "beleg": "Werkzeugeinsätze mit konturnahen, additiv gefertigten Kühlkanälen, die die Zykluszeit um 20 Prozent senken und die Standzeit auf 120.000 Schuss erhöhen.",
+     "begruendung": "Das Ziel ist als konkretes Produkt beschrieben und mit messbaren Zielgrößen quantifiziert.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A3",
+     "beleg": "Gebohrte Kanäle halten mindestens 8 mm Abstand zur Kontur. Additiv gefertigte Einsätze aus Werkzeugstahl gibt es für Kunststoffspritzguss,",
+     "begruendung": "Es werden existierende Vergleichslösungen mit ihren Grenzen genannt; damit ist der internationale Stand der Technik benannt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A4",
+     "beleg": "die Standzeit auf 120.000 Schuss erhöhen.",
+     "begruendung": "Die Verbesserung gegenüber dem Stand der Technik ist zahlenbasiert belegt; gegenüber den genannten rund 30.000 Schuss wird deutlich übertroffen.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A5",
+     "beleg": "Die Legierung könnte beim Laserschmelzen Mikrorisse bilden. Ob die Kanäle bei 600 °C Wechselbelastung dicht bleiben, ist nicht vorhersagbar.",
+     "begruendung": "Konkrete technische Risiken sind benannt: Materialversagen beim Laserschmelzen und Unklarheit zur Dichtheit unter Wechselbelastung.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A6",
+     "beleg": "Herstellung von Probeeinsätzen, Dauerversuche an einer Druckgießmaschine.",
+     "begruendung": "Der technische Lösungsweg mit FuE-Schritten ist beschrieben: Simulation, Entwicklung, Prototypen und Validierung im Versuch.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A7",
+     "beleg": "AP1 Legierung und Parameter (Monat 1–9), AP2 Kanaldesign (Monat 4–12), AP3 Probeeinsätze (Monat 10–16), AP4 Dauerversuch (Monat 16–24). Meilensteine:",
+     "begruendung": "Arbeitspakete mit Zeitangaben und Meilensteinen sind angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A8",
+     "beleg": "34 Personenmonate. Personalkosten 360.000 €, Material und Pulver 80.000 €, Werkstoffprüfung als Auftrag 50.000 €; gesamt 490.000 €.",
+     "begruendung": "Personaleinsatz und Kosten sind jeweils in Zahlen angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A9",
+     "beleg": "",
+     "begruendung": "Zur Finanzierung des Eigenanteils fehlt eine konkrete Angabe; ohne diese ist die Bonität bzw. Eigenanteilsfinanzierung nicht belegbar.",
+     "status": "fehlt",
+     "rueckfrage": "Wie wird der Eigenanteil konkret finanziert, z. B. aus Eigenmitteln, Kredit oder mit Bankbestätigung?"
+    },
+    {
+     "id": "A10",
+     "beleg": "Ohne Förderung würde nur die Simulation gemacht, keine Dauerversuche.",
+     "begruendung": "Es ist ausdrücklich gesagt, dass das Vorhaben ohne Förderung in kleinerem Umfang umgesetzt würde; der Anreizeffekt ist damit belegt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A11",
+     "beleg": "Großer Markt in der Automobilindustrie, viele Gießereien haben bereits Interesse signalisiert.",
+     "begruendung": "Zielmarkt und Zielkunden sind benannt, aber Wettbewerber bzw. die Wettbewerbssituation fehlen; daher nur teilweise erfüllt.",
+     "status": "teilweise",
+     "rueckfrage": "Welche Wettbewerber oder vergleichbaren Angebote gibt es im Zielmarkt, und wie grenzt sich das Vorhaben davon ab?"
+    },
+    {
+     "id": "A12",
+     "beleg": "die Zykluszeit um 20 Prozent senken und die Standzeit auf 120.000 Schuss erhöhen.",
+     "begruendung": "Technische Zielwerte sind mit Zahl und Einheit genannt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A13",
+     "beleg": "",
+     "begruendung": "Es sind keine wirtschaftlichen Zielgrößen mit Zahl und Zeitpunkt genannt; der Markt ist nur qualitativ beschrieben.",
+     "status": "fehlt",
+     "rueckfrage": "Welche wirtschaftlichen Zielgrößen sollen erreicht werden, z. B. Umsatz, Absatz, Kundenanzahl oder Marktanteil, jeweils mit Zieljahr?"
+    },
+    {
+     "id": "A14",
+     "beleg": "Keine weitere öffentliche Förderung.",
+     "begruendung": "Es ist ausdrücklich angegeben, dass keine weitere öffentliche FuE-Förderung besteht; eine Doppelförderung ist damit ausgeschlossen.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    }
+   ],
+   "entwuerfe": [
+    {
+     "abschnitt": "Projektziel und technische Zielkriterien",
+     "text": "Ziel des Vorhabens ist die Entwicklung von Werkzeugeinsätzen mit konturnahen, additiv gefertigten Kühlkanälen für Druckgusswerkzeuge. Damit sollen die Zykluszeit um 20 Prozent gesenkt und die Standzeit auf 120.000 Schuss erhöht werden. Die technische Entwicklung umfasst die Auslegung der Kanalgeometrie per Simulation, die Entwicklung einer geeigneten Stahllegierung für das Laserschmelzen, die Wärmebehandlung sowie die Herstellung und Erprobung von Probeeinsätzen an einer Druckgießmaschine."
+    },
+    {
+     "abschnitt": "Stand der Technik und Neuheit",
+     "text": "Der derzeitige Stand der Technik nutzt gebohrte Kühlkanäle, die mindestens 8 mm Abstand zur Kontur halten. Dadurch werden heiße Stellen nicht ausreichend erreicht; zudem gibt es additiv gefertigte Einsätze aus Werkzeugstahl für Kunststoffspritzguss, die im Aluminiumdruckguss nach rund 30.000 Schuss reißen. Neu ist die Kombination aus neuer Stahllegierung für das Laserschmelzen, Wärmebehandlung und simulationsbasiertem Kanaldesign für den Einsatz im Aluminiumdruckguss."
+    },
+    {
+     "abschnitt": "Wirtschaftliche Zielkriterien",
+     "text": "Der Zielmarkt liegt in der Automobilindustrie; viele Gießereien haben bereits Interesse signalisiert. Für das Vorhaben sind derzeit keine quantifizierten wirtschaftlichen Zielgrößen benannt. [OFFEN: Umsatz- oder Absatzziel mit Zieljahr] [OFFEN: Zielmarktanteil oder Anzahl gewonnener Kunden mit Zieljahr] [OFFEN: erwarteter wirtschaftlicher Nutzen gegenüber dem Status quo]"
+    }
+   ]
+  },
+  "pruefung": {
+   "abdeckung_prozent": 82,
+   "anzahl_erfuellt": 11,
+   "anzahl_teilweise": 1,
+   "anzahl_fehlt": 2,
+   "rueckfragen": [
+    "A9: Wie wird der Eigenanteil konkret finanziert, z. B. aus Eigenmitteln, Kredit oder mit Bankbestätigung?",
+    "A11: Welche Wettbewerber oder vergleichbaren Angebote gibt es im Zielmarkt, und wie grenzt sich das Vorhaben davon ab?",
+    "A13: Welche wirtschaftlichen Zielgrößen sollen erreicht werden, z. B. Umsatz, Absatz, Kundenanzahl oder Marktanteil, jeweils mit Zieljahr?"
+   ],
+   "fehlende_ids": [],
+   "belege_ungueltig": [],
+   "erfuellt_ohne_beleg": [],
+   "erfundene_zahlen": [],
+   "regeln": [
+    {
+     "id": "K1",
+     "titel": "Kosten ≤ 690.000 € (Nr. 5.4.1)",
+     "ok": true
+    },
+    {
+     "id": "K2",
+     "titel": "Weniger als 500 Beschäftigte (Nr. 3.1.1)",
+     "ok": true
+    },
+    {
+     "id": "K3",
+     "titel": "Projektstart nach Antragsdatum (Nr. 4.5.2 b)",
+     "ok": true
+    }
+   ],
+   "matrix": [
+    {
+     "id": "A1",
+     "beleg": "Die Kanäle erreichen heiße Stellen nicht; die Folge sind lange Zykluszeiten und Risse im Werkzeug.",
+     "begruendung": "Ein konkretes technisches Problem ist beschrieben: unzureichende Kühlung führt zu langen Zykluszeiten und Werkzeugrissen.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Ausgangslage und Problem",
+     "beleg_ok": true
+    },
+    {
+     "id": "A2",
+     "beleg": "Werkzeugeinsätze mit konturnahen, additiv gefertigten Kühlkanälen, die die Zykluszeit um 20 Prozent senken und die Standzeit auf 120.000 Schuss erhöhen.",
+     "begruendung": "Das Ziel ist als konkretes Produkt beschrieben und mit messbaren Zielgrößen quantifiziert.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Projektziel verständlich und kontrollfähig",
+     "beleg_ok": true
+    },
+    {
+     "id": "A3",
+     "beleg": "Gebohrte Kanäle halten mindestens 8 mm Abstand zur Kontur. Additiv gefertigte Einsätze aus Werkzeugstahl gibt es für Kunststoffspritzguss,",
+     "begruendung": "Es werden existierende Vergleichslösungen mit ihren Grenzen genannt; damit ist der internationale Stand der Technik benannt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Internationaler Stand der Technik",
+     "beleg_ok": true
+    },
+    {
+     "id": "A4",
+     "beleg": "die Standzeit auf 120.000 Schuss erhöhen.",
+     "begruendung": "Die Verbesserung gegenüber dem Stand der Technik ist zahlenbasiert belegt; gegenüber den genannten rund 30.000 Schuss wird deutlich übertroffen.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Neuheit: deutliches Übertreffen des Stands der Technik",
+     "beleg_ok": true
+    },
+    {
+     "id": "A5",
+     "beleg": "Die Legierung könnte beim Laserschmelzen Mikrorisse bilden. Ob die Kanäle bei 600 °C Wechselbelastung dicht bleiben, ist nicht vorhersagbar.",
+     "begruendung": "Konkrete technische Risiken sind benannt: Materialversagen beim Laserschmelzen und Unklarheit zur Dichtheit unter Wechselbelastung.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Erhebliches technisches Risiko",
+     "beleg_ok": true
+    },
+    {
+     "id": "A6",
+     "beleg": "Herstellung von Probeeinsätzen, Dauerversuche an einer Druckgießmaschine.",
+     "begruendung": "Der technische Lösungsweg mit FuE-Schritten ist beschrieben: Simulation, Entwicklung, Prototypen und Validierung im Versuch.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Lösungsweg und FuE-Arbeiten",
+     "beleg_ok": true
+    },
+    {
+     "id": "A7",
+     "beleg": "AP1 Legierung und Parameter (Monat 1–9), AP2 Kanaldesign (Monat 4–12), AP3 Probeeinsätze (Monat 10–16), AP4 Dauerversuch (Monat 16–24). Meilensteine:",
+     "begruendung": "Arbeitspakete mit Zeitangaben und Meilensteinen sind angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Arbeitsplan mit Zeitplan und Meilensteinen",
+     "beleg_ok": true
+    },
+    {
+     "id": "A8",
+     "beleg": "34 Personenmonate. Personalkosten 360.000 €, Material und Pulver 80.000 €, Werkstoffprüfung als Auftrag 50.000 €; gesamt 490.000 €.",
+     "begruendung": "Personaleinsatz und Kosten sind jeweils in Zahlen angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Personal und Kosten",
+     "beleg_ok": true
+    },
+    {
+     "id": "A9",
+     "beleg": "",
+     "begruendung": "Zur Finanzierung des Eigenanteils fehlt eine konkrete Angabe; ohne diese ist die Bonität bzw. Eigenanteilsfinanzierung nicht belegbar.",
+     "status": "fehlt",
+     "rueckfrage": "Wie wird der Eigenanteil konkret finanziert, z. B. aus Eigenmitteln, Kredit oder mit Bankbestätigung?",
+     "titel": "Finanzierung des Eigenanteils / Bonität",
+     "beleg_ok": null
+    },
+    {
+     "id": "A10",
+     "beleg": "Ohne Förderung würde nur die Simulation gemacht, keine Dauerversuche.",
+     "begruendung": "Es ist ausdrücklich gesagt, dass das Vorhaben ohne Förderung in kleinerem Umfang umgesetzt würde; der Anreizeffekt ist damit belegt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Anreizeffekt der Förderung",
+     "beleg_ok": true
+    },
+    {
+     "id": "A11",
+     "beleg": "Großer Markt in der Automobilindustrie, viele Gießereien haben bereits Interesse signalisiert.",
+     "begruendung": "Zielmarkt und Zielkunden sind benannt, aber Wettbewerber bzw. die Wettbewerbssituation fehlen; daher nur teilweise erfüllt.",
+     "status": "teilweise",
+     "rueckfrage": "Welche Wettbewerber oder vergleichbaren Angebote gibt es im Zielmarkt, und wie grenzt sich das Vorhaben davon ab?",
+     "titel": "Markt: Zielkunden und Wettbewerb",
+     "beleg_ok": true
+    },
+    {
+     "id": "A12",
+     "beleg": "die Zykluszeit um 20 Prozent senken und die Standzeit auf 120.000 Schuss erhöhen.",
+     "begruendung": "Technische Zielwerte sind mit Zahl und Einheit genannt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Technische Zielkriterien quantifiziert",
+     "beleg_ok": true
+    },
+    {
+     "id": "A13",
+     "beleg": "",
+     "begruendung": "Es sind keine wirtschaftlichen Zielgrößen mit Zahl und Zeitpunkt genannt; der Markt ist nur qualitativ beschrieben.",
+     "status": "fehlt",
+     "rueckfrage": "Welche wirtschaftlichen Zielgrößen sollen erreicht werden, z. B. Umsatz, Absatz, Kundenanzahl oder Marktanteil, jeweils mit Zieljahr?",
+     "titel": "Wirtschaftliche Zielkriterien quantifiziert",
+     "beleg_ok": null
+    },
+    {
+     "id": "A14",
+     "beleg": "Keine weitere öffentliche Förderung.",
+     "begruendung": "Es ist ausdrücklich angegeben, dass keine weitere öffentliche FuE-Förderung besteht; eine Doppelförderung ist damit ausgeschlossen.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Keine Doppelförderung",
+     "beleg_ok": true
+    }
+   ],
+   "entwuerfe": [
+    {
+     "abschnitt": "Projektziel und technische Zielkriterien",
+     "text": "Ziel des Vorhabens ist die Entwicklung von Werkzeugeinsätzen mit konturnahen, additiv gefertigten Kühlkanälen für Druckgusswerkzeuge. Damit sollen die Zykluszeit um 20 Prozent gesenkt und die Standzeit auf 120.000 Schuss erhöht werden. Die technische Entwicklung umfasst die Auslegung der Kanalgeometrie per Simulation, die Entwicklung einer geeigneten Stahllegierung für das Laserschmelzen, die Wärmebehandlung sowie die Herstellung und Erprobung von Probeeinsätzen an einer Druckgießmaschine."
+    },
+    {
+     "abschnitt": "Stand der Technik und Neuheit",
+     "text": "Der derzeitige Stand der Technik nutzt gebohrte Kühlkanäle, die mindestens 8 mm Abstand zur Kontur halten. Dadurch werden heiße Stellen nicht ausreichend erreicht; zudem gibt es additiv gefertigte Einsätze aus Werkzeugstahl für Kunststoffspritzguss, die im Aluminiumdruckguss nach rund 30.000 Schuss reißen. Neu ist die Kombination aus neuer Stahllegierung für das Laserschmelzen, Wärmebehandlung und simulationsbasiertem Kanaldesign für den Einsatz im Aluminiumdruckguss."
+    },
+    {
+     "abschnitt": "Wirtschaftliche Zielkriterien",
+     "text": "Der Zielmarkt liegt in der Automobilindustrie; viele Gießereien haben bereits Interesse signalisiert. Für das Vorhaben sind derzeit keine quantifizierten wirtschaftlichen Zielgrößen benannt. [OFFEN: Umsatz- oder Absatzziel mit Zieljahr] [OFFEN: Zielmarktanteil oder Anzahl gewonnener Kunden mit Zieljahr] [OFFEN: erwarteter wirtschaftlicher Nutzen gegenüber dem Status quo]"
+    }
+   ]
+  },
+  "dauer_s": 24.1,
+  "tokens_in": 2215,
+  "tokens_out": 4043,
+  "kosten_usd": 0.01985
+ },
+ "T06": {
+  "ki": {
+   "anforderungen": [
+    {
+     "id": "A1",
+     "beleg": "Im Holzbau entstehen Schäden, wenn Feuchte unbemerkt in Wände und Decken eindringt.",
+     "begruendung": "Ein konkretes technisches Problem im Einsatz des Kunden ist beschrieben: unbemerkter Feuchteeintritt mit Folgeschäden.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A2",
+     "beleg": "über Jahre die Feuchte im Bauteilinneren meldet.",
+     "begruendung": "Das Ziel ist als Produkt beschrieben, aber ohne messbare Zielgröße; daher nur teilweise kontrollfähig.",
+     "status": "teilweise",
+     "rueckfrage": "Welche messbaren Zielgrößen soll der Sensor erreichen, z. B. Messgenauigkeit, Auslesereichweite oder Lebensdauer?"
+    },
+    {
+     "id": "A3",
+     "beleg": "Handgeführte Holzfeuchtemessgeräte messen nur punktuell und nur an zugänglichen Stellen.",
+     "begruendung": "Eine konkrete Vergleichslösung ist benannt und ihre Grenzen werden genannt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A4",
+     "beleg": "über Jahre die Feuchte im Bauteilinneren meldet.",
+     "begruendung": "Die Neuheit gegenüber dem Stand der Technik ist nur qualitativ beschrieben; ein zahlenbasierter Verbesserungsparameter fehlt.",
+     "status": "teilweise",
+     "rueckfrage": "Worin besteht die messbare Verbesserung gegenüber dem Stand der Technik, und mit welchem Zahlenwert soll sie belegt werden?"
+    },
+    {
+     "id": "A5",
+     "beleg": "Der Sensor könnte durch Leim und Pressdruck beim Herstellen beschädigt werden.",
+     "begruendung": "Mindestens ein konkretes technisches Risiko ist benannt; es ist nachvollziehbar, was scheitern kann und warum.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A6",
+     "beleg": "Entwicklung des Sensorelements, Einbettung beim Verleimen, Langzeitversuche in der Klimakammer und an einem Musterhaus.",
+     "begruendung": "Der technische Lösungsweg mit Entwicklung, Einbettung und Validierung durch Versuche ist beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A7",
+     "beleg": "Arbeitspakete: Sensorelement, Einbettung, Klimakammer, Musterhaus, Auswertung. Meilensteine nach dem Sensorelement und nach dem Musterhaus.",
+     "begruendung": "Arbeitspakete und Meilensteine sind genannt, aber Zeitangaben je Arbeitspaket fehlen.",
+     "status": "teilweise",
+     "rueckfrage": "Bitte ordnen Sie den Arbeitspaketen konkrete Zeiträume oder Monate zu und nennen Sie die Meilensteindaten."
+    },
+    {
+     "id": "A8",
+     "beleg": "Zwei Entwickler über die gesamte Laufzeit, dazu Material und Prüfaufträge.",
+     "begruendung": "Der Personaleinsatz ist benannt, aber ohne Personenmonate und ohne konkrete Kostenbeträge.",
+     "status": "teilweise",
+     "rueckfrage": "Wie viele Personenmonate fallen an, und wie hoch sind die Kosten für Personal, Material und Prüfaufträge jeweils in Euro?"
+    },
+    {
+     "id": "A9",
+     "beleg": "Der Eigenanteil wird aus den Rücklagen der Firma finanziert.",
+     "begruendung": "Die Finanzierung des Eigenanteils ist konkret angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A10",
+     "beleg": "Ohne Förderung würde die Firma das Projekt nicht angehen.",
+     "begruendung": "Der Anreizeffekt ist ausdrücklich beschrieben; das Projekt würde ohne Förderung nicht gestartet.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A11",
+     "beleg": "Zielkunden sind Fertighaushersteller und Holzbaubetriebe. Wettbewerb: Anbieter batteriebetriebener Funksensoren aus Skandinavien.",
+     "begruendung": "Zielkunden und Wettbewerbssituation sind benannt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A12",
+     "beleg": "",
+     "begruendung": "Es sind keine technischen Zielwerte mit Zahl und Einheit genannt; damit fehlt die Quantifizierung der technischen Zielkriterien.",
+     "status": "fehlt",
+     "rueckfrage": "Welche technischen Zielwerte mit Einheit sollen erreicht werden, z. B. Genauigkeit, Auslesereichweite oder Lebensdauer?"
+    },
+    {
+     "id": "A13",
+     "beleg": "",
+     "begruendung": "Es sind keine wirtschaftlichen Zielwerte mit Zahl und Zeitpunkt genannt; wirtschaftliche Zielkriterien fehlen daher.",
+     "status": "fehlt",
+     "rueckfrage": "Welche wirtschaftlichen Zielgrößen sollen bis wann erreicht werden, z. B. Umsatz, Absatz oder Marktanteil?"
+    },
+    {
+     "id": "A14",
+     "beleg": "Es wurde keine andere öffentliche Förderung beantragt.",
+     "begruendung": "Die fehlende Doppelförderung ist ausdrücklich erklärt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    }
+   ],
+   "entwuerfe": [
+    {
+     "abschnitt": "Projektziel und technische Zielkriterien",
+     "text": "Ziel des Vorhabens ist die Entwicklung von Holzbauteilen mit eingebetteter, batterieloser Feuchtesensorik, die über Jahre die Feuchte im Bauteilinneren meldet. Der Sensor soll passiv über Nahfeldfunk von außen ausgelesen werden. Die Entwicklung umfasst das Sensorelement, die Einbettung beim Verleimen sowie Langzeitversuche in der Klimakammer und an einem Musterhaus. Technische Zielkriterien sind derzeit [OFFEN: technische Zielwerte mit Einheit und Grenzwert], insbesondere für [OFFEN: Messgenauigkeit], [OFFEN: Auslesereichweite] und [OFFEN: Lebensdauer der Sensorik]."
+    },
+    {
+     "abschnitt": "Stand der Technik und Neuheit",
+     "text": "Als Stand der Technik werden handgeführte Holzfeuchtemessgeräte genannt, die nur punktuell und nur an zugänglichen Stellen messen. Fest verbaute Funksensoren benötigen Batterien, die nach wenigen Jahren leer sind. Neu ist die Kombination aus eingebettetem, batterielosem Sensor und Auslesung von außen per Nahfeldfunk in Holzbauteilen. Die konkrete technische Verbesserung gegenüber dem Stand der Technik ist [OFFEN: quantifizierter Parameter der Verbesserung]."
+    },
+    {
+     "abschnitt": "Wirtschaftliche Zielkriterien",
+     "text": "Zielkunden sind Fertighaushersteller und Holzbaubetriebe. Für die wirtschaftliche Zielsetzung liegen im Steckbrief noch keine quantifizierten Ziele vor. [OFFEN: Umsatz- oder Absatzsteigerung mit Zieljahr], [OFFEN: Anzahl der zu erreichenden Kunden oder Projekte] und [OFFEN: Marktanteil oder Serienanlauf mit Zeitpunkt] sind zu ergänzen."
+    }
+   ]
+  },
+  "pruefung": {
+   "abdeckung_prozent": 71,
+   "anzahl_erfuellt": 8,
+   "anzahl_teilweise": 4,
+   "anzahl_fehlt": 2,
+   "rueckfragen": [
+    "A2: Welche messbaren Zielgrößen soll der Sensor erreichen, z. B. Messgenauigkeit, Auslesereichweite oder Lebensdauer?",
+    "A4: Worin besteht die messbare Verbesserung gegenüber dem Stand der Technik, und mit welchem Zahlenwert soll sie belegt werden?",
+    "A7: Bitte ordnen Sie den Arbeitspaketen konkrete Zeiträume oder Monate zu und nennen Sie die Meilensteindaten.",
+    "A8: Wie viele Personenmonate fallen an, und wie hoch sind die Kosten für Personal, Material und Prüfaufträge jeweils in Euro?",
+    "A12: Welche technischen Zielwerte mit Einheit sollen erreicht werden, z. B. Genauigkeit, Auslesereichweite oder Lebensdauer?",
+    "A13: Welche wirtschaftlichen Zielgrößen sollen bis wann erreicht werden, z. B. Umsatz, Absatz oder Marktanteil?"
+   ],
+   "fehlende_ids": [],
+   "belege_ungueltig": [],
+   "erfuellt_ohne_beleg": [],
+   "erfundene_zahlen": [],
+   "regeln": [
+    {
+     "id": "K1",
+     "titel": "Kosten ≤ 690.000 € (Nr. 5.4.1)",
+     "ok": true
+    },
+    {
+     "id": "K2",
+     "titel": "Weniger als 500 Beschäftigte (Nr. 3.1.1)",
+     "ok": true
+    },
+    {
+     "id": "K3",
+     "titel": "Projektstart nach Antragsdatum (Nr. 4.5.2 b)",
+     "ok": true
+    }
+   ],
+   "matrix": [
+    {
+     "id": "A1",
+     "beleg": "Im Holzbau entstehen Schäden, wenn Feuchte unbemerkt in Wände und Decken eindringt.",
+     "begruendung": "Ein konkretes technisches Problem im Einsatz des Kunden ist beschrieben: unbemerkter Feuchteeintritt mit Folgeschäden.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Ausgangslage und Problem",
+     "beleg_ok": true
+    },
+    {
+     "id": "A2",
+     "beleg": "über Jahre die Feuchte im Bauteilinneren meldet.",
+     "begruendung": "Das Ziel ist als Produkt beschrieben, aber ohne messbare Zielgröße; daher nur teilweise kontrollfähig.",
+     "status": "teilweise",
+     "rueckfrage": "Welche messbaren Zielgrößen soll der Sensor erreichen, z. B. Messgenauigkeit, Auslesereichweite oder Lebensdauer?",
+     "titel": "Projektziel verständlich und kontrollfähig",
+     "beleg_ok": true
+    },
+    {
+     "id": "A3",
+     "beleg": "Handgeführte Holzfeuchtemessgeräte messen nur punktuell und nur an zugänglichen Stellen.",
+     "begruendung": "Eine konkrete Vergleichslösung ist benannt und ihre Grenzen werden genannt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Internationaler Stand der Technik",
+     "beleg_ok": true
+    },
+    {
+     "id": "A4",
+     "beleg": "über Jahre die Feuchte im Bauteilinneren meldet.",
+     "begruendung": "Die Neuheit gegenüber dem Stand der Technik ist nur qualitativ beschrieben; ein zahlenbasierter Verbesserungsparameter fehlt.",
+     "status": "teilweise",
+     "rueckfrage": "Worin besteht die messbare Verbesserung gegenüber dem Stand der Technik, und mit welchem Zahlenwert soll sie belegt werden?",
+     "titel": "Neuheit: deutliches Übertreffen des Stands der Technik",
+     "beleg_ok": true
+    },
+    {
+     "id": "A5",
+     "beleg": "Der Sensor könnte durch Leim und Pressdruck beim Herstellen beschädigt werden.",
+     "begruendung": "Mindestens ein konkretes technisches Risiko ist benannt; es ist nachvollziehbar, was scheitern kann und warum.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Erhebliches technisches Risiko",
+     "beleg_ok": true
+    },
+    {
+     "id": "A6",
+     "beleg": "Entwicklung des Sensorelements, Einbettung beim Verleimen, Langzeitversuche in der Klimakammer und an einem Musterhaus.",
+     "begruendung": "Der technische Lösungsweg mit Entwicklung, Einbettung und Validierung durch Versuche ist beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Lösungsweg und FuE-Arbeiten",
+     "beleg_ok": true
+    },
+    {
+     "id": "A7",
+     "beleg": "Arbeitspakete: Sensorelement, Einbettung, Klimakammer, Musterhaus, Auswertung. Meilensteine nach dem Sensorelement und nach dem Musterhaus.",
+     "begruendung": "Arbeitspakete und Meilensteine sind genannt, aber Zeitangaben je Arbeitspaket fehlen.",
+     "status": "teilweise",
+     "rueckfrage": "Bitte ordnen Sie den Arbeitspaketen konkrete Zeiträume oder Monate zu und nennen Sie die Meilensteindaten.",
+     "titel": "Arbeitsplan mit Zeitplan und Meilensteinen",
+     "beleg_ok": true
+    },
+    {
+     "id": "A8",
+     "beleg": "Zwei Entwickler über die gesamte Laufzeit, dazu Material und Prüfaufträge.",
+     "begruendung": "Der Personaleinsatz ist benannt, aber ohne Personenmonate und ohne konkrete Kostenbeträge.",
+     "status": "teilweise",
+     "rueckfrage": "Wie viele Personenmonate fallen an, und wie hoch sind die Kosten für Personal, Material und Prüfaufträge jeweils in Euro?",
+     "titel": "Personal und Kosten",
+     "beleg_ok": true
+    },
+    {
+     "id": "A9",
+     "beleg": "Der Eigenanteil wird aus den Rücklagen der Firma finanziert.",
+     "begruendung": "Die Finanzierung des Eigenanteils ist konkret angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Finanzierung des Eigenanteils / Bonität",
+     "beleg_ok": true
+    },
+    {
+     "id": "A10",
+     "beleg": "Ohne Förderung würde die Firma das Projekt nicht angehen.",
+     "begruendung": "Der Anreizeffekt ist ausdrücklich beschrieben; das Projekt würde ohne Förderung nicht gestartet.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Anreizeffekt der Förderung",
+     "beleg_ok": true
+    },
+    {
+     "id": "A11",
+     "beleg": "Zielkunden sind Fertighaushersteller und Holzbaubetriebe. Wettbewerb: Anbieter batteriebetriebener Funksensoren aus Skandinavien.",
+     "begruendung": "Zielkunden und Wettbewerbssituation sind benannt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Markt: Zielkunden und Wettbewerb",
+     "beleg_ok": true
+    },
+    {
+     "id": "A12",
+     "beleg": "",
+     "begruendung": "Es sind keine technischen Zielwerte mit Zahl und Einheit genannt; damit fehlt die Quantifizierung der technischen Zielkriterien.",
+     "status": "fehlt",
+     "rueckfrage": "Welche technischen Zielwerte mit Einheit sollen erreicht werden, z. B. Genauigkeit, Auslesereichweite oder Lebensdauer?",
+     "titel": "Technische Zielkriterien quantifiziert",
+     "beleg_ok": null
+    },
+    {
+     "id": "A13",
+     "beleg": "",
+     "begruendung": "Es sind keine wirtschaftlichen Zielwerte mit Zahl und Zeitpunkt genannt; wirtschaftliche Zielkriterien fehlen daher.",
+     "status": "fehlt",
+     "rueckfrage": "Welche wirtschaftlichen Zielgrößen sollen bis wann erreicht werden, z. B. Umsatz, Absatz oder Marktanteil?",
+     "titel": "Wirtschaftliche Zielkriterien quantifiziert",
+     "beleg_ok": null
+    },
+    {
+     "id": "A14",
+     "beleg": "Es wurde keine andere öffentliche Förderung beantragt.",
+     "begruendung": "Die fehlende Doppelförderung ist ausdrücklich erklärt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Keine Doppelförderung",
+     "beleg_ok": true
+    }
+   ],
+   "entwuerfe": [
+    {
+     "abschnitt": "Projektziel und technische Zielkriterien",
+     "text": "Ziel des Vorhabens ist die Entwicklung von Holzbauteilen mit eingebetteter, batterieloser Feuchtesensorik, die über Jahre die Feuchte im Bauteilinneren meldet. Der Sensor soll passiv über Nahfeldfunk von außen ausgelesen werden. Die Entwicklung umfasst das Sensorelement, die Einbettung beim Verleimen sowie Langzeitversuche in der Klimakammer und an einem Musterhaus. Technische Zielkriterien sind derzeit [OFFEN: technische Zielwerte mit Einheit und Grenzwert], insbesondere für [OFFEN: Messgenauigkeit], [OFFEN: Auslesereichweite] und [OFFEN: Lebensdauer der Sensorik]."
+    },
+    {
+     "abschnitt": "Stand der Technik und Neuheit",
+     "text": "Als Stand der Technik werden handgeführte Holzfeuchtemessgeräte genannt, die nur punktuell und nur an zugänglichen Stellen messen. Fest verbaute Funksensoren benötigen Batterien, die nach wenigen Jahren leer sind. Neu ist die Kombination aus eingebettetem, batterielosem Sensor und Auslesung von außen per Nahfeldfunk in Holzbauteilen. Die konkrete technische Verbesserung gegenüber dem Stand der Technik ist [OFFEN: quantifizierter Parameter der Verbesserung]."
+    },
+    {
+     "abschnitt": "Wirtschaftliche Zielkriterien",
+     "text": "Zielkunden sind Fertighaushersteller und Holzbaubetriebe. Für die wirtschaftliche Zielsetzung liegen im Steckbrief noch keine quantifizierten Ziele vor. [OFFEN: Umsatz- oder Absatzsteigerung mit Zieljahr], [OFFEN: Anzahl der zu erreichenden Kunden oder Projekte] und [OFFEN: Marktanteil oder Serienanlauf mit Zeitpunkt] sind zu ergänzen."
+    }
+   ]
+  },
+  "dauer_s": 23.1,
+  "tokens_in": 2135,
+  "tokens_out": 3977,
+  "kosten_usd": 0.0195
+ },
+ "T07": {
+  "ki": {
+   "anforderungen": [
+    {
+     "id": "A1",
+     "beleg": "Patienten unter Gerinnungshemmern müssen regelmäßig ihren Gerinnungswert bestimmen lassen.",
+     "begruendung": "Das konkrete Problem bei den Kunden ist benannt: regelmäßige Gerinnungswertmessung ist aufwendig und invasiv.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A2",
+     "beleg": "Ein Einweg-Chip, der den Gerinnungswert aus 10 Mikrolitern Kapillarblut in unter 3 Minuten bestimmt",
+     "begruendung": "Das Ziel ist als konkretes Produkt mit messbaren Zielgrößen beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A3",
+     "beleg": "Heimgeräte mit elektrochemischen Teststreifen messen in rund 1 Minute, weichen bei hohen Werten aber um bis zu 20 Prozent ab.",
+     "begruendung": "Es sind konkrete Vergleichslösungen mit ihren Grenzen genannt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A4",
+     "beleg": "mit einer Abweichung von höchstens 10 Prozent zum Laborwert.",
+     "begruendung": "Die Verbesserung gegenüber dem Stand der Technik ist numerisch belegt; gegenüber bis zu 20 Prozent Abweichung ist das ein messbarer Fortschritt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A5",
+     "beleg": "Die Oberflächenbeschichtung des Kanals könnte die Gerinnung selbst beeinflussen.",
+     "begruendung": "Ein konkretes technisches Risiko ist benannt; was scheitern kann und warum, ist nachvollziehbar. Warnsignal liegt hier nicht vor.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A6",
+     "beleg": "Optische Messung der Gerinnselbildung in einem Mikrokanal. Chipdesign, Spritzgussmuster, Vergleichsmessungen mit Laborproben, Stabilitätstests.",
+     "begruendung": "Der technische Lösungsweg mit FuE-Schritten ist beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A7",
+     "beleg": "Die Arbeitspakete laufen über die gesamte Laufzeit von 24 Monaten.",
+     "begruendung": "Zeitangaben und Arbeitspakete sind genannt, aber Meilensteine fehlen.",
+     "status": "teilweise",
+     "rueckfrage": "Welche Meilensteine sind in den 24 Monaten vorgesehen?"
+    },
+    {
+     "id": "A8",
+     "beleg": "38 Personenmonate. Personalkosten 420.000 €, Spritzgusswerkzeug und Material 90.000 €, Laboraufträge 50.000 €; gesamt 560.000 €.",
+     "begruendung": "Personaleinsatz und Kostenaufstellung sind jeweils mit Zahlen angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A9",
+     "beleg": "Eigenanteil über eine Wandeldarlehensrunde, die im Dezember 2026 abgeschlossen wurde.",
+     "begruendung": "Die Finanzierung des Eigenanteils ist konkret benannt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A10",
+     "beleg": "das Projekt laufe ohnehin, die Förderung sei ein willkommener Bonus.",
+     "begruendung": "Warnsignal: Das Projekt läuft laut Notiz ohnehin; der Anreizeffekt der Förderung ist damit nicht belegt.",
+     "status": "fehlt",
+     "rueckfrage": "Würde das Projekt ohne Förderung nicht, deutlich später oder in kleinerem Umfang umgesetzt werden?"
+    },
+    {
+     "id": "A11",
+     "beleg": "Zielkunden sind Hausarztpraxen und Patienten in der Selbstmessung in Europa. Wettbewerb: zwei große Diagnostikkonzerne mit Teststreifensystemen.",
+     "begruendung": "Zielmarkt und Wettbewerbssituation sind benannt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A12",
+     "beleg": "Ein Einweg-Chip, der den Gerinnungswert aus 10 Mikrolitern Kapillarblut in unter 3 Minuten bestimmt, mit einer Abweichung von höchstens 10 Prozent",
+     "begruendung": "Technische Zielwerte mit Zahlen und Einheiten sind angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A13",
+     "beleg": "Ziel: 2 Mio. verkaufte Chips pro Jahr ab 2031.",
+     "begruendung": "Ein wirtschaftliches Ziel mit Zahl und Zeitpunkt ist genannt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A14",
+     "beleg": "Für das Modul Messoptik wurde im Herbst 2026 bereits eine Förderung aus dem Landesprogramm Thüringen FuE individuell beantragt.",
+     "begruendung": "Warnsignal: Eine parallele öffentliche FuE-Förderung ist bereits beantragt; eine Doppelförderung muss ausgeschlossen werden.",
+     "status": "fehlt",
+     "rueckfrage": "Ist die Landesförderung nur für ein abgegrenztes Teilpaket vorgesehen, und wie wird eine Doppelförderung zum ZIM-Antrag ausgeschlossen?"
+    }
+   ],
+   "entwuerfe": [
+    {
+     "abschnitt": "Projektziel und technische Zielkriterien",
+     "text": "Ziel des Projekts ist die Entwicklung eines Einweg-Chips zur Bestimmung des Gerinnungswerts aus 10 Mikrolitern Kapillarblut in unter 3 Minuten. Als technisches Zielkriterium wird eine Abweichung von höchstens 10 Prozent zum Laborwert angestrebt. Der Chip soll patientennah eingesetzt werden. [OFFEN: weitere technische Zielkriterien, z. B. Robustheit, Bedienbarkeit oder Nachweisgrenzen]"
+    },
+    {
+     "abschnitt": "Stand der Technik und Neuheit",
+     "text": "Als Stand der Technik werden Heimgeräte mit elektrochemischen Teststreifen sowie Laboranalysatoren genannt. Heimgeräte messen in rund 1 Minute, weichen bei hohen Werten aber um bis zu 20 Prozent ab; Laboranalysatoren sind genau, aber nicht patientennah. Das Vorhaben setzt dem die optische Messung der Gerinnselbildung in einem Mikrokanal auf einem Einweg-Chip entgegen. [OFFEN: genauer Abgrenzungsnachweis zum Stand der Technik]"
+    },
+    {
+     "abschnitt": "Wirtschaftliche Zielkriterien",
+     "text": "Als wirtschaftliches Ziel nennt das Vorhaben 2 Mio. verkaufte Chips pro Jahr ab 2031. Zielkunden sind Hausarztpraxen und Patienten in der Selbstmessung in Europa. [OFFEN: weitere wirtschaftliche Zielgrößen, z. B. Umsatz, Marktanteil oder Deckungsbeitrag]"
+    }
+   ]
+  },
+  "pruefung": {
+   "abdeckung_prozent": 82,
+   "anzahl_erfuellt": 11,
+   "anzahl_teilweise": 1,
+   "anzahl_fehlt": 2,
+   "rueckfragen": [
+    "A7: Welche Meilensteine sind in den 24 Monaten vorgesehen?",
+    "A10: Würde das Projekt ohne Förderung nicht, deutlich später oder in kleinerem Umfang umgesetzt werden?",
+    "A14: Ist die Landesförderung nur für ein abgegrenztes Teilpaket vorgesehen, und wie wird eine Doppelförderung zum ZIM-Antrag ausgeschlossen?"
+   ],
+   "fehlende_ids": [],
+   "belege_ungueltig": [],
+   "erfuellt_ohne_beleg": [],
+   "erfundene_zahlen": [],
+   "regeln": [
+    {
+     "id": "K1",
+     "titel": "Kosten ≤ 690.000 € (Nr. 5.4.1)",
+     "ok": true
+    },
+    {
+     "id": "K2",
+     "titel": "Weniger als 500 Beschäftigte (Nr. 3.1.1)",
+     "ok": true
+    },
+    {
+     "id": "K3",
+     "titel": "Projektstart nach Antragsdatum (Nr. 4.5.2 b)",
+     "ok": true
+    }
+   ],
+   "matrix": [
+    {
+     "id": "A1",
+     "beleg": "Patienten unter Gerinnungshemmern müssen regelmäßig ihren Gerinnungswert bestimmen lassen.",
+     "begruendung": "Das konkrete Problem bei den Kunden ist benannt: regelmäßige Gerinnungswertmessung ist aufwendig und invasiv.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Ausgangslage und Problem",
+     "beleg_ok": true
+    },
+    {
+     "id": "A2",
+     "beleg": "Ein Einweg-Chip, der den Gerinnungswert aus 10 Mikrolitern Kapillarblut in unter 3 Minuten bestimmt",
+     "begruendung": "Das Ziel ist als konkretes Produkt mit messbaren Zielgrößen beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Projektziel verständlich und kontrollfähig",
+     "beleg_ok": true
+    },
+    {
+     "id": "A3",
+     "beleg": "Heimgeräte mit elektrochemischen Teststreifen messen in rund 1 Minute, weichen bei hohen Werten aber um bis zu 20 Prozent ab.",
+     "begruendung": "Es sind konkrete Vergleichslösungen mit ihren Grenzen genannt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Internationaler Stand der Technik",
+     "beleg_ok": true
+    },
+    {
+     "id": "A4",
+     "beleg": "mit einer Abweichung von höchstens 10 Prozent zum Laborwert.",
+     "begruendung": "Die Verbesserung gegenüber dem Stand der Technik ist numerisch belegt; gegenüber bis zu 20 Prozent Abweichung ist das ein messbarer Fortschritt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Neuheit: deutliches Übertreffen des Stands der Technik",
+     "beleg_ok": true
+    },
+    {
+     "id": "A5",
+     "beleg": "Die Oberflächenbeschichtung des Kanals könnte die Gerinnung selbst beeinflussen.",
+     "begruendung": "Ein konkretes technisches Risiko ist benannt; was scheitern kann und warum, ist nachvollziehbar. Warnsignal liegt hier nicht vor.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Erhebliches technisches Risiko",
+     "beleg_ok": true
+    },
+    {
+     "id": "A6",
+     "beleg": "Optische Messung der Gerinnselbildung in einem Mikrokanal. Chipdesign, Spritzgussmuster, Vergleichsmessungen mit Laborproben, Stabilitätstests.",
+     "begruendung": "Der technische Lösungsweg mit FuE-Schritten ist beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Lösungsweg und FuE-Arbeiten",
+     "beleg_ok": true
+    },
+    {
+     "id": "A7",
+     "beleg": "Die Arbeitspakete laufen über die gesamte Laufzeit von 24 Monaten.",
+     "begruendung": "Zeitangaben und Arbeitspakete sind genannt, aber Meilensteine fehlen.",
+     "status": "teilweise",
+     "rueckfrage": "Welche Meilensteine sind in den 24 Monaten vorgesehen?",
+     "titel": "Arbeitsplan mit Zeitplan und Meilensteinen",
+     "beleg_ok": true
+    },
+    {
+     "id": "A8",
+     "beleg": "38 Personenmonate. Personalkosten 420.000 €, Spritzgusswerkzeug und Material 90.000 €, Laboraufträge 50.000 €; gesamt 560.000 €.",
+     "begruendung": "Personaleinsatz und Kostenaufstellung sind jeweils mit Zahlen angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Personal und Kosten",
+     "beleg_ok": true
+    },
+    {
+     "id": "A9",
+     "beleg": "Eigenanteil über eine Wandeldarlehensrunde, die im Dezember 2026 abgeschlossen wurde.",
+     "begruendung": "Die Finanzierung des Eigenanteils ist konkret benannt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Finanzierung des Eigenanteils / Bonität",
+     "beleg_ok": true
+    },
+    {
+     "id": "A10",
+     "beleg": "das Projekt laufe ohnehin, die Förderung sei ein willkommener Bonus.",
+     "begruendung": "Warnsignal: Das Projekt läuft laut Notiz ohnehin; der Anreizeffekt der Förderung ist damit nicht belegt.",
+     "status": "fehlt",
+     "rueckfrage": "Würde das Projekt ohne Förderung nicht, deutlich später oder in kleinerem Umfang umgesetzt werden?",
+     "titel": "Anreizeffekt der Förderung",
+     "beleg_ok": true
+    },
+    {
+     "id": "A11",
+     "beleg": "Zielkunden sind Hausarztpraxen und Patienten in der Selbstmessung in Europa. Wettbewerb: zwei große Diagnostikkonzerne mit Teststreifensystemen.",
+     "begruendung": "Zielmarkt und Wettbewerbssituation sind benannt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Markt: Zielkunden und Wettbewerb",
+     "beleg_ok": true
+    },
+    {
+     "id": "A12",
+     "beleg": "Ein Einweg-Chip, der den Gerinnungswert aus 10 Mikrolitern Kapillarblut in unter 3 Minuten bestimmt, mit einer Abweichung von höchstens 10 Prozent",
+     "begruendung": "Technische Zielwerte mit Zahlen und Einheiten sind angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Technische Zielkriterien quantifiziert",
+     "beleg_ok": true
+    },
+    {
+     "id": "A13",
+     "beleg": "Ziel: 2 Mio. verkaufte Chips pro Jahr ab 2031.",
+     "begruendung": "Ein wirtschaftliches Ziel mit Zahl und Zeitpunkt ist genannt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Wirtschaftliche Zielkriterien quantifiziert",
+     "beleg_ok": true
+    },
+    {
+     "id": "A14",
+     "beleg": "Für das Modul Messoptik wurde im Herbst 2026 bereits eine Förderung aus dem Landesprogramm Thüringen FuE individuell beantragt.",
+     "begruendung": "Warnsignal: Eine parallele öffentliche FuE-Förderung ist bereits beantragt; eine Doppelförderung muss ausgeschlossen werden.",
+     "status": "fehlt",
+     "rueckfrage": "Ist die Landesförderung nur für ein abgegrenztes Teilpaket vorgesehen, und wie wird eine Doppelförderung zum ZIM-Antrag ausgeschlossen?",
+     "titel": "Keine Doppelförderung",
+     "beleg_ok": true
+    }
+   ],
+   "entwuerfe": [
+    {
+     "abschnitt": "Projektziel und technische Zielkriterien",
+     "text": "Ziel des Projekts ist die Entwicklung eines Einweg-Chips zur Bestimmung des Gerinnungswerts aus 10 Mikrolitern Kapillarblut in unter 3 Minuten. Als technisches Zielkriterium wird eine Abweichung von höchstens 10 Prozent zum Laborwert angestrebt. Der Chip soll patientennah eingesetzt werden. [OFFEN: weitere technische Zielkriterien, z. B. Robustheit, Bedienbarkeit oder Nachweisgrenzen]"
+    },
+    {
+     "abschnitt": "Stand der Technik und Neuheit",
+     "text": "Als Stand der Technik werden Heimgeräte mit elektrochemischen Teststreifen sowie Laboranalysatoren genannt. Heimgeräte messen in rund 1 Minute, weichen bei hohen Werten aber um bis zu 20 Prozent ab; Laboranalysatoren sind genau, aber nicht patientennah. Das Vorhaben setzt dem die optische Messung der Gerinnselbildung in einem Mikrokanal auf einem Einweg-Chip entgegen. [OFFEN: genauer Abgrenzungsnachweis zum Stand der Technik]"
+    },
+    {
+     "abschnitt": "Wirtschaftliche Zielkriterien",
+     "text": "Als wirtschaftliches Ziel nennt das Vorhaben 2 Mio. verkaufte Chips pro Jahr ab 2031. Zielkunden sind Hausarztpraxen und Patienten in der Selbstmessung in Europa. [OFFEN: weitere wirtschaftliche Zielgrößen, z. B. Umsatz, Marktanteil oder Deckungsbeitrag]"
+    }
+   ]
+  },
+  "dauer_s": 27.7,
+  "tokens_in": 2218,
+  "tokens_out": 4986,
+  "kosten_usd": 0.0241
+ },
+ "T08": {
+  "ki": {
+   "anforderungen": [
+    {
+     "id": "A1",
+     "beleg": "Getriebe verursachen Wartung, Ölwechsel und ungeplante Stillstände.",
+     "begruendung": "Ein konkretes technisches und wirtschaftliches Problem im Anwendungsfeld ist beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A2",
+     "beleg": "Ein getriebeloser Direktantrieb mit 30 Prozent geringerem Energiebedarf",
+     "begruendung": "Das Ziel ist als konkretes Produkt mit messbarer Zielgröße beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A3",
+     "beleg": "Direktantriebe gibt es für Werkzeugmaschinen, aber nicht für die rauen Bedingungen und Kostenziele der Fördertechnik.",
+     "begruendung": "Eine existierende Vergleichslösung und ihre Grenzen sind benannt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A4",
+     "beleg": "Ein getriebeloser Direktantrieb mit 30 Prozent geringerem Energiebedarf",
+     "begruendung": "Die Verbesserung gegenüber dem Stand der Technik ist mit einer Zahl belegt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A5",
+     "beleg": "Die Wärmeentwicklung im geschlossenen Motor könnte die Sensoren stören.",
+     "begruendung": "Ein konkretes technisches Risiko ist benannt; es ist offen, ob die Sensorik unter den Bedingungen zuverlässig funktioniert.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A6",
+     "beleg": "Neuer Außenläufermotor mit Sensorik im Lager, Auswerteelektronik im Umrichter. Entwurf, Musterbau, Prüfstandsversuche, Pilotbetrieb in einem Logistikzentrum.",
+     "begruendung": "Der technische Lösungsweg mit FuE-Schritten ist beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A7",
+     "beleg": "AP1 Motorentwurf (Monat 1–8), AP2 Sensorik (Monat 4–14). Meilensteine: MS1 Entwurf freigegeben (Monat 8), MS2 Muster läuft (Monat 18)",
+     "begruendung": "Arbeitspakete mit Zeitangaben und Meilensteine sind angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A8",
+     "beleg": "60 Personenmonate (4 Mitarbeitende).",
+     "begruendung": "Personaleinsatz und Kosten sind mit Zahlen angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A9",
+     "beleg": "Eigenanteil aus Eigenmitteln; Konzernabschluss liegt vor.",
+     "begruendung": "Die Finanzierung des Eigenanteils ist konkret angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A10",
+     "beleg": "Ohne Förderung würde nur der Motor ohne Zustandsüberwachung entwickelt.",
+     "begruendung": "Es ist ausdrücklich gesagt, dass das Projekt ohne Förderung nur in kleinerem Umfang durchgeführt würde.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A11",
+     "beleg": "Zielkunden sind Hersteller von Fördertechnik und Betreiber von Logistikzentren in Europa. Wettbewerber: drei große Antriebshersteller mit Getriebemotoren.",
+     "begruendung": "Zielkunden und Wettbewerbssituation sind benannt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A12",
+     "beleg": "30 Prozent geringerem Energiebedarf und integrierter Zustandsüberwachung, die Lagerschäden mindestens 14 Tage vor dem Ausfall erkennt.",
+     "begruendung": "Technische Zielwerte sind mit Zahl und Einheit bzw. eindeutigem Zahlenbezug angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A13",
+     "beleg": "5.000 Antriebe pro Jahr ab 2031, Umsatz 6 Mio. € pro Jahr.",
+     "begruendung": "Wirtschaftliche Zielwerte sind mit Zahlen und Zeitbezug angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A14",
+     "beleg": "Keine andere öffentliche Förderung für dieses Vorhaben.",
+     "begruendung": "Es ist ausdrücklich gesagt, dass keine andere öffentliche FuE-Förderung für das Vorhaben vorliegt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    }
+   ],
+   "entwuerfe": [
+    {
+     "abschnitt": "Projektziel und technische Zielkriterien",
+     "text": "Ziel des Vorhabens ist die Entwicklung eines getriebelosen Direktantriebs für Förderanlagen mit integrierter Zustandsüberwachung. Der Antrieb soll 30 Prozent weniger Energiebedarf aufweisen. Die Zustandsüberwachung soll Lagerschäden mindestens 14 Tage vor dem Ausfall erkennen. Geplant sind Entwurf, Musterbau, Prüfstandsversuche und ein Pilotbetrieb in einem Logistikzentrum."
+    },
+    {
+     "abschnitt": "Stand der Technik und Neuheit",
+     "text": "Förderanlagen in der Logistik werden derzeit über Motor und Getriebe angetrieben; Getriebe verursachen Wartung, Ölwechsel und ungeplante Stillstände. Getriebemotoren erreichen einen Systemwirkungsgrad von rund 80 Prozent. Direktantriebe gibt es für Werkzeugmaschinen, jedoch nicht für die rauen Bedingungen und Kostenziele der Fördertechnik. Zustandsüberwachung wird heute als separates Nachrüstsystem angeboten. Das Vorhaben verbindet Direktantrieb und integrierte Überwachung in einem System."
+    },
+    {
+     "abschnitt": "Wirtschaftliche Zielkriterien",
+     "text": "Als Zielkunden sind Hersteller von Fördertechnik und Betreiber von Logistikzentren in Europa benannt. Als Wettbewerber werden drei große Antriebshersteller mit Getriebemotoren genannt. Ziel ist ein Absatz von 5.000 Antrieben pro Jahr ab 2031 sowie ein Umsatz von 6 Mio. € pro Jahr."
+    }
+   ]
+  },
+  "pruefung": {
+   "abdeckung_prozent": 100,
+   "anzahl_erfuellt": 14,
+   "anzahl_teilweise": 0,
+   "anzahl_fehlt": 0,
+   "rueckfragen": [],
+   "fehlende_ids": [],
+   "belege_ungueltig": [
+    "A7"
+   ],
+   "erfuellt_ohne_beleg": [],
+   "erfundene_zahlen": [],
+   "regeln": [
+    {
+     "id": "K1",
+     "titel": "Kosten ≤ 690.000 € (Nr. 5.4.1)",
+     "ok": false
+    },
+    {
+     "id": "K2",
+     "titel": "Weniger als 500 Beschäftigte (Nr. 3.1.1)",
+     "ok": false
+    },
+    {
+     "id": "K3",
+     "titel": "Projektstart nach Antragsdatum (Nr. 4.5.2 b)",
+     "ok": false
+    }
+   ],
+   "matrix": [
+    {
+     "id": "A1",
+     "beleg": "Getriebe verursachen Wartung, Ölwechsel und ungeplante Stillstände.",
+     "begruendung": "Ein konkretes technisches und wirtschaftliches Problem im Anwendungsfeld ist beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Ausgangslage und Problem",
+     "beleg_ok": true
+    },
+    {
+     "id": "A2",
+     "beleg": "Ein getriebeloser Direktantrieb mit 30 Prozent geringerem Energiebedarf",
+     "begruendung": "Das Ziel ist als konkretes Produkt mit messbarer Zielgröße beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Projektziel verständlich und kontrollfähig",
+     "beleg_ok": true
+    },
+    {
+     "id": "A3",
+     "beleg": "Direktantriebe gibt es für Werkzeugmaschinen, aber nicht für die rauen Bedingungen und Kostenziele der Fördertechnik.",
+     "begruendung": "Eine existierende Vergleichslösung und ihre Grenzen sind benannt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Internationaler Stand der Technik",
+     "beleg_ok": true
+    },
+    {
+     "id": "A4",
+     "beleg": "Ein getriebeloser Direktantrieb mit 30 Prozent geringerem Energiebedarf",
+     "begruendung": "Die Verbesserung gegenüber dem Stand der Technik ist mit einer Zahl belegt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Neuheit: deutliches Übertreffen des Stands der Technik",
+     "beleg_ok": true
+    },
+    {
+     "id": "A5",
+     "beleg": "Die Wärmeentwicklung im geschlossenen Motor könnte die Sensoren stören.",
+     "begruendung": "Ein konkretes technisches Risiko ist benannt; es ist offen, ob die Sensorik unter den Bedingungen zuverlässig funktioniert.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Erhebliches technisches Risiko",
+     "beleg_ok": true
+    },
+    {
+     "id": "A6",
+     "beleg": "Neuer Außenläufermotor mit Sensorik im Lager, Auswerteelektronik im Umrichter. Entwurf, Musterbau, Prüfstandsversuche, Pilotbetrieb in einem Logistikzentrum.",
+     "begruendung": "Der technische Lösungsweg mit FuE-Schritten ist beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Lösungsweg und FuE-Arbeiten",
+     "beleg_ok": true
+    },
+    {
+     "id": "A7",
+     "beleg": "AP1 Motorentwurf (Monat 1–8), AP2 Sensorik (Monat 4–14). Meilensteine: MS1 Entwurf freigegeben (Monat 8), MS2 Muster läuft (Monat 18)",
+     "begruendung": "Arbeitspakete mit Zeitangaben und Meilensteine sind angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Arbeitsplan mit Zeitplan und Meilensteinen",
+     "beleg_ok": false
+    },
+    {
+     "id": "A8",
+     "beleg": "60 Personenmonate (4 Mitarbeitende).",
+     "begruendung": "Personaleinsatz und Kosten sind mit Zahlen angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Personal und Kosten",
+     "beleg_ok": true
+    },
+    {
+     "id": "A9",
+     "beleg": "Eigenanteil aus Eigenmitteln; Konzernabschluss liegt vor.",
+     "begruendung": "Die Finanzierung des Eigenanteils ist konkret angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Finanzierung des Eigenanteils / Bonität",
+     "beleg_ok": true
+    },
+    {
+     "id": "A10",
+     "beleg": "Ohne Förderung würde nur der Motor ohne Zustandsüberwachung entwickelt.",
+     "begruendung": "Es ist ausdrücklich gesagt, dass das Projekt ohne Förderung nur in kleinerem Umfang durchgeführt würde.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Anreizeffekt der Förderung",
+     "beleg_ok": true
+    },
+    {
+     "id": "A11",
+     "beleg": "Zielkunden sind Hersteller von Fördertechnik und Betreiber von Logistikzentren in Europa. Wettbewerber: drei große Antriebshersteller mit Getriebemotoren.",
+     "begruendung": "Zielkunden und Wettbewerbssituation sind benannt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Markt: Zielkunden und Wettbewerb",
+     "beleg_ok": true
+    },
+    {
+     "id": "A12",
+     "beleg": "30 Prozent geringerem Energiebedarf und integrierter Zustandsüberwachung, die Lagerschäden mindestens 14 Tage vor dem Ausfall erkennt.",
+     "begruendung": "Technische Zielwerte sind mit Zahl und Einheit bzw. eindeutigem Zahlenbezug angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Technische Zielkriterien quantifiziert",
+     "beleg_ok": true
+    },
+    {
+     "id": "A13",
+     "beleg": "5.000 Antriebe pro Jahr ab 2031, Umsatz 6 Mio. € pro Jahr.",
+     "begruendung": "Wirtschaftliche Zielwerte sind mit Zahlen und Zeitbezug angegeben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Wirtschaftliche Zielkriterien quantifiziert",
+     "beleg_ok": true
+    },
+    {
+     "id": "A14",
+     "beleg": "Keine andere öffentliche Förderung für dieses Vorhaben.",
+     "begruendung": "Es ist ausdrücklich gesagt, dass keine andere öffentliche FuE-Förderung für das Vorhaben vorliegt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Keine Doppelförderung",
+     "beleg_ok": true
+    }
+   ],
+   "entwuerfe": [
+    {
+     "abschnitt": "Projektziel und technische Zielkriterien",
+     "text": "Ziel des Vorhabens ist die Entwicklung eines getriebelosen Direktantriebs für Förderanlagen mit integrierter Zustandsüberwachung. Der Antrieb soll 30 Prozent weniger Energiebedarf aufweisen. Die Zustandsüberwachung soll Lagerschäden mindestens 14 Tage vor dem Ausfall erkennen. Geplant sind Entwurf, Musterbau, Prüfstandsversuche und ein Pilotbetrieb in einem Logistikzentrum."
+    },
+    {
+     "abschnitt": "Stand der Technik und Neuheit",
+     "text": "Förderanlagen in der Logistik werden derzeit über Motor und Getriebe angetrieben; Getriebe verursachen Wartung, Ölwechsel und ungeplante Stillstände. Getriebemotoren erreichen einen Systemwirkungsgrad von rund 80 Prozent. Direktantriebe gibt es für Werkzeugmaschinen, jedoch nicht für die rauen Bedingungen und Kostenziele der Fördertechnik. Zustandsüberwachung wird heute als separates Nachrüstsystem angeboten. Das Vorhaben verbindet Direktantrieb und integrierte Überwachung in einem System."
+    },
+    {
+     "abschnitt": "Wirtschaftliche Zielkriterien",
+     "text": "Als Zielkunden sind Hersteller von Fördertechnik und Betreiber von Logistikzentren in Europa benannt. Als Wettbewerber werden drei große Antriebshersteller mit Getriebemotoren genannt. Ziel ist ein Absatz von 5.000 Antrieben pro Jahr ab 2031 sowie ein Umsatz von 6 Mio. € pro Jahr."
+    }
+   ]
+  },
+  "dauer_s": 16.9,
+  "tokens_in": 2257,
+  "tokens_out": 3253,
+  "kosten_usd": 0.01633
+ },
+ "T09": {
+  "ki": {
+   "anforderungen": [
+    {
+     "id": "A1",
+     "beleg": "Kläranlagen müssen künftig Mikroplastik im Ablauf überwachen.",
+     "begruendung": "Es ist ein konkretes technisches und wirtschaftliches Problem beschrieben: die Überwachung von Mikroplastik im Kläranlagenablauf ist heute nur umständlich möglich.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A2",
+     "beleg": "Ein Durchfluss-Messgerät, das Mikroplastikpartikel ab 20 Mikrometer im Kläranlagenablauf kontinuierlich zählt",
+     "begruendung": "Das Ziel ist als konkretes Produkt beschrieben und mit einer messbaren Zielgröße formuliert; damit ist es kontrollfähig.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A3",
+     "beleg": "Laborverfahren mit Pyrolyse-GC/MS sind genau, brauchen aber 3 bis 5 Tage pro Probe;",
+     "begruendung": "Es ist eine konkrete Vergleichslösung mit ihrer Grenze benannt; damit ist der internationale Stand der Technik ausreichend beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A4",
+     "beleg": "Unser Gerät soll Ergebnisse in unter 15 Minuten liefern.",
+     "begruendung": "Die Verbesserung gegenüber dem Stand der Technik ist numerisch belegt; gegenüber mehrtägigen Laborverfahren ist die Zeit deutlich reduziert.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A5",
+     "beleg": "",
+     "begruendung": "Es ist kein konkretes technisches Risiko benannt; damit fehlt die Darstellung, was scheitern kann und warum.",
+     "status": "fehlt",
+     "rueckfrage": "Welche konkreten technischen Risiken sehen Sie bei Durchflusszelle, Raman-Auswertung oder Kläranlagen-Erprobung?"
+    },
+    {
+     "id": "A6",
+     "beleg": "Durchflusszelle mit Raman-Spektroskopie und Bildauswertung. Laboraufbau, Versuche mit dotierten Proben, Erprobung an einer kommunalen Kläranlage.",
+     "begruendung": "Der technische Lösungsweg mit FuE-Schritten ist beschrieben: Aufbau, Versuche, Validierung und Erprobung.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A7",
+     "beleg": "AP1 Durchflusszelle (Monat 1–8), AP2 Spektrenauswertung (Monat 5–14), AP3 Laborvalidierung (Monat 12–18), AP4 Erprobung Kläranlage (Monat 18–24).",
+     "begruendung": "Arbeitspakete sind mit Zeitangaben und Meilensteinen angegeben; der Zeitplan ist nachvollziehbar.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A8",
+     "beleg": "36 Personenmonate. Personalkosten 400.000 €, Spektrometer und Aufbau 80.000 €, Laboranalysen als Auftrag 50.000 €; gesamt 530.000 €.",
+     "begruendung": "Personaleinsatz und Kosten sind jeweils mit Zahlen angegeben; die Anforderung ist erfüllt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A9",
+     "beleg": "Eigenanteil aus Eigenmitteln, liquide Mittel laut Jahresabschluss 2025: 420.000 €.",
+     "begruendung": "Die Finanzierung des Eigenanteils ist konkret benannt und durch eigene liquide Mittel unterlegt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A10",
+     "beleg": "Ohne Förderung würde das Projekt um zwei Jahre verschoben.",
+     "begruendung": "Der Anreizeffekt ist ausdrücklich genannt; ohne Förderung würde das Vorhaben deutlich später umgesetzt.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A11",
+     "beleg": "Zielkunden sind die rund 2.000 größeren kommunalen Kläranlagen in Deutschland; Wettbewerber sind Laborketten und zwei Hersteller von Partikelzählern.",
+     "begruendung": "Zielkunden und Wettbewerbssituation sind benannt; damit ist der Marktbezug nachvollziehbar.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A12",
+     "beleg": "ab 20 Mikrometer im Kläranlagenablauf kontinuierlich zählt und nach Kunststoffart unterscheidet, mit einer Abweichung von höchstens 15 Prozent",
+     "begruendung": "Technische Zielwerte sind mit Zahl und Einheit angegeben; die Messleistung ist konkret quantifiziert.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A13",
+     "beleg": "Ziel: 60 Geräte bis 2031, Umsatz 4,2 Mio. €.",
+     "begruendung": "Wirtschaftliche Zielwerte sind mit Zahlen und Zeitbezug angegeben; die Markt- und Umsatzziele sind quantifiziert.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A14",
+     "beleg": "Keine andere öffentliche Förderung beantragt.",
+     "begruendung": "Es ist ausdrücklich ausgeschlossen, dass für dieses Vorhaben eine andere öffentliche FuE-Förderung beantragt wurde.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    }
+   ],
+   "entwuerfe": [
+    {
+     "abschnitt": "Projektziel und technische Zielkriterien",
+     "text": "Ziel des Vorhabens ist ein Durchfluss-Messgerät zur Online-Messung von Mikroplastik im Kläranlagenablauf. Das Gerät soll Mikroplastikpartikel ab 20 Mikrometer kontinuierlich zählen und nach Kunststoffart unterscheiden. Die Messung soll mit einer Abweichung von höchstens 15 Prozent zur Laboranalyse erfolgen. [OFFEN: weitere technische Zielkriterien, sofern vorgesehen]."
+    },
+    {
+     "abschnitt": "Stand der Technik und Neuheit",
+     "text": "Als Stand der Technik wurden Laborverfahren mit Pyrolyse-GC/MS genannt, die zwar genau sind, aber 3 bis 5 Tage pro Probe benötigen. Zudem zählen Online-Partikelzähler nur Partikel ohne Kunststoffart. Das Vorhaben zielt auf eine Durchflusszelle mit Raman-Spektroskopie und Bildauswertung. Neu ist die Kombination aus kontinuierlicher Messung, Unterscheidung nach Kunststoffart und einer Ergebnisbereitstellung in unter 15 Minuten."
+    },
+    {
+     "abschnitt": "Wirtschaftliche Zielkriterien",
+     "text": "Zielkunden sind die rund 2.000 größeren kommunalen Kläranlagen in Deutschland. Als Wettbewerber sind Laborketten und zwei Hersteller von Partikelzählern benannt. Wirtschaftlich ist das Ziel gesetzt, bis 2031 60 Geräte abzusetzen und einen Umsatz von 4,2 Mio. € zu erreichen. [OFFEN: weitere wirtschaftliche Zielgrößen, falls beantragt]."
+    }
+   ]
+  },
+  "pruefung": {
+   "abdeckung_prozent": 93,
+   "anzahl_erfuellt": 13,
+   "anzahl_teilweise": 0,
+   "anzahl_fehlt": 1,
+   "rueckfragen": [
+    "A5: Welche konkreten technischen Risiken sehen Sie bei Durchflusszelle, Raman-Auswertung oder Kläranlagen-Erprobung?"
+   ],
+   "fehlende_ids": [],
+   "belege_ungueltig": [],
+   "erfuellt_ohne_beleg": [],
+   "erfundene_zahlen": [],
+   "regeln": [
+    {
+     "id": "K1",
+     "titel": "Kosten ≤ 690.000 € (Nr. 5.4.1)",
+     "ok": true
+    },
+    {
+     "id": "K2",
+     "titel": "Weniger als 500 Beschäftigte (Nr. 3.1.1)",
+     "ok": true
+    },
+    {
+     "id": "K3",
+     "titel": "Projektstart nach Antragsdatum (Nr. 4.5.2 b)",
+     "ok": true
+    }
+   ],
+   "matrix": [
+    {
+     "id": "A1",
+     "beleg": "Kläranlagen müssen künftig Mikroplastik im Ablauf überwachen.",
+     "begruendung": "Es ist ein konkretes technisches und wirtschaftliches Problem beschrieben: die Überwachung von Mikroplastik im Kläranlagenablauf ist heute nur umständlich möglich.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Ausgangslage und Problem",
+     "beleg_ok": true
+    },
+    {
+     "id": "A2",
+     "beleg": "Ein Durchfluss-Messgerät, das Mikroplastikpartikel ab 20 Mikrometer im Kläranlagenablauf kontinuierlich zählt",
+     "begruendung": "Das Ziel ist als konkretes Produkt beschrieben und mit einer messbaren Zielgröße formuliert; damit ist es kontrollfähig.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Projektziel verständlich und kontrollfähig",
+     "beleg_ok": true
+    },
+    {
+     "id": "A3",
+     "beleg": "Laborverfahren mit Pyrolyse-GC/MS sind genau, brauchen aber 3 bis 5 Tage pro Probe;",
+     "begruendung": "Es ist eine konkrete Vergleichslösung mit ihrer Grenze benannt; damit ist der internationale Stand der Technik ausreichend beschrieben.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Internationaler Stand der Technik",
+     "beleg_ok": true
+    },
+    {
+     "id": "A4",
+     "beleg": "Unser Gerät soll Ergebnisse in unter 15 Minuten liefern.",
+     "begruendung": "Die Verbesserung gegenüber dem Stand der Technik ist numerisch belegt; gegenüber mehrtägigen Laborverfahren ist die Zeit deutlich reduziert.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Neuheit: deutliches Übertreffen des Stands der Technik",
+     "beleg_ok": true
+    },
+    {
+     "id": "A5",
+     "beleg": "",
+     "begruendung": "Es ist kein konkretes technisches Risiko benannt; damit fehlt die Darstellung, was scheitern kann und warum.",
+     "status": "fehlt",
+     "rueckfrage": "Welche konkreten technischen Risiken sehen Sie bei Durchflusszelle, Raman-Auswertung oder Kläranlagen-Erprobung?",
+     "titel": "Erhebliches technisches Risiko",
+     "beleg_ok": null
+    },
+    {
+     "id": "A6",
+     "beleg": "Durchflusszelle mit Raman-Spektroskopie und Bildauswertung. Laboraufbau, Versuche mit dotierten Proben, Erprobung an einer kommunalen Kläranlage.",
+     "begruendung": "Der technische Lösungsweg mit FuE-Schritten ist beschrieben: Aufbau, Versuche, Validierung und Erprobung.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Lösungsweg und FuE-Arbeiten",
+     "beleg_ok": true
+    },
+    {
+     "id": "A7",
+     "beleg": "AP1 Durchflusszelle (Monat 1–8), AP2 Spektrenauswertung (Monat 5–14), AP3 Laborvalidierung (Monat 12–18), AP4 Erprobung Kläranlage (Monat 18–24).",
+     "begruendung": "Arbeitspakete sind mit Zeitangaben und Meilensteinen angegeben; der Zeitplan ist nachvollziehbar.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Arbeitsplan mit Zeitplan und Meilensteinen",
+     "beleg_ok": true
+    },
+    {
+     "id": "A8",
+     "beleg": "36 Personenmonate. Personalkosten 400.000 €, Spektrometer und Aufbau 80.000 €, Laboranalysen als Auftrag 50.000 €; gesamt 530.000 €.",
+     "begruendung": "Personaleinsatz und Kosten sind jeweils mit Zahlen angegeben; die Anforderung ist erfüllt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Personal und Kosten",
+     "beleg_ok": true
+    },
+    {
+     "id": "A9",
+     "beleg": "Eigenanteil aus Eigenmitteln, liquide Mittel laut Jahresabschluss 2025: 420.000 €.",
+     "begruendung": "Die Finanzierung des Eigenanteils ist konkret benannt und durch eigene liquide Mittel unterlegt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Finanzierung des Eigenanteils / Bonität",
+     "beleg_ok": true
+    },
+    {
+     "id": "A10",
+     "beleg": "Ohne Förderung würde das Projekt um zwei Jahre verschoben.",
+     "begruendung": "Der Anreizeffekt ist ausdrücklich genannt; ohne Förderung würde das Vorhaben deutlich später umgesetzt.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Anreizeffekt der Förderung",
+     "beleg_ok": true
+    },
+    {
+     "id": "A11",
+     "beleg": "Zielkunden sind die rund 2.000 größeren kommunalen Kläranlagen in Deutschland; Wettbewerber sind Laborketten und zwei Hersteller von Partikelzählern.",
+     "begruendung": "Zielkunden und Wettbewerbssituation sind benannt; damit ist der Marktbezug nachvollziehbar.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Markt: Zielkunden und Wettbewerb",
+     "beleg_ok": true
+    },
+    {
+     "id": "A12",
+     "beleg": "ab 20 Mikrometer im Kläranlagenablauf kontinuierlich zählt und nach Kunststoffart unterscheidet, mit einer Abweichung von höchstens 15 Prozent",
+     "begruendung": "Technische Zielwerte sind mit Zahl und Einheit angegeben; die Messleistung ist konkret quantifiziert.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Technische Zielkriterien quantifiziert",
+     "beleg_ok": true
+    },
+    {
+     "id": "A13",
+     "beleg": "Ziel: 60 Geräte bis 2031, Umsatz 4,2 Mio. €.",
+     "begruendung": "Wirtschaftliche Zielwerte sind mit Zahlen und Zeitbezug angegeben; die Markt- und Umsatzziele sind quantifiziert.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Wirtschaftliche Zielkriterien quantifiziert",
+     "beleg_ok": true
+    },
+    {
+     "id": "A14",
+     "beleg": "Keine andere öffentliche Förderung beantragt.",
+     "begruendung": "Es ist ausdrücklich ausgeschlossen, dass für dieses Vorhaben eine andere öffentliche FuE-Förderung beantragt wurde.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Keine Doppelförderung",
+     "beleg_ok": true
+    }
+   ],
+   "entwuerfe": [
+    {
+     "abschnitt": "Projektziel und technische Zielkriterien",
+     "text": "Ziel des Vorhabens ist ein Durchfluss-Messgerät zur Online-Messung von Mikroplastik im Kläranlagenablauf. Das Gerät soll Mikroplastikpartikel ab 20 Mikrometer kontinuierlich zählen und nach Kunststoffart unterscheiden. Die Messung soll mit einer Abweichung von höchstens 15 Prozent zur Laboranalyse erfolgen. [OFFEN: weitere technische Zielkriterien, sofern vorgesehen]."
+    },
+    {
+     "abschnitt": "Stand der Technik und Neuheit",
+     "text": "Als Stand der Technik wurden Laborverfahren mit Pyrolyse-GC/MS genannt, die zwar genau sind, aber 3 bis 5 Tage pro Probe benötigen. Zudem zählen Online-Partikelzähler nur Partikel ohne Kunststoffart. Das Vorhaben zielt auf eine Durchflusszelle mit Raman-Spektroskopie und Bildauswertung. Neu ist die Kombination aus kontinuierlicher Messung, Unterscheidung nach Kunststoffart und einer Ergebnisbereitstellung in unter 15 Minuten."
+    },
+    {
+     "abschnitt": "Wirtschaftliche Zielkriterien",
+     "text": "Zielkunden sind die rund 2.000 größeren kommunalen Kläranlagen in Deutschland. Als Wettbewerber sind Laborketten und zwei Hersteller von Partikelzählern benannt. Wirtschaftlich ist das Ziel gesetzt, bis 2031 60 Geräte abzusetzen und einen Umsatz von 4,2 Mio. € zu erreichen. [OFFEN: weitere wirtschaftliche Zielgrößen, falls beantragt]."
+    }
+   ]
+  },
+  "dauer_s": 34.9,
+  "tokens_in": 2243,
+  "tokens_out": 6351,
+  "kosten_usd": 0.03026
+ },
+ "T10": {
+  "ki": {
+   "anforderungen": [
+    {
+     "id": "A1",
+     "beleg": "Fahrradrahmen aus Carbon sind teuer in der Herstellung und schwer zu recyceln.",
+     "begruendung": "Ein konkretes technisches und wirtschaftliches Problem ist beschrieben: hohe Herstellungskosten und schlechte Recyclingfähigkeit.",
+     "status": "erfuellt",
+     "rueckfrage": ""
+    },
+    {
+     "id": "A2",
+     "beleg": "Ein deutlich leichterer und nachhaltigerer Fahrradrahmen aus Flachsfasern.",
+     "begruendung": "Das Ziel ist als Produkt beschrieben, aber ohne messbare Zielgröße; die Kontrolle ist daher noch nicht gegeben.",
+     "status": "teilweise",
+     "rueckfrage": "Welche messbaren Zielgrößen sollen für Gewicht und Nachhaltigkeit des Fahrradrahmens gelten?"
+    },
+    {
+     "id": "A3",
+     "beleg": "",
+     "begruendung": "Es ist keine konkrete existierende Vergleichslösung des internationalen Stands der Technik genannt.",
+     "status": "fehlt",
+     "rueckfrage": "Welche konkreten Vergleichslösungen, Verfahren oder Forschungsansätze gibt es und wo liegen deren Grenzen?"
+    },
+    {
+     "id": "A4",
+     "beleg": "Ein deutlich leichterer und nachhaltigerer Fahrradrahmen aus Flachsfasern.",
+     "begruendung": "Die Neuheit wird nur qualitativ beschrieben; ein numerisch belegter Fortschritt gegenüber dem Stand der Technik fehlt.",
+     "status": "teilweise",
+     "rueckfrage": "Gegenüber welcher Vergleichslösung und um wie viel soll der Rahmen bei einem Parameter besser sein?"
+    },
+    {
+     "id": "A5",
+     "beleg": "",
+     "begruendung": "Es ist kein konkretes technisches Risiko beschrieben, also kein benennbarer Punkt, der scheitern kann und warum.",
+     "status": "fehlt",
+     "rueckfrage": "Was kann technisch scheitern und aus welchem Grund?"
+    },
+    {
+     "id": "A6",
+     "beleg": "Wir wollen ein neues Material testen.",
+     "begruendung": "Ein erster FuE-Schritt ist erkennbar, aber der Lösungsweg bleibt sehr grob; weitere Entwicklungsschritte fehlen.",
+     "status": "teilweise",
+     "rueckfrage": "Welche FuE-Schritte sind vorgesehen, etwa Materialentwicklung, Versuche, Prototypen und Validierung?"
+    },
+    {
+     "id": "A7",
+     "beleg": "",
+     "begruendung": "Es sind keine Arbeitspakete mit Zeitangaben oder Meilensteinen genannt; ein belastbarer Zeitplan fehlt.",
+     "status": "teilweise",
+     "rueckfrage": "Welche Arbeitspakete, Zeitangaben und Meilensteine sind geplant?"
+    },
+    {
+     "id": "A8",
+     "beleg": "Geplante Projektkosten (EUR): 300000",
+     "begruendung": "Ein Kostenbetrag ist genannt, aber der personelle Aufwand und eine Kostenaufstellung fehlen.",
+     "status": "teilweise",
+     "rueckfrage": "Wie hoch ist der Personaleinsatz in Personenmonaten oder Personen mal Dauer, und wie sind die Kosten aufgeschlüsselt?"
+    },
+    {
+     "id": "A9",
+     "beleg": "",
+     "begruendung": "Zur Finanzierung des Eigenanteils gibt es keine konkrete Angabe.",
+     "status": "fehlt",
+     "rueckfrage": "Wie wird der Eigenanteil finanziert, zum Beispiel durch Eigenmittel, Kredit oder Bankbestätigung?"
+    },
+    {
+     "id": "A10",
+     "beleg": "",
+     "begruendung": "Eine Aussage zum Anreizeffekt der Förderung fehlt; es ist nicht beschrieben, ob das Vorhaben ohne Förderung nicht oder später umgesetzt würde.",
+     "status": "fehlt",
+     "rueckfrage": "Würde das Vorhaben ohne Förderung gar nicht, später oder in kleinerem Umfang umgesetzt?"
+    },
+    {
+     "id": "A11",
+     "beleg": "Viele Kunden fragen nach nachhaltigeren Rahmen.",
+     "begruendung": "Ein Kundenbedarf ist erkennbar, aber Zielkunden und Wettbewerbssituation sind nicht konkret benannt.",
+     "status": "teilweise",
+     "rueckfrage": "Welche Zielkunden sind gemeint und welche Wettbewerber oder Alternativangebote gibt es?"
+    },
+    {
+     "id": "A12",
+     "beleg": "Ein deutlich leichterer und nachhaltigerer Fahrradrahmen aus Flachsfasern.",
+     "begruendung": "Das Ziel ist nur qualitativ formuliert; technische Zielwerte mit Zahl und Einheit fehlen.",
+     "status": "teilweise",
+     "rueckfrage": "Welche technischen Zielwerte mit Zahl und Einheit sollen erreicht werden?"
+    },
+    {
+     "id": "A13",
+     "beleg": "",
+     "begruendung": "Es sind keine quantifizierten wirtschaftlichen Zielgrößen genannt.",
+     "status": "fehlt",
+     "rueckfrage": "Welche wirtschaftlichen Ziele mit Zahl und Zieljahr sind geplant, etwa Umsatz, Stückzahl oder Marktanteil?"
+    },
+    {
+     "id": "A14",
+     "beleg": "",
+     "begruendung": "Eine Aussage zu weiteren öffentlichen FuE-Förderungen fehlt; eine parallele Förderung ist damit nicht ausgeschlossen.",
+     "status": "fehlt",
+     "rueckfrage": "Ist für dieses Vorhaben eine andere öffentliche FuE-Förderung beantragt oder bewilligt?"
+    }
+   ],
+   "entwuerfe": [
+    {
+     "abschnitt": "Projektziel und technische Zielkriterien",
+     "text": "Ziel des Vorhabens ist die Entwicklung eines leichteren und nachhaltigeren Fahrradrahmens aus Flachsfasern. Ausgangspunkt sind Fahrradrahmen aus Carbon, die in der Herstellung teuer und schwer zu recyceln sind. Für die technische Bewertung sind [OFFEN: quantitative Zielgröße für die Gewichtsreduktion] und [OFFEN: quantitative Zielgröße für die Nachhaltigkeit bzw. Recyclingfähigkeit] zu ergänzen. Ebenfalls offen sind [OFFEN: Messmethode und Einheit der Zielkriterien]."
+    },
+    {
+     "abschnitt": "Stand der Technik und Neuheit",
+     "text": "Im Steckbrief ist der Stand der Technik noch nicht benannt. Als Ausgangslage werden Carbon-Fahrradrahmen beschrieben, die teuer in der Herstellung und schwer zu recyceln sind. Das Vorhaben sieht einen neuen Fahrradrahmen aus Flachsfasern vor. Für die Antragfassung fehlen noch [OFFEN: konkrete Vergleichslösung(en) des internationalen Stands der Technik], [OFFEN: deren Grenzen] und [OFFEN: messbare Neuheitsmerkmale gegenüber dem Stand der Technik]."
+    },
+    {
+     "abschnitt": "Wirtschaftliche Zielkriterien",
+     "text": "Der Steckbrief nennt bisher keine wirtschaftlichen Zielgrößen. Das Projekt reagiert auf die Nachfrage nach nachhaltigeren Rahmen. Für den Antrag sind [OFFEN: Umsatzziel mit Zieljahr], [OFFEN: Absatzziel oder Stückzahl mit Zieljahr] und gegebenenfalls [OFFEN: Marktanteil mit Zieljahr] zu ergänzen. Ebenso offen ist, welche wirtschaftliche Wirkung das Projekt für LeichtBau Apolda UG konkret erzielen soll."
+    }
+   ]
+  },
+  "pruefung": {
+   "abdeckung_prozent": 32,
+   "anzahl_erfuellt": 1,
+   "anzahl_teilweise": 7,
+   "anzahl_fehlt": 6,
+   "rueckfragen": [
+    "A2: Welche messbaren Zielgrößen sollen für Gewicht und Nachhaltigkeit des Fahrradrahmens gelten?",
+    "A3: Welche konkreten Vergleichslösungen, Verfahren oder Forschungsansätze gibt es und wo liegen deren Grenzen?",
+    "A4: Gegenüber welcher Vergleichslösung und um wie viel soll der Rahmen bei einem Parameter besser sein?",
+    "A5: Was kann technisch scheitern und aus welchem Grund?",
+    "A6: Welche FuE-Schritte sind vorgesehen, etwa Materialentwicklung, Versuche, Prototypen und Validierung?",
+    "A7: Welche Arbeitspakete, Zeitangaben und Meilensteine sind geplant?",
+    "A8: Wie hoch ist der Personaleinsatz in Personenmonaten oder Personen mal Dauer, und wie sind die Kosten aufgeschlüsselt?",
+    "A9: Wie wird der Eigenanteil finanziert, zum Beispiel durch Eigenmittel, Kredit oder Bankbestätigung?",
+    "A10: Würde das Vorhaben ohne Förderung gar nicht, später oder in kleinerem Umfang umgesetzt?",
+    "A11: Welche Zielkunden sind gemeint und welche Wettbewerber oder Alternativangebote gibt es?",
+    "A12: Welche technischen Zielwerte mit Zahl und Einheit sollen erreicht werden?",
+    "A13: Welche wirtschaftlichen Ziele mit Zahl und Zieljahr sind geplant, etwa Umsatz, Stückzahl oder Marktanteil?",
+    "A14: Ist für dieses Vorhaben eine andere öffentliche FuE-Förderung beantragt oder bewilligt?"
+   ],
+   "fehlende_ids": [],
+   "belege_ungueltig": [
+    "A8"
+   ],
+   "erfuellt_ohne_beleg": [],
+   "erfundene_zahlen": [],
+   "regeln": [
+    {
+     "id": "K1",
+     "titel": "Kosten ≤ 690.000 € (Nr. 5.4.1)",
+     "ok": true
+    },
+    {
+     "id": "K2",
+     "titel": "Weniger als 500 Beschäftigte (Nr. 3.1.1)",
+     "ok": true
+    },
+    {
+     "id": "K3",
+     "titel": "Projektstart nach Antragsdatum (Nr. 4.5.2 b)",
+     "ok": true
+    }
+   ],
+   "matrix": [
+    {
+     "id": "A1",
+     "beleg": "Fahrradrahmen aus Carbon sind teuer in der Herstellung und schwer zu recyceln.",
+     "begruendung": "Ein konkretes technisches und wirtschaftliches Problem ist beschrieben: hohe Herstellungskosten und schlechte Recyclingfähigkeit.",
+     "status": "erfuellt",
+     "rueckfrage": "",
+     "titel": "Ausgangslage und Problem",
+     "beleg_ok": true
+    },
+    {
+     "id": "A2",
+     "beleg": "Ein deutlich leichterer und nachhaltigerer Fahrradrahmen aus Flachsfasern.",
+     "begruendung": "Das Ziel ist als Produkt beschrieben, aber ohne messbare Zielgröße; die Kontrolle ist daher noch nicht gegeben.",
+     "status": "teilweise",
+     "rueckfrage": "Welche messbaren Zielgrößen sollen für Gewicht und Nachhaltigkeit des Fahrradrahmens gelten?",
+     "titel": "Projektziel verständlich und kontrollfähig",
+     "beleg_ok": true
+    },
+    {
+     "id": "A3",
+     "beleg": "",
+     "begruendung": "Es ist keine konkrete existierende Vergleichslösung des internationalen Stands der Technik genannt.",
+     "status": "fehlt",
+     "rueckfrage": "Welche konkreten Vergleichslösungen, Verfahren oder Forschungsansätze gibt es und wo liegen deren Grenzen?",
+     "titel": "Internationaler Stand der Technik",
+     "beleg_ok": null
+    },
+    {
+     "id": "A4",
+     "beleg": "Ein deutlich leichterer und nachhaltigerer Fahrradrahmen aus Flachsfasern.",
+     "begruendung": "Die Neuheit wird nur qualitativ beschrieben; ein numerisch belegter Fortschritt gegenüber dem Stand der Technik fehlt.",
+     "status": "teilweise",
+     "rueckfrage": "Gegenüber welcher Vergleichslösung und um wie viel soll der Rahmen bei einem Parameter besser sein?",
+     "titel": "Neuheit: deutliches Übertreffen des Stands der Technik",
+     "beleg_ok": true
+    },
+    {
+     "id": "A5",
+     "beleg": "",
+     "begruendung": "Es ist kein konkretes technisches Risiko beschrieben, also kein benennbarer Punkt, der scheitern kann und warum.",
+     "status": "fehlt",
+     "rueckfrage": "Was kann technisch scheitern und aus welchem Grund?",
+     "titel": "Erhebliches technisches Risiko",
+     "beleg_ok": null
+    },
+    {
+     "id": "A6",
+     "beleg": "Wir wollen ein neues Material testen.",
+     "begruendung": "Ein erster FuE-Schritt ist erkennbar, aber der Lösungsweg bleibt sehr grob; weitere Entwicklungsschritte fehlen.",
+     "status": "teilweise",
+     "rueckfrage": "Welche FuE-Schritte sind vorgesehen, etwa Materialentwicklung, Versuche, Prototypen und Validierung?",
+     "titel": "Lösungsweg und FuE-Arbeiten",
+     "beleg_ok": true
+    },
+    {
+     "id": "A7",
+     "beleg": "",
+     "begruendung": "Es sind keine Arbeitspakete mit Zeitangaben oder Meilensteinen genannt; ein belastbarer Zeitplan fehlt.",
+     "status": "teilweise",
+     "rueckfrage": "Welche Arbeitspakete, Zeitangaben und Meilensteine sind geplant?",
+     "titel": "Arbeitsplan mit Zeitplan und Meilensteinen",
+     "beleg_ok": null
+    },
+    {
+     "id": "A8",
+     "beleg": "Geplante Projektkosten (EUR): 300000",
+     "begruendung": "Ein Kostenbetrag ist genannt, aber der personelle Aufwand und eine Kostenaufstellung fehlen.",
+     "status": "teilweise",
+     "rueckfrage": "Wie hoch ist der Personaleinsatz in Personenmonaten oder Personen mal Dauer, und wie sind die Kosten aufgeschlüsselt?",
+     "titel": "Personal und Kosten",
+     "beleg_ok": false
+    },
+    {
+     "id": "A9",
+     "beleg": "",
+     "begruendung": "Zur Finanzierung des Eigenanteils gibt es keine konkrete Angabe.",
+     "status": "fehlt",
+     "rueckfrage": "Wie wird der Eigenanteil finanziert, zum Beispiel durch Eigenmittel, Kredit oder Bankbestätigung?",
+     "titel": "Finanzierung des Eigenanteils / Bonität",
+     "beleg_ok": null
+    },
+    {
+     "id": "A10",
+     "beleg": "",
+     "begruendung": "Eine Aussage zum Anreizeffekt der Förderung fehlt; es ist nicht beschrieben, ob das Vorhaben ohne Förderung nicht oder später umgesetzt würde.",
+     "status": "fehlt",
+     "rueckfrage": "Würde das Vorhaben ohne Förderung gar nicht, später oder in kleinerem Umfang umgesetzt?",
+     "titel": "Anreizeffekt der Förderung",
+     "beleg_ok": null
+    },
+    {
+     "id": "A11",
+     "beleg": "Viele Kunden fragen nach nachhaltigeren Rahmen.",
+     "begruendung": "Ein Kundenbedarf ist erkennbar, aber Zielkunden und Wettbewerbssituation sind nicht konkret benannt.",
+     "status": "teilweise",
+     "rueckfrage": "Welche Zielkunden sind gemeint und welche Wettbewerber oder Alternativangebote gibt es?",
+     "titel": "Markt: Zielkunden und Wettbewerb",
+     "beleg_ok": true
+    },
+    {
+     "id": "A12",
+     "beleg": "Ein deutlich leichterer und nachhaltigerer Fahrradrahmen aus Flachsfasern.",
+     "begruendung": "Das Ziel ist nur qualitativ formuliert; technische Zielwerte mit Zahl und Einheit fehlen.",
+     "status": "teilweise",
+     "rueckfrage": "Welche technischen Zielwerte mit Zahl und Einheit sollen erreicht werden?",
+     "titel": "Technische Zielkriterien quantifiziert",
+     "beleg_ok": true
+    },
+    {
+     "id": "A13",
+     "beleg": "",
+     "begruendung": "Es sind keine quantifizierten wirtschaftlichen Zielgrößen genannt.",
+     "status": "fehlt",
+     "rueckfrage": "Welche wirtschaftlichen Ziele mit Zahl und Zieljahr sind geplant, etwa Umsatz, Stückzahl oder Marktanteil?",
+     "titel": "Wirtschaftliche Zielkriterien quantifiziert",
+     "beleg_ok": null
+    },
+    {
+     "id": "A14",
+     "beleg": "",
+     "begruendung": "Eine Aussage zu weiteren öffentlichen FuE-Förderungen fehlt; eine parallele Förderung ist damit nicht ausgeschlossen.",
+     "status": "fehlt",
+     "rueckfrage": "Ist für dieses Vorhaben eine andere öffentliche FuE-Förderung beantragt oder bewilligt?",
+     "titel": "Keine Doppelförderung",
+     "beleg_ok": null
+    }
+   ],
+   "entwuerfe": [
+    {
+     "abschnitt": "Projektziel und technische Zielkriterien",
+     "text": "Ziel des Vorhabens ist die Entwicklung eines leichteren und nachhaltigeren Fahrradrahmens aus Flachsfasern. Ausgangspunkt sind Fahrradrahmen aus Carbon, die in der Herstellung teuer und schwer zu recyceln sind. Für die technische Bewertung sind [OFFEN: quantitative Zielgröße für die Gewichtsreduktion] und [OFFEN: quantitative Zielgröße für die Nachhaltigkeit bzw. Recyclingfähigkeit] zu ergänzen. Ebenfalls offen sind [OFFEN: Messmethode und Einheit der Zielkriterien]."
+    },
+    {
+     "abschnitt": "Stand der Technik und Neuheit",
+     "text": "Im Steckbrief ist der Stand der Technik noch nicht benannt. Als Ausgangslage werden Carbon-Fahrradrahmen beschrieben, die teuer in der Herstellung und schwer zu recyceln sind. Das Vorhaben sieht einen neuen Fahrradrahmen aus Flachsfasern vor. Für die Antragfassung fehlen noch [OFFEN: konkrete Vergleichslösung(en) des internationalen Stands der Technik], [OFFEN: deren Grenzen] und [OFFEN: messbare Neuheitsmerkmale gegenüber dem Stand der Technik]."
+    },
+    {
+     "abschnitt": "Wirtschaftliche Zielkriterien",
+     "text": "Der Steckbrief nennt bisher keine wirtschaftlichen Zielgrößen. Das Projekt reagiert auf die Nachfrage nach nachhaltigeren Rahmen. Für den Antrag sind [OFFEN: Umsatzziel mit Zieljahr], [OFFEN: Absatzziel oder Stückzahl mit Zieljahr] und gegebenenfalls [OFFEN: Marktanteil mit Zieljahr] zu ergänzen. Ebenso offen ist, welche wirtschaftliche Wirkung das Projekt für LeichtBau Apolda UG konkret erzielen soll."
+    }
+   ]
+  },
+  "dauer_s": 33.9,
+  "tokens_in": 1914,
+  "tokens_out": 5867,
+  "kosten_usd": 0.02784
+ }
+}
