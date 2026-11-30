@@ -1,0 +1,156 @@
+{
+ "rd_total_de_mio": 137060.0,
+ "rd_th_mio": 2005.0,
+ "rd_th_share_pct": 1.5,
+ "rd_th_rank": 10,
+ "rd_th_eur_pc": 954.6359837297651,
+ "rd_de_eur_pc": 1639.9221126733937,
+ "rd_year": 2024,
+ "rd_index_th": 169.4843617920541,
+ "rd_index_de": 154.37813971300488,
+ "rd_sector_year": 2023,
+ "rd_business_share_de": 68.4865131584903,
+ "rd_business_share_th": 43.36242560977509,
+ "rd_business_th_mio": 863.355,
+ "fk_projects": 109223,
+ "fk_bn": 54.343156253,
+ "fk_median": 187502.0,
+ "fk_th_projects": 3025,
+ "fk_th_mio": 1349.272304,
+ "fk_th_eur_pc": 642.4258819193849,
+ "fk_de_eur_pc": 650.2155523986582,
+ "fk_th_firm_share": 27.346306813394722,
+ "fk_th_rank_pc": 6,
+ "fk_bn_by_year": {
+  "2019": 5.0,
+  "2020": 5.97,
+  "2021": 8.28,
+  "2022": 10.05,
+  "2023": 7.69,
+  "2024": 6.53,
+  "2025": 4.91,
+  "2026": 5.92
+ },
+ "fk_firm_share_de": 31.27951394994952,
+ "fk_firms": 15459,
+ "fk_firms_repeat_pct": 35.571511740733555,
+ "fk_projects_by_repeat_pct": 68.88569554215739,
+ "leads_projects": 4092,
+ "leads_firms": 3084,
+ "leads_th_firms": 103,
+ "pt_top3": {
+  "PT-J": 21.0,
+  "PT-DLR": 10.2,
+  "PT-VDI/VDE": 9.0
+ },
+ "programmes": [
+  {
+   "programm": "Energieforschung (BMWE)",
+   "quelle": "Förderkatalog",
+   "zeitraum": "Start 2019–26",
+   "projekte": 9530,
+   "mio_eur": 5128.7,
+   "median_eur": 302743.0
+  },
+  {
+   "programm": "Energieforschung (BMFTR)",
+   "quelle": "Förderkatalog",
+   "zeitraum": "Start 2019–26",
+   "projekte": 1869,
+   "mio_eur": 2538.9,
+   "median_eur": 550537.0
+  },
+  {
+   "programm": "KMU-innovativ",
+   "quelle": "Förderkatalog",
+   "zeitraum": "Start 2019–26",
+   "projekte": 2877,
+   "mio_eur": 801.7,
+   "median_eur": 249580.0
+  },
+  {
+   "programm": "IGF (Gemeinschaftsforschung)",
+   "quelle": "Förderkatalog",
+   "zeitraum": "Start 2019–26",
+   "projekte": 1112,
+   "mio_eur": 471.9,
+   "median_eur": 479871.0
+  },
+  {
+   "programm": "Horizon Europe (DE-Teilnahmen)",
+   "quelle": "CORDIS",
+   "zeitraum": "2021–26",
+   "projekte": 8393,
+   "mio_eur": 10261.1,
+   "median_eur": 626276.0
+  },
+  {
+   "programm": "EIC Accelerator (DE)",
+   "quelle": "CORDIS",
+   "zeitraum": "2021–26",
+   "projekte": 126,
+   "mio_eur": 287.0,
+   "median_eur": 2488178.2
+  },
+  {
+   "programm": "EIC Pathfinder/Transition (DE)",
+   "quelle": "CORDIS",
+   "zeitraum": "2021–26",
+   "projekte": 388,
+   "mio_eur": 339.6,
+   "median_eur": 691004.2
+  },
+  {
+   "programm": "LIFE (DE-Empfänger)",
+   "quelle": "FTS",
+   "zeitraum": "Mittelbindung 2021–25",
+   "projekte": 552,
+   "mio_eur": 265.6,
+   "median_eur": 181582.2
+  },
+  {
+   "programm": "Innovation Fund (DE-Empfänger)",
+   "quelle": "FTS",
+   "zeitraum": "Mittelbindung 2021–25",
+   "projekte": 39,
+   "mio_eur": 1366.6,
+   "median_eur": 8928926.9
+  },
+  {
+   "programm": "EFRE Thüringen – F&E/Innovation (PO1)",
+   "quelle": "Kohesio",
+   "zeitraum": "2021–27 bisher",
+   "projekte": 1981,
+   "mio_eur": 559.5,
+   "median_eur": 29700.0
+  }
+ ],
+ "he_de_bn": 10.261147953060002,
+ "he_de_projects": 8393,
+ "he_de_particip": 16795,
+ "he_firm_sme_share": 43.02325581395349,
+ "he_th_mio": 102.87250551000002,
+ "he_th_particip": 244,
+ "he_th_eur_pc": 48.98044663156337,
+ "he_de_eur_pc": 122.77457631428882,
+ "he_th_rank_pc": 13,
+ "eic_acc_de": 126,
+ "eic_acc_th": 2,
+ "Innovation Fund_de_mio": 1366.5610592244,
+ "Innovation Fund_de_rank": 1,
+ "LIFE_de_mio": 265.6427598311,
+ "LIFE_de_rank": 5,
+ "th_jena_share": 53.60716705262163,
+ "th_top4": {
+  "Jena": 778.5,
+  "Ilmenau": 164.5,
+  "Erfurt": 120.9,
+  "Weimar": 105.9
+ },
+ "ko_ri_projects": 3242,
+ "ko_ri_mio": 1181.39682945,
+ "ko_ri_2127": 1981,
+ "ko_ri_2127_mio": 559.47140663,
+ "ko_all": 34767,
+ "ko_ri_median": 61150.0
+}

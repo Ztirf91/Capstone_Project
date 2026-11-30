@@ -1,0 +1,7 @@
+﻿nr,kennzahl,wert,zusatz,quelle,hinweis
+1,F&E-Ausgaben Thüringen 2024,"2,0 Mrd. €",955 € je Einwohner (Bund: 1.640 €),BuFI Tab. 1.1.3 (Destatis/Stifterverband); Eurostat,Nominale Ausgaben; je Einwohner mit Bevölkerung 1.1.2024
+2,Wegfall durch ZIM-Stopp,≈ 20 Mio. € / Jahr,Ø ZIM an Thüringen 2023–24; Antragsstopp seit 07.07.2026,"BT-Drs. 20/13977 (Bundesregierung, 26.11.2024)","Nur Ländersumme der bewilligten ZIM-Mittel; Wegfall = Ø 2023–24, grobe Schätzung"
+3,Fördergeld an Thüringer Unternehmen,283 Mio. €,"Land + Bund + EU, Projektstart 2023–25",RIS-Monitoring TH (TAB 04/2026); Förderkatalog; CORDIS,"Bewilligte Zuschüsse, Projektstart 2023–25; ohne ZIM/Forschungszulage; Firmen per Rechtsform-Regel"
+4,Geförderte Firmen ohne EU-Projekt,445 von 479,Firmen mit Bundesförderung seit 2019 ohne Horizon-Teilnahme,Förderkatalog des Bundes; CORDIS,Namensabgleich der Firmen – Schreibvarianten können die Zahl leicht verschieben
+5,Firmen mit auslaufendem Bundesprojekt,160,Projektende in den nächsten 24 Monaten – Anschluss-Leads,Förderkatalog des Bundes (Export 27.11.2026); Kreisgrenzen: GADM/deutschlandGeoJSON,Nur Bundes-Projektförderung an Unternehmen (Rechtsform-Regel); Ort der ausführenden Stelle; 2025/26 unvollständig
+6,Konzentration,59 %,des Bundesgelds an Thüringer Firmen geht an die oberen 10 % der Firmen,Förderkatalog des Bundes; CORDIS,"Firmen per Rechtsform-Regel, gehashte Namen"

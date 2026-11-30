@@ -1,0 +1,9 @@
+.env
+__pycache__/
+.ipynb_checkpoints/
+
+# raw downloads (~365 MB) - re-create with analysis/01_prepare_data.py sources, see research/data_analysis.md
+data/raw/
+
+# intermediate tables (re-create with analysis/01_prepare_data.py)
+data/interim/

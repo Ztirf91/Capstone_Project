@@ -1,0 +1,8 @@
+pandas
+openai
+langsmith
+python-dotenv
+matplotlib
+openpyxl
+lxml
+pypdf

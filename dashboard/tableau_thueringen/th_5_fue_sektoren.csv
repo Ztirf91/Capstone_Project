@@ -1,0 +1,7 @@
+﻿region,sektor,rd_mio_eur,anteil_pct,eur_je_einwohner,gesamt_mio_eur,jahr,sektor_nr,quelle,hinweis
+Deutschland,Wirtschaft,90407.7,68.5,1082.0,132008.0,2023,1,"Eurostat rd_e_gerdreg (NUTS DEG, 2023); Eurostat demo_r_d2jan",Regionale Sektordaten nur bis 2023; „Staat & Sonstige“ inkl. privater Org. ohne Erwerbszweck
+Deutschland,Hochschulen,23026.4,17.4,276.0,132008.0,2023,2,"Eurostat rd_e_gerdreg (NUTS DEG, 2023); Eurostat demo_r_d2jan",Regionale Sektordaten nur bis 2023; „Staat & Sonstige“ inkl. privater Org. ohne Erwerbszweck
+Deutschland,Staat & Sonstige,18573.9,14.1,222.0,132008.0,2023,3,"Eurostat rd_e_gerdreg (NUTS DEG, 2023); Eurostat demo_r_d2jan",Regionale Sektordaten nur bis 2023; „Staat & Sonstige“ inkl. privater Org. ohne Erwerbszweck
+Thüringen,Wirtschaft,863.4,43.4,411.0,1991.0,2023,1,"Eurostat rd_e_gerdreg (NUTS DEG, 2023); Eurostat demo_r_d2jan",Regionale Sektordaten nur bis 2023; „Staat & Sonstige“ inkl. privater Org. ohne Erwerbszweck
+Thüringen,Hochschulen,666.0,33.5,317.0,1991.0,2023,2,"Eurostat rd_e_gerdreg (NUTS DEG, 2023); Eurostat demo_r_d2jan",Regionale Sektordaten nur bis 2023; „Staat & Sonstige“ inkl. privater Org. ohne Erwerbszweck
+Thüringen,Staat & Sonstige,461.6,23.2,220.0,1991.0,2023,3,"Eurostat rd_e_gerdreg (NUTS DEG, 2023); Eurostat demo_r_d2jan",Regionale Sektordaten nur bis 2023; „Staat & Sonstige“ inkl. privater Org. ohne Erwerbszweck
