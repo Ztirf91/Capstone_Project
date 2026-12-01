@@ -51,6 +51,17 @@ const istFachwissen = x => x.quelle_dok === 'Fachwissen' || x.art === 'fachliche
 const istVersuchssatz = s => /(versuch|labor|vorarbeit|gemessen|messwert|zurückgewonnen|geprüft|fehlalarm|prototype|muster)/i.test(s);
 
 const form = $('Unterlagen eingeben').first().json;
+
+// Planungsmodul (deterministisch; build_workflow.py fügt n8n/planung/planung.js ein; Regeln: KB.foerderregeln)
+__PLANUNG__
+const planung = (() => {
+  try {
+    const roh = form.planung || (form.planung_json && String(form.planung_json).trim() ? String(form.planung_json) : null);
+    if (!roh) return null;
+    const pin = typeof roh === 'string' ? JSON.parse(roh) : roh;
+    return Planung.berechne(pin.planung || pin, KB.foerderregeln, form);
+  } catch (e) { return { fehler: 'Planungsdaten nicht lesbar: ' + e.message }; }
+})();
 const inhalt = n => JSON.parse($(n).first().json.choices[0].message.content);
 const analyse = inhalt('KI 1 · Analyst');
 const research = (() => { try { return inhalt('KI 1b · Research'); } catch (e) { return { suchplan: [], vergleich_stand_technik: [], markt_bedarf: [], fragen_an_berater: [], hinweis: '' }; } })();
@@ -345,7 +356,7 @@ const kalkulation = {
 const hinweise = [
   !hatKosten
     ? (pm > 0
-      ? `? Gesamtkosten noch offen (Nr. 5.4.1) – bisher belegt: ${pm} PM` + (auftragSumme ? ` + Aufträge ${eur(auftragSumme)}` : '') + (kostenSchaetzung ? ` → Schätzung ${eur(kostenSchaetzung)} (Personal mit Ø-Satz + Aufträge); mit Pauschale für übrige Kosten (bis 100 % der Personalkosten, Nr. 5.3.1 c) bis ${eur(kostenMitPauschale)}` + (kostenMitPauschale > 690000 ? ' – über 690.000 €, gefördert werden höchstens 690.000 €' : '') : ' · Gehälter für €-Summe nachliefern')
+      ? `? Gesamtkosten noch offen (Nr. 5.4.1) – bisher belegt: ${pm} PM` + (auftragSumme ? ` + Aufträge ${eur(auftragSumme)}` : '') + (kostenSchaetzung ? ` → Schätzung ${eur(kostenSchaetzung)} (Personal mit Ø-Satz + Aufträge); Obergrenze inkl. übriger Kosten (max. 100 % der Personalkosten, Nr. 5.3.1 c – keine automatische Pauschale, nur belegte Positionen) bis ${eur(kostenMitPauschale)}` + (kostenMitPauschale > 690000 ? ' – über 690.000 €, gefördert werden höchstens 690.000 €' : '') : ' · Gehälter für €-Summe nachliefern')
       : '? Gesamtkosten noch offen (Nr. 5.4.1) – erst aus Arbeitspaketen, PM und Personalkosten ableiten')
     : k > 690000
       ? `ℹ Kosten ${eur(k)} über der Obergrenze zuwendungsfähiger Kosten von 690.000 € (Nr. 5.4.1) – kein Ausschluss, gefördert werden höchstens 690.000 €`
@@ -428,7 +439,10 @@ const wTabelle = rows => `<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:tblB
 const absatzXml = t => String(t || '').split(/\n+/).filter(x => x.trim()).map(x => wPara(x)).join('') || wPara('[OFFEN: Inhalt fehlt – siehe Beraterblatt]');
 const blocks = {};
 abschnitte.forEach(a => { blocks[a.platzhalter] = absatzXml(a.antragstext || ''); });
-blocks.arbeitsplan = absatzXml((abschnitte.find(a => a.id === 'C') || {}).antragstext) +
+const planungOk = planung && !planung.fehler;
+blocks.arbeitsplan = planungOk
+  ? absatzXml((abschnitte.find(a => a.id === 'C') || {}).antragstext) + Planung.wordAntrag(planung)
+  : absatzXml((abschnitte.find(a => a.id === 'C') || {}).antragstext) +
   wPara('Personalaufwand (Personenmonate aus den Unterlagen abgelesen, Summe vom Code gerechnet)', { b: true }) +
   wTabelle([['Person / Rolle', 'Personenmonate', 'Quelle'], ...personal.map(z => [z.rolle, z.personenmonate === null ? '[OFFEN]' : String(z.personenmonate).replace('.', ',') + ' PM', z.quelle_dok + (z.ok ? '' : ' ⚠')]),
     ['Summe', pm.toLocaleString('de-DE') + ' PM' + (lz ? ' ≈ ' + kalkulation.vollzeitaequivalent.toLocaleString('de-DE') + ' Vollzeitkräfte über ' + lz + ' Monate' : ''), 'Code']]) +
@@ -451,6 +465,7 @@ blocks.offene_fragen =
   wPara('☐ Gate C – Kundenkontakt: ' + expertGates.C_kunde.plain + (hatN2 ? ' · N2 liegt vor.' : '')) +
   wPara('☐ Gate D – Freigabe: ' + expertGates.D_freigabe.plain) +
   wPara('Runde 2: Antworten ins Formularfeld „antworten_runde2“ (z. B. F1: …) und Workflow erneut starten.', { i: true, c: '555555' }) +
+  (planung ? Planung.wordBerater(planung, { pm_notizen: pm > 0 ? pm : null }) : '') +
   wPara('Strategy – Argumentplan', { style: 'Heading2' }) +
   ((strategy.plan || []).map(p => wPara(`${p.abschnitt_id} [${p.beleg_status}] ${p.behauptung} (${p.kriterium}) – fehlt: ${p.wenn_fehlt}`)).join('') || wPara('Kein Plan.')) +
   wPara('Research – Stand der Technik (ungeprüft)', { style: 'Heading2' }) +
@@ -511,7 +526,8 @@ function zip(files) {
   for (const [name, content] of files) {
     const nb = utf8(name), data = utf8(content), crc = crc32(data);
     const head = [...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(33), ...u32(crc), ...u32(data.length), ...u32(data.length), ...u16(nb.length), ...u16(0)];
-    out.push(...u32(0x04034b50), ...head, ...nb, ...data);
+    out.push(...u32(0x04034b50), ...head, ...nb);
+    for (let i = 0; i < data.length; i++) out.push(data[i]); // kein Spread: große Dokumente sprengen sonst den Stack
     central.push(...u32(0x02014b50), ...u16(20), ...head, ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(offset), ...nb);
     offset += 30 + nb.length + data.length;
   }
@@ -595,10 +611,10 @@ ${spannungen.map(s => `<div style="margin:4px 0"><b>${esc(s.abschnitt_id)}</b> $
 ${menschlichPruefen.map(m => `<div>☐ ${esc(m)}</div>`).join('') || '<p>Keine.</p>'}
 <div style="margin-top:10px"><b>Unterlagen</b>${leitfaden.fehlende_unterlagen.map(u => `<div style="margin-left:10px">☐ ${esc(u)}</div>`).join('') || ' – keine fehlend'}</div>
 </div>
-<p style="font-size:12px;color:#666;margin-top:16px">KI schreibt Klasse-1-Sätze, Code sperrt Befunde und rechnet, der Berater entscheidet. Datenschutz: privacy_trust.md. Keine automatische Nachricht an den Kunden, keine Einreichung.</p></div>`;
+${planung ? Planung.kurzHtml(planung) : ''}<p style="font-size:12px;color:#666;margin-top:16px">KI schreibt Klasse-1-Sätze, Code sperrt Befunde und rechnet, der Berater entscheidet. Datenschutz: privacy_trust.md. Keine automatische Nachricht an den Kunden, keine Einreichung.</p></div>`;
 
 return [{
   json: { status, einreichungsreif, foerderfaehigkeit: ff, bewertung, menschlich_pruefen: menschlichPruefen, editor_aenderungen: editor.aenderungen || [],
-          spannungen, luecken, research, strategy, expert_gates: expertGates, kopf, checks, hinweise, checkliste, kalkulation, leitfaden, abschnitte, einwaende, fragen, dokumente: docs, rest_platzhalter: restPlatzhalter, dateiname, html },
+          spannungen, luecken, research, strategy, expert_gates: expertGates, kopf, checks, hinweise, checkliste, kalkulation, planung, leitfaden, abschnitte, einwaende, fragen, dokumente: docs, rest_platzhalter: restPlatzhalter, dateiname, html },
   binary: { antrag: { data: docxB64, mimeType: MIME, fileName: dateiname, fileExtension: 'docx' } },
 }];

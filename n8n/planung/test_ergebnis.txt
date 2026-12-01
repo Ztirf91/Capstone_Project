@@ -1,0 +1,46 @@
+BESTANDEN  G1 Personalkosten = PM × gedeckelte Jahreskosten / 12
+BESTANDEN  G2 Saubere Basis: keine Fehler/Offen, Einreichungsstatus trotzdem nur "menschliche Prüfung erforderlich"
+BESTANDEN  G3 Deterministisch und Eingabe unverändert (nichts wird erhöht)
+BESTANDEN  B1 Aufträge genau 35 % → voll zuwendungsfähig, keine Warnung
+BESTANDEN  B2 Aufträge 35 % + 1 € → 1 € nicht zuwendungsfähig, Warnung
+BESTANDEN  B3 Gehaltskosten genau 150.000 € → kein Deckel
+BESTANDEN  B4 Gehaltskosten 150.001 € → gedeckelt, Mehrbetrag nicht zuwendungsfähig
+BESTANDEN  B5 Übrige Kosten genau 100 % → nicht gekappt; +1 € → gekappt
+BESTANDEN  B6 Übrige Kosten sind keine automatische Pauschale (ohne Positionen = 0)
+BESTANDEN  B7 Zuwendungsfähige Kosten genau 690.000 € → ungedeckelt; darüber → gedeckelt
+BESTANDEN  K1 < 50 Beschäftigte, Umsatz UND Bilanz > 10 Mio. → mittel (35 %), nicht klein
+BESTANDEN  K2 < 50 Beschäftigte, Umsatz > 10 Mio. aber Bilanz ≤ 10 Mio. → klein
+BESTANDEN  K3 Verbund zählt: 45 eigene, 60 inkl. Verbund → mittel
+BESTANDEN  K4 250 Beschäftigte → Unternehmen nach 3.1.1 b (25 %); 499 → 25 %; 500 → nicht antragsberechtigt
+BESTANDEN  K5 Finanzdaten/Verbund fehlen → nie "bestätigt", offene Punkte
+BESTANDEN  K6 Jung: Gründung genau 10 Jahre vor Antrag → 45 %; einen Tag früher → 40 %
+BESTANDEN  K7 GRW: true → 45 %; unbekannt → 40 % mit "bis 45 % möglich"
+BESTANDEN  K8 Widersprüchliche Beschäftigtenzahl (Stammdaten vs. Planung) → Warnung
+BESTANDEN  V1 Antrag 31.12.2024 → Anlage 2 (120.000 € Deckel, 25 % Aufträge, 550.000 €)
+BESTANDEN  V2 Antrag 01.01.2025 → RL2025; 01.07.2027 → kein Regelwerk (Fehler)
+BESTANDEN  M1 Fehlendes Gehalt → keine Schätzung, offene Frage, Personalkosten 0
+BESTANDEN  M2 Benchmark-Gehalt fließt nie in die Berechnung
+BESTANDEN  M3 Nur bestätigte Werte in der bestätigten Basis
+BESTANDEN  M4 Fehlende Tätigkeiten → offen + Frage an Kunden (KI definiert keine Strategie)
+BESTANDEN  M5 Fehlende Laufzeit/Projektstart → offen, kein Absturz
+BESTANDEN  Z1 Überlappende Zuordnung > Verfügbarkeit → Fehler
+BESTANDEN  Z2 Auslastung genau = Verfügbarkeit → kein Fehler
+BESTANDEN  Z3 Projektstart vor Antragsdatum → Ausschluss-Fehler (4.5.2 b)
+BESTANDEN  Z4 AP außerhalb der Laufzeit → Fehler
+BESTANDEN  Z5 Person in zwei Kalenderjahren korrekt verteilt
+BESTANDEN  D1 Gleiche Position mit gleichem Betrag in zwei APs → Dublettenwarnung
+BESTANDEN  D2 Antragsberatung → nicht zuwendungsfähig
+BESTANDEN  D3 FuE-Auftrag → manuelle Prüfung, nicht automatisch berechnet
+BESTANDEN  D4 Unklassifizierter Auftrag an Institut → als allgemein gerechnet + Klärungsfrage
+BESTANDEN  D5 Auftrag ohne Angebot / Position ohne Begründung → Warnungen
+BESTANDEN  F1 Andere FuE-Förderung für dieselben Arbeiten → Ausschluss-Fehler
+BESTANDEN  F2 Kreditprogramm → nur Kumulierungshinweis
+BESTANDEN  F3 Ungeklärte Überschneidung → Warnung + Frage
+BESTANDEN  F4 Bereits gefördertes Gerät → nicht zuwendungsfähig, Fehler
+BESTANDEN  F5 Zwei Bewilligungen in 12 Monaten → Fehler
+BESTANDEN  F6 Finanzierung kleiner als Eigenanteil → Warnung
+BESTANDEN  F7 Spielraum wird nur informativ ausgewiesen, nie in Kosten übernommen
+BESTANDEN  H1 Word: Teil C mit Arbeitspaketen, Zeitplan, Personal, Kosten- und Jahresplan; Beraterblatt mit Befunden und Fragen
+BESTANDEN  H2 Kurzfassung für n8n verweist auf den Word-Bericht
+
+44/44 bestanden

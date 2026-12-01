@@ -1,0 +1,155 @@
+{
+  "version": "2026-12-01.1",
+  "hinweis": "Zentrale, versionierte Förderregeln für das Planungsmodul (n8n/planung/planung.js). Jede Zahl mit Fundstelle und Wortlaut. Hauptrichtlinie (RL2025) und Anlage 2 (Altanträge nach RL 2020) sind getrennte Regelwerke – Grenzen nie mischen. Status 'verifiziert' = Wortlaut aus dem Richtlinien-PDF geprüft; 'nicht verifiziert' = Quelle nicht abrufbar, Wert NICHT für Berechnungen verwendet.",
+  "quellen": {
+    "RL2025": {
+      "titel": "Förderrichtlinie Zentrales Innovationsprogramm Mittelstand (ZIM) vom 28. November 2024",
+      "url": "https://www.zim.de/ZIM/Redaktion/DE/Downloads/Richtlinien/richtlinie-zim-2025.pdf?__blob=publicationFile&v=7",
+      "fassung": "BAnz, Druckfassung V5 vom 05.12.2024; in Kraft 01.01.2025, befristet bis 30.06.2027 (Nr. 8)",
+      "status": "verifiziert – Volltext am 01.12.2026 aus dem PDF ausgewertet"
+    },
+    "RL2020_ANLAGE2": {
+      "titel": "Anlage 2 der RL 2025: Bestimmungen für Altanträge nach Nr. 7 (Basis RL ZIM vom 20.01.2020, zuletzt geändert 18.06.2024)",
+      "url": "https://www.zim.de/ZIM/Redaktion/DE/Downloads/Richtlinien/richtlinie-zim-2025.pdf?__blob=publicationFile&v=7",
+      "status": "verifiziert – im selben PDF, Nummern A1 ff."
+    },
+    "AGVO": {
+      "titel": "Verordnung (EU) Nr. 651/2014 (AGVO), Art. 25 und Anhang I",
+      "url": "https://eur-lex.europa.eu/eli/reg/2014/651/de",
+      "status": "NICHT ABRUFBAR (01.12.2026, leere Antwort). Inhalte nicht übernommen; Kostenarten nach Art. 25 Abs. 3 und Verbund-/Partnerregeln nach Anhang I Art. 3 werden nur als Prüfhinweis geführt."
+    },
+    "ZIM_KOSTEN_EP": {
+      "titel": "ZIM – Zuwendungsfähige Kosten Einzelprojekte",
+      "url": "https://www.zim.de/ZIM/Redaktion/DE/Textsammlungen/Einzelprojekte/zuwendungsfaehige-kosten-ep.html",
+      "status": "NICHT ABRUFBAR (01.12.2026, Bot-Schutz). Keine Inhalte übernommen."
+    },
+    "ZIM_DOSSIER_EP": {
+      "titel": "ZIM – Einzelprojekte (Dossier)",
+      "url": "https://www.zim.de/ZIM/Redaktion/DE/Dossiers/einzelprojekte.html",
+      "status": "NICHT ABRUFBAR (01.12.2026, Bot-Schutz). Keine Inhalte übernommen."
+    },
+    "ZIM_FAQ_FUE": {
+      "titel": "ZIM – FAQ FuE-Projekte",
+      "url": "https://www.zim.de/ZIM/Redaktion/DE/FAQ/FuE-Projekte/fue-projekte.html",
+      "status": "NICHT ABRUFBAR (01.12.2026, Bot-Schutz). Keine Inhalte übernommen."
+    },
+    "ZIM_FAQ_FZD": {
+      "titel": "ZIM – FAQ Förderzentrale Deutschland (digitale Antragstellung)",
+      "url": "https://www.zim.de/ZIM/Redaktion/DE/FAQ/Foerderzentrale/foerderzentrale-deutschland.html",
+      "status": "NICHT ABRUFBAR (01.12.2026, Bot-Schutz). Keine Inhalte übernommen."
+    },
+    "ZIM_HINWEISE_KOSTEN": {
+      "titel": "Hinweise zur Berechnung der Kosten (RL 2025 Fußnote 36: 'stehen im Internet unter www.zim.de zur Verfügung')",
+      "url": "https://www.zim.de",
+      "status": "NICHT ABRUFBAR. Ohne diese Hinweise sind produktive Jahresarbeitsstunden und die Ermittlung der übrigen Kosten nur VORLÄUFIG berechenbar."
+    }
+  },
+  "regelwerke": [
+    {
+      "id": "RL2025",
+      "quelle": "RL2025",
+      "anwendbar": { "antrag_ab": "2025-01-01", "antrag_bis": "2027-06-30", "fundstelle": "Nr. 7, Nr. 8" },
+      "projektart": "FuE-Einzelprojekt nach Nr. 2.1.1",
+      "antragsberechtigt": {
+        "fundstelle": "Nr. 3.1.1",
+        "a": "Kleine und mittlere Unternehmen (KMU) mit Betriebsstätte oder Niederlassung in Deutschland",
+        "b": "Weitere mittelständische Unternehmen, wenn sie einschließlich verbundener oder Partnerunternehmen zum Zeitpunkt der Antragstellung weniger als 500 Personen beschäftigen",
+        "c_nur_kooperation": "unter 1 000 Beschäftigte, nur in Kooperation – für Einzelprojekte kein Fördersatz (Tabelle Nr. 5.2.1: '–')",
+        "b_beschaeftigte_unter": 500
+      },
+      "groessenklassen": {
+        "fundstelle": "Nr. 5.2.1 Fußnoten 27 und 31 (Verweis AGVO Anhang I Art. 2)",
+        "klein": { "beschaeftigte_unter": 50, "umsatz_max_eur": 10000000, "bilanzsumme_max_eur": 10000000,
+                   "wortlaut": "Unternehmen mit weniger als 50 Beschäftigten und einer Jahresbilanzsumme von höchstens 10 Millionen Euro oder einem Jahresumsatz von höchstens 10 Millionen Euro" },
+        "mittel": { "beschaeftigte_unter": 250, "umsatz_max_eur": 50000000, "bilanzsumme_max_eur": 43000000,
+                    "wortlaut": "Unternehmen von 50 bis zu weniger als 250 Beschäftigten und einer Jahresbilanzsumme von höchstens 43 Millionen Euro oder einem Jahresumsatz von höchstens 50 Millionen Euro" },
+        "verbund_hinweis": "Beschäftigte, Umsatz und Bilanzsumme sind einschließlich verbundener und Partnerunternehmen zu ermitteln (Nr. 3.1.1 b; AGVO Anhang I Art. 3 – Rechenregeln nicht verifiziert → Einstufung ohne KMU-Erklärung nur vorläufig)."
+      },
+      "jung": { "max_jahre_seit_gruendung": 10, "fundstelle": "Nr. 5.2.1 Fußnote 29", "wortlaut": "Unternehmen, deren Gründung nicht länger als zehn Jahre zurückliegt" },
+      "grw": { "fundstelle": "Nr. 5.2.1 Fußnote 28", "wortlaut": "die im Koordinierungsrahmen der GRW genannten Landkreise und kreisfreien Städte, die ganz oder teilweise zum GRW-Fördergebiet gehören",
+               "liste_url": "https://www.bmwk.de/Redaktion/DE/Dossier/regionalpolitik.html", "automatisch": false,
+               "hinweis": "Die Liste liegt nicht im System vor – GRW-Zugehörigkeit bestätigt der Berater." },
+      "foerdersaetze_einzelprojekt": {
+        "fundstelle": "Nr. 5.2.1 Tabelle, Spalte Einzelprojekte nach Nr. 2.1.1",
+        "klein_grw": 0.45, "klein_jung": 0.45, "klein": 0.40, "mittel": 0.35, "nach_3_1_1_b": 0.25
+      },
+      "max_zuwendungsfaehige_kosten_eur": { "wert": 690000, "fundstelle": "Nr. 5.4.1",
+        "wortlaut": "Für FuE-Projekte nach Nummer 2.1.1 sind unter Beachtung des EU-Beihilferechts die Kosten für das Projekt eines Unternehmens bis zu 690 000 Euro … zuwendungsfähig." },
+      "zuwendung_formel": { "fundstelle": "Nr. 5.4.1", "wortlaut": "Die Höhe der Förderung der Unternehmen ergibt sich aus der Multiplikation der förderfähigen Kosten mit den Fördersätzen gemäß Nummer 5.2.1." },
+      "max_bewilligungen_12_monate": { "wert": 2, "fundstelle": "Nr. 5.4.1", "wortlaut": "Die Anzahl der Bewilligungen pro Unternehmen ist auf zwei FuE-Projekte innerhalb von zwölf Monaten begrenzt." },
+      "personal": {
+        "fundstelle": "Nr. 5.3.1 a",
+        "gehalt_max_pro_person_jahr_eur": 150000,
+        "wortlaut": "Ausgangspunkt ist das Bruttogehalt der beteiligten Personen. Die Personalkosten sind aus den personengebundenen Stundensätzen und den förderfähigen produktiven Jahresarbeitsstunden zu ermitteln. Gehaltskosten sind bis zu maximal 150 000 Euro pro Person und Jahr zuwendungsfähig.",
+        "geschaeftsfuehrung": "Soweit Geschäftsführer oder Unternehmensinhaber im Projekt tätig werden, dürfen hierfür nur Personaleinzelkosten von entsprechenden vergleichbaren leitenden Mitarbeitern verrechnet werden; die entsprechenden Einkünfte sind nachzuweisen.",
+        "ohne_feste_entlohnung": "Bei Unternehmern, die ohne feste Entlohnung tätig sind, kann auf die Regelungen der Nummer 24 der PreisLS zurückgegriffen werden. → Sonderfall, manuelle Prüfung",
+        "ag_beitraege": "Fußnote 38: Arbeitgeberbeiträge zur Sozialversicherung können als Teil der Personalkosten bereits in Nummer 5.3.1 Buchstabe a erfasst werden.",
+        "stundennachweis": "Stundennachweise pro Tag ab Projektbeginn, monatlich bestätigt (Musterformular www.zim.de)"
+      },
+      "auftraege": {
+        "fundstelle": "Nr. 5.3.1 b erster Spiegelstrich",
+        "max_anteil_personaleinzelkosten": 0.35,
+        "wortlaut": "Als projektbezogene Aufträge an Dritte gelten Fremdleistungen, die von Dritten erbracht werden. Diese sind grundsätzlich bei FuE-Projekten bis zu 35 Prozent der Personaleinzelkosten … zuwendungsfähig."
+      },
+      "fue_auftraege_und_personalaufnahme": {
+        "fundstelle": "Nr. 5.3.1 b zweiter Spiegelstrich",
+        "min_anteil_pm_je": 0.30, "max_anteil_pm_zusammen": 0.70,
+        "wortlaut": "Kosten für FuE-Aufträge an einen oder mehrere wissenschaftlich qualifizierte Dritte sowie Kosten … für vertraglich geregelte zeitweilige Aufnahmen qualifizierten Personals …, wobei die Aufträge und zeitweiligen Personalaufnahmen jeweils mindestens 30 Prozent und zusammen höchstens 70 Prozent der Personenmonate des Projekts aufweisen dürfen.",
+        "status": "Sonderfall – Einordnung und Berechnung nicht automatisiert: manuelle Prüfung durch Berater"
+      },
+      "uebrige_kosten": {
+        "fundstelle": "Nr. 5.3.1 c",
+        "max_anteil_personalkosten": 1.0,
+        "wortlaut": "Alle übrigen projektbezogenen Kosten werden für Unternehmen … auf maximal 100 Prozent … der Personalkosten begrenzt und damit abgegolten. Grundlage für die Ermittlung und Begrenzung der übrigen Kosten für die Unternehmen sind die maximal beihilfefähigen Kosten auf der Grundlage der Kostenarten aus Artikel 25 Absatz 3 der AGVO.",
+        "auslegung": "Obergrenze, KEINE automatische Pauschale: angesetzt werden nur geplante, projektbezogene Einzelpositionen, gedeckelt auf 100 % der Personalkosten.",
+        "status": "VORLÄUFIG – Ermittlung nach AGVO Art. 25 Abs. 3 und ZIM-Berechnungshinweise (Fn. 36) nicht verifiziert"
+      },
+      "nicht_foerderfaehig": [
+        { "was": "externe Beratungsleistungen, insbesondere Beratung für die Antragstellung und Administration des geförderten FuE-Projekts", "fundstelle": "Nr. 5.3.1 (nach Buchstabe c)" }
+      ],
+      "ausschluss": [
+        { "id": "doppelfoerderung", "fundstelle": "Nr. 4.5.2 a", "wortlaut": "das Projekt im Rahmen anderer FuE-Förderungen des Bundes, der Länder oder der Europäischen Kommission unterstützt wird. Dies gilt nicht für Kredit- und Beteiligungsprogramme. Eine Kumulierung mit diesen ist möglich, soweit der Gesamtsubventionswert die nach AGVO zulässigen Beihilfeintensitäten nicht überschreitet." },
+        { "id": "vorzeitiger_beginn", "fundstelle": "Nr. 4.5.2 b", "wortlaut": "vor dem bestätigten Antragseingang mit dem Projekt begonnen oder Vereinbarungen zwischen den beteiligten Partnern rechtskräftig abgeschlossen worden sind." }
+      ],
+      "antragsunterlagen": {
+        "fundstelle": "Nr. 6.1.1",
+        "liste": ["Darstellung des Antragstellers", "verbindliche Erklärungen", "Wirtschaftsidentifikationsnummer", "Auflistung der Förderungen in den letzten drei Jahren",
+                  "Handelsregisterauszug oder Gewerbeanmeldung", "Erklärung zum Anreizeffekt", "Erklärung zur Einstufung als KMU (bei KMU) bzw. als antragsberechtigtes Unternehmen (3.1.1 b)",
+                  "Untersetzung Personal und Kosten", "Bonität und Finanzierung des Eigenanteils", "Markteinführungskonzept"]
+      }
+    },
+    {
+      "id": "RL2020_ANLAGE2",
+      "quelle": "RL2020_ANLAGE2",
+      "anwendbar": { "antrag_ab": null, "antrag_bis": "2024-12-31", "fundstelle": "Nr. 7 (Altanträge, bis 31.12.2024 eingereicht und noch nicht beschieden)" },
+      "projektart": "FuE-Einzelprojekt nach Nr. A2.1.1",
+      "antragsberechtigt": { "fundstelle": "Nr. A3.1.1", "b_beschaeftigte_unter": 500, "hinweis": "Grenze 500 aus A3.1.1 b nicht separat geprüft – vor Nutzung verifizieren" },
+      "groessenklassen": { "fundstelle": "Nr. A5.2.1 (Verweis AGVO Anhang I)", "klein": { "beschaeftigte_unter": 50, "umsatz_max_eur": 10000000, "bilanzsumme_max_eur": 10000000 },
+                           "mittel": { "beschaeftigte_unter": 250, "umsatz_max_eur": 50000000, "bilanzsumme_max_eur": 43000000 } },
+      "jung": { "max_jahre_seit_gruendung": 10, "fundstelle": "Nr. A5.2.1 Fußnote 69 – Wortlaut nicht separat geprüft" },
+      "grw": { "fundstelle": "Nr. A5.2.1 Fußnote 68", "automatisch": false },
+      "foerdersaetze_einzelprojekt": { "fundstelle": "Nr. A5.2.1", "klein_grw": 0.45, "klein_jung": 0.45, "klein": 0.40, "mittel": 0.35, "nach_3_1_1_b": 0.25 },
+      "max_zuwendungsfaehige_kosten_eur": { "wert": 550000, "fundstelle": "Nr. A5.4.1" },
+      "max_bewilligungen_12_monate": { "wert": 2, "fundstelle": "Nr. A5.4.1" },
+      "personal": { "fundstelle": "Nr. A5.3.1 a", "gehalt_max_pro_person_jahr_eur": 120000,
+                    "wortlaut": "Ausgangspunkt ist das Bruttogehalt der beteiligten Personen im Monat der Antragstellung. … Gehaltskosten sind bis zu maximal 120 000 Euro pro Person und Jahr zuwendungsfähig." },
+      "auftraege": { "fundstelle": "Nr. A5.3.1 b", "max_anteil_personaleinzelkosten": 0.25 },
+      "fue_auftraege_und_personalaufnahme": { "fundstelle": "Nr. A5.3.1 b", "min_anteil_pm_je": 0.30, "max_anteil_pm_zusammen": 0.70, "status": "Sonderfall – manuelle Prüfung" },
+      "uebrige_kosten": { "fundstelle": "Nr. A5.3.1 c", "max_anteil_personalkosten": 1.0, "status": "VORLÄUFIG" },
+      "nicht_foerderfaehig": [ { "was": "externe Beratungsleistungen, insbesondere Beratung für die Antragstellung und Administration", "fundstelle": "Nr. A5.3.1 c" } ],
+      "ausschluss": [],
+      "antragsunterlagen": { "fundstelle": "Anlage 2", "liste": [] }
+    }
+  ],
+  "annahmen": [
+    { "id": "AN1", "text": "Kosten je Personenmonat = (gedeckelte) jährliche Gehaltskosten ÷ 12. Begründung: Nr. 5.3.1 a rechnet Stundensatz × produktive Stunden; 1 PM = 1/12 der produktiven Jahresarbeitszeit, daher kürzen sich die Stunden heraus. Die produktiven Jahresstunden werden nur für Stunden↔PM-Umrechnung und Kapazität gebraucht.", "status": "abgeleitet – mit ZIM-Berechnungshinweisen (Fn. 36) abgleichen" },
+    { "id": "AN2", "text": "Der Deckel von 150.000 € (RL2025) wird auf die Gehaltskosten einschließlich Arbeitgeberbeiträgen angewendet (konservativ). Fn. 38 erlaubt die AG-Beiträge als Teil der Personalkosten.", "status": "Auslegung – prüfen" },
+    { "id": "AN3", "text": "Personenmonate eines Arbeitspakets werden gleichmäßig auf dessen Monate verteilt, wenn keine Monatsverteilung angegeben ist. Aufträge und übrige Kosten ebenso.", "status": "Planungsannahme" },
+    { "id": "AN4", "text": "Kapazität je Person und Monat = vom Kunden angegebener Verfügbarkeitsanteil (Standard 1,0 PM/Monat). 1,0 PM entspricht der vollen produktiven Arbeitszeit.", "status": "Planungsannahme" },
+    { "id": "AN5", "text": "GRW-Zugehörigkeit des Standorts wird nicht automatisch bestimmt; ohne Bestätigung gilt der niedrigere Satz und der höhere wird als möglich ausgewiesen.", "status": "bewusst konservativ" },
+    { "id": "AN6", "text": "Größeneinstufung ohne Angaben zu verbundenen/Partnerunternehmen und ohne Umsatz/Bilanzsumme ist vorläufig. Es wird nie allein nach Beschäftigtenzahl als 'klein' bestätigt.", "status": "bewusst konservativ" },
+    { "id": "AN7", "text": "Geräte: angesetzt wird nur eine projektanteilige Abschreibung (Anschaffung ÷ Nutzungsdauer × Projektnutzungsmonate × Nutzungsanteil) als übrige Kosten.", "status": "VORLÄUFIG – AGVO Art. 25 Abs. 3 nicht verifiziert" },
+    { "id": "AN8", "text": "Werte mit Status 'Benchmark' fließen nie in Berechnungen ein; sie dienen nur der Plausibilitätsprüfung. Die 'bestätigte Kostenbasis' enthält nur Werte mit Status 'bestätigt'.", "status": "Designregel" },
+    { "id": "AN9", "text": "Nicht klassifizierte Aufträge werden als allgemeine Aufträge an Dritte (35-%-Grenze) gerechnet und zur Klärung vorgelegt.", "status": "bewusst konservativ" }
+  ]
+}

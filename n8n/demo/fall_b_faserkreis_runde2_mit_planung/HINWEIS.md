@@ -1,0 +1,1 @@
+KI-Antworten aus fall_b_faserkreis_runde2 (gespeichert, kein neuer KI-Lauf) + SYNTHETISCHE Planungsdaten aus knowledge/projektwissen/fall_b_faserkreis_planung.json. Zeigt die Planungsdarstellung im Word-Bericht.

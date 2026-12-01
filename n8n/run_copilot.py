@@ -111,6 +111,7 @@ def lauf(form, fall):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--planung", help="optional: JSON mit Projektplanung (z. B. knowledge/projektwissen/fall_b_faserkreis_planung.json)")
     ap.add_argument("--fall", default=str(HERE / "knowledge" / "projektwissen" / "demo_dossier.json"))
     a = ap.parse_args()
     d = json.loads(Path(a.fall).read_text(encoding="utf-8"))
@@ -118,6 +119,11 @@ def main():
     form["notizen"] = d["notizen"]
     form["vorhandene_unterlagen"] = d.get("vorhandene_unterlagen", [])
     form["unterlagen"] = "\n\n".join(u["titel"] + "\n" + u["text"] for u in d.get("unterlagen", []))
+    if a.planung:
+        pl = json.loads(Path(a.planung).read_text(encoding="utf-8"))
+        form["planung"] = pl.get("planung", pl)
+    elif d.get("planung"):
+        form["planung"] = d["planung"]
     if d.get("antworten_runde2"):
         a2 = d["antworten_runde2"]
         form["antworten_runde2"] = "\n".join(f"{k}: {v}" for k, v in a2.items()) if isinstance(a2, dict) else str(a2)

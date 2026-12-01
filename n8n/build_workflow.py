@@ -146,8 +146,9 @@ keep = ["Normal", "Title", "Subtitle", "Heading1", "Heading2", "Heading3", "Head
 STYLES = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' + re.search(r"<w:styles[^>]*>", sty).group(0)
           + re.search(r"<w:docDefaults>.*?</w:docDefaults>", sty, re.S).group(0) + "".join(blocks[k] for k in keep if k in blocks) + "</w:styles>")
 KB = {"gliederung": schema, "docx": {"document": vz.read("word/document.xml").decode("utf-8"), "styles": STYLES},
-      "quellen": json.loads((P / "sources.json").read_text(encoding="utf-8"))["quellen"]}
-CODE = rd("checks.js").replace("__KB__", "$('ZIM Knowledge Base').first().json.code_basis").replace("__DOKUMENTE__", DOKUMENTE)
+      "quellen": json.loads((P / "sources.json").read_text(encoding="utf-8"))["quellen"],
+      "foerderregeln": json.loads((P / "zim_foerderregeln.json").read_text(encoding="utf-8"))}
+CODE = rd("checks.js").replace("__KB__", "$('ZIM Knowledge Base').first().json.code_basis").replace("__DOKUMENTE__", DOKUMENTE).replace("__PLANUNG__", rd("planung/planung.js"))
 KB_NODE = {
     "hinweis": "PROGRAM KNOWLEDGE – zentrale ZIM-Wissensbasis (öffentliche Quellen). Agenten + Belegprüfung. Kundendaten gehören NICHT hierher. Recherchekatalog: research_sources.md. Datenschutz: privacy_trust.md.",
     "quellen": KB["quellen"],
@@ -183,6 +184,7 @@ nodes = [
      "parameters": {"formTitle": "ZIM-Antrags-Co-Pilot (MVP v1)", "formDescription": "Runde 1: Notizen. Runde 2: antworten_runde2 (N2) + optional gate_b_freigabe (R1). Nur fiktive/öffentliche/freigegebene Daten. Gates A–D auf dem Blatt.",
                     "formFields": {"values": [{"fieldName": n, "fieldLabel": l, "fieldType": t, "requiredField": r} for n, l, t, r in FELDER] + [
                         {"fieldName": "antworten_runde2", "fieldLabel": "Runde 2 – Kundenantworten (optional, z. B. F1: … / F2: …)", "fieldType": "textarea", "requiredField": False},
+                        {"fieldName": "planung_json", "fieldLabel": "Projektplanung (optional, JSON: Arbeitspakete, Personal, Kosten – siehe n8n/planung/PLANUNG.md)", "fieldType": "textarea", "requiredField": False},
                         {"fieldName": "gate_b_freigabe", "fieldLabel": "Gate B – freigegebene SdT-/Markt-Zeilen (optional → Dokument R1)", "fieldType": "textarea", "requiredField": False},
                         {"fieldName": "vorhandene_unterlagen", "fieldLabel": "Welche Unterlagen liegen schon vor?", "fieldType": "checkbox",
                          "fieldOptions": {"values": [{"option": c["kurz"]} for c in schema["checkliste_a"]]}, "requiredField": False}]},
