@@ -1,0 +1,98 @@
+{
+ "C_lauf1": {
+  "ff": "unklar",
+  "woerter": 22,
+  "leer": 5,
+  "offen": 0,
+  "befunde": 1,
+  "belege": 27,
+  "kundenfragen": 8,
+  "erledigt": 0,
+  "bew": {
+   "Innovationshöhe": "schwach",
+   "Technisches Risiko": "ausreichend",
+   "Stand der Technik": "schwach",
+   "Zielparameter": "ausreichend",
+   "Lösungsweg & Arbeitsplan": "ausreichend",
+   "Wirtschaftliche Verwertung": "schwach",
+   "Förderkonformität": "schwach"
+  },
+  "kosten": null,
+  "kmax": null,
+  "foerder": null,
+  "zeit": 51,
+  "usd": 0.096
+ },
+ "C_mvp": {
+  "ff": "kritisch",
+  "woerter": 58,
+  "leer": 0,
+  "offen": 15,
+  "befunde": 0,
+  "belege": 32,
+  "kundenfragen": 8,
+  "erledigt": 0,
+  "bew": {
+   "Innovationshöhe": "ausreichend",
+   "Technisches Risiko": "ausreichend",
+   "Stand der Technik": "schwach",
+   "Zielparameter": "ausreichend",
+   "Lösungsweg & Arbeitsplan": "ausreichend",
+   "Wirtschaftliche Verwertung": "schwach",
+   "Förderkonformität": "schwach"
+  },
+  "kosten": null,
+  "kmax": null,
+  "foerder": 172000,
+  "zeit": 175,
+  "usd": 0.274
+ },
+ "D_r1": {
+  "ff": "unklar",
+  "woerter": 46,
+  "leer": 0,
+  "offen": 13,
+  "befunde": 0,
+  "belege": 34,
+  "kundenfragen": 8,
+  "erledigt": 0,
+  "bew": {
+   "Innovationshöhe": "ausreichend",
+   "Technisches Risiko": "ausreichend",
+   "Stand der Technik": "schwach",
+   "Zielparameter": "schwach",
+   "Lösungsweg & Arbeitsplan": "ausreichend",
+   "Wirtschaftliche Verwertung": "schwach",
+   "Förderkonformität": "schwach"
+  },
+  "kosten": null,
+  "kmax": null,
+  "foerder": null,
+  "zeit": 194,
+  "usd": 0.298
+ },
+ "D_r2": {
+  "ff": "unklar",
+  "woerter": 59,
+  "leer": 0,
+  "offen": 7,
+  "befunde": 1,
+  "belege": 50,
+  "kundenfragen": 8,
+  "erledigt": 5,
+  "bew": {
+   "Innovationshöhe": "ausreichend",
+   "Technisches Risiko": "ausreichend",
+   "Stand der Technik": "ausreichend",
+   "Zielparameter": "stark",
+   "Lösungsweg & Arbeitsplan": "ausreichend",
+   "Wirtschaftliche Verwertung": "schwach",
+   "Förderkonformität": "schwach"
+  },
+  "kosten": 327200,
+  "kmax": 612400,
+  "foerder": 130880,
+  "zeit": 216,
+  "usd": 0.344
+ }
+}

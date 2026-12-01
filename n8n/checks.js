@@ -24,7 +24,7 @@ const lev = (a, b) => { const m = a.length, n = b.length; if (Math.abs(m - n) > 
   for (let i = 1; i <= m; i++) { const c = [i]; for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[n]; };
 function zitatPruefen(quelle, zitat) {
   const q = normQ(quelle);
-  const teile = normQ(zitat).split(/\s*(?:…|\.\.\.|\[…\]|\|)\s*/).map(x => x.trim()).filter(x => x.length >= 4);
+  const teile = normQ(zitat).split(/\s*(?:…|\.\.\.|\[…\]|\|)\s*|\s+\/\s+/).map(x => x.trim()).filter(x => x.length >= 4);
   if (!teile.length) return { ok: false, tippfehler: false };
   let tipp = 0;
   for (const teil of teile) {
@@ -173,7 +173,7 @@ WARNSIGNALE.forEach(w => {
     // Kernsatz in den ersten Zielabschnitt setzen, wenn fehlend
     const ziel = abschnitte.find(a => a.id === w.abschnitte[0]);
     if (ziel && !norm(ziel.antragstext).includes(norm(treffer).slice(0, 40))) {
-      const satz = 'Laut Angaben der Geschäftsführung: ' + treffer.replace(/^Fr\.\s*\w+:\s*[„"]?|[„"]$/g, '').trim();
+      const satz = 'Nach Angaben des Unternehmens: ' + treffer.replace(/^(?:Fr|Hr)\.\s*\w+:\s*[„"]?|[„"]$/g, '').trim();
       ziel.antragstext = (ziel.antragstext ? ziel.antragstext + ' ' : '') + satz;
       ziel.aussagen.push({ satz, quelle_dok: 'N1', zitat: treffer, art: 'Kundenangabe', ok: true, gesperrt: false, befunde: [], verankert: true, vom_code: true });
     }
@@ -256,7 +256,28 @@ abschnitte.forEach(a => a.aussagen.filter(x => x.art === 'eigene Vorarbeit' && !
 }));
 
 const istKunde = f => /^Kunde:/.test(f.adressat || '');
-const kundenRoh = kiFragen.filter(istKunde).sort((a, b) => (a.prioritaet - b.prioritaet) || ((a.quelle === 'Code-Regel' ? 0 : 1) - (b.quelle === 'Code-Regel' ? 0 : 1))).slice(0, 8);
+// Runde 2: Fragen, die N2 bereits beantwortet, nicht erneut stellen (auf dem Blatt als erledigt ausweisen)
+const n2Doc = docs.find(d => d.id === 'N2');
+const n2Zeilen = n2Doc ? String(n2Doc.text).split(/\n+/).map(z => z.trim()).filter(z => z.length > 20) : [];
+const STOP = new Set(['welche', 'welcher', 'welches', 'wurde', 'wurden', 'inzwischen', 'konkret', 'konkrete', 'bitte', 'haben', 'sollen', 'sowie', 'gegenüber', 'zur', 'notiz', 'geprüft', 'gemessen', 'ergebnis', 'projekt', 'projekts', 'vorhaben', 'vorhabens', 'kunde', 'kunden']);
+const kernWoerter = s => [...wortSet(s)].filter(w => !STOP.has(w));
+const beantwortet = f => {
+  if (!n2Zeilen.length) return null;
+  if (/ohne förderung/i.test(f.frage)) return n2Zeilen.find(z => /ohne (förderung|zim)/i.test(z)) || null;
+  if (/absichtserklärung|letter of intent|\bloi\b/i.test(f.frage)) return n2Zeilen.find(z => /absichtserklärung|letter of intent|\bloi\b/i.test(z) && /(unterschrieb|liegt vor|unterzeichnet)/i.test(z)) || null;
+  if (/vergleichs(verfahren|lösung)|kennen sie selbst/i.test(f.frage)) return n2Zeilen.find(z => /bekannt sind uns|kennen wir|vergleichs/i.test(z)) || null;
+  if (f.quelle === 'Code-Regel' && f.zu) {
+    const nw = kernWoerter(f.zu);
+    const z = n2Zeilen.find(z => /gemessen|geprüft|messung|messwert|untersuch/i.test(z) && nw.some(w => norm(z).includes(w.slice(0, 6))));
+    if (z) return z;
+  }
+  const kw = kernWoerter(f.frage);
+  if (kw.length < 3) return null;
+  return n2Zeilen.find(z => { const zw = wortSet(z); return kw.filter(w => [...zw].some(v => v.slice(0, 6) === w.slice(0, 6))).length / kw.length >= 0.5; }) || null;
+};
+const erledigt = [];
+kiFragen.filter(istKunde).forEach(f => { const z = beantwortet(f); if (z) { f.erledigt_durch_n2 = z; erledigt.push({ frage: f.frage, antwort: z }); } });
+const kundenRoh = kiFragen.filter(f => istKunde(f) && !f.erledigt_durch_n2).sort((a, b) => (a.prioritaet - b.prioritaet) || ((a.quelle === 'Code-Regel' ? 0 : 1) - (b.quelle === 'Code-Regel' ? 0 : 1))).slice(0, 8);
 const rechercheFragen = kiFragen.filter(f => f.adressat === 'Recherche').concat(codeRecherche)
   .concat(luecken.filter(l => l.adresse === 'recherche').map(l => ({
     frage: l.was_fehlt, adressat: 'Recherche', prioritaet: 2, abschnitte: [l.abschnitt_id],
@@ -293,6 +314,8 @@ const auftragSumme = auftraege.filter(z => z.ok && z.betrag_eur !== null).reduce
 const lz = Number(form.laufzeit_monate) || null;
 const personalSchaetzung = (hatRatePm && pm > 0) ? Math.round(ratePm * pm) : null;
 const kostenSchaetzung = (personalSchaetzung !== null) ? personalSchaetzung + auftragSumme : null;
+const kostenMitPauschale = (personalSchaetzung !== null) ? 2 * personalSchaetzung + auftragSumme : null; // + übrige Kosten pauschal bis 100 % der Personalkosten (Nr. 5.3.1 c)
+const foerderMax = (kostenMitPauschale && b) ? Math.round(Math.min(kostenMitPauschale, 690000) * (b < 50 ? 0.40 : b < 250 ? 0.35 : 0.25)) : null;
 const foerdersatzHinweis = !form.beschaeftigte ? null : b < 50 ? 0.40 : b < 250 ? 0.35 : 0.25;
 const foerdersummeOrientierung = (hatKosten ? k : kostenSchaetzung);
 const foerdersummeSchaetzung = (foerdersummeOrientierung && foerdersatzHinweis)
@@ -306,6 +329,7 @@ const kalkulation = {
   durchschnitt_personalkosten_eur_pro_pm: hatRatePm ? ratePm : null,
   personalkosten_schaetzung_eur: personalSchaetzung,
   gesamtkosten_schaetzung_eur: kostenSchaetzung,
+  gesamtkosten_mit_pauschale_bis_eur: kostenMitPauschale,
   foerdersumme_orientierung_eur: foerdersummeSchaetzung,
   obergrenze_zuwendungsfaehig_eur: 690000,
   offen: [
@@ -321,20 +345,21 @@ const kalkulation = {
 const hinweise = [
   !hatKosten
     ? (pm > 0
-      ? `? Gesamtkosten noch offen (Nr. 5.4.1) – bisher belegt: ${pm} PM` + (auftragSumme ? ` + Aufträge ${eur(auftragSumme)}` : '') + (kostenSchaetzung ? ` → Schätzung ${eur(kostenSchaetzung)} (mit Ø-Satz)` : ' · Gehälter für €-Summe nachliefern')
+      ? `? Gesamtkosten noch offen (Nr. 5.4.1) – bisher belegt: ${pm} PM` + (auftragSumme ? ` + Aufträge ${eur(auftragSumme)}` : '') + (kostenSchaetzung ? ` → Schätzung ${eur(kostenSchaetzung)} (Personal mit Ø-Satz + Aufträge); mit Pauschale für übrige Kosten (bis 100 % der Personalkosten, Nr. 5.3.1 c) bis ${eur(kostenMitPauschale)}` + (kostenMitPauschale > 690000 ? ' – über 690.000 €, gefördert werden höchstens 690.000 €' : '') : ' · Gehälter für €-Summe nachliefern')
       : '? Gesamtkosten noch offen (Nr. 5.4.1) – erst aus Arbeitspaketen, PM und Personalkosten ableiten')
     : k > 690000
       ? `ℹ Kosten ${eur(k)} über der Obergrenze zuwendungsfähiger Kosten von 690.000 € (Nr. 5.4.1) – kein Ausschluss, gefördert werden höchstens 690.000 €`
       : `✓ Geplante Kosten ${eur(k)} innerhalb 690.000 € zuwendungsfähig (Nr. 5.4.1)`,
   !hatKosten ? 'ℹ Beratung: Kostenplanung mit Kunde so anlegen, dass zuwendungsfähige Kosten im Rahmen der RL sinnvoll ausgeschöpft werden (Fördersumme ↑) – über reale PM/Gehälter, nicht erfinden.' : '',
-  foerdersummeSchaetzung ? `ℹ Orientierung Fördersumme (ohne Region/Jung-Bonus): ca. ${eur(foerdersummeSchaetzung)} = ${Math.round(foerdersatzHinweis * 100)} % von min(Kosten, 690.000 €)` : '',
+  foerdersummeSchaetzung ? `ℹ Orientierung Fördersumme (ohne Region/Jung-Bonus): ca. ${eur(foerdersummeSchaetzung)}` + (!hatKosten && foerderMax ? ` bis ${eur(foerderMax)} (mit Pauschale)` : '') + ` = ${Math.round(foerdersatzHinweis * 100)} % von min(Kosten, 690.000 €) – Pauschalsatz und Fördersatz prüfen` : '',
   !form.beschaeftigte ? '? Beschäftigte fehlen (Nr. 3.1.1)' : b >= 500 ? `⚠ ${b} Beschäftigte – Einzelprojekt nur unter 500 inkl. verbundener Unternehmen (Nr. 3.1.1)` : `✓ ${b} Beschäftigte, unter 500 (Nr. 3.1.1)`,
   !(form.projektstart && form.antragsdatum) ? '? Antragsdatum/Projektstart fehlen (Nr. 4.5.2 b)' : String(form.projektstart) <= String(form.antragsdatum) ? '⚠ Projektstart nicht nach Antragsdatum – vorzeitiger Beginn schließt Förderung aus (Nr. 4.5.2 b)' : '✓ Projektstart nach Antragsdatum (Nr. 4.5.2 b)',
   ...kernBefunde.map(x => `⚠ Warnsignal-Kern fehlte im Antrag – ergänzt: ${x.label}`),
   ...notizHinweise,
   !form.beschaeftigte ? '' : b < 50 ? `ℹ Fördersatz voraussichtlich 40 % (kleines Unternehmen, ${b} Beschäftigte); 45 % bei Sitz in strukturschwacher Region oder als junges Unternehmen – Umsatz/Bilanzsumme, Region und Gründungsjahr prüfen (Nr. 5.2.1)`
     : b < 250 ? `ℹ Fördersatz voraussichtlich 35 % (mittleres Unternehmen) – KMU-Einstufung mit Umsatz/Bilanzsumme prüfen (Nr. 5.2.1)` : `ℹ Fördersatz voraussichtlich 25 % (Unternehmen nach Nr. 3.1.1 b) (Nr. 5.2.1)`,
-  auftragSumme > 0 ? `ℹ Aufträge an Dritte ${eur(auftragSumme)} – Grenze 35 % der Personaleinzelkosten (Nr. 5.3.1 b); prüfbar, sobald Gehälter vorliegen` : '',
+  auftragSumme > 0 ? (personalSchaetzung ? `${auftragSumme <= 0.35 * personalSchaetzung ? '✓' : '⚠'} Aufträge an Dritte ${eur(auftragSumme)} = ${Math.round(auftragSumme / personalSchaetzung * 100)} % der geschätzten Personalkosten (Grenze 35 %, Nr. 5.3.1 b; Schätzung mit Ø-Satz)`
+    : `ℹ Aufträge an Dritte ${eur(auftragSumme)} – Grenze 35 % der Personaleinzelkosten (Nr. 5.3.1 b); prüfbar, sobald Gehälter vorliegen`) : '',
 ].filter(Boolean);
 
 // 5) Checkliste
@@ -357,6 +382,7 @@ const leitfaden = {
   fehlende_unterlagen: checkliste.filter(c => !c.vorhanden).map(c => c.titel + ' (Nr. ' + c.rl + ')'),
   kalkulation_offen: kalkulation.offen,
   nicht_verwendete_notizpunkte: nichtVerwendet,
+  erledigt_runde2: erledigt,
   warnsignal_kerne: kernBefunde,
 };
 
@@ -375,6 +401,7 @@ const checks = {
   kalkulationszeilen_mit_befund: personal.concat(auftraege).filter(z => !z.ok).length,
   unterlagen_fehlen: checkliste.filter(c => !c.vorhanden).length + '/' + checkliste.length,
   menschlich_pruefen: menschlichPruefen.length,
+  fragen_erledigt_durch_n2: erledigt.length,
   notizstil: abschnitte.reduce((n, a) => n + a.notizstil.length, 0),
   saetze_wortgleich_aus_notiz: abschnitte.reduce((n, a) => n + a.wortgleich, 0),
   abschnitte_vom_code_mit_offen_gefuellt: abschnitte.filter(a => a.vom_code_offen).length,
@@ -561,6 +588,7 @@ ${(research.markt_bedarf || []).map(r => `<div style="margin-left:8px;font-size:
 ${leitfaden.gruppen.map(g => `<div style="margin-top:6px"><b>${esc(g.adressat)}</b>${g.fragen.map(f => `<div style="margin:4px 0 4px 10px">☐ <b>${f.id}</b> (Prio ${f.prioritaet}) ${esc(f.frage)}<br><span style="font-size:12.5px;color:#555">Wofür: ${esc(f.warum)} · ${esc((f.abschnitte || []).join(', '))}</span></div>`).join('')}</div>`).join('') || '<p>Keine.</p>'}
 <h3>Recherche (öffentlich)</h3>
 ${(leitfaden.recherche.length ? leitfaden.recherche : leitfaden.luecken_recherche).map(f => `<div style="margin-left:10px">🔍 ${esc(f.frage || f.was_fehlt)} <span style="color:#777">(${esc((f.abschnitte || [f.abschnitt_id]).filter(Boolean).join(', '))})</span></div>`).join('') || '<p>Keine markiert – siehe research_sources.md</p>'}
+${erledigt.length ? `<h3>In Runde 2 beantwortet (N2) – nicht erneut fragen</h3>${erledigt.map(e => `<div style="margin:4px 0">✓ ${esc(e.frage)}<br><span style="color:#555">← ${esc(e.antwort)}</span></div>`).join('')}` : ''}
 <h3>Spannungen</h3>
 ${spannungen.map(s => `<div style="margin:4px 0"><b>${esc(s.abschnitt_id)}</b> ${esc(s.aussage)}<br><span style="color:#555">${esc(s.warum_foerderung)}</span>${s.hypothese_blatt ? `<br><span style="color:#1d4ed8">Hypothese: ${esc(s.hypothese_blatt)}</span>` : ''}</div>`).join('') || kernBefunde.map(x => `<div>⚠ ${esc(x.label)}</div>`).join('') || '<p>Keine.</p>'}
 <h3>Entscheidung Berater</h3>

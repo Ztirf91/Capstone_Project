@@ -1,0 +1,35 @@
+{
+ "hinweis": "FIKTIVER Testfall D, Runde 2: Kundenantworten auf die Runde-1-Fragen (N2) + vom Berater freigegebene Recherche-Zeilen (R1). Alles synthetisch. Bewusst noch offen: Abgrenzung Marktstudie nicht schriftlich, Alterung 2.000 h nur geplant.",
+ "stammdaten": {
+  "firma": "IonFolie Rudolstadt GmbH (fiktiv)",
+  "standort": "Rudolstadt",
+  "beschaeftigte": 17,
+  "antragsdatum": "2027-03-05",
+  "projektstart": "2027-05-12",
+  "laufzeit_monate": 24,
+  "durchschnitt_personalkosten_eur_pro_pm": 6200
+ },
+ "notizen": "Erstgespräch 28.11.2026 mit Hr. Keller (GF) und Fr. Lange (Entwicklung), ca. 50 min.\n\n- IonFolie stellt Spezialfolien für die Wasseraufbereitung her (Sitz Rudolstadt). Heute werden Ionenaustauschermembranen zugekauft und nur konfektioniert.\n- Zielvorhaben: eigene selektive Anionenaustauschermembran mit dünner Katalysatorschicht, die Nitrat und Phosphat in einem Schritt abscheidet und gleichzeitig die Regenerationschemie um mindestens 30 Prozent senkt.\n- Messgrößen: Selektivität Nitrat gegenüber Chlorid mindestens 8:1; Durchsatz 40 Liter pro Quadratmeter und Stunde; Membranlebensdauer mindestens 2.000 Betriebsstunden; Regenerationschemikalien −30 Prozent gegenüber der heutigen Zukaufmembran.\n- Verfahren: Rolle-zu-Rolle-Beschichtung einer Polymerträgerfolie mit einer quaternären Ammoniumschicht, anschließend plasmagestützte Vernetzung bei niedriger Temperatur.\n- Laborversuche September/Oktober 2026: 12 Musterfolien à 10×10 cm. Selektivität im Mittel 5:1 gemessen; Durchsatz und Lebensdauer noch nicht gemessen.\n- Hr. Keller: \"Nach unserer Einschätzung gibt es am Markt nichts Vergleichbares mit Katalysatorschicht und Nitrat/Phosphat in einem Schritt.\"\n- Fr. Lange: \"Technisch ist das Risiko gering, die Beschichtung kennen wir aus anderen Folienprojekten.\"\n- Offene technische Unsicherheit (intern genannt, aber nicht quantifiziert): Haftung der Katalysatorschicht bei Chloridstoßbelastung.\n- Markt: kommunale Kläranlagen und Lebensmittelindustrie (Spülwasser). Hr. Keller: \"Der Markt ist enorm.\" Konkrete Mengen/Preise nicht genannt.\n- Ein Kläranlagenbetreiber in Thüringen hat Interesse an einer Pilotfläche signalisiert; schriftliche Absichtserklärung fehlt.\n- Parallel läuft eine Beratungsförderung für eine Marktstudie (kein FuE); Abgrenzung zu den ZIM-Arbeitspaketen noch nicht schriftlich fixiert.\n- Gesamtkosten des Vorhabens wurden im Gespräch nicht genannt. Hr. Keller: \"Die Zahlen machen wir mit euch bei der Projektplanung – abhängig davon, wen wir wie stark einplanen.\" Gehälter wurden nicht genannt.\n- Eigenanteil aus Gesellschafterdarlehen und Cashflow.",
+ "unterlagen": [
+  {
+   "titel": "Kurzskizze FuE IonFolie (Fr. Lange, 25.11.2026)",
+   "text": "AP1 Rezeptur und Laborbeschichtung (Monat 1–7)\nAP2 PlasmVernetzung und Parameterfenster (Monat 5–12)\nAP3 Selektivitäts- und Durchsatzprüfungen (Monat 10–18)\nAP4 Alterung 2.000 h und Regenerationsbilanz (Monat 14–22)\nAP5 Pilotmodul 0,5 m² und Bewertung mit Praxispartner (Monat 18–24)\nPersonal: Fr. Lange 10 Personenmonate, Verfahrenstechniker 20 Personenmonate, Laborantin 16 Personenmonate.\nExterner Prüfauftrag Membranlabor (Selektivität, Alterung): ca. 42.000 EUR.\nHinweis: Personalkostensätze und Gesamtkosten noch festzulegen."
+  }
+ ],
+ "vorhandene_unterlagen": [
+  "Handelsregisterauszug oder Gewerbeanmeldung",
+  "Jahresabschluss (letzte zwei Jahre)"
+ ],
+ "antworten_runde2": {
+  "F1_messung": "Durchsatz und Lebensdauer wurden bisher nicht gemessen. Im Oktober 2026 lief ein Kurztest über 200 Betriebsstunden an 3 Musterfolien; danach lag die Selektivität noch bei 4:1. Durchsatz und die 2.000-Stunden-Alterung sollen im Projekt (AP3, AP4) untersucht werden.",
+  "F2_anreiz": "Ohne Förderung würden wir die eigene Membran nicht entwickeln, sondern weiter zukaufen und konfektionieren. Ein externer Prüfauftrag und eine zusätzliche Verfahrenstechnikerstelle wären ohne ZIM nicht finanzierbar.",
+  "F3_problem": "Die zugekaufte Membran entfernt Nitrat, aber kaum Phosphat. Kläranlagen brauchen dafür eine zweite Stufe mit Fällmittel. Zudem verbraucht die Regeneration nach Angabe des Kläranlagenbetreibers rund 1,2 Tonnen Kochsalz pro Monat und Anlage.",
+  "F4_selektivitaet": "Selektivität wird im Batchversuch mit Modelllösung gemessen: 50 mg/l Nitrat und 500 mg/l Chlorid, Bezug ist das Verhältnis der Abscheideraten. Abnahmekriterium: mindestens 8:1 im Mittel über 5 Muster.",
+  "F5_durchsatz": "Durchsatz soll im Durchflussprüfstand bei 2 bar und 20 °C gemessen werden; 40 Liter pro Quadratmeter und Stunde gelten für diese Bedingungen.",
+  "F6_vergleich": "Bekannt sind uns nitratselektive Anionenaustauscherharze in Säulen und Standard-Anionenaustauschermembranen aus der Elektrodialyse; beide scheiden Phosphat nicht im selben Schritt ab.",
+  "F7_haftung": "Zur Haftung der Katalysatorschicht bei Chloridstoß gibt es keine Untersuchung. Bei 2 von 12 Mustern löste sich die Schicht am Rand nach dem Trocknen; Ursache unbekannt.",
+  "F8_loi": "Der Kläranlagenbetreiber hat am 10.12.2026 eine schriftliche Absichtserklärung zur Erprobung eines Pilotmoduls von 0,5 m² im Jahr 2028 unterschrieben.",
+  "F9_kosten": "Durchschnittliche Personalkosten rund 6.200 EUR je Personenmonat (Arbeitgeberbrutto)."
+ },
+ "gate_b_freigabe": "Freigegebene Recherche Gate B (Demo, Beraterübernahme – FIKTIVE Vergleichszeilen, keine echten Quellen):\nVergleichsansatz nitratselektive Ionenaustauscherharze in Säulen: Nitratabscheidung etabliert, Phosphat wird nicht im selben Schritt abgeschieden, Regeneration mit Kochsalzlösung erforderlich.\nVergleichsansatz Standard-Anionenaustauschermembranen der Elektrodialyse: geringe Selektivität zwischen Nitrat und Chlorid, keine Katalysatorschicht.\nVergleichsansatz Phosphatfällung mit Metallsalzen: zusätzliche Verfahrensstufe mit Fällmittelverbrauch und Schlammanfall.\nZielabgrenzung IonFolie: Nitrat und Phosphat in einem Schritt mit Selektivität mindestens 8:1 und mindestens 30 Prozent weniger Regenerationschemikalien gegenüber den genannten Vergleichsansätzen."
+}

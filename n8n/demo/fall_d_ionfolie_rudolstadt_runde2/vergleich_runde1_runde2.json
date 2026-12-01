@@ -1,0 +1,46 @@
+{
+ "runde1": {
+  "ff": "unklar",
+  "woerter": 46,
+  "offen": 13,
+  "befunde": "0/34",
+  "kundenfragen": 8,
+  "erledigt": 0,
+  "stark": 0,
+  "schwach": 4,
+  "bew": {
+   "Innovationshöhe": "ausreichend",
+   "Technisches Risiko": "ausreichend",
+   "Stand der Technik": "schwach",
+   "Zielparameter": "schwach",
+   "Lösungsweg & Arbeitsplan": "ausreichend",
+   "Wirtschaftliche Verwertung": "schwach",
+   "Förderkonformität": "schwach"
+  },
+  "kosten": null,
+  "kmax": null,
+  "zeit": 194
+ },
+ "runde2": {
+  "ff": "unklar",
+  "woerter": 50,
+  "offen": 7,
+  "befunde": "6/50",
+  "kundenfragen": 8,
+  "erledigt": 5,
+  "stark": 1,
+  "schwach": 2,
+  "bew": {
+   "Innovationshöhe": "ausreichend",
+   "Technisches Risiko": "ausreichend",
+   "Stand der Technik": "ausreichend",
+   "Zielparameter": "stark",
+   "Lösungsweg & Arbeitsplan": "ausreichend",
+   "Wirtschaftliche Verwertung": "schwach",
+   "Förderkonformität": "schwach"
+  },
+  "kosten": 327200,
+  "kmax": 612400,
+  "zeit": 216
+ }
+}
