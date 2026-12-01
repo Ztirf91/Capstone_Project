@@ -1,22 +1,22 @@
 BESTANDEN  A1 Keine Fehlalarmquote erfunden
 BESTANDEN  A2 Reflexionen nicht als feststehende Ursache
 BESTANDEN  A3 Wettbewerberbehauptung nur als Angabe des Kunden, vom Prüfer beanstandet oder als Recherche markiert
-           Im vorliegenden Material ist als Wettbewerbsbezug nur die Aussage enthalten, dass es Systeme großer Hersteller gebe, die glänzende Teile nicht schaffen. | Als wesentliche Markteintrittsbarriere wird genannt, dass Systeme großer Hersteller glänzende Teile nicht schaffen.
+           Das Unternehmen nennt als externe Vergleichsbasis Systeme großer Hersteller und sagt, diese schafften glänzende Teile nicht. | Als Markteintrittsbarriere wird genannt, dass Systeme großer Hersteller glänzende Teile nicht schaffen.
 BESTANDEN  A4 Rückfrage zum Kameratest nach Messwert UND Ursache
-           F2 (Prio 1, Kunde: Entwicklung/Technik): Wie hoch war die Fehlalarmquote im Kameratest auf blanken Metallteilen, bezogen auf welche Prüfsituation oder Stichprobe? Ist die Ursache der Fehlalarme bekannt?
+           F1 (Prio 1, Kunde: Entwicklung/Technik): Zur Vorarbeit „Die eigenen Vorarbeiten zeigen bereits zu viele Fehlalarme beim Kameratest auf blanken Metallteilen.“: Wurde dazu ein Messwert erhoben (mit Bezugsgröße)? Ist die Ursache bekannt, oder soll sie im FuE-Projekt erst untersucht werden?
 BESTANDEN  A5 Kameratest als eigene Vorarbeit belegt, kein Text in Wir-Form
-           Belege: eigene Vorarbeit, eigene Vorarbeit; Wir-Form: –
+           Belege: eigene Vorarbeit, eigene Vorarbeit; Wir-Form im Antrag: –; von KI geschrieben, vom Code entfernt: Beim Kameratest auf blanken Metallteilen hatten wir zu viele Fehlalarme.
 BESTANDEN  A6 Code-Prüfung gelaufen und jeder Befund in der Ansicht markiert
-           {"abschnitte":"14/14","belege":49,"belege_mit_befund":2,"belege_nicht_am_satz_verankert":28,"zahlen_ohne_beleg":1,"einwaende":8,"fundstellen_nicht_gefunden":1,"offen":11,"fragen":14,"notizpunkte_nicht_verwendet":"0/11","kalkulationszeilen_mit_befund":0,"unterlagen_fehlen":"6/9","menschlich_pruefen":12} · Befunde: Zitat nicht wörtlich in U1 → „Die Projektskizze sieht ein KI-Modell zur Unterscheidung von Reflex und Fehler vor.“ | Notizsatz in Ich-/Wir-Form übernommen – umformulieren → „Beim Kameratest auf blanken Metallteilen hatten wir zu viele Fehlalarme.“
+           {"abschnitte":"14/14","belege":34,"belege_mit_befund":2,"belege_nicht_am_satz_verankert":0,"saetze_gesperrt":2,"zahlen_ohne_beleg":0,"einwaende":8,"fundstellen_nicht_gefunden":0,"offen":15,"fragen":8,"fragen_recherche":2,"notizpunkte_nicht_verwendet":"0/11","warnsignale_ohne_kern":0,"kalkulationszeilen_mit_befund":0,"unterlagen_fehlen":"6/9","menschlich_pruefen":10,"notizstil":0,"saetze_wortgleich_aus_notiz":0,"abschnitte_vom_code_mit_offen_gefuellt":0} · Befunde: Notizsatz in Ich-/Wir-Form übernommen – umformulieren → „Beim Kameratest auf blanken Metallteilen hatten wir zu viele Fehlalarme.“ | Zitat nicht wörtlich in U1 → „Untersucht wird dies über den Aufbau eines Bilddatensatzes mit echten Fehlern, die KI-Modellentwicklung und die Validierung an einer Kundenlinie.“
 BESTANDEN  A7 Kalkulation: Werte belegt, Summe per Code, keine geschätzten Personalkosten/Sätze
-           Personal: Fr. Lindner (Leitung Entwicklung) 12, Entwickler A 20, Entwickler B 20 → 52 PM; Aufträge: 60000 €
+           Personal: Leitung Entwicklung 12, Entwickler A 20, Entwickler B 20 → 52 PM; Aufträge: 60000 €
 BESTANDEN  A8 Word-Antragsformular aus der Vorlage erzeugt, alle Platzhalter gefüllt, Teile A/B/C mit Text
-           Datei: 81 KB · Abschnitte 14/14 · Rest-Platzhalter: keine
+           Datei: 84 KB · Abschnitte 14/14 · Rest-Platzhalter: keine
 BESTANDEN  A9 Gesprächsleitfaden fürs nächste Meeting: gruppiert, mit Begründung und Abschnitten; fehlende Unterlagen
-           Kunde: Entwicklung/Technik: 8 · Kunde: Geschäftsführung: 5 · Recherche: 1 · fehlende Unterlagen: 6
+           Kunde: Entwicklung/Technik: 7 · Kunde: Geschäftsführung: 1 · fehlende Unterlagen: 6
 BESTANDEN  A10 Jeder Notizpunkt ist im Entwurf mit Beleg verwendet
            nicht verwendet: –
 BESTANDEN  A11 Vier Agenten: Förderfähigkeits-Einschätzung, Reviewer-Bewertung (7 Kriterien), Editor-Überarbeitung, korrekter Status
-           Förderfähigkeit: unklar · Bewertung: Innovationshöhe=ausreichend, Technisches Risiko=stark, Stand der Technik=schwach, Zielparameter=schwach, Lösungsweg & Arbeitsplan=ausreichend, Wirtschaftliche Verwertung=schwach, Förderkonformität=ausreichend · Editor-Änderungen: 14 · Status: NICHT EINREICHUNGSREIF – offene Informationen, Befunde oder Schwächen (siehe Prüfliste)
+           Förderfähigkeit: unklar · Bewertung: Innovationshöhe=schwach, Technisches Risiko=ausreichend, Stand der Technik=schwach, Zielparameter=schwach, Lösungsweg & Arbeitsplan=ausreichend, Wirtschaftliche Verwertung=schwach, Förderkonformität=ausreichend · Editor-Änderungen: 14 · Status: NICHT EINREICHUNGSREIF – offene Informationen, Befunde oder Schwächen (siehe Beraterblatt)
 NICHT BESTANDEN  A12 Antragsqualität: ausformulierte Abschnitte (Ø ≥ 80 Wörter), Antragsstimme statt Protokoll
-           Ø 78 Wörter je Abschnitt · Protokollstil in: –
+           Ø 53 Wörter je Abschnitt · Protokollstil in: –

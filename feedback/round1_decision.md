@@ -32,4 +32,12 @@
 ## Open for Round 2
 - Read in the official FAQ, application notes and form structure. Blocked automatically by zim.de; must be added manually.
 - Measure quality and time in the pilot (blind comparison, time logs).
-- AI Act and GDPR: Art. 4 training, DPA with the model provider. We say **"prepared for"**, not "compliant".
+- AI Act and GDPR: Art. 4 training, DPA with the model provider. We say **"prepared for"**, not "compliant" (checklist: `n8n/knowledge/program/privacy_trust.md`).
+- Half-automated SOTA/market research from `n8n/knowledge/program/research_sources.md` (hits stay unchecked until Gate B → **R1**).
+- **Expert-backed (v4.2):** Research + Strategy agents + Gates A–D (`expert_backed.md`) so seniors own funder fit, sources, client contact and sign-off.
+- **Stack:** MVP stays on **n8n** (PoC frozen). Quality path = N2 + R1 fixtures, not LangGraph.
+
+## Quality bar after Round-1 learnings (RotorFaser)
+- Application body = evidenced sentences only; hypotheses and research on the consultant sheet.
+- Every gap routed: client ask vs. public research vs. consultant judgment.
+- Warning signals (low risk, “nothing comparable”, parallel funding) stay as client statements in the draft.

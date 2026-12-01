@@ -1,0 +1,22 @@
+{
+ "hinweis": "FIKTIVER Testfall D – IonFolie Rudolstadt. Gesamtkosten bewusst OFFEN (ergeben sich aus PM × Gehälter + Aufträge). Beratung maximiert typischerweise zuwendungsfähige Kosten im RL-Rahmen.",
+ "stammdaten": {
+  "firma": "IonFolie Rudolstadt GmbH (fiktiv)",
+  "standort": "Rudolstadt",
+  "beschaeftigte": 17,
+  "antragsdatum": "2027-03-05",
+  "projektstart": "2027-05-12",
+  "laufzeit_monate": 24
+ },
+ "notizen": "Erstgespräch 28.11.2026 mit Hr. Keller (GF) und Fr. Lange (Entwicklung), ca. 50 min.\n\n- IonFolie stellt Spezialfolien für die Wasseraufbereitung her (Sitz Rudolstadt). Heute werden Ionenaustauschermembranen zugekauft und nur konfektioniert.\n- Zielvorhaben: eigene selektive Anionenaustauschermembran mit dünner Katalysatorschicht, die Nitrat und Phosphat in einem Schritt abscheidet und gleichzeitig die Regenerationschemie um mindestens 30 Prozent senkt.\n- Messgrößen: Selektivität Nitrat gegenüber Chlorid mindestens 8:1; Durchsatz 40 Liter pro Quadratmeter und Stunde; Membranlebensdauer mindestens 2.000 Betriebsstunden; Regenerationschemikalien −30 Prozent gegenüber der heutigen Zukaufmembran.\n- Verfahren: Rolle-zu-Rolle-Beschichtung einer Polymerträgerfolie mit einer quaternären Ammoniumschicht, anschließend plasmagestützte Vernetzung bei niedriger Temperatur.\n- Laborversuche September/Oktober 2026: 12 Musterfolien à 10×10 cm. Selektivität im Mittel 5:1 gemessen; Durchsatz und Lebensdauer noch nicht gemessen.\n- Hr. Keller: \"Nach unserer Einschätzung gibt es am Markt nichts Vergleichbares mit Katalysatorschicht und Nitrat/Phosphat in einem Schritt.\"\n- Fr. Lange: \"Technisch ist das Risiko gering, die Beschichtung kennen wir aus anderen Folienprojekten.\"\n- Offene technische Unsicherheit (intern genannt, aber nicht quantifiziert): Haftung der Katalysatorschicht bei Chloridstoßbelastung.\n- Markt: kommunale Kläranlagen und Lebensmittelindustrie (Spülwasser). Hr. Keller: \"Der Markt ist enorm.\" Konkrete Mengen/Preise nicht genannt.\n- Ein Kläranlagenbetreiber in Thüringen hat Interesse an einer Pilotfläche signalisiert; schriftliche Absichtserklärung fehlt.\n- Parallel läuft eine Beratungsförderung für eine Marktstudie (kein FuE); Abgrenzung zu den ZIM-Arbeitspaketen noch nicht schriftlich fixiert.\n- Gesamtkosten des Vorhabens wurden im Gespräch nicht genannt. Hr. Keller: \"Die Zahlen machen wir mit euch bei der Projektplanung – abhängig davon, wen wir wie stark einplanen.\" Gehälter wurden nicht genannt.\n- Eigenanteil aus Gesellschafterdarlehen und Cashflow.",
+ "unterlagen": [
+  {
+   "titel": "Kurzskizze FuE IonFolie (Fr. Lange, 25.11.2026)",
+   "text": "AP1 Rezeptur und Laborbeschichtung (Monat 1–7)\nAP2 PlasmVernetzung und Parameterfenster (Monat 5–12)\nAP3 Selektivitäts- und Durchsatzprüfungen (Monat 10–18)\nAP4 Alterung 2.000 h und Regenerationsbilanz (Monat 14–22)\nAP5 Pilotmodul 0,5 m² und Bewertung mit Praxispartner (Monat 18–24)\nPersonal: Fr. Lange 10 Personenmonate, Verfahrenstechniker 20 Personenmonate, Laborantin 16 Personenmonate.\nExterner Prüfauftrag Membranlabor (Selektivität, Alterung): ca. 42.000 EUR.\nHinweis: Personalkostensätze und Gesamtkosten noch festzulegen."
+  }
+ ],
+ "vorhandene_unterlagen": [
+  "Handelsregisterauszug oder Gewerbeanmeldung",
+  "Jahresabschluss (letzte zwei Jahre)"
+ ]
+}

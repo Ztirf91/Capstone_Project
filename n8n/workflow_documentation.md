@@ -1,38 +1,34 @@
-# n8n PoC v4: ZIM application copilot with a central knowledge base and four AI agents (UC1)
+# Glasbox MVP v1: ZIM application copilot (UC1)
 
-*Glasbox – Round 1. Earlier versions are archived: [archive/poc_v1_lueckencheck](../archive/poc_v1_lueckencheck/README.md) and [archive/poc_v2_vollversion](../archive/poc_v2_vollversion/). The prompts of v3 are in `archive/poc_v3_prompts/`.*
+*Working MVP. Earlier PoCs are archived under `archive/`. Limits: [MVP_LIMITS.md](MVP_LIMITS.md). Expert gates: [knowledge/program/expert_backed.md](knowledge/program/expert_backed.md).*
 
 ## 1. What the consultant gets
-The consultant enters what they have after the first meeting: master data, meeting notes, an optional outline, and ticks for the documents already in hand. About 5 minutes later the result page shows:
+After the first meeting (master data, notes, optional docs) the run produces:
 
-1. **A structured ZIM application draft as a Word file.** It uses the consultancy's working template:
-   - A1–A9 project description;
-   - B1–B4 market launch concept;
-   - C work packages, with staff effort calculated by code;
-   - D internal checklist.
+1. **ZIM draft (Word + HTML), parts A–C** — class-1 sentences only (M/N1/N2/R1/U1 or code calculations). Hypotheses and unchecked research stay on the consultant sheet.
+2. **Beraterblatt with Gates A–D** — A Strategy story/plan; B Research table (`ungeprüft` → keep as **R1** / drop); C client questions (consultant sends); D sign-off.
+3. **Gap router:** `kunde` | `recherche` | `berater`. Market/SOTA (**SdT**) is Gate B, not a homework for the client.
+4. **Round 2 / quality:** paste client answers into `antworten_runde2` (**N2**) and approved SdT/market lines into `gate_b_freigabe` (**R1**), then re-run.
+5. **Evidence check (code)** and status **NOT READY FOR SUBMISSION** until gaps/findings are cleared and Gate D is signed.
+6. **Privacy:** `privacy_trust.md` (“prepared for”). Stack: **n8n** (PoC frozen; see root `poc_documentation.md`).
 
-   Missing facts stay **inline as precise gaps** (`[OFFEN: …]`), never invented.
-2. **A first assessment of fundability** (agent 1), per funding condition and exclusion criterion, with the guideline section.
-3. **A technical assessment of the draft** (agent 3) on 7 criteria, rated *strong / adequate / weak / missing*.
-4. **Prioritised questions for the client**, grouped by contact person, each with its purpose and the sections it completes.
-5. **An evidence check (code):** quote found, number backed by evidence, every note bullet used, costing calculated.
-6. **Open points that need human expert judgement:** technical derivations to confirm, assessments for the reviewer.
-7. **Status:** a draft with gaps is always marked **"NOT READY FOR SUBMISSION"**.
-
-## 2. Architecture
+## 2. Architecture (v4.2 expert-backed)
 ```
-Form (project knowledge) ──► [ZIM Knowledge Base] ──► KI 1 Analyst & gap analysis ──► KI 2 Writer ──► KI 3 Reviewer ──► KI 4 Editor ──► code: evidence check + Word + view ──► result page ──► consultant approves
-                                   ▲                              ▲              ▲                ▲
-                                   └──────────── central ZIM knowledge base (program knowledge) ──┘
+Form → KB → Analyst → Research ★Gate B → Strategy ★Gate A → Writer → Reviewer → Editor → Code + Beraterblatt ★Gate C/D → consultant
 ```
-| Agent | Task | Gets | Output (JSON) |
-|---|---|---|---|
-| **1 Analyst & gap analysis** | Sorts the client information, checks fundability, finds gaps and contradictions, asks questions | Project knowledge + rules + schema + evidence policy | facts by section, fundability, gaps, contradictions, questions |
-| **2 Writer** | Writes the draft section by section in the applicant's voice, following the argument structure of the schema; gaps as fill-in placeholders; technical derivation marked | Project knowledge + analysis + schema + rules + policy | sections with evidence (sentence ↔ source ↔ quote ↔ type), costing figures |
-| **3 Reviewer** | Critical ZIM evaluator; **sees the original client information**, not only the draft | Project knowledge + draft + criteria + rules | assessment of 7 criteria, objections with improvement, questions, points for human judgement |
-| **4 Editor** | Revises the draft based on the review; keeps the evidence; leaves gaps that cannot be closed open | Project knowledge + draft + review | full final draft + change log |
+Inspired by Blege (Research + Strategy + write/review) and Grantific (experts in the loop). See `knowledge/program/expert_backed.md`.
 
-The architecture follows Blege (2026), reduced to four roles with one reviewer–editor loop. All agents use the same knowledge base, with different instructions per role. The model is `gpt-5.4-mini` (writer: reasoning medium; others: low; see `model_config.json`).
+| Agent | Task | Output |
+|---|---|---|
+| **1 Analyst** | Facts, fundability, gaps routed kunde/recherche/berater, tensions, ≤8 client questions | analysis JSON |
+| **1b Research** | Search plan + SOTA/market rows, all `ungeprüft` (Gate B) | research pack |
+| **1c Strategy** | Funder story + argument plan per section (Gate A) | strategy JSON |
+| **2 Writer** | Class-1 draft only; strategy/research as suggestions, not invented facts | draft + evidence |
+| **3 Reviewer** | 7 criteria vs original notes + strategy | assessment + objections |
+| **4 Editor** | Revise without inventing; prepare for Gate D | final draft + changelog |
+| **Code** | Evidence gate, warning kernels, Word A–C + Beraterblatt with Gates A–D | HTML + docx |
+
+Model: `gpt-5.4-mini` (research/strategy/writer: medium; others: low; `model_config.json`).
 
 ## 3. Central knowledge base: program knowledge vs. project knowledge
 **Program knowledge** (`knowledge/program/`) decides *what* is needed.
@@ -50,7 +46,7 @@ The architecture follows Blege (2026), reduced to four roles with one reviewer�
 | `sources.json` | Source register with status |
 | `vorlage/…docx` | Word working template |
 
-**Project knowledge** (form: master data M, notes N1, documents U1) is the only source of facts about the project.
+**Project knowledge** (form: master data M, notes N1, optional N2 / R1, documents U1) is the only source of facts about the project.
 
 **Sources (`sources.json`):**
 - **ZIM guideline 2025:** read in. The local version is v6; the content is the same as the published version.

@@ -4,8 +4,9 @@
 
 | Phase | Period | Result | Gate (go / no-go) |
 |---|---|---|---|
-| **0 PoC** (done) | to 30.11.2026 | n8n workflow with 4 agents, knowledge base, Word draft, conversation guide, evidence check; acceptance test on a fictional case | Round 1 feedback |
-| **1 MVP** | Dec 2026 (≈ 4 weeks, 24 person-days) | Complete knowledge base (FAQ, notes, form), second round, consistency check, data-protection set-up, evaluation with 10 cases | Evaluation: 0 invented facts, ≥ 90% of expert-confirmed gaps flagged |
+| **0 PoC** (done) | to 30.11.2026 | End-to-end draft + evidence check; later extended to 6 agents + Gates A–D | Round 1 feedback |
+| **1 MVP v1** (this sprint) | to 04.12.2026 | Working MVP: expert-backed Gates A–D, Research+Strategy, Round-2 answers as N2, Fall B quality run; docs say MVP not PoC | Demo + acceptance: 0 invented facts; gates visible; Runde 2 closes priority gaps |
+| **1b MVP harden** | rest of Dec 2026 | FAQ/form notes, eval on more cases, DPA prep | ≥ 90% of expert-confirmed gaps flagged |
 | **2 Pilot** | Jan–Feb 2027 (≈ 8 weeks) | 5 consultants, 10–15 real ZIM cases (with client consent), time logs, blind expert comparison | **Central hypothesis:** ≤ 1.5 consultant days per application at equal quality |
 | **3 Rollout ZIM** | from the reopening (aimed: early 2027) | All ZIM writers, backlog of near-ready drafts submitted | Time saved ≥ 30% (conservative case) |
 | **4 Extension** | from Q2 2027 | LIFE SAP as second programme (new rule set), UC3 client campaigns | Business case confirmed |

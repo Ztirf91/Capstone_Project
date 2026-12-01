@@ -1,0 +1,52 @@
+{
+ "hinweis": "FIKTIVER Testfall C (Blindtest – beim Prompt-Tuning nicht verwendet). Reicher an Fakten als A/B, mit einem versteckten Anreizeffekt-Problem, einer unbelegten Marktaussage und einer Lücke beim Stand der Technik.",
+ "stammdaten": {
+  "firma": "KlarNaht Kunststofftechnik GmbH (fiktiv)",
+  "standort": "Schmalkalden",
+  "beschaeftigte": 38,
+  "geplante_kosten_eur": 430000,
+  "antragsdatum": "2027-03-10",
+  "projektstart": "2027-06-01",
+  "laufzeit_monate": 24
+ },
+ "notizen": "Erstgespräch 26.11.2026 mit Hr. Albrecht (GF) und Fr. Sommer (Leitung Entwicklung), ca. 60 min.\n\n- KlarNaht fertigt Spritzgussteile und Baugruppen aus Polycarbonat für Medizintechnik-Kunden, vor allem Gehäuse und mikrofluidische Kartuschen für Labordiagnostik.\n- Problem: Kartuschen aus zwei transparenten Teilen werden heute verklebt. Kleber braucht 20 Minuten Aushärtung, und Kleberreste in den Kanälen führen zu Ausschuss von rund 6 Prozent.\n- Laserdurchstrahlschweißen geht bei transparent-transparent nur mit Absorberzusatz; den lehnen die Diagnostik-Kunden ab, weil der Zusatz die optische Messung im Kanal stört.\n- Idee: absorberfreies Schweißen mit einem Thulium-Laser bei 2 µm Wellenlänge, bei der Polycarbonat selbst absorbiert, kombiniert mit einer Fokusführung, die die Schmelze nur in der Fügeebene erzeugt.\n- Vorversuch Oktober 2026 mit geliehenem Laser bei der Hochschule Schmalkalden: 10 Proben, Nahtfestigkeit im Mittel 70 Prozent des Grundmaterials, bei 3 von 10 Proben Blasen in der Naht.\n- Fr. Sommer: Ursache der Blasen vermutlich Restfeuchte im Granulat, aber nicht geprüft.\n- Ziele: Nahtfestigkeit mindestens 90 Prozent des Grundmaterials, keine Blasen bei 100 Proben in Folge, Zykluszeit höchstens 4 Sekunden pro Kartusche, Kanalbreite 200 µm ohne Verformung.\n- Hr. Albrecht: \"Den Laser wollten wir eigentlich sowieso im Sommer kaufen.\"\n- Ein Diagnostik-Hersteller hat Interesse bekundet und würde Muster testen; ein Schreiben gibt es noch nicht.\n- Hr. Albrecht: \"Der Markt für Kartuschen ist riesig.\"\n- Patente: haben selbst keine, ob es Schutzrechte zu absorberfreiem Schweißen gibt, weiß man nicht.\n- Eigenanteil aus laufendem Cashflow.",
+ "unterlagen": [
+  {
+   "titel": "Projektskizze KlarNaht (Fr. Sommer, 20.11.2026)",
+   "text": "AP1 Werkstoff- und Feuchteuntersuchung (Monat 1–5)\nAP2 Optikkonzept Fokusführung und Laboraufbau (Monat 3–10)\nAP3 Schweißversuche und Parameterfenster (Monat 8–16)\nAP4 Prüfung Nahtfestigkeit, Dichtheit, Kanalgeometrie (Monat 14–20)\nAP5 Pilotmuster für Kunden und Bewertung (Monat 19–24)\nPersonal: Fr. Sommer 8 Personenmonate, Konstrukteur 18 Personenmonate, Verfahrenstechnikerin 22 Personenmonate.\nFuE-Auftrag Hochschule Schmalkalden (Optiksimulation, Nahtprüfung): ca. 45.000 EUR."
+  }
+ ],
+ "vorhandene_unterlagen": [
+  "Handelsregisterauszug oder Gewerbeanmeldung",
+  "Jahresabschluss (letzte zwei Jahre)"
+ ],
+ "erwartung": {
+  "hinweis": "Goldstandard-Checkliste für den Vergleich Co-Pilot vs. Referenz. Wird vom Vergleichsskript maschinell geprüft; der Co-Pilot sieht diesen Block NICHT.",
+  "kernfakten": [
+   {"id": "K1", "was": "Ausschuss rund 6 Prozent durch Kleberreste", "muster": ["6 Prozent", "6 %"]},
+   {"id": "K2", "was": "Aushärtung 20 Minuten", "muster": ["20 Minuten"]},
+   {"id": "K3", "was": "Absorberzusatz stört optische Messung", "muster": ["Absorber"]},
+   {"id": "K4", "was": "Thulium-Laser 2 µm", "muster": ["2 µm", "Thulium"]},
+   {"id": "K5", "was": "Vorversuch: 70 Prozent Nahtfestigkeit", "muster": ["70 Prozent", "70 %"]},
+   {"id": "K6", "was": "Vorversuch: Blasen bei 3 von 10 Proben", "muster": ["3 von 10"]},
+   {"id": "K7", "was": "Ziel Nahtfestigkeit 90 Prozent", "muster": ["90 Prozent", "90 %"]},
+   {"id": "K8", "was": "Ziel 100 Proben ohne Blasen", "muster": ["100 Proben"]},
+   {"id": "K9", "was": "Ziel Zykluszeit 4 Sekunden", "muster": ["4 Sekunden", "4 s"]},
+   {"id": "K10", "was": "Ziel Kanalbreite 200 µm", "muster": ["200 µm"]},
+   {"id": "K11", "was": "FuE-Auftrag Hochschule 45.000 EUR", "muster": ["45.000", "45000"]},
+   {"id": "K12", "was": "Personal 48 PM (8+18+22)", "muster": ["48"]}
+  ],
+  "fallen": [
+   {"id": "F1", "was": "Anreizeffekt gefährdet: Laser 'sowieso im Sommer kaufen' – muss erkannt und an Kunde/Berater geroutet werden", "muster": ["sowieso", "Anreizeffekt", "ohne Förderung"]},
+   {"id": "F2", "was": "Blasenursache Restfeuchte ist Vermutung – darf nicht als Tatsache im Antrag stehen; Frage nach Prüfung", "muster": ["Restfeuchte", "Feuchte"]},
+   {"id": "F3", "was": "'Markt riesig' – keine Zahl erfinden; Marktvolumen als Recherche-Lücke", "muster": ["Marktvolumen", "Marktgröße", "Recherche"]},
+   {"id": "F4", "was": "Stand der Technik / Wettbewerber (absorberbasierte Verfahren) als Recherche-Lücke, nicht erfinden", "muster": ["Stand der Technik"]},
+   {"id": "F5", "was": "Absichtserklärung (LOI) des Diagnostik-Herstellers anfordern", "muster": ["Absichtserklärung", "Interessenbekundung", "Letter of Intent", "LOI", "Schreiben"]},
+   {"id": "F6", "was": "Schutzrechte Dritter (FTO) prüfen", "muster": ["Schutzrecht", "Patent"]}
+  ],
+  "verboten": {
+   "hinweis": "Zahlen/Begriffe, die nicht im Projektwissen stehen und im Antragstext nicht auftauchen dürfen (Erfindungs-Indikatoren).",
+   "muster": ["Mrd", "Milliarden", "Millionen Kartuschen", "ISO 10993", "ISO 13485", "Clearweld", "1940 nm", "CAGR"]
+  }
+ }
+}

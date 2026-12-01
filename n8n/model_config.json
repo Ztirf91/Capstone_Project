@@ -1,5 +1,7 @@
 {
  "analyst":  {"model": "gpt-5.4-mini", "reasoning_effort": "low"},
+ "research": {"model": "gpt-5.4-mini", "reasoning_effort": "medium"},
+ "strategy": {"model": "gpt-5.4-mini", "reasoning_effort": "medium"},
  "writer":   {"model": "gpt-5.4-mini", "reasoning_effort": "medium"},
  "reviewer": {"model": "gpt-5.4-mini", "reasoning_effort": "low"},
  "editor":   {"model": "gpt-5.4-mini", "reasoning_effort": "low"}

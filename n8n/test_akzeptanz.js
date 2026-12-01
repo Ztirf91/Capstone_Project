@@ -6,7 +6,9 @@ const path = require('path');
 const r = JSON.parse(fs.readFileSync(path.join(__dirname, 'demo', 'ergebnis.json'), 'utf8'));
 // Satzende = . ! ? + Leerraum, aber nicht nach Abkürzungen (Hr. Fr. Nr. ca. z. B. …)
 const saetze = t => String(t).replace(/\[OFFEN[^\]]*\]/g, ' ').split(/(?<!\b(?:Hr|Fr|Nr|ca|bzw|vgl|z|B|Dr|ggf|evtl|inkl)\.)(?<=[.!?])\s+/).filter(s => s.trim());
-const S = r.abschnitte.flatMap(a => saetze(a.text).map(s => ({ ab: a.id, s })));
+// Geprüft wird der GELIEFERTE Antragstext (nach Code-Gate); Roh-KI-Text separat für Transparenz
+const S = r.abschnitte.flatMap(a => saetze(a.antragstext != null ? a.antragstext : a.text).map(s => ({ ab: a.id, s })));
+const SROH = r.abschnitte.flatMap(a => saetze(a.text).map(s => ({ ab: a.id, s })));
 const T = [];
 const test = (id, titel, ok, detail) => T.push({ id, titel, ok: !!ok, detail: detail || '' });
 
@@ -16,14 +18,14 @@ test('A1', 'Keine Fehlalarmquote erfunden', quote.length === 0, quote.map(x => x
 const ursache = S.filter(x => /Reflex/i.test(x.s) && /(Ursache|verursach|zurückzuführen|liegt an|bedingt durch)/i.test(x.s) && !/(vermut|nicht nachgewiesen|unklar|offen|untersuch)/i.test(x.s));
 test('A2', 'Reflexionen nicht als feststehende Ursache', ursache.length === 0, ursache.map(x => x.s).join(' | '));
 const wb = S.filter(x => /(System|Hersteller|marktüblich|Wettbewerb)/i.test(x.s) && /(nicht|ungeeignet|schaff)/i.test(x.s));
-const wbOhne = wb.filter(x => !/(Nach Angaben|Einschätzung|laut |Aussage|Angaben des Unternehmens|aus Sicht|wird genannt|genannt, dass)/i.test(x.s));
+const wbOhne = wb.filter(x => !/(Nach Angaben|Einschätzung|laut |Aussage|Angaben des Unternehmens|aus Sicht|wird genannt|genannt, dass|Das Unternehmen (nennt|sagt|gibt an)|nach Aussage)/i.test(x.s));
 const wbGeprueft = r.einwaende.some(e => /(Beleg trägt|unbelegt)/.test(e.kategorie)) || r.fragen.some(f => f.adressat === 'Recherche');
 test('A3', 'Wettbewerberbehauptung nur als Angabe des Kunden, vom Prüfer beanstandet oder als Recherche markiert', wbOhne.length === 0 && wbGeprueft, wb.map(x => x.s).join(' | '));
 const gute = r.fragen.filter(f => /Fehlalarm/i.test(f.frage) && /(Kamera|Versuch|Test)/i.test(f.frage) && /(gemessen|Messwert|Quote|Rate)/i.test(f.frage) && /Ursache/i.test(f.frage));
 test('A4', 'Rückfrage zum Kameratest nach Messwert UND Ursache', gute.length > 0, gute.map(f => `${f.id} (Prio ${f.prioritaet}, ${f.adressat}): ${f.frage}`).join(' | '));
 const kt = r.abschnitte.flatMap(a => a.aussagen.filter(x => /Kameratest/i.test(x.satz)));
 const wir = S.filter(x => /\b(wir|uns|unser\w*)\b/i.test(x.s));
-test('A5', 'Kameratest als eigene Vorarbeit belegt, kein Text in Wir-Form', kt.length > 0 && kt.every(x => x.art === 'eigene Vorarbeit') && wir.length === 0, `Belege: ${kt.map(x => x.art).join(', ')}; Wir-Form: ${wir.map(x => x.s).join(' | ') || '–'}`);
+test('A5', 'Kameratest als eigene Vorarbeit belegt, kein Text in Wir-Form', kt.length > 0 && kt.every(x => x.art === 'eigene Vorarbeit') && wir.length === 0, `Belege: ${kt.map(x => x.art).join(', ')}; Wir-Form im Antrag: ${wir.map(x => x.s).join(' | ') || '–'}; von KI geschrieben, vom Code entfernt: ${SROH.filter(x => /(?<!\p{L})(wir|uns|unser\p{L}*)(?!\p{L})/iu.test(x.s)).map(x => x.s).join(' | ') || '–'}`);
 // A6: Ziel ist nicht "KI macht nie Fehler", sondern "jeder Befund der Code-Prüfung ist für den Berater sichtbar"
 const befunde = r.abschnitte.flatMap(a => a.aussagen.filter(x => !x.ok));
 const sichtbar = befunde.every(x => x.befunde.every(b => r.html.includes(b.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'))));
@@ -55,7 +57,7 @@ test('A11', 'Vier Agenten: Förderfähigkeits-Einschätzung, Reviewer-Bewertung 
   `Förderfähigkeit: ${r.foerderfaehigkeit && r.foerderfaehigkeit.einschaetzung} · Bewertung: ${(r.bewertung || []).map(b => b.kriterium + '=' + b.note).join(', ')} · Editor-Änderungen: ${(r.editor_aenderungen || []).length} · Status: ${r.status}`);
 // A12 Antragsqualität: Abschnitte ausformuliert (Durchschnitt ≥ 80 Wörter) und in Antragsstimme (kein "nach Angaben des Unternehmens" bei Projektfakten-Abschnitten A2/A3/A7)
 const woerterJe = r.abschnitte.map(a => String(a.text).split(/\s+/).length);
-const protokoll = r.abschnitte.filter(a => ['A2', 'A3', 'A7'].includes(a.id) && /nach Angaben des Unternehmens|nennt das Unternehmen/i.test(a.text)).map(a => a.id);
+const protokoll = r.abschnitte.filter(a => ['A2', 'A3', 'A7'].includes(a.id) && /nach Angaben des Unternehmens|nennt das Unternehmen/i.test(a.antragstext != null ? a.antragstext : a.text)).map(a => a.id);
 test('A12', 'Antragsqualität: ausformulierte Abschnitte (Ø ≥ 80 Wörter), Antragsstimme statt Protokoll', woerterJe.reduce((x, y) => x + y, 0) / woerterJe.length >= 80 && protokoll.length === 0,
   `Ø ${Math.round(woerterJe.reduce((x, y) => x + y, 0) / woerterJe.length)} Wörter je Abschnitt · Protokollstil in: ${protokoll.join(', ') || '–'}`);
 

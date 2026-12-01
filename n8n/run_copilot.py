@@ -6,10 +6,8 @@ in LangSmith aufgezeichnet ("Glasbox statt Blackbox"):
   ZIM-Co-Pilot (Lauf)                       <- Metadaten: Fall, Modell je Agent, Version; Kennzahlen als Feedback
    ├─ 0a Kundendaten (Project Knowledge)    <- was der Kunde geliefert hat (M, N1, U1)
    ├─ 0b ZIM Knowledge Base (Program Kn.)   <- welche öffentlichen Quellen/Regeln die KI bekommt
-   ├─ 1 Analyst & Gap Analysis              <- liest: Kundendaten + Regeln/Schema/Belegpolitik   -> Analyse (JSON)
-   │    └─ OpenAI-Aufruf                    <- exakter Prompt, Antwort, Tokens, Kosten, Dauer
-   ├─ 2 Writer / 3 Reviewer / 4 Editor      <- je mit Eingaben aus Wissensbasis + Vorgängern
-   └─ 5 Belegprüfung (Code, keine KI)       <- Zitate, Zahlen, Kalkulation, Status, Fragen
+   ├─ 1 Analyst → 1b Research → 1c Strategy -> Writer → Reviewer → Editor
+   └─ Belegprüfung (Code) + Beraterblatt Gates A–D
 
   python n8n/run_copilot.py                                   # Fall A (Demo-Dossier)
   python n8n/run_copilot.py --fall knowledge/projektwissen/fall_b_faserkreis.json
@@ -42,9 +40,11 @@ else:
 
 CFG = json.loads((HERE / "model_config.json").read_text(encoding="utf-8"))
 ROLLEN = [("KI 1 · Analyst", "analyst", "1 Analyst & Gap Analysis", ["zim_rules", "zim_application_schema", "evidence_policy"], []),
-          ("KI 2 · Writer", "writer", "2 Writer", ["zim_application_schema", "zim_rules", "evidence_policy"], ["Analyse (Agent 1)"]),
-          ("KI 3 · Reviewer", "reviewer", "3 Reviewer", ["zim_reviewer_criteria", "zim_rules"], ["Entwurf (Agent 2)"]),
-          ("KI 4 · Editor", "editor", "4 Editor", ["zim_application_schema", "evidence_policy"], ["Entwurf (Agent 2)", "Gutachten (Agent 3)"])]
+          ("KI 1b · Research", "research", "1b Research (Gate B)", ["research_sources", "evidence_policy"], ["Analyse"]),
+          ("KI 1c · Strategy", "strategy", "1c Strategy (Gate A)", ["zim_reviewer_criteria", "zim_rules", "evidence_policy"], ["Analyse", "Research"]),
+          ("KI 2 · Writer", "writer", "2 Writer", ["zim_application_schema", "zim_rules", "evidence_policy"], ["Analyse", "Research", "Strategy"]),
+          ("KI 3 · Reviewer", "reviewer", "3 Reviewer", ["zim_reviewer_criteria", "zim_rules"], ["Entwurf", "Strategy"]),
+          ("KI 4 · Editor", "editor", "4 Editor", ["zim_application_schema", "evidence_policy"], ["Entwurf", "Gutachten", "Strategy"])]
 
 
 def sim(**kw):
@@ -56,10 +56,15 @@ def sim(**kw):
 @traceable(name="0a Kundendaten (Project Knowledge)", run_type="retriever")
 def kundendaten(form):
     """Zeigt im Trace, welche Kundeninformationen in den Lauf gehen – einzige Quelle für Projektfakten."""
-    return {"dokumente": [{"id": "M", "inhalt": {k: form.get(k) for k in ("firma", "standort", "beschaeftigte", "geplante_kosten_eur", "antragsdatum", "projektstart", "laufzeit_monate")}},
-                          {"id": "N1", "inhalt": form.get("notizen", "")}, {"id": "U1", "inhalt": form.get("unterlagen", "")}],
-            "vorhandene_unterlagen": form.get("vorhandene_unterlagen", []),
-            "hinweis": "Nur fiktive, öffentliche oder freigegebene Daten. Kundendaten bleiben getrennt von der öffentlichen Wissensbasis."}
+    docs = [{"id": "M", "inhalt": {k: form.get(k) for k in ("firma", "standort", "beschaeftigte", "geplante_kosten_eur", "antragsdatum", "projektstart", "laufzeit_monate")}},
+            {"id": "N1", "inhalt": form.get("notizen", "")}]
+    if str(form.get("antworten_runde2") or "").strip():
+        docs.append({"id": "N2", "inhalt": form.get("antworten_runde2")})
+    if str(form.get("gate_b_freigabe") or "").strip():
+        docs.append({"id": "R1", "inhalt": form.get("gate_b_freigabe")})
+    docs.append({"id": "U1", "inhalt": form.get("unterlagen", "")})
+    return {"dokumente": docs, "vorhandene_unterlagen": form.get("vorhandene_unterlagen", []),
+            "hinweis": "M/N1/U1 und optional N2 (Runde 2) + R1 (Gate-B-Freigabe). Getrennt von der öffentlichen Wissensbasis."}
 
 
 @traceable(name="0b ZIM Knowledge Base (Program Knowledge)", run_type="retriever")
@@ -67,7 +72,7 @@ def wissensbasis():
     """Zeigt im Trace, welches öffentliche Förderwissen die Agenten bekommen."""
     src = json.loads((HERE / "knowledge" / "program" / "sources.json").read_text(encoding="utf-8"))
     return {"quellen": [{"id": q["id"], "titel": q["titel"], "typ": q["typ"], "status": q["status"]} for q in src["quellen"]],
-            "dateien": ["zim_rules.md", "zim_application_schema.json", "zim_reviewer_criteria.md", "evidence_policy.md", "sources.json"],
+            "dateien": ["zim_rules.md", "zim_application_schema.json", "zim_reviewer_criteria.md", "evidence_policy.md", "research_sources.md", "expert_backed.md", "privacy_trust.md", "sources.json"],
             "einbettung": "direkt in die Prompts (kein Vektorspeicher); in n8n als Knoten 'ZIM Knowledge Base'"}
 
 
@@ -93,7 +98,7 @@ def belegpruefung(form, antworten):
     return {"anzeige": sichtbar, "_item": item}
 
 
-@traceable(name="ZIM-Co-Pilot (PoC v4.1)", run_type="chain")
+@traceable(name="ZIM-Co-Pilot (PoC v4.2 expert-backed)", run_type="chain")
 def lauf(form, fall):
     kundendaten(form)
     wissensbasis()
@@ -113,10 +118,22 @@ def main():
     form["notizen"] = d["notizen"]
     form["vorhandene_unterlagen"] = d.get("vorhandene_unterlagen", [])
     form["unterlagen"] = "\n\n".join(u["titel"] + "\n" + u["text"] for u in d.get("unterlagen", []))
+    if d.get("antworten_runde2"):
+        a2 = d["antworten_runde2"]
+        form["antworten_runde2"] = "\n".join(f"{k}: {v}" for k, v in a2.items()) if isinstance(a2, dict) else str(a2)
+    if d.get("gate_b_freigabe"):
+        g2 = d["gate_b_freigabe"]
+        if isinstance(g2, dict):
+            lines = []
+            for row in g2.get("vergleich_stand_technik", []) + g2.get("markt_bedarf", []):
+                lines.append(" | ".join(str(row.get(k, "")) for k in row))
+            form["gate_b_freigabe"] = "\n".join(lines) if lines else json.dumps(g2, ensure_ascii=False)
+        else:
+            form["gate_b_freigabe"] = str(g2)
     fall = Path(a.fall).stem
     run_id = uuid.uuid4()
     t0 = time.time()
-    extra = {"langsmith_extra": {"run_id": run_id, "metadata": {"fall": fall, "version": "PoC v4.1", "modelle": CFG}, "tags": ["glasbox", "zim", fall]}} if LS else {}
+    extra = {"langsmith_extra": {"run_id": run_id, "metadata": {"fall": fall, "version": "PoC v4.2", "modelle": CFG}, "tags": ["glasbox", "zim", "expert-backed", fall]}} if LS else {}
     _, item, roh = lauf(form, fall, **extra)
     res, binary = item["json"], item.get("binary", {})
     res["laufzeit_s"] = round(time.time() - t0)

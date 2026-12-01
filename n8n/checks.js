@@ -1,7 +1,6 @@
 // n8n-Code-Knoten "Belegprüfung + Antragsformular" – KEINE KI.
-// build_workflow.py ersetzt __KB__ (Förderwissen + Word-Vorlage) und __DOKUMENTE__ (Projektwissen-Aufbereitung,
-// identisch mit den KI-Knoten) und bettet die Datei in workflow.json ein.
-// Ausgabe: JSON (Prüfergebnis, Gesprächsleitfaden), HTML-Ansicht und das ausgefüllte Word-Antragsformular (binary "antrag").
+// build_workflow.py ersetzt __KB__ und __DOKUMENTE__ und bettet die Datei in workflow.json ein.
+// Ausgabe: JSON, HTML (Antrag + Beraterblatt), Word-Antrag (A–C gereinigt) + binary.
 const KB = __KB__;
 const dokumente = __DOKUMENTE__;
 
@@ -18,90 +17,272 @@ function zahlen(text) {
     return { roh: m[0], wert: parseFloat(x.replace(',', '.')) };
   });
 }
+// Zitatprüfung: Teile (mit „…“ getrennt) müssen je wörtlich in der Quelle stehen; Aufzählungszeichen ignoriert;
+// höchstens EIN Wort mit Tippfehler (Editierdistanz ≤ 2) toleriert → markiert als 'Tippfehler im Zitat'.
+const normQ = s => norm(String(s || '').replace(/(^|\n)\s*[-•*]\s+/g, ' '));
+const lev = (a, b) => { const m = a.length, n = b.length; if (Math.abs(m - n) > 2) return 3; let p = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) { const c = [i]; for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[n]; };
+function zitatPruefen(quelle, zitat) {
+  const q = normQ(quelle);
+  const teile = normQ(zitat).split(/\s*(?:…|\.\.\.|\[…\]|\|)\s*/).map(x => x.trim()).filter(x => x.length >= 4);
+  if (!teile.length) return { ok: false, tippfehler: false };
+  let tipp = 0;
+  for (const teil of teile) {
+    if (q.includes(teil)) continue;
+    const w = teil.split(' ');
+    let treffer = false;
+    for (let i = 0; i < w.length && !treffer; i++) {
+      const [vor, nach] = [w.slice(0, i).join(' '), w.slice(i + 1).join(' ')];
+      const BS = String.fromCharCode(92), escRe = s => s.split('').map(ch => '.*+?^$()|[]{}'.includes(ch) || ch === BS ? BS + ch : ch).join('');
+      const re = new RegExp((vor ? escRe(vor) + ' ' : '') + '([^ ]+)' + (nach ? ' ' + escRe(nach) : ''));
+      const m = q.match(re);
+      if (m && lev(m[1], w[i]) <= 2 && !/\d/.test(w[i])) treffer = true;
+    }
+    if (!treffer) return { ok: false, tippfehler: false };
+    tipp++;
+  }
+  return { ok: tipp <= 1, tippfehler: tipp === 1 };
+}
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const eur = n => Math.round(n).toLocaleString('de-DE') + ' €';
+const splitSaetze = t => String(t || '').split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean);
+const FLOSKEL = /im vorliegenden wissen|für den antrag|muss (?:ergänzt|konkretisiert)|noch zu (?:ergänzen|konkretisieren)|typischerweise|diese punkte müssen|ist noch \[offen/i;
+const istFachwissen = x => x.quelle_dok === 'Fachwissen' || x.art === 'fachliche Herleitung';
+const istVersuchssatz = s => /(versuch|labor|vorarbeit|gemessen|messwert|zurückgewonnen|geprüft|fehlalarm|prototype|muster)/i.test(s);
 
 const form = $('Unterlagen eingeben').first().json;
 const inhalt = n => JSON.parse($(n).first().json.choices[0].message.content);
 const analyse = inhalt('KI 1 · Analyst');
+const research = (() => { try { return inhalt('KI 1b · Research'); } catch (e) { return { suchplan: [], vergleich_stand_technik: [], markt_bedarf: [], fragen_an_berater: [], hinweis: '' }; } })();
+const strategy = (() => { try { return inhalt('KI 1c · Strategy'); } catch (e) { return { foerderstory: '', plan: [], spannungen_strategie: [], prioritaeten_berater: [], gate_a_checkliste: [] }; } })();
 const writer = inhalt('KI 2 · Writer');
 const gutachten = inhalt('KI 3 · Reviewer');
 const editor = JSON.parse($input.first().json.choices[0].message.content);
-// Endfassung = Editor (Fallback: Writer). Einwände des Reviewers beziehen sich auf die Writer-Fassung.
 const red = (editor.abschnitte || []).length ? editor : writer;
 const pr = { einwaende: gutachten.einwaende || [], fragen: (analyse.fragen || []).concat(gutachten.fragen || []) };
 const docs = dokumente(form);
 const G = KB.gliederung;
+const spannungen = analyse.spannungen || [];
+const luecken = analyse.luecken || [];
+const hatN2 = docs.some(d => d.id === 'N2');
+const hatR1 = docs.some(d => d.id === 'R1');
+const expertGates = {
+  A_strategy: { titel: 'Gate A – Strategy freigeben', status: 'offen', checkliste: strategy.gate_a_checkliste || [], story: strategy.foerderstory || '',
+    plain: 'Welche Geschichte erzählen wir dem Gutachter? Story + Argumentplan abhaken.' },
+  B_research: { titel: 'Gate B – Research übernehmen', status: hatR1 ? 'R1 freigegeben' : 'offen', fragen: research.fragen_an_berater || [], hinweis: research.hinweis || 'Treffer ungeprüft',
+    plain: hatR1
+      ? 'Freigegebene Zeilen liegen als Dokument R1 vor und dürfen in A6/A7/A1.'
+      : 'Tabelle unten: Link öffnen → Zeile übernehmen oder streichen. Übernommenes als gate_b_freigabe (R1) einspielen.' },
+  C_kunde: { titel: 'Gate C – Kundenkontakt', status: hatN2 ? 'Rücklauf N2 vorhanden' : 'offen', hinweis: 'Fragen selbst senden. Antworten als antworten_runde2 / N2 einspielen und Lauf wiederholen.',
+    plain: 'Max. 8 Fragen schärfen und senden. KI mailt nicht. Rücklauf = Runde 2.' },
+  D_freigabe: { titel: 'Gate D – Fachliche Freigabe', status: 'offen', hinweis: 'Unterschrift vor kundenreifem Pack; Antragsteller haftet (§ 264 StGB).',
+    plain: 'Darf dieses Pack als kundenreif gelten?' },
+};
 
-// 1) Belege der Textabschnitte
+// Generische Notiz-Muster (nicht fallspezifisch)
+const ANREIZ = /\bsowieso\b|\bohnehin\b|auch ohne förderung|eigentlich.{0,40}(kaufen|anschaffen|machen|starten|beginnen)/i;
+const NOTIZSTIL = /^(?:(?:Fr|Hr)\.\s*\p{Lu}[\p{L}-]+|Frau\s+\p{Lu}[\p{L}-]+|Herr\s+\p{Lu}[\p{L}-]+)\s*:|^(?:Idee|Patente?|Problem|Markt|Verfahren)\s*:|weiß man nicht|haben selbst keine|\bgeht bei\b/u;
+
+// Rechenwerte: nur aus belegten Kalkulationszeilen (Zitat wörtlich, Wert im Zitat)
+const kalRoh = red.kalkulation || { personal: [], auftraege: [] };
+const zeileOk = (z, feld) => { const d = docs.find(x => x.id === z.quelle_dok); return !!d && zitatPruefen(d.text, z.zitat).ok && z[feld] !== null && zahlen(z.zitat).some(q => q.wert === z[feld]); };
+const pm0 = (kalRoh.personal || []).filter(z => zeileOk(z, 'personenmonate')).reduce((n, z) => n + z.personenmonate, 0);
+const auf0 = (kalRoh.auftraege || []).filter(z => zeileOk(z, 'betrag_eur')).reduce((n, z) => n + z.betrag_eur, 0);
+const lz0 = Number(form.laufzeit_monate) || 0;
+const fte0 = lz0 ? Math.round(pm0 / lz0 * 10) / 10 : 0;
+const RECHENWERTE = new Set([pm0, auf0, lz0, fte0, Number(form.geplante_kosten_eur) || 0].filter(Boolean));
+
+// 1) Belege + Antragsfließtext ohne Befund-Sätze
 const abschnitte = G.abschnitte.map(g => {
-  const a = (red.abschnitte || []).find(x => x.id === g.id) || { text: '[OFFEN: Abschnitt fehlt]', aussagen: [], vorschlaege: [] };
+  const a = (red.abschnitte || []).find(x => x.id === g.id) || { text: '', aussagen: [], vorschlaege: [] };
   const aussagen = (a.aussagen || []).map(x => {
     const befunde = [];
     const d = docs.find(k => k.id === x.quelle_dok);
-    const fachwissen = x.quelle_dok === 'Fachwissen' || x.art === 'fachliche Herleitung';
-    if (fachwissen) { if (zahlen(x.satz).length) befunde.push('Fachliche Herleitung enthält Zahlen – Projektfakt ohne Beleg?'); }
-    else if (!d) befunde.push('Quelle ' + x.quelle_dok + ' unbekannt');
-    else if (!norm(d.text).includes(norm(x.zitat))) befunde.push('Zitat nicht wörtlich in ' + x.quelle_dok);
-    const verankert = norm(a.text).includes(norm(x.satz)); // Satz wortgleich im Text? (nach Editor-Überarbeitung oft umformuliert – kein Fehler, nur Hinweis)
+    if (istFachwissen(x)) {
+      befunde.push('Fachwissen/Hypothese gehört aufs Beraterblatt, nicht in den Antrag');
+      if (zahlen(x.satz).length) befunde.push('Fachliche Herleitung enthält Zahlen – Projektfakt ohne Beleg?');
+    } else if (!d) befunde.push('Quelle ' + x.quelle_dok + ' unbekannt');
+    else { const zp = zitatPruefen(d.text, x.zitat); if (!zp.ok) befunde.push('Zitat nicht wörtlich in ' + x.quelle_dok); else if (zp.tippfehler) x.hinweis_zitat = 'Tippfehler im Zitat toleriert – Wortlaut prüfen'; }
+    const verankert = norm(a.text).includes(norm(x.satz));
     if (/\b(wir|uns|unser\w*|ich)\b/i.test(x.satz)) befunde.push('Notizsatz in Ich-/Wir-Form übernommen – umformulieren');
-    const zz = new Set(zahlen(x.zitat).map(z => z.wert));
-    zahlen(x.satz).filter(z => !zz.has(z.wert)).forEach(z => befunde.push('Zahl ' + z.roh + ' nicht im Zitat'));
-    return { ...x, ok: befunde.length === 0, befunde, verankert };
+    if (FLOSKEL.test(x.satz)) befunde.push('Meta-Floskel – Antragssatz neu formulieren oder streichen');
+    const zq = zahlen(x.zitat).map(z => z.wert);
+    const zz = new Set(zq);
+    if (x.art === 'Rechnung') { zz.add(Math.round(zq.reduce((n, v) => n + v, 0) * 10) / 10); RECHENWERTE.forEach(v => zz.add(v)); }
+    if (!istFachwissen(x)) zahlen(x.satz).filter(z => !zz.has(z.wert)).forEach(z => befunde.push('Zahl ' + z.roh + (x.art === 'Rechnung' ? ' rechnerisch nicht nachvollziehbar' : ' nicht im Zitat')));
+    if (ANREIZ.test(x.satz)) befunde.push('Anreizeffekt-Aussage gehört nicht in den Antrag – Beraterblatt + Kundenfrage');
+    return { ...x, ok: befunde.length === 0, befunde, verankert, gesperrt: befunde.length > 0 || istFachwissen(x) };
   });
+  splitSaetze(a.text).filter(z => ANREIZ.test(z) && !aussagen.some(x => norm(x.satz) === norm(z))).forEach(z => aussagen.push({ satz: z, quelle_dok: '–', zitat: '–', art: 'unbelegt', ok: false, gesperrt: true, befunde: ['Anreizeffekt-Aussage gehört nicht in den Antrag – Beraterblatt + Kundenfrage'], verankert: true }));
+  const wirSaetze = splitSaetze(a.text).filter(z => /(?<!\p{L})(wir|uns|unser\p{L}*|ich)(?!\p{L})/iu.test(z) && !aussagen.some(x => x.satz === z));
+  wirSaetze.forEach(z => aussagen.push({ satz: z, quelle_dok: '–', zitat: '–', art: 'unbelegt', ok: false, gesperrt: true, befunde: ['Notizsatz in Ich-/Wir-Form übernommen – umformulieren'], verankert: true }));
+
+  // Fließtext für den Antrag: Sätze mit Befund / Fachwissen / reiner Meta-Floskel raus
+  const gesperrtNorm = new Set(aussagen.filter(x => x.gesperrt).map(x => norm(x.satz)));
+  const antragSaetze = splitSaetze(a.text).filter(s => {
+    if (gesperrtNorm.has(norm(s))) return false;
+    if (FLOSKEL.test(s) && /\[OFFEN/.test(s) && s.replace(/\[OFFEN[^\]]*\]/g, '').trim().length < 40) return false;
+    if (FLOSKEL.test(s) && !aussagen.some(x => !x.gesperrt && norm(x.satz) === norm(s))) return false;
+    return true;
+  });
+  let antragstext = antragSaetze.join(' ').trim();
+  const offen = [...String(antragstext || a.text).matchAll(/\[OFFEN:?\s*([^\]]*)\]/g)].map(m => m[1].trim() || 'Angabe fehlt');
   const belegt = new Set(aussagen.filter(x => x.ok).flatMap(x => zahlen(x.satz).concat(zahlen(x.zitat)).map(z => z.wert)));
-  const ohneBeleg = zahlen(String(a.text).replace(/\[OFFEN[^\]]*\]/g, ' ')).filter(z => !belegt.has(z.wert)).map(z => z.roh);
-  const offen = [...String(a.text).matchAll(/\[OFFEN:?\s*([^\]]*)\]/g)].map(m => m[1].trim() || 'Angabe fehlt');
-  // Wir-/Ich-Form irgendwo im Text (auch in unbelegten Sätzen) = übernommener Notizsatz -> Befund
-  const wirSaetze = String(a.text).split(/(?<=[.!?])\s+/).filter(z => /(?<!\p{L})(wir|uns|unser\p{L}*|ich)(?!\p{L})/iu.test(z) && !aussagen.some(x => x.satz === z));
-  wirSaetze.forEach(z => aussagen.push({ satz: z, quelle_dok: '–', zitat: '–', art: 'unbelegt', ok: false, befunde: ['Notizsatz in Ich-/Wir-Form übernommen – umformulieren'] }));
-  return { id: g.id, teil: g.teil, titel: g.titel, platzhalter: g.platzhalter, text: a.text, aussagen, vorschlaege: a.vorschlaege || [], zahlen_ohne_beleg: ohneBeleg, offen };
+  const ohneBeleg = zahlen(String(antragstext).replace(/\[OFFEN[^\]]*\]/g, ' ')).filter(z => !belegt.has(z.wert)).map(z => z.roh);
+  // Vorschläge: Writer-Vorschläge + gesperrte Fachwissen-Sätze
+  const vorschlaege = (a.vorschlaege || []).map(v => ({ text: v.text || v }))
+    .concat(aussagen.filter(x => istFachwissen(x) || (x.gesperrt && x.befunde.some(b => /Fachwissen|Meta-Floskel|Zahl .* nicht im Zitat/.test(b))))
+      .map(x => ({ text: '[aus Antrag entfernt] ' + x.satz })));
+  const notizstil = g.id === 'C' ? [] : splitSaetze(antragstext).filter(s => NOTIZSTIL.test(s));
+  const wortgleich = aussagen.filter(x => !x.gesperrt && String(x.zitat).length > 50 && norm(x.satz) === norm(x.zitat)).length;
+  return { id: g.id, teil: g.teil, titel: g.titel, platzhalter: g.platzhalter, text: a.text, antragstext, aussagen, vorschlaege, zahlen_ohne_beleg: ohneBeleg, offen,
+    notizstil, wortgleich, argumentation: g.argumentation || [], entfernt: aussagen.filter(x => x.gesperrt).map(x => x.satz) };
 });
 
-// 1b) Vollständigkeit: Jeder Stichpunkt der Gesprächsnotizen muss durch mindestens einen Beleg abgedeckt sein
+// 1a) Rechnung durch Code: Personalaufwand in C, falls nicht schon genannt
+const abC = abschnitte.find(a => a.id === 'C');
+if (abC && pm0 > 0 && !zahlen(abC.antragstext).some(z => z.wert === pm0)) {
+  const satz = `Der Personalaufwand beträgt insgesamt ${pm0} Personenmonate` + (lz0 ? `, das entspricht ${fte0.toFixed(1).replace('.', ',')} Vollzeitäquivalenten über ${lz0} Monate.` : '.');
+  abC.antragstext = (abC.antragstext ? abC.antragstext + ' ' : '') + satz;
+  abC.aussagen.push({ satz, quelle_dok: 'Code', zitat: 'Summe der belegten Kalkulationszeilen', art: 'Rechnung', ok: true, gesperrt: false, befunde: [], verankert: true, vom_code: true });
+}
+
+// 1b) Notizpunkte + Aussagekerne (Warnsignale)
 const alleZitate = abschnitte.flatMap(a => a.aussagen.map(x => norm(x.zitat))).concat(((red.kalkulation || {}).personal || []).concat((red.kalkulation || {}).auftraege || []).map(z => norm(z.zitat)));
 const notizpunkte = String(form.notizen || '').split(/\n/).map(z => z.replace(/^\s*[-•*]\s*/, '').trim()).filter(z => z.length > 25 && !/^Erstgespräch/i.test(z));
-const entwurfNorm = norm(abschnitte.map(a => a.text).join(' '));
+const entwurfNorm = norm(abschnitte.map(a => a.antragstext || a.text).join(' '));
 const woerter = z => norm(z).split(/[^a-zäöüß0-9]+/).filter(w => w.length >= 5);
-const nichtVerwendet = notizpunkte.filter(z => !alleZitate.some(q => q.length > 8 && (norm(z).includes(q) || q.includes(norm(z))))
+const nichtVerwendet = notizpunkte.filter(z => !ANREIZ.test(z) && !alleZitate.some(q => q.length > 8 && (norm(z).includes(q) || q.includes(norm(z))))
   && woerter(z).filter(w => entwurfNorm.includes(w)).length < 0.6 * woerter(z).length);
 
-// 2) Einwände (Fundstelle im Text?) und Fragen
+const WARNSIGNALE = [
+  { id: 'risiko_gering', re: /risiko.{0,40}gering|gering.{0,20}risiko|bewährte\s+pyrolyse|bewährte\s+technik/i, kerne: ['gering', 'bewährt'], abschnitte: ['A4'], label: 'technisches Risiko gering / bewährte Technik' },
+  { id: 'nichts_vergleichbares', re: /nichts vergleichbares|wären die ersten|weltweit nichts/i, kerne: ['vergleichbar', 'ersten', 'weltweit'], abschnitte: ['A6', 'A7'], label: 'nichts Vergleichbares' },
+  { id: 'landesfoerderung', re: /landesprogramm|landesförderung|laboranlage.{0,40}förderung|förderung.{0,40}laboranlage/i, kerne: ['landes', 'laboranlage'], abschnitte: ['A5', 'A8', 'C'], label: 'parallele Landesförderung' },
+];
+const kernBefunde = [];
+WARNSIGNALE.forEach(w => {
+  const treffer = notizpunkte.find(n => w.re.test(n));
+  if (!treffer) return;
+  const ok = w.abschnitte.some(id => {
+    const t = norm((abschnitte.find(a => a.id === id) || {}).antragstext || '');
+    return w.kerne.some(k => t.includes(k));
+  });
+  if (!ok) {
+    kernBefunde.push({ id: w.id, label: w.label, notiz: treffer, abschnitte: w.abschnitte });
+    // Kernsatz in den ersten Zielabschnitt setzen, wenn fehlend
+    const ziel = abschnitte.find(a => a.id === w.abschnitte[0]);
+    if (ziel && !norm(ziel.antragstext).includes(norm(treffer).slice(0, 40))) {
+      const satz = 'Laut Angaben der Geschäftsführung: ' + treffer.replace(/^Fr\.\s*\w+:\s*[„"]?|[„"]$/g, '').trim();
+      ziel.antragstext = (ziel.antragstext ? ziel.antragstext + ' ' : '') + satz;
+      ziel.aussagen.push({ satz, quelle_dok: 'N1', zitat: treffer, art: 'Kundenangabe', ok: true, gesperrt: false, befunde: [], verankert: true, vom_code: true });
+    }
+  }
+});
+
+// 1c) Kein leerer Abschnitt: Lücken des Analysten (sonst Leitfragen) als [OFFEN] einsetzen
+abschnitte.forEach(a => {
+  const woerterOhneOffen = String(a.antragstext || '').replace(/\[OFFEN[^\]]*\]/g, ' ').split(/\s+/).filter(Boolean).length;
+  if (woerterOhneOffen >= 5 || /\[OFFEN/.test(a.antragstext || '')) return;
+  const was = luecken.filter(l => l.abschnitt_id === a.id).map(l => l.was_fehlt + (l.adresse ? ' (' + l.adresse + ')' : ''));
+  const offenText = '[OFFEN: ' + (was.length ? was.join('; ') : a.argumentation.join('; ')) + ']';
+  a.antragstext = ((a.antragstext || '') + ' ' + offenText).trim();
+  a.vom_code_offen = true;
+});
+abschnitte.forEach(a => { a.offen = [...String(a.antragstext || '').matchAll(/\[OFFEN:?\s*([^\]]*)\]/g)].map(m => m[1].trim() || 'Angabe fehlt'); });
+
+// 1d) Generische Notiz-Regeln → Hinweise, Recherche, Code-Fragen
+const notizHinweise = [], codeFragen = [], codeRecherche = [];
+const NOTIZREGELN = [
+  { id: 'anreiz', re: ANREIZ,
+    hinweis: n => `⚠ Anreizeffekt gefährdet (Nr. 4): „${n}“ – nicht in den Antrag. Der Kunde muss erklären, was ohne Förderung anders wäre; keine Begründung vorformulieren (Risiko § 264 StGB).`,
+    frage: () => ({ frage: 'Was würde sich ohne Förderung an Startzeitpunkt, Umfang oder Ausgaben ändern? Ist die genannte Anschaffung bzw. Maßnahme unabhängig vom FuE-Projekt bereits beschlossen?', adressat: 'Kunde: Geschäftsführung', prioritaet: 1, abschnitte: ['A8'], warum: 'Anreizeffekt (Nr. 4) – würde das Vorhaben ohnehin so durchgeführt, ist es nicht förderfähig.' }),
+    abgedeckt: /ohne förderung/i },
+  { id: 'markt_unbelegt', re: /markt.{0,40}(riesig|enorm|gigantisch|sehr groß)|(riesig|enorm|gigantisch).{0,30}markt/i,
+    hinweis: n => `ℹ Unbelegte Marktaussage „${n}“ – keine Zahl erfinden; Marktvolumen öffentlich recherchieren.`,
+    recherche: () => ({ frage: 'Marktvolumen bzw. Stückzahlen im Zielmarkt mit öffentlicher Quelle belegen (Kundenaussage nur qualitativ).', adressat: 'Recherche', prioritaet: 1, abschnitte: ['A1', 'B1'], warum: 'Eine Marktaussage ohne Zahl und Quelle trägt im Antrag nicht.' }) },
+  { id: 'vermutung', re: /vermutlich|vermuten|wahrscheinlich|nicht geprüft|noch nicht gemessen|nicht gemessen/i,
+    frage: n => ({ frage: `Zur Notiz „${n}“: Wurde das inzwischen geprüft bzw. gemessen (mit Ergebnis)? Wenn nein: Soll die Klärung Teil des FuE-Projekts sein?`, adressat: 'Kunde: Entwicklung/Technik', prioritaet: 1, abschnitte: ['A4'], warum: 'Eine Vermutung darf im Antrag nicht als Tatsache stehen; eine geprüfte Ursache stärkt das Risikoargument.' }),
+    abgedeckt: /geprüft|überprüft|ursache/i, wortbezug: 2 },
+  { id: 'loi', re: /interesse bekundet|würde.{0,30}muster.{0,20}testen|schreiben gibt es (noch )?nicht|absichtserklärung/i,
+    frage: () => ({ frage: 'Kann der interessierte Pilotkunde eine schriftliche Absichtserklärung (Letter of Intent) abgeben?', adressat: 'Kunde: Geschäftsführung', prioritaet: 2, abschnitte: ['A5', 'B3'], warum: 'Belegt den Marktbedarf im Markteinführungskonzept (Nr. 6.1.1 e).' }),
+    abgedeckt: /absichtserklärung|letter of intent|\bloi\b/i },
+];
+NOTIZREGELN.forEach(r => notizpunkte.filter(n => r.re.test(n)).forEach(n => {
+  if (r.hinweis) notizHinweise.push(r.hinweis(n));
+  if (r.recherche) codeRecherche.push({ ...r.recherche(n), quelle: 'Code-Regel' });
+  if (r.frage) codeFragen.push({ regel: r, notiz: n, f: { ...r.frage(n), zu: n } });
+}));
+
+// 2) Einwände und Fragen (Kunde max. 8, Recherche/Berater getrennt)
 const einwaende = (pr.einwaende || []).map(e => {
   const abW = (writer.abschnitte || []).find(a => a.id === e.abschnitt_id);
   const abE = abschnitte.find(a => a.id === e.abschnitt_id);
   const imEntwurf = !!abW && norm(abW.text).includes(norm(e.textstelle));
-  return { ...e, regel_id: e.fundstelle || 'keine', fundstelle_ok: imEntwurf, im_endtext: !!abE && norm(abE.text).includes(norm(e.textstelle)) };
+  return { ...e, regel_id: e.fundstelle || 'keine', fundstelle_ok: imEntwurf, im_endtext: !!abE && norm(abE.antragstext || abE.text).includes(norm(e.textstelle)) };
 });
-const menschlichPruefen = abschnitte.flatMap(a => a.aussagen.filter(x => x.quelle_dok === 'Fachwissen' || x.art === 'fachliche Herleitung').map(x => `${a.id}: fachliche Herleitung bestätigen – „${x.satz}“`))
-  .concat((gutachten.menschliches_urteil || []).map(m => 'Fachurteil: ' + m));
-// Code-Regel (Expertenregel, unabhängig von der KI): Eigene Vorarbeit ohne Messwert -> Frage nach Messwert und Ursache
+// Leitplanke: beim Anreizeffekt keine vorformulierte Begründung durch die KI
+spannungen.forEach(s => {
+  if (ANREIZ.test(s.aussage || '') || /anreiz/i.test((s.warum_foerderung || '') + ' ' + (s.hypothese_blatt || '')))
+    s.hypothese_blatt = 'Nur der Kunde kann das wahrheitsgemäß beantworten – keine Begründung vorformulieren (Erklärung zum Anreizeffekt, Risiko § 264 StGB).';
+});
+const menschlichPruefen = (gutachten.menschliches_urteil || []).map(m => 'Fachurteil: ' + m)
+  .concat(spannungen.filter(s => s.hypothese_blatt).map(s => `Prüffrage zu Spannung ${s.abschnitt_id} („${s.aussage}“): ${s.hypothese_blatt}`));
+
+const wortSet = t => new Set(norm(t).replace(/[^a-zäöüß0-9]+/g, ' ').split(' ').filter(w => w.length > 4));
+const aehnlich = (a, b) => { const A = wortSet(a), B = wortSet(b); if (!A.size || !B.size) return false; let n = 0; A.forEach(w => { if (B.has(w)) n++; }); return n / Math.min(A.size, B.size) >= 0.6; };
 const kiFragen = [];
-(analyse.fragen || []).forEach(f => kiFragen.push({ ...f, quelle: 'Analyst (KI)' }));
-(gutachten.fragen || []).forEach(f => { if (!kiFragen.some(g => norm(g.frage).slice(0, 45) === norm(f.frage).slice(0, 45))) kiFragen.push({ ...f, quelle: 'Reviewer (KI)' }); });
-abschnitte.forEach(a => a.aussagen.filter(x => x.art === 'eigene Vorarbeit' && zahlen(x.satz).length === 0).forEach(x => {
-  const kern = woerter(x.satz).filter(w => !['angaben', 'unternehmens', 'bisherigen', 'traten'].includes(w));
-  const abgedeckt = kiFragen.some(f => kern.some(w => norm(f.frage).includes(w.slice(0, 7))) && /(gemessen|messwert|quote|rate)/i.test(f.frage) && /ursache/i.test(f.frage));
-  if (!abgedeckt && !kiFragen.some(f => f.quelle === 'Code-Regel' && f.zu === x.satz)) kiFragen.push({
-    frage: `Zur Vorarbeit „${x.satz}“: Wurde dazu ein Messwert erhoben (mit Bezugsgröße, z. B. Anzahl geprüfter Teile)? Ist die Ursache bekannt, oder soll sie im FuE-Projekt erst untersucht werden?`,
-    adressat: 'Kunde: Entwicklung/Technik', prioritaet: 1, abschnitte: [a.id], zu: x.satz, quelle: 'Code-Regel',
-    warum: 'Entscheidet, was als gesicherte Vorarbeit und was als offene technische Frage (technisches Risiko) in den Antrag kommt.' });
+const pushFrage = (f, quelle) => {
+  if (kiFragen.some(g => g.adressat === f.adressat && aehnlich(g.frage, f.frage))) return;
+  kiFragen.push({ ...f, quelle });
+};
+(analyse.fragen || []).forEach(f => pushFrage(f, 'Analyst (KI)'));
+(gutachten.fragen || []).forEach(f => pushFrage(f, 'Reviewer (KI)'));
+// Code-Regeln aus den Notizen: nur, wenn keine KI-Frage den Punkt schon abdeckt
+codeFragen.forEach(({ regel, notiz, f }) => {
+  const nw = woerter(notiz);
+  const abgedeckt = kiFragen.some(g => regel.abgedeckt.test(g.frage) && (!regel.wortbezug || nw.filter(w => norm(g.frage).includes(w.slice(0, 6))).length >= regel.wortbezug));
+  if (!abgedeckt) pushFrage(f, 'Code-Regel');
+});
+// Code-Regel: nur echte Versuchsvorarbeit ohne Messwert
+abschnitte.forEach(a => a.aussagen.filter(x => x.art === 'eigene Vorarbeit' && !x.gesperrt && zahlen(x.satz).length === 0 && istVersuchssatz(x.satz)).forEach(x => {
+  const abgedeckt = kiFragen.some(f => /(gemessen|messwert|quote|rate)/i.test(f.frage) && /ursache/i.test(f.frage)
+    && woerter(x.satz).some(w => norm(f.frage).includes(w.slice(0, 7))));
+  if (!abgedeckt) pushFrage({
+    frage: `Zur Vorarbeit „${x.satz}“: Wurde dazu ein Messwert erhoben (mit Bezugsgröße)? Ist die Ursache bekannt, oder soll sie im FuE-Projekt erst untersucht werden?`,
+    adressat: 'Kunde: Entwicklung/Technik', prioritaet: 1, abschnitte: [a.id], zu: x.satz,
+    warum: 'Entscheidet, was als gesicherte Vorarbeit und was als offene technische Frage in den Antrag kommt.',
+  }, 'Code-Regel');
 }));
-const fragen = kiFragen.slice().sort((a, b) => a.prioritaet - b.prioritaet).map((f, i) => ({ id: 'F' + (i + 1), ...f }));
 
-// 3) Harte Prüfhinweise aus Stammdaten (Hinweise, keine Urteile)
-const k = Number(form.geplante_kosten_eur), b = Number(form.beschaeftigte);
-const hinweise = [
-  !form.geplante_kosten_eur ? '? Kosten fehlen (Nr. 5.4.1)' : k > 690000 ? `ℹ Kosten ${eur(k)} über der Obergrenze zuwendungsfähiger Kosten von 690.000 € (Nr. 5.4.1) – kein Ausschluss, gefördert werden höchstens 690.000 €` : '✓ Kosten innerhalb 690.000 € zuwendungsfähig (Nr. 5.4.1)',
-  !form.beschaeftigte ? '? Beschäftigte fehlen (Nr. 3.1.1)' : b >= 500 ? `⚠ ${b} Beschäftigte – Einzelprojekt nur unter 500 inkl. verbundener Unternehmen (Nr. 3.1.1)` : `✓ ${b} Beschäftigte, unter 500 (Nr. 3.1.1)`,
-  !(form.projektstart && form.antragsdatum) ? '? Antragsdatum/Projektstart fehlen (Nr. 4.5.2 b)' : String(form.projektstart) <= String(form.antragsdatum) ? '⚠ Projektstart nicht nach Antragsdatum – vorzeitiger Beginn schließt Förderung aus (Nr. 4.5.2 b)' : '✓ Projektstart nach Antragsdatum (Nr. 4.5.2 b)',
-];
+const istKunde = f => /^Kunde:/.test(f.adressat || '');
+const kundenRoh = kiFragen.filter(istKunde).sort((a, b) => (a.prioritaet - b.prioritaet) || ((a.quelle === 'Code-Regel' ? 0 : 1) - (b.quelle === 'Code-Regel' ? 0 : 1))).slice(0, 8);
+const rechercheFragen = kiFragen.filter(f => f.adressat === 'Recherche').concat(codeRecherche)
+  .concat(luecken.filter(l => l.adresse === 'recherche').map(l => ({
+    frage: l.was_fehlt, adressat: 'Recherche', prioritaet: 2, abschnitte: [l.abschnitt_id],
+    warum: 'Öffentliche Quelle – nicht den Kunden recherchieren lassen.', quelle: 'Analyst-Lücke',
+  })));
+const beraterFragen = kiFragen.filter(f => f.adressat === 'Entscheidung Berater')
+  .concat(luecken.filter(l => l.adresse === 'berater').map(l => ({
+    frage: l.was_fehlt, adressat: 'Entscheidung Berater', prioritaet: 2, abschnitte: [l.abschnitt_id],
+    warum: 'Strategie/Haftung – Berater entscheidet.', quelle: 'Analyst-Lücke',
+  })));
+const ohneDubletten = l => l.filter((f, i) => !l.slice(0, i).some(g => aehnlich(g.frage, f.frage)));
+const fragen = kundenRoh.concat(ohneDubletten(rechercheFragen)).concat(ohneDubletten(beraterFragen)).map((f, i) => ({ id: 'F' + (i + 1), ...f }));
 
-// 4) Teil C – Personalaufwand: KI hat nur abgelesen, hier wird gerechnet
+// 3) Stammdaten-Hinweise (Gesamtkosten oft erst aus Planung)
+const kRaw = form.geplante_kosten_eur;
+const k = (kRaw !== undefined && kRaw !== null && String(kRaw).trim() !== '') ? Number(kRaw) : NaN;
+const hatKosten = Number.isFinite(k) && k > 0;
+const b = Number(form.beschaeftigte);
+const ratePm = Number(form.durchschnitt_personalkosten_eur_pro_pm);
+const hatRatePm = Number.isFinite(ratePm) && ratePm > 0;
+
+// 4) Kalkulation zuerst (Hinweise nutzen PM/Aufträge)
 const kal = red.kalkulation || { personal: [], auftraege: [] };
 const zeile = (z, feld) => {
   const d = docs.find(x => x.id === z.quelle_dok), bef = [];
-  if (!d || !norm(d.text).includes(norm(z.zitat))) bef.push('Zitat nicht wörtlich in ' + z.quelle_dok);
+  if (!d || !zitatPruefen(d.text, z.zitat).ok) bef.push('Zitat nicht wörtlich in ' + z.quelle_dok);
   if (z[feld] !== null && !zahlen(z.zitat).some(q => q.wert === z[feld])) bef.push('Wert ' + z[feld] + ' nicht im Zitat');
   return { ...z, ok: bef.length === 0, befunde: bef };
 };
@@ -110,105 +291,184 @@ const auftraege = (kal.auftraege || []).map(z => zeile(z, 'betrag_eur'));
 const pm = personal.filter(z => z.ok && z.personenmonate !== null).reduce((n, z) => n + z.personenmonate, 0);
 const auftragSumme = auftraege.filter(z => z.ok && z.betrag_eur !== null).reduce((n, z) => n + z.betrag_eur, 0);
 const lz = Number(form.laufzeit_monate) || null;
+const personalSchaetzung = (hatRatePm && pm > 0) ? Math.round(ratePm * pm) : null;
+const kostenSchaetzung = (personalSchaetzung !== null) ? personalSchaetzung + auftragSumme : null;
+const foerdersatzHinweis = !form.beschaeftigte ? null : b < 50 ? 0.40 : b < 250 ? 0.35 : 0.25;
+const foerdersummeOrientierung = (hatKosten ? k : kostenSchaetzung);
+const foerdersummeSchaetzung = (foerdersummeOrientierung && foerdersatzHinweis)
+  ? Math.round(Math.min(foerdersummeOrientierung, 690000) * foerdersatzHinweis) : null;
+
 const kalkulation = {
   personal, auftraege, personenmonate_summe: pm, auftraege_summe_eur: auftragSumme, laufzeit_monate: lz,
-  vollzeitaequivalent: lz ? Math.round(pm / lz * 10) / 10 : null, anteil_auftraege: k ? Math.round(auftragSumme / k * 100) : null,
+  vollzeitaequivalent: lz ? Math.round(pm / lz * 10) / 10 : null,
+  anteil_auftraege: hatKosten ? Math.round(auftragSumme / k * 100) : (personalSchaetzung ? Math.round(auftragSumme / (personalSchaetzung || 1) * 100) : null),
+  geplante_kosten_eur: hatKosten ? k : null,
+  durchschnitt_personalkosten_eur_pro_pm: hatRatePm ? ratePm : null,
+  personalkosten_schaetzung_eur: personalSchaetzung,
+  gesamtkosten_schaetzung_eur: kostenSchaetzung,
+  foerdersumme_orientierung_eur: foerdersummeSchaetzung,
+  obergrenze_zuwendungsfaehig_eur: 690000,
   offen: [
-    'Personalkosten: Gehälter bzw. Stundensätze liegen nicht vor – der Co-Pilot schätzt sie nicht.',
+    !hatKosten ? 'Gesamtkosten noch offen – ergeben sich aus Projektplanung (PM × Personalkosten + Aufträge + Sonstige), nicht als Fixwert im Erstgespräch.' : null,
+    !hatRatePm ? 'Personalkosten: Gehälter bzw. Stundensätze liegen nicht vor – der Co-Pilot erfindet sie nicht. Optional Ø EUR/PM im Formular für eine Schätzung.' : null,
     ...personal.filter(z => z.personenmonate === null).map(z => 'Personenmonate für ' + z.rolle),
     ...auftraege.filter(z => z.betrag_eur === null).map(z => 'Betrag für Auftrag an ' + z.auftragnehmer),
-    'Personenmonate je Arbeitspaket, übrige Kosten und Höchstgrenzen beim Personal nach den offiziellen ZIM-Hinweisen ergänzen.',
-  ],
+    'Personenmonate je Arbeitspaket [OFFEN] – Feinjustierung und Ausschöpfung der zuwendungsfähigen Kosten nur mit Berater auf dem Blatt.',
+  ].filter(Boolean),
+  vorschlag_hinweis: 'Beratungspraxis: zuwendungsfähige Kosten im RL-Rahmen über belastbare AP/PM ausschöpfen (Orientierung 690.000 €). Keine Fantasiepositionen im Antragstext.',
 };
 
-// 5) Checkliste der Pflichtunterlagen (Richtlinie 6.1.1 a/d, 4.1.4)
+const hinweise = [
+  !hatKosten
+    ? (pm > 0
+      ? `? Gesamtkosten noch offen (Nr. 5.4.1) – bisher belegt: ${pm} PM` + (auftragSumme ? ` + Aufträge ${eur(auftragSumme)}` : '') + (kostenSchaetzung ? ` → Schätzung ${eur(kostenSchaetzung)} (mit Ø-Satz)` : ' · Gehälter für €-Summe nachliefern')
+      : '? Gesamtkosten noch offen (Nr. 5.4.1) – erst aus Arbeitspaketen, PM und Personalkosten ableiten')
+    : k > 690000
+      ? `ℹ Kosten ${eur(k)} über der Obergrenze zuwendungsfähiger Kosten von 690.000 € (Nr. 5.4.1) – kein Ausschluss, gefördert werden höchstens 690.000 €`
+      : `✓ Geplante Kosten ${eur(k)} innerhalb 690.000 € zuwendungsfähig (Nr. 5.4.1)`,
+  !hatKosten ? 'ℹ Beratung: Kostenplanung mit Kunde so anlegen, dass zuwendungsfähige Kosten im Rahmen der RL sinnvoll ausgeschöpft werden (Fördersumme ↑) – über reale PM/Gehälter, nicht erfinden.' : '',
+  foerdersummeSchaetzung ? `ℹ Orientierung Fördersumme (ohne Region/Jung-Bonus): ca. ${eur(foerdersummeSchaetzung)} = ${Math.round(foerdersatzHinweis * 100)} % von min(Kosten, 690.000 €)` : '',
+  !form.beschaeftigte ? '? Beschäftigte fehlen (Nr. 3.1.1)' : b >= 500 ? `⚠ ${b} Beschäftigte – Einzelprojekt nur unter 500 inkl. verbundener Unternehmen (Nr. 3.1.1)` : `✓ ${b} Beschäftigte, unter 500 (Nr. 3.1.1)`,
+  !(form.projektstart && form.antragsdatum) ? '? Antragsdatum/Projektstart fehlen (Nr. 4.5.2 b)' : String(form.projektstart) <= String(form.antragsdatum) ? '⚠ Projektstart nicht nach Antragsdatum – vorzeitiger Beginn schließt Förderung aus (Nr. 4.5.2 b)' : '✓ Projektstart nach Antragsdatum (Nr. 4.5.2 b)',
+  ...kernBefunde.map(x => `⚠ Warnsignal-Kern fehlte im Antrag – ergänzt: ${x.label}`),
+  ...notizHinweise,
+  !form.beschaeftigte ? '' : b < 50 ? `ℹ Fördersatz voraussichtlich 40 % (kleines Unternehmen, ${b} Beschäftigte); 45 % bei Sitz in strukturschwacher Region oder als junges Unternehmen – Umsatz/Bilanzsumme, Region und Gründungsjahr prüfen (Nr. 5.2.1)`
+    : b < 250 ? `ℹ Fördersatz voraussichtlich 35 % (mittleres Unternehmen) – KMU-Einstufung mit Umsatz/Bilanzsumme prüfen (Nr. 5.2.1)` : `ℹ Fördersatz voraussichtlich 25 % (Unternehmen nach Nr. 3.1.1 b) (Nr. 5.2.1)`,
+  auftragSumme > 0 ? `ℹ Aufträge an Dritte ${eur(auftragSumme)} – Grenze 35 % der Personaleinzelkosten (Nr. 5.3.1 b); prüfbar, sobald Gehälter vorliegen` : '',
+].filter(Boolean);
+
+// 5) Checkliste
 const vorhanden = Array.isArray(form.vorhandene_unterlagen) ? form.vorhandene_unterlagen
   : String(form.vorhandene_unterlagen || '').split(/[,;\n]/).map(x => x.trim()).filter(Boolean);
 const checkliste = G.checkliste_a
   .filter(c => c.nur_wenn !== 'auftraege' || auftraege.length > 0)
   .map(c => ({ id: c.id, titel: c.id === 'kmu' && b >= 250 ? 'Erklärung zur Einstufung als antragsberechtigtes Unternehmen (250–499 Beschäftigte)' : c.titel, rl: c.rl, vorhanden: vorhanden.includes(c.kurz) }));
 
-// 6) Gesprächsleitfaden für das nächste Kundengespräch + was noch offen ist
-const ADR = ['Kunde: Entwicklung/Technik', 'Kunde: Geschäftsführung', 'Recherche', 'Entscheidung Berater'];
-const titelVon = id => (abschnitte.find(a => a.id === id) || { titel: id }).titel;
+// 6) Leitfaden: Kundenfragen getrennt von Recherche/Berater
+const ADR_KUNDE = ['Kunde: Entwicklung/Technik', 'Kunde: Geschäftsführung'];
 const leitfaden = {
-  gruppen: ADR.map(ad => ({ adressat: ad, fragen: fragen.filter(f => f.adressat === ad) })).filter(g => g.fragen.length),
+  gruppen: ADR_KUNDE.map(ad => ({ adressat: ad, fragen: fragen.filter(f => f.adressat === ad) })).filter(g => g.fragen.length),
+  recherche: fragen.filter(f => f.adressat === 'Recherche'),
+  berater: fragen.filter(f => f.adressat === 'Entscheidung Berater'),
+  spannungen,
+  luecken_recherche: luecken.filter(l => l.adresse === 'recherche'),
+  luecken_berater: luecken.filter(l => l.adresse === 'berater'),
   offene_stellen: abschnitte.flatMap(a => a.offen.map(o => ({ abschnitt: a.id, titel: a.titel, was: o }))),
   fehlende_unterlagen: checkliste.filter(c => !c.vorhanden).map(c => c.titel + ' (Nr. ' + c.rl + ')'),
   kalkulation_offen: kalkulation.offen,
   nicht_verwendete_notizpunkte: nichtVerwendet,
+  warnsignal_kerne: kernBefunde,
 };
 
 const alle = abschnitte.flatMap(a => a.aussagen);
+const ff = analyse.foerderfaehigkeit || { einschaetzung: 'unklar', begruendung: '', kriterien: [] };
+const bewertung = gutachten.bewertung || [];
 const checks = {
-  abschnitte: abschnitte.filter(a => !/Abschnitt fehlt/.test(a.text)).length + '/' + abschnitte.length,
+  abschnitte: abschnitte.filter(a => (a.antragstext || a.text) && !/Abschnitt fehlt/.test(a.antragstext || a.text)).length + '/' + abschnitte.length,
   belege: alle.length, belege_mit_befund: alle.filter(x => !x.ok).length, belege_nicht_am_satz_verankert: alle.filter(x => x.ok && x.verankert === false).length,
+  saetze_gesperrt: alle.filter(x => x.gesperrt).length,
   zahlen_ohne_beleg: abschnitte.reduce((n, a) => n + a.zahlen_ohne_beleg.length, 0),
   einwaende: einwaende.length, fundstellen_nicht_gefunden: einwaende.filter(e => !e.fundstelle_ok).length,
-  offen: leitfaden.offene_stellen.length, fragen: fragen.length, notizpunkte_nicht_verwendet: nichtVerwendet.length + '/' + notizpunkte.length,
+  offen: leitfaden.offene_stellen.length, fragen: kundenRoh.length, fragen_recherche: rechercheFragen.length,
+  notizpunkte_nicht_verwendet: nichtVerwendet.length + '/' + notizpunkte.length,
+  warnsignale_ohne_kern: kernBefunde.length,
   kalkulationszeilen_mit_befund: personal.concat(auftraege).filter(z => !z.ok).length,
   unterlagen_fehlen: checkliste.filter(c => !c.vorhanden).length + '/' + checkliste.length,
   menschlich_pruefen: menschlichPruefen.length,
+  notizstil: abschnitte.reduce((n, a) => n + a.notizstil.length, 0),
+  saetze_wortgleich_aus_notiz: abschnitte.reduce((n, a) => n + a.wortgleich, 0),
+  abschnitte_vom_code_mit_offen_gefuellt: abschnitte.filter(a => a.vom_code_offen).length,
 };
-const ff = analyse.foerderfaehigkeit || { einschaetzung: 'unklar', begruendung: '', kriterien: [] };
-const bewertung = gutachten.bewertung || [];
-const einreichungsreif = checks.offen === 0 && checks.belege_mit_befund === 0 && checks.zahlen_ohne_beleg === 0
-  && ff.einschaetzung === 'voraussichtlich förderfähig' && !fragen.some(f => f.prioritaet === 1) && !bewertung.some(b => ['schwach', 'fehlt'].includes(b.note));
-const status = einreichungsreif ? 'Entwurf vollständig – fachliche Freigabe durch den Berater erforderlich' : 'NICHT EINREICHUNGSREIF – offene Informationen, Befunde oder Schwächen (siehe Prüfliste)';
+const einreichungsreif = checks.offen === 0 && checks.notizstil === 0 && checks.belege_mit_befund === 0 && checks.zahlen_ohne_beleg === 0
+  && ff.einschaetzung === 'voraussichtlich förderfähig' && !kundenRoh.some(f => f.prioritaet === 1) && !bewertung.some(b => ['schwach', 'fehlt'].includes(b.note));
+const status = einreichungsreif ? 'Entwurf vollständig – fachliche Freigabe durch den Berater erforderlich' : 'NICHT EINREICHUNGSREIF – offene Informationen, Befunde oder Schwächen (siehe Beraterblatt)';
+const pkText = norm([form.notizen, form.unterlagen, form.firma, JSON.stringify(form)].join(' '));
+const kopfRoh = red.kopf || {};
+const titelOk = s => { const t = String(s || '').trim(); if (!t || /\[?\s*offen/i.test(t)) return '[OFFEN]'; return pkText.includes(norm(t).slice(0, 20)) || pkText.includes(norm(t.split(/[–—-]/)[0]).slice(0, 16)) ? t : '[OFFEN]'; };
+const akroOk = s => { const t = String(s || '').trim(); if (!t || /\[?\s*offen/i.test(t)) return '[OFFEN]'; return pkText.includes(norm(t)) ? t : '[OFFEN]'; };
 const kopf = {
   unternehmen: form.firma || '[OFFEN]',
-  vorhabentitel: (red.kopf && red.kopf.vorhabentitel) || '[OFFEN]',
-  akronym: (red.kopf && red.kopf.akronym) || '[OFFEN]',
+  vorhabentitel: titelOk(kopfRoh.vorhabentitel),
+  akronym: akroOk(kopfRoh.akronym),
   laufzeit: (lz ? lz + ' Monate' : '[OFFEN]') + (form.projektstart ? ', geplanter Start ' + form.projektstart : ''),
 };
 
-// 7) Word-Antragsformular: Platzhalter der Arbeitsvorlage füllen, .docx (ZIP, ohne Kompression) bauen
+// 7) Word: Antrag A–C (gereinigter Text) + Beraterblatt in D
 const wRun = (t, opt = {}) => `<w:r>${opt.b || opt.i || opt.hl || opt.c ? '<w:rPr>' + (opt.b ? '<w:b/>' : '') + (opt.i ? '<w:i/>' : '') + (opt.c ? '<w:color w:val="' + opt.c + '"/>' : '') + (opt.hl ? '<w:highlight w:val="' + opt.hl + '"/>' : '') + '</w:rPr>' : ''}<w:t xml:space="preserve">${esc(t)}</w:t></w:r>`;
 const wPara = (text, opt = {}) => `<w:p>${opt.style ? '<w:pPr><w:pStyle w:val="' + opt.style + '"/></w:pPr>' : ''}${String(text).split(/(\[OFFEN[^\]]*\])/).filter(Boolean).map(t => /^\[OFFEN/.test(t) ? wRun(t, { hl: 'yellow' }) : wRun(t, opt)).join('')}</w:p>`;
 const wTabelle = rows => `<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:tblBorders>${['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(x => `<w:${x} w:val="single" w:sz="4" w:space="0" w:color="999999"/>`).join('')}</w:tblBorders></w:tblPr>` +
   rows.map((r, i) => `<w:tr>${r.map(c => `<w:tc><w:tcPr><w:tcW w:w="0" w:type="auto"/></w:tcPr>${wPara(c, i === 0 ? { b: true } : {})}</w:tc>`).join('')}</w:tr>`).join('') + '</w:tbl>';
-const absatzXml = t => String(t || '').split(/\n+/).filter(x => x.trim()).map(x => wPara(x)).join('') || wPara('[OFFEN]');
+const absatzXml = t => String(t || '').split(/\n+/).filter(x => x.trim()).map(x => wPara(x)).join('') || wPara('[OFFEN: Inhalt fehlt – siehe Beraterblatt]');
 const blocks = {};
-abschnitte.forEach(a => { blocks[a.platzhalter] = absatzXml(a.text); });
-blocks.arbeitsplan = absatzXml((abschnitte.find(a => a.id === 'C') || {}).text) +
+abschnitte.forEach(a => { blocks[a.platzhalter] = absatzXml(a.antragstext || ''); });
+blocks.arbeitsplan = absatzXml((abschnitte.find(a => a.id === 'C') || {}).antragstext) +
   wPara('Personalaufwand (Personenmonate aus den Unterlagen abgelesen, Summe vom Code gerechnet)', { b: true }) +
   wTabelle([['Person / Rolle', 'Personenmonate', 'Quelle'], ...personal.map(z => [z.rolle, z.personenmonate === null ? '[OFFEN]' : String(z.personenmonate).replace('.', ',') + ' PM', z.quelle_dok + (z.ok ? '' : ' ⚠')]),
     ['Summe', pm.toLocaleString('de-DE') + ' PM' + (lz ? ' ≈ ' + kalkulation.vollzeitaequivalent.toLocaleString('de-DE') + ' Vollzeitkräfte über ' + lz + ' Monate' : ''), 'Code']]) +
   (auftraege.length ? wPara('Aufträge an Dritte', { b: true }) + wTabelle([['Auftragnehmer', 'Betrag', 'Quelle'], ...auftraege.map(z => [z.auftragnehmer, z.betrag_eur === null ? '[OFFEN]' : eur(z.betrag_eur), z.quelle_dok + (z.ok ? '' : ' ⚠')]),
-    ['Summe', eur(auftragSumme) + (kalkulation.anteil_auftraege !== null ? ' (' + kalkulation.anteil_auftraege + ' % der geplanten Kosten von ' + eur(k) + ')' : ''), 'Code']]) : '') +
-  kalkulation.offen.map(o => wPara('[OFFEN: ' + o + ']')).join('');
+    ['Summe', eur(auftragSumme) + (hatKosten && kalkulation.anteil_auftraege !== null ? ' (' + kalkulation.anteil_auftraege + ' % der geplanten Kosten von ' + eur(k) + ')' : ''), 'Code']]) : '') +
+  wPara(hatKosten ? ('Geplante Gesamtkosten (Angabe): ' + eur(k)) : '[OFFEN: Gesamtkosten – aus PM × Personalkosten + Aufträge ableiten; Orientierung zuwendungsfähig bis 690.000 €.]') +
+  (kostenSchaetzung ? wPara('Kostenschätzung (nur Beraterblatt, Ø-Satz × PM + Aufträge): ' + eur(kostenSchaetzung) + (foerdersummeSchaetzung ? ' · Fördersumme-Orientierung ca. ' + eur(foerdersummeSchaetzung) : ''), { i: true, c: '555555' }) : wPara(kalkulation.vorschlag_hinweis, { i: true, c: '555555' })) +
+  wPara('[OFFEN: Personenmonate je Arbeitspaket – nicht belegt; Vorschlag nur auf dem Beraterblatt.]');
+
 blocks.offene_fragen =
+  wPara('BERATERBLATT – expert-backed – nicht mit einreichen', { b: true, c: 'B42318' }) +
   wPara('Status: ' + status, { b: true, c: einreichungsreif ? '0F766E' : 'B42318' }) +
-  wPara('Erste Einschätzung der Förderfähigkeit (Agent 1 – Analyst)', { style: 'Heading2' }) +
+  wPara('Expert Gates A–D (MVP – Berater entscheidet)', { style: 'Heading2' }) +
+  wPara('☐ Gate A – Strategy: ' + expertGates.A_strategy.plain) +
+  ((strategy.gate_a_checkliste || []).map(c => wPara('   ☐ ' + c)).join('') || wPara('   (keine Checkliste)')) +
+  wPara('Förderstory (Vorschlag): ' + (strategy.foerderstory || '–'), { i: true, c: '555555' }) +
+  wPara('☐ Gate B – Research: ' + expertGates.B_research.plain + (hatR1 ? ' · R1 liegt vor.' : '')) +
+  wPara(hatR1 ? 'R1-Inhalt (gekürzt): ' + String(docs.find(d => d.id === 'R1').text).slice(0, 400) : 'Runde 2 Qualität: freigegebene SdT-Zeilen ins Feld gate_b_freigabe legen und Lauf erneut starten.', { i: true, c: '555555' }) +
+  ((research.fragen_an_berater || []).map(c => wPara('   ☐ ' + c)).join('')) +
+  wPara('☐ Gate C – Kundenkontakt: ' + expertGates.C_kunde.plain + (hatN2 ? ' · N2 liegt vor.' : '')) +
+  wPara('☐ Gate D – Freigabe: ' + expertGates.D_freigabe.plain) +
+  wPara('Runde 2: Antworten ins Formularfeld „antworten_runde2“ (z. B. F1: …) und Workflow erneut starten.', { i: true, c: '555555' }) +
+  wPara('Strategy – Argumentplan', { style: 'Heading2' }) +
+  ((strategy.plan || []).map(p => wPara(`${p.abschnitt_id} [${p.beleg_status}] ${p.behauptung} (${p.kriterium}) – fehlt: ${p.wenn_fehlt}`)).join('') || wPara('Kein Plan.')) +
+  wPara('Research – Stand der Technik (ungeprüft)', { style: 'Heading2' }) +
+  ((research.vergleich_stand_technik || []).map(r => wPara(`${r.abschnitt}: ${r.name_oder_ansatz} | ${r.parameter}: ${r.grenze_oder_wert} | ${r.quelle_url_oder_hinweis} [${r.status}]`)).join('') || wPara('Keine Zeilen.')) +
+  wPara('Research – Markt/Bedarf (ungeprüft)', { style: 'Heading2' }) +
+  ((research.markt_bedarf || []).map(r => wPara(`${(r.abschnitte || []).join(',')}: ${r.hinweis} ← ${r.quelle_hinweis} [${r.status}]`)).join('') || wPara('Keine Zeilen.')) +
+  wPara('Suchplan', { style: 'Heading2' }) +
+  ((research.suchplan || []).map(r => wPara(`${r.quelle_vorschlag}: ${r.anfrage} → ${(r.abschnitte || []).join(', ')}`)).join('') || wPara('Kein Suchplan.')) +
+  wPara('Förderfähigkeit (Analyst)', { style: 'Heading2' }) +
   wPara('Gesamteinschätzung: ' + ff.einschaetzung + ' – ' + ff.begruendung, { b: true }) +
-  wTabelle([['Kriterium', 'Status', 'Begründung', 'Fundstelle'], ...(ff.kriterien || []).map(k => [k.kriterium, k.status, k.begruendung, k.fundstelle])]) +
-  wPara('Fachliche Bewertung des Entwurfs (Agent 3 – Reviewer)', { style: 'Heading2' }) +
-  wTabelle([['Kriterium', 'Bewertung', 'Begründung'], ...bewertung.map(x => [x.kriterium, x.note, x.begruendung])]) +
-  wPara('Erfordert menschliches Fachurteil', { style: 'Heading2' }) +
+  wTabelle([['Kriterium', 'Status', 'Begründung', 'Fundstelle'], ...(ff.kriterien || []).map(x => [x.kriterium, x.status, x.begruendung, x.fundstelle])]) +
+  wPara('Spannungen / Warnsignale', { style: 'Heading2' }) +
+  (spannungen.map(s => wPara(`${s.abschnitt_id}: ${s.aussage}`) + wPara('Warum: ' + s.warum_foerderung, { i: true, c: '555555' }) + (s.hypothese_blatt ? wPara('Hypothese (nur Blatt): ' + s.hypothese_blatt, { c: '1d4ed8' }) : '')).join('')
+    || kernBefunde.map(x => wPara('⚠ ' + x.label + ' – „' + x.notiz + '“')).join('')
+    || wPara('Keine markierten Spannungen.')) +
+  wPara('Gesprächsleitfaden – nur Kundenfragen (max. 8)', { style: 'Heading2' }) +
+  (leitfaden.gruppen.map(g => wPara(g.adressat, { style: 'Heading3' }) + g.fragen.map(f =>
+    wPara(`${f.id} (Priorität ${f.prioritaet}${f.quelle === 'Code-Regel' ? ', Code-Regel' : ''}): ${f.frage}`) + wPara(`Wofür: ${f.warum || '–'} · ${(f.abschnitte || []).join(', ')}`, { i: true, c: '555555' })).join('')).join('') || wPara('Keine.')) +
+  wPara('Recherche (öffentlich, ungeprüft – nicht den Kunden fragen)', { style: 'Heading2' }) +
+  (leitfaden.recherche.map(f => wPara(`${f.id || 'R'}: ${f.frage} · ${(f.abschnitte || []).join(', ')}`)).join('')
+    || leitfaden.luecken_recherche.map(l => wPara(`${l.abschnitt_id}: ${l.was_fehlt}`)).join('')
+    || wPara('Keine Recherchelücken markiert. Quellenkatalog: research_sources.md')) +
+  wPara('Entscheidung Berater', { style: 'Heading2' }) +
   (menschlichPruefen.map(m => wPara('☐ ' + m)).join('') || wPara('Keine.')) +
-  wPara('Überarbeitung durch Agent 4 – Editor', { style: 'Heading2' }) +
-  ((editor.aenderungen || []).map(c => wPara(`${c.abschnitt_id}: ${c.was}`)).join('') || wPara('Keine Änderungen protokolliert.')) +
-  wPara('Gesprächsleitfaden für das nächste Kundengespräch', { style: 'Heading2' }) +
-  leitfaden.gruppen.map(g => wPara(g.adressat, { style: 'Heading3' }) + g.fragen.map(f =>
-    wPara(`${f.id} (Priorität ${f.prioritaet}${f.quelle === "Code-Regel" ? ", Code-Regel" : ""}): ${f.frage}`) + wPara(`Wofür: ${f.warum || '–'} · vervollständigt ${(f.abschnitte || []).join(', ')}`, { i: true, c: '555555' })).join('')).join('') +
-  wPara('Noch offene Stellen im Entwurf', { style: 'Heading2' }) +
-  (leitfaden.offene_stellen.length ? leitfaden.offene_stellen.map(o => wPara(`${o.abschnitt} ${o.titel}: ${o.was}`)).join('') : wPara('Keine [OFFEN]-Markierungen im Text; offene Punkte siehe Fragen und Einwände.')) +
-  (nichtVerwendet.length ? wPara('Nicht in den Entwurf übernommene Notizpunkte (prüfen!)', { style: 'Heading2' }) + nichtVerwendet.map(z => wPara('⚠ ' + z, { c: 'B42318' })).join('') : '') +
-  wPara('Fehlende Unterlagen (Nr. 6.1.1 a/d)', { style: 'Heading2' }) +
-  (leitfaden.fehlende_unterlagen.map(u => wPara('☐ ' + u)).join('') || wPara('Alle Pflichtunterlagen liegen vor.')) +
-  wPara('Einwände des fachlichen Prüfers', { style: 'Heading2' }) +
-  (einwaende.map(e => wPara(`${e.abschnitt_id} · ${e.kategorie}${e.regel_id !== 'keine' ? ' (' + e.regel_id + ')' : ''}: ${e.einwand}`) + wPara('Verbesserung: ' + (e.verbesserung || '–') + (e.im_endtext ? '' : ' [vom Editor überarbeitet]'), { c: '0F766E' }) + wPara('Textstelle (Writer-Fassung): „' + e.textstelle + '“', { i: true, c: '555555' })).join('') || wPara('Keine.')) +
-  wPara('Prüfhinweise und Code-Prüfung', { style: 'Heading2' }) +
-  hinweise.map(h => wPara(h)).join('') +
-  wPara(`Belege: ${checks.belege - checks.belege_mit_befund}/${checks.belege} ok · Zahlen ohne Beleg: ${checks.zahlen_ohne_beleg} · Kalkulationszeilen mit Befund: ${checks.kalkulationszeilen_mit_befund}`) +
-  abschnitte.flatMap(a => a.aussagen.filter(x => !x.ok).map(x => wPara(`⚠ ${a.id}: ${x.befunde.join(' · ')} – „${x.satz}“`, { c: 'B42318' }))).join('') +
-  wPara('Vorschläge der KI zur Bestätigung (nicht im Antragstext)', { style: 'Heading2' }) +
+  wPara('Aus dem Antrag entfernte / gesperrte Sätze', { style: 'Heading2' }) +
+  (abschnitte.flatMap(a => a.entfernt.map(s => wPara(`${a.id}: ${s}`, { c: 'B42318' }))).join('') || wPara('Keine.')) +
+  wPara('Vorschläge der KI (nicht im Antrag)', { style: 'Heading2' }) +
   (abschnitte.flatMap(a => a.vorschlaege.map(v => wPara(`${a.id}: ${v.text}`))).join('') || wPara('Keine.')) +
-  wPara('Belegverzeichnis', { style: 'Heading2' }) +
-  abschnitte.flatMap(a => a.aussagen.map(x => wPara(`${a.id} – ${x.satz} ← ${x.quelle_dok}: „${x.zitat}“`, { c: '555555' }))).join('') +
+  wPara('Reviewer-Bewertung', { style: 'Heading2' }) +
+  wTabelle([['Kriterium', 'Bewertung', 'Begründung'], ...bewertung.map(x => [x.kriterium, x.note, x.begruendung])]) +
+  wPara('Editor-Änderungen', { style: 'Heading2' }) +
+  ((editor.aenderungen || []).map(c => wPara(`${c.abschnitt_id}: ${c.was}`)).join('') || wPara('Keine.')) +
+  wPara('Fehlende Unterlagen', { style: 'Heading2' }) +
+  (leitfaden.fehlende_unterlagen.map(u => wPara('☐ ' + u)).join('') || wPara('Alle Pflichtunterlagen liegen vor.')) +
+  wPara('Einwände', { style: 'Heading2' }) +
+  (einwaende.map(e => wPara(`${e.abschnitt_id} · ${e.kategorie}: ${e.einwand}`) + wPara('→ ' + (e.verbesserung || '–'), { c: '0F766E' })).join('') || wPara('Keine.')) +
+  wPara('Code-Prüfung', { style: 'Heading2' }) +
+  hinweise.map(h => wPara(h)).join('') +
+  wPara(`Belege: ${checks.belege - checks.belege_mit_befund}/${checks.belege} ok · gesperrt: ${checks.saetze_gesperrt} · Zahlen ohne Beleg: ${checks.zahlen_ohne_beleg}`) +
+  abschnitte.flatMap(a => a.aussagen.filter(x => !x.ok).map(x => wPara(`⚠ ${a.id}: ${x.befunde.join(' · ')} – „${x.satz}“`, { c: 'B42318' }))).join('') +
+  wPara('Belegverzeichnis (Antragssätze)', { style: 'Heading2' }) +
+  abschnitte.flatMap(a => a.aussagen.filter(x => !x.gesperrt).map(x => wPara(`${a.id} – ${x.satz} ← ${x.quelle_dok}: „${x.zitat}“`, { c: '555555' }))).join('') +
   wPara('Fachliche Freigabe', { style: 'Heading2' }) +
   wPara('Geprüft und freigegeben durch (Berater): ______________________   Datum: __________') +
-  wPara('Entwurf mit KI-Unterstützung erstellt. Der Antragsteller haftet für alle Angaben (§ 264 StGB).', { i: true, c: '555555' });
+  wPara('Entwurf mit KI-Unterstützung. Antragsteller haftet für alle Angaben (§ 264 StGB). Recherchequellen: knowledge/program/research_sources.md. Datenschutz: privacy_trust.md.', { i: true, c: '555555' });
 
 let docXml = KB.docx.document;
 for (const [key, val] of Object.entries(kopf)) docXml = docXml.split('{{' + key + '}}').join(esc(val));
@@ -242,52 +502,75 @@ const docxB64 = base64(zip([
 const dateiname = 'ZIM_Antragsentwurf_' + String(kopf.akronym !== '[OFFEN]' ? kopf.akronym : form.firma || 'Entwurf').replace(/[^A-Za-z0-9ÄÖÜäöüß_-]+/g, '_') + '.docx';
 const MIME = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 
-// 8) HTML-Ansicht (Ergebnisseite in n8n)
+// 8) HTML: Antrag + Beraterblatt getrennt
 function markiert(a) {
-  let t = a.text; const m = [];
+  let t = a.antragstext || a.text || ''; const m = [];
   const setze = (s, html) => { if (!s) return; const i = t.indexOf(s); if (i < 0) return; m.push(html); t = t.slice(0, i) + '\u0001' + (m.length - 1) + '\u0002' + t.slice(i + s.length); };
-  einwaende.filter(e => e.abschnitt_id === a.id).forEach(e => setze(e.textstelle, `<span style="background:#fff1d6;border-bottom:2px solid #e8a33d" title="Einwand: ${esc(e.einwand)}">${esc(e.textstelle)}</span>`));
-  a.aussagen.forEach(x => setze(x.satz, `<span style="border-bottom:2px solid ${x.ok ? '#8fd0c6' : '#e5484d'}" title="${esc(x.quelle_dok)}: „${esc(x.zitat)}“">${esc(x.satz)}</span>`));
+  a.aussagen.filter(x => !x.gesperrt).forEach(x => setze(x.satz, `<span style="border-bottom:2px solid ${x.ok ? '#8fd0c6' : '#e5484d'}" title="${esc(x.quelle_dok)}: „${esc(x.zitat)}“">${esc(x.satz)}</span>`));
   return esc(t).replace(/\[OFFEN[^\]]*\]/g, s => `<span style="background:#fff3a8">${s}</span>`).replace(/\u0001(\d+)\u0002/g, (s, i) => m[+i]).replace(/\n/g, '<br>');
 }
-const box = a => `<div style="border:1px solid #dde1e8;border-radius:8px;padding:10px 14px;margin:8px 0;background:#fff"><b>${esc(a.id)} · ${esc(a.titel)}</b><p style="margin:6px 0">${markiert(a)}</p>
-${einwaende.filter(e => e.abschnitt_id === a.id).map(e => `<div style="font-size:13px;background:#fff8ec;padding:6px;border-radius:6px;margin:4px 0">⚑ <b>${esc(e.kategorie)}</b>${e.regel_id !== 'keine' ? ' (' + esc(e.regel_id) + ')' : ''}: ${esc(e.einwand)}<br><span style="color:#0f766e">→ ${esc(e.verbesserung || '')}${e.im_endtext ? '' : ' <i>(vom Editor überarbeitet)</i>'}</span></div>`).join('')}
-${a.aussagen.filter(x => !x.ok).map(x => `<div style="font-size:13px;color:#b42318">⚠ Beleg: ${esc(x.befunde.join(' · '))}</div>`).join('')}
-${a.zahlen_ohne_beleg.length ? `<div style="font-size:13px;color:#b42318">⚠ Zahlen ohne Beleg: ${esc(a.zahlen_ohne_beleg.join(', '))}</div>` : ''}
-${a.vorschlaege.map(v => `<div style="font-size:13px;color:#1d4ed8">💡 Vorschlag zur Bestätigung (nicht im Text): ${esc(v.text)}</div>`).join('')}</div>`;
+const box = a => `<div style="border:1px solid #dde1e8;border-radius:8px;padding:10px 14px;margin:8px 0;background:#fff"><b>${esc(a.id)} · ${esc(a.titel)}</b><p style="margin:6px 0">${markiert(a) || '<i style="color:#888">[leer – siehe Beraterblatt]</i>'}</p>
+${a.aussagen.filter(x => !x.ok).map(x => `<div style="font-size:13px;color:#b42318">⚠ Gesperrt/Befund: ${esc(x.befunde.join(' · '))}</div>`).join('')}
+${a.notizstil.map(s => `<div style="font-size:13px;color:#b45309">✎ Notizstil – in Antragsstimme umformulieren: „${esc(s)}“</div>`).join('')}
+${a.vorschlaege.map(v => `<div style="font-size:13px;color:#1d4ed8">💡 Beraterblatt: ${esc(v.text)}</div>`).join('')}</div>`;
 const teilKopf = id => { const t = G.teile.find(x => x.id === id); return `<h3 style="margin:22px 0 4px;border-bottom:2px solid #0f766e;padding-bottom:3px">${esc(id)} ${esc(t.titel)} <span style="font-weight:normal;font-size:12px;color:#666">${esc(t.wer)}</span></h3>`; };
 const td = 'style="border:1px solid #dde1e8;padding:4px 8px"';
 const html = `<div style="font-family:system-ui,sans-serif;max-width:980px;margin:auto;text-align:left;line-height:1.5;font-size:15px">
-<h2 style="margin-bottom:2px">ZIM FuE-Einzelprojekt – Antragsentwurf und Gesprächsleitfaden</h2>
+<h2 style="margin-bottom:2px">ZIM FuE-Einzelprojekt – Antragsentwurf</h2>
 <div style="color:#555;font-size:13px">${esc(kopf.unternehmen)} · Vorhaben: ${esc(kopf.vorhabentitel)} (${esc(kopf.akronym)}) · Laufzeit: ${esc(kopf.laufzeit)}<br>${esc(G.status)}</div>
-<p><a download="${esc(dateiname)}" href="data:${MIME};base64,${docxB64}" style="display:inline-block;background:#0f766e;color:#fff;padding:9px 16px;border-radius:8px;text-decoration:none;font-weight:600">⬇ Antragsformular als Word herunterladen (${esc(dateiname)})</a></p>
+<p><a download="${esc(dateiname)}" href="data:${MIME};base64,${docxB64}" style="display:inline-block;background:#0f766e;color:#fff;padding:9px 16px;border-radius:8px;text-decoration:none;font-weight:600">⬇ Word herunterladen (${esc(dateiname)})</a></p>
 <p style="font-size:13px">${hinweise.map(esc).join('<br>')}</p>
-<p style="font-size:13px;background:#f4f6f8;padding:8px;border-radius:6px"><b>Code-Prüfung:</b> ${checks.abschnitte} Abschnitte · ${checks.belege - checks.belege_mit_befund}/${checks.belege} Belege ok · ${checks.zahlen_ohne_beleg} Zahlen ohne Beleg · ${checks.einwaende} Einwände · ${checks.offen} offene Stellen · ${checks.fragen} Fragen · Notizpunkte nicht verwendet: ${checks.notizpunkte_nicht_verwendet} · Unterlagen fehlen: ${checks.unterlagen_fehlen}</p>
+<p style="font-size:13px;background:#f4f6f8;padding:8px;border-radius:6px"><b>Code-Prüfung:</b> ${checks.abschnitte} Abschnitte · ${checks.belege - checks.belege_mit_befund}/${checks.belege} Belege ok · ${checks.saetze_gesperrt} Sätze gesperrt · ${checks.zahlen_ohne_beleg} Zahlen ohne Beleg · Kundenfragen: ${checks.fragen} · Recherche: ${checks.fragen_recherche} · Warnsignale ohne Kern: ${checks.warnsignale_ohne_kern} · Notizstil-Sätze: ${checks.notizstil}</p>
 <p style="font-weight:700;padding:8px 12px;border-radius:8px;background:${einreichungsreif ? '#e6f4f2;color:#0f766e' : '#fdecea;color:#b42318'}">${esc(status)}</p>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13.5px">
-<div style="border:1px solid #dde1e8;border-radius:8px;padding:8px 12px;background:#fff"><b>Förderfähigkeit (Analyst): ${esc(ff.einschaetzung)}</b><br><span style="color:#555">${esc(ff.begruendung)}</span>${(ff.kriterien || []).map(k => `<div>${k.status === 'erfüllt' ? '✓' : k.status === 'unklar' ? '?' : '✗'} ${esc(k.kriterium)} <span style="color:#777">(${esc(k.fundstelle)})</span></div>`).join('')}</div>
-<div style="border:1px solid #dde1e8;border-radius:8px;padding:8px 12px;background:#fff"><b>Fachliche Bewertung (Reviewer)</b>${bewertung.map(x => `<div>${x.note === 'stark' ? '🟢' : x.note === 'ausreichend' ? '🟡' : '🔴'} ${esc(x.kriterium)}: <b>${esc(x.note)}</b> <span style="color:#777">– ${esc(x.begruendung)}</span></div>`).join('')}</div></div>
-${menschlichPruefen.length ? `<div style="font-size:13.5px;margin-top:10px;border:1px solid #c7d6fb;background:#f3f6ff;border-radius:8px;padding:8px 12px"><b>Erfordert menschliches Fachurteil</b>${menschlichPruefen.map(m => `<div>☐ ${esc(m)}</div>`).join('')}</div>` : ''}
-
-<div style="border:2px solid #0f766e;border-radius:10px;padding:10px 16px;background:#f2fbf9">
-<h3 style="margin:4px 0">Gesprächsleitfaden für das nächste Kundengespräch</h3>
-${leitfaden.gruppen.map(g => `<div style="margin-top:8px"><b>${esc(g.adressat)}</b>${g.fragen.map(f => `<div style="margin:4px 0 4px 10px">☐ <b>${f.id}</b> (Prio ${f.prioritaet})${f.quelle === "Code-Regel" ? " <i>[Code-Regel]</i>" : ""} ${esc(f.frage)}<br><span style="font-size:12.5px;color:#555">Wofür: ${esc(f.warum)} · vervollständigt ${esc((f.abschnitte || []).join(', '))}</span></div>`).join('')}</div>`).join('')}
-${nichtVerwendet.length ? `<div style="margin-top:10px;color:#b42318"><b>⚠ Notizpunkte, die im Entwurf noch fehlen</b>${nichtVerwendet.map(z => `<div style="margin-left:10px">• ${esc(z)}</div>`).join('')}</div>` : ''}
-<div style="margin-top:10px"><b>Unterlagen anfordern</b>${leitfaden.fehlende_unterlagen.map(u => `<div style="margin-left:10px">☐ ${esc(u)}</div>`).join('') || ' – keine'}</div>
-${leitfaden.offene_stellen.length ? `<div style="margin-top:10px"><b>Noch offen im Entwurf</b>${leitfaden.offene_stellen.map(o => `<div style="margin-left:10px">• ${esc(o.abschnitt)}: ${esc(o.was)}</div>`).join('')}</div>` : ''}
-</div>
 
 ${teilKopf('A')}${abschnitte.filter(a => a.teil === 'A').map(box).join('')}
 ${teilKopf('B')}${abschnitte.filter(a => a.teil === 'B').map(box).join('')}
 ${teilKopf('C')}${abschnitte.filter(a => a.teil === 'C').map(box).join('')}
-<table style="border-collapse:collapse;font-size:13.5px;margin:6px 0"><tr><th ${td}>Person / Rolle</th><th ${td}>Personenmonate</th><th ${td}>Beleg</th></tr>${personal.map(z => `<tr><td ${td}>${esc(z.rolle)}</td><td ${td}>${z.personenmonate === null ? '<span style="background:#fff3a8">[OFFEN]</span>' : z.personenmonate + ' PM'}</td><td ${td} title="„${esc(z.zitat)}“">${esc(z.quelle_dok)} ${z.ok ? '✓' : '⚠'}</td></tr>`).join('')}
-<tr><td ${td}><b>Summe (Code)</b></td><td ${td}><b>${pm} PM</b>${lz ? ' ≈ ' + kalkulation.vollzeitaequivalent + ' Vollzeitkräfte' : ''}</td><td ${td}></td></tr>
-${auftraege.map(z => `<tr><td ${td}>Auftrag: ${esc(z.auftragnehmer)}</td><td ${td}>${z.betrag_eur === null ? '[OFFEN]' : eur(z.betrag_eur)}</td><td ${td}>${esc(z.quelle_dok)} ${z.ok ? '✓' : '⚠'}</td></tr>`).join('')}</table>
-${teilKopf('D')}<p style="font-size:13.5px">Im Word-Dokument: Gesprächsleitfaden, offene Stellen, fehlende Unterlagen, Einwände, Prüfhinweise, KI-Vorschläge, Belegverzeichnis und Feld für die fachliche Freigabe.</p>
-<p style="font-size:12px;color:#666">Entwurf zur Prüfung durch den Berater. Der Antragsteller haftet für alle Angaben (§ 264 StGB). KI schreibt, Code rechnet und prüft, der Berater entscheidet. Keine automatische Nachricht an den Kunden, keine Einreichung.</p></div>`;
+<table style="border-collapse:collapse;font-size:13.5px;margin:6px 0"><tr><th ${td}>Person / Rolle</th><th ${td}>Personenmonate</th><th ${td}>Beleg</th></tr>${personal.map(z => `<tr><td ${td}>${esc(z.rolle)}</td><td ${td}>${z.personenmonate === null ? '<span style="background:#fff3a8">[OFFEN]</span>' : z.personenmonate + ' PM'}</td><td ${td}>${esc(z.quelle_dok)} ${z.ok ? '✓' : '⚠'}</td></tr>`).join('')}
+<tr><td ${td}><b>Summe (Code)</b></td><td ${td}><b>${pm} PM</b>${lz ? ' ≈ ' + kalkulation.vollzeitaequivalent + ' Vollzeitkräfte' : ''}</td><td ${td}></td></tr></table>
+<div style="border:1px solid #dde1e8;border-radius:8px;padding:10px 12px;margin:10px 0;background:#fafafa;font-size:13.5px">
+<b>Kostenplanung (aus Projektplanung, nicht raten)</b>
+<div>Gesamtkosten Formular: ${hatKosten ? esc(eur(k)) : '<span style="background:#fff3a8">[OFFEN]</span> – ergeben sich aus PM × Gehälter + Aufträge'}</div>
+<div>Aufträge belegt: ${auftragSumme ? esc(eur(auftragSumme)) : '–'}</div>
+<div>Ø Personalkosten/PM: ${hatRatePm ? esc(eur(ratePm)) : '<span style="background:#fff3a8">[OFFEN]</span>'}${personalSchaetzung ? ' → Personalkosten-Schätzung ' + esc(eur(personalSchaetzung)) : ''}</div>
+${kostenSchaetzung ? `<div>Gesamtschätzung (PM×Satz + Aufträge): <b>${esc(eur(kostenSchaetzung))}</b>${foerdersummeSchaetzung ? ' · Fördersumme-Orientierung ca. <b>' + esc(eur(foerdersummeSchaetzung)) + '</b>' : ''}</div>` : ''}
+<div style="color:#555;margin-top:4px">${esc(kalkulation.vorschlag_hinweis)}</div>
+</div>
+
+<div style="border:2px solid #1d4ed8;border-radius:10px;padding:12px 16px;background:#f8faff;margin-top:28px">
+<h2 style="margin:4px 0;color:#1d4ed8">Beraterblatt · expert-backed</h2>
+<p style="font-size:13px;color:#555">Nicht einreichen. Gates A–D maximieren Qualität, Erfolgsquote und Kundenzufriedenheit – KI entwirft, Berater entscheidet.</p>
+<div style="font-size:13.5px;background:#fff;border:1px solid #c7d6fb;border-radius:8px;padding:10px 12px;margin:8px 0">
+<b>Expert Gates A–D (MVP)</b>
+<div style="margin-top:6px">☐ <b>A Strategy</b> – ${esc(expertGates.A_strategy.plain)}${(strategy.gate_a_checkliste || []).map(c => `<div style="margin-left:18px">☐ ${esc(c)}</div>`).join('')}</div>
+<div style="margin-top:4px;color:#555;font-size:12.5px">${esc(strategy.foerderstory || '')}</div>
+<div style="margin-top:8px">☐ <b>B Research</b> – ${esc(expertGates.B_research.plain)}${hatR1 ? ' <span style="color:#0f766e">· R1 vorhanden</span>' : ''}${(research.fragen_an_berater || []).map(c => `<div style="margin-left:18px">☐ ${esc(c)}</div>`).join('')}</div>
+<div style="margin-top:8px">☐ <b>C Kundenkontakt</b> – ${esc(expertGates.C_kunde.plain)}${hatN2 ? ' <span style="color:#0f766e">· N2 vorhanden</span>' : ''}</div>
+<div style="margin-top:8px">☐ <b>D Freigabe</b> – ${esc(expertGates.D_freigabe.plain)}</div>
+<p style="font-size:12.5px;color:#555;margin:8px 0 0">Runde 2: Antworten nach C ins Feld <code>antworten_runde2</code> (z.&nbsp;B. <code>F1: Messwert war …</code>) und Lauf erneut starten.</p>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13.5px;margin:10px 0">
+<div style="border:1px solid #dde1e8;border-radius:8px;padding:8px 12px;background:#fff"><b>Förderfähigkeit: ${esc(ff.einschaetzung)}</b><br><span style="color:#555">${esc(ff.begruendung)}</span>${(ff.kriterien || []).map(x => `<div>${x.status === 'erfüllt' ? '✓' : x.status === 'unklar' ? '?' : '✗'} ${esc(x.kriterium)}</div>`).join('')}</div>
+<div style="border:1px solid #dde1e8;border-radius:8px;padding:8px 12px;background:#fff"><b>Reviewer</b>${bewertung.map(x => `<div>${esc(x.kriterium)}: <b>${esc(x.note)}</b></div>`).join('')}</div></div>
+<h3>Strategy – Argumentplan</h3>
+${(strategy.plan || []).map(p => `<div style="margin:3px 0 3px 8px"><b>${esc(p.abschnitt_id)}</b> <span style="background:#eef2ff;padding:1px 6px;border-radius:4px;font-size:12px">${esc(p.beleg_status)}</span> ${esc(p.behauptung)} <span style="color:#777">(${esc(p.kriterium)})</span><br><span style="font-size:12.5px;color:#b42318">fehlt: ${esc(p.wenn_fehlt)}</span></div>`).join('') || '<p>Kein Plan.</p>'}
+<h3>Research – Vergleich / Markt (ungeprüft)</h3>
+${(research.vergleich_stand_technik || []).map(r => `<div style="margin-left:8px;font-size:13px">🔬 ${esc(r.name_oder_ansatz)} · ${esc(r.parameter)}: ${esc(r.grenze_oder_wert)} · <a href="${esc(r.quelle_url_oder_hinweis)}" style="color:#1d4ed8">${esc(r.quelle_url_oder_hinweis)}</a> <i>[${esc(r.status)}]</i></div>`).join('')}
+${(research.markt_bedarf || []).map(r => `<div style="margin-left:8px;font-size:13px">📈 ${esc(r.hinweis)} ← ${esc(r.quelle_hinweis)} <i>[${esc(r.status)}]</i></div>`).join('') || ((research.vergleich_stand_technik || []).length ? '' : '<p>Keine Research-Zeilen.</p>')}
+<h3>Kundenfragen (max. 8)</h3>
+${leitfaden.gruppen.map(g => `<div style="margin-top:6px"><b>${esc(g.adressat)}</b>${g.fragen.map(f => `<div style="margin:4px 0 4px 10px">☐ <b>${f.id}</b> (Prio ${f.prioritaet}) ${esc(f.frage)}<br><span style="font-size:12.5px;color:#555">Wofür: ${esc(f.warum)} · ${esc((f.abschnitte || []).join(', '))}</span></div>`).join('')}</div>`).join('') || '<p>Keine.</p>'}
+<h3>Recherche (öffentlich)</h3>
+${(leitfaden.recherche.length ? leitfaden.recherche : leitfaden.luecken_recherche).map(f => `<div style="margin-left:10px">🔍 ${esc(f.frage || f.was_fehlt)} <span style="color:#777">(${esc((f.abschnitte || [f.abschnitt_id]).filter(Boolean).join(', '))})</span></div>`).join('') || '<p>Keine markiert – siehe research_sources.md</p>'}
+<h3>Spannungen</h3>
+${spannungen.map(s => `<div style="margin:4px 0"><b>${esc(s.abschnitt_id)}</b> ${esc(s.aussage)}<br><span style="color:#555">${esc(s.warum_foerderung)}</span>${s.hypothese_blatt ? `<br><span style="color:#1d4ed8">Hypothese: ${esc(s.hypothese_blatt)}</span>` : ''}</div>`).join('') || kernBefunde.map(x => `<div>⚠ ${esc(x.label)}</div>`).join('') || '<p>Keine.</p>'}
+<h3>Entscheidung Berater</h3>
+${menschlichPruefen.map(m => `<div>☐ ${esc(m)}</div>`).join('') || '<p>Keine.</p>'}
+<div style="margin-top:10px"><b>Unterlagen</b>${leitfaden.fehlende_unterlagen.map(u => `<div style="margin-left:10px">☐ ${esc(u)}</div>`).join('') || ' – keine fehlend'}</div>
+</div>
+<p style="font-size:12px;color:#666;margin-top:16px">KI schreibt Klasse-1-Sätze, Code sperrt Befunde und rechnet, der Berater entscheidet. Datenschutz: privacy_trust.md. Keine automatische Nachricht an den Kunden, keine Einreichung.</p></div>`;
 
 return [{
   json: { status, einreichungsreif, foerderfaehigkeit: ff, bewertung, menschlich_pruefen: menschlichPruefen, editor_aenderungen: editor.aenderungen || [],
-          kopf, checks, hinweise, checkliste, kalkulation, leitfaden, abschnitte, einwaende, fragen, dokumente: docs, rest_platzhalter: restPlatzhalter, dateiname, html },
+          spannungen, luecken, research, strategy, expert_gates: expertGates, kopf, checks, hinweise, checkliste, kalkulation, leitfaden, abschnitte, einwaende, fragen, dokumente: docs, rest_platzhalter: restPlatzhalter, dateiname, html },
   binary: { antrag: { data: docxB64, mimeType: MIME, fileName: dateiname, fileExtension: 'docx' } },
 }];
