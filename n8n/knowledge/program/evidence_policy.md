@@ -4,19 +4,13 @@
 
 ## Drei Klassen
 
-1. **Antragssatz (Klasse 1)** — darf in den Antragsfließtext. **Grenze:** Erklärt der Satz das Vorhaben genauer → erlaubt. Behauptet er etwas Neues darüber, was das Unternehmen beobachtet, gemessen, erreicht hat, erreichen will oder tun wird → nur mit Kundenbeleg, sonst `[OFFEN]` oder Annahme mit Rückfrage. Das Projekt bleibt genau der **Projekt-Steckbrief** (Gate A).
-   Jeder Satz hat genau eine **Herkunft**:
-   - **Kundenangabe** – wörtliches Zitat aus M/N1/**N2**/U1/**P** (P = Projektplanung des Unternehmens). Jede Zahl steht im Zitat (außer `art` "Rechnung").
-   - **Quelle** – Fachliteratur/Markt/Stand der Technik **nur aus dem Quellenregister** (Dokument **R1**, vom Berater an Gate B freigegeben) oder aus **K** (vom Code aus OpenAlex abgerufene Literatur – existiert nachweislich; Freigabe ausstehend, solange genutzt: nicht einreichungsreif), wörtliches Zitat. Quellen aus dem Gedächtnis der KI sind ausgeschlossen; ein Quellenverweis ohne Registereintrag sperrt den Satz.
-   - **Ableitung** – Schluss oder Rechnung aus belegten Sätzen (`basis`); Zahlen nur aus der Basis bzw. vom Code gerechnet.
-   - **Erklärung** – fachliche Einordnung/Argumentation ohne neue Fakten über das Unternehmen: keine Zahlen außerhalb der Belege, Unternehmen nie Satzsubjekt, keine Quellenverweise, nur gesichertes Grundlagenwissen.
-   - **Zur Bestätigung** – vorformulierter Plan/Absicht des Unternehmens (z. B. Vertriebsweg); im Antrag markiert, Kunde bestätigt; bis dahin nicht einreichungsreif.
-   - **Offene Punkte, drei Arten:** (1) redaktionelle Entscheidungen (Bezeichnung, Hauptvergleich, Formulierung) trifft die KI selbst; (2) Vorgehen/Pläne (Prüfmethode, Abbruchkriterium, Vertriebsweg) als Vorschlag „Zur Bestätigung“ in den Text, konkrete Werte des Unternehmens als `[OFFEN]`; (3) Fakten, die nur das Unternehmen kennt (Messwerte, Schutzrechte, Absatzziele), nie erfinden – `[OFFEN]` + Frage.
-   - **Offene Annahme** – nur echte Annahmen (z. B. in einer Rechnung); nie als Fakt im Text, gebündelt aufs Beraterblatt.
-   - **Rechnungen** – stellt die KI als Formel mit Variablen auf, der Code rechnet; Ergebnis nur im Text, wenn alle Werte belegt sind.
-   - Formulierung frei in Antragsstimme (dritte Person, ganze Sätze, kein Notizstil). Keine Füllsätze, keine Werbesprache – Länge entsteht aus Inhalt, nicht aus Wiederholung.
-   - Vermutungen des Kunden bleiben Vermutungen („Das Unternehmen vermutet …; geprüft wurde dies nicht.“); Kundenmeinungen bleiben Kundenmeinungen.
-   - `[OFFEN: …]` nur in einem Satz, dessen übriger Inhalt belegt ist.
+1. **Antragstext (Klasse 1)** – drei Arten von Aussagen:
+   - **Fakten über Unternehmen und Projekt** (beobachtet, gemessen, erreicht, besitzt, kann, plant; Zahlen): Beleg aus den Unterlagen (M, N…, U…, P) mit wörtlichem Zitat – oder als **Vorschlag zur Bestätigung** (im Antrag türkis markiert; bis zur Bestätigung nicht einreichungsreif).
+   - **Fakten von außen** (Stand der Technik, Markt, Statistiken): nur aus dem Quellenregister **R1** (freigegeben) oder **K** (vom Code abgerufen und geprüft; Freigabe ausstehend → nicht einreichungsreif), wörtliches Zitat. Quellen aus dem Gedächtnis sind ausgeschlossen.
+   - **Alles andere ist frei:** Erklärung, Fachwissen, Argumentation, Ableitung, Struktur. Zahlen nur, wenn sie in Unterlagen oder Quellen stehen.
+   - Offene Punkte: Redaktionelles entscheidet die KI; Vorgehen/Pläne als Vorschlag zur Bestätigung; Fakten, die nur der Kunde kennt, als `[OFFEN]` + Frage.
+   - **Prüfung:** Gelöscht wird nur bei echtem Risiko – erfundene Zahl (in keinem Dokument), Quelle ohne Prüfung, Quellenverweis aus dem Gedächtnis, Anreizeffekt, neues Ziel/Zielwert/Verfahren/Tätigkeit. Alles andere bleibt im Text und wird als Kommentar zur Prüfung markiert.
+   - Ausführlich schreiben (Umfang je Abschnitt laut Schema), mit Substanz statt Wiederholung. Vermutungen bleiben Vermutungen, Meinungen bleiben Meinungen.
 
 2. **Vorschlag (Klasse 2)** — nur in `vorschlaege` / auf dem Beraterblatt.
    - Hypothesen, Argumentationsideen, typische Barrieren, Neuheitsformulierung, Prozessfenster, erfundene Titel, Prüfnamen, die der Kunde nicht genannt hat.

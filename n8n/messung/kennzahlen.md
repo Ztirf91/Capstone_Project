@@ -94,18 +94,18 @@ Mittelwert (Spanne über die Läufe). Reviewer: 1 = schwach, 2 = ausreichend, 3 
 
 | Kennzahl | B_runde2_planung (n=1) | C_blindtest (n=1) | D_runde2 (n=1) |
 |---|---|---|---|
-| woerter_gesamt | 1113 | 1208 | 1670 |
-| woerter_A_schnitt | 83.7 | 93.4 | 103.4 |
-| woerter_B_schnitt | 67.2 | 64.8 | 67 |
-| woerter_C | 91 | 108 | 471 |
-| abschnitte_unter_40_woerter | 0 | 0 | 2 |
+| woerter_gesamt | 1113 | 1208 | 2068 |
+| woerter_A_schnitt | 83.7 | 93.4 | 132 |
+| woerter_B_schnitt | 67.2 | 64.8 | 94.8 |
+| woerter_C | 91 | 108 | 501 |
+| abschnitte_unter_40_woerter | 0 | 0 | 0 |
 | offen | 4 | 3 | 2 |
 | belege | 63 | 61 | 142 |
-| belege_mit_befund | 3 | 3 | 21 |
-| saetze_gesperrt | 3 | 3 | 21 |
+| belege_mit_befund | 3 | 3 | 0 |
+| saetze_gesperrt | 3 | 3 | 0 |
 | zahlen_ohne_beleg | 0 | 0 | 0 |
 | kundenfragen | 7 | 11 | 8 |
-| vorschlaege_blatt | 1 | 0 | 8 |
+| vorschlaege_blatt | 1 | 0 | 2 |
 | reviewer_schnitt | 2.6 | 2.3 | 2.4 |
 | reviewer_schwach | 0 | 1 | 1 |
 | foerderfaehigkeit | 2 | 2 | 2 |
@@ -117,12 +117,12 @@ Mittelwert (Spanne über die Läufe). Reviewer: 1 = schwach, 2 = ausreichend, 3 
 | saetze_mit_kandidat_quelle | 1 | 6 | 1 |
 | rechnungen | 1 | 1 | 0 |
 | rechnungen_im_text | 0 | 0 | 0 |
-| herkunft_kunde | 32 | 21 | 34 |
+| herkunft_kunde | 32 | 21 | 37 |
 | herkunft_quelle | 4 | 6 | 5 |
 | herkunft_ableitung | 6 | 3 | 10 |
-| herkunft_erklaerung | 16 | 21 | 64 |
+| herkunft_erklaerung | 16 | 21 | 81 |
 | saetze_ohne_herkunft | 2 | 2 | 66 |
-| zur_bestaetigung | 2 | 7 | 8 |
+| zur_bestaetigung | 2 | 7 | 9 |
 | annahmen_blatt | 0 | 0 | 0 |
 | quellen_nicht_im_register | 0 | 0 | 0 |
 | abweichung_projekt | 1 | 2 | 17 |

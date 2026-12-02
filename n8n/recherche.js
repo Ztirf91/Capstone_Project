@@ -26,6 +26,10 @@ for (const q of anfragen) {
       if (!w.display_name || kandidaten.some(k => k.schluessel === schluessel)) continue;
       const pos = []; const inv = w.abstract_inverted_index || {};
       Object.keys(inv).forEach(wort => inv[wort].forEach(p => { pos[p] = wort; }));
+      // Relevanz: mindestens zwei Fachbegriffe der Anfrage (≥ 5 Zeichen) in Titel oder Abstract, sonst Beifang
+      const begriffe = q.anfrage.toLowerCase().split(/\s+/).filter(x => x.length >= 5);
+      const text = (w.display_name + ' ' + pos.join(' ')).toLowerCase();
+      if (begriffe.length >= 2 && begriffe.filter(x => text.includes(x.slice(0, 6))).length < 2) continue;
       kandidaten.push({ id: 'K' + (++nr), schluessel, titel: w.display_name, jahr: w.publication_year || null, link: w.doi || w.id,
         zitiert: w.cited_by_count || 0, quelle: (w.primary_location && w.primary_location.source && w.primary_location.source.display_name) || '',
         abstract: pos.filter(Boolean).join(' ').slice(0, 1500), anfrage: q.anfrage, bereich: q.bereich || 'Technik', abschnitte: q.abschnitte || [],

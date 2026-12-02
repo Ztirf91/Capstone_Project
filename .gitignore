@@ -7,3 +7,11 @@ data/raw/
 
 # intermediate tables (re-create with analysis/01_prepare_data.py)
 data/interim/
+
+# Berater-App: Projektdaten (Kundendaten) nie committen
+n8n/app_daten/
+
+# Word-Sperrdateien, Python-Cache, Laufprotokolle
+~$*
+__pycache__/
+n8n/messung/*_log.txt

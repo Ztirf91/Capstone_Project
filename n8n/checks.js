@@ -140,7 +140,9 @@ const ohneOffen = s => String(s || '').replace(/\[OFFEN[^\]]*\]/g, ' ');
 
 // Pass 1: Grundprüfung je Beleg
 const rohAbschnitte = G.abschnitte.map(g => {
-  const a = (red.abschnitte || []).find(x => x.id === g.id) || { text: '', aussagen: [], vorschlaege: [], annahmen: [] };
+  const a0 = (red.abschnitte || []).find(x => x.id === g.id) || { text: '', aussagen: [], vorschlaege: [], annahmen: [] };
+  const ohneEtikett = t => String(t || '').replace(/\s*\[(?:Kundenangabe|Erklärung|Ableitung|Quelle|Zur Bestätigung|Vorschlag)\]/g, '');
+  const a = { ...a0, text: ohneEtikett(a0.text), aussagen: (a0.aussagen || []).map(x => ({ ...x, satz: ohneEtikett(x.satz) })) };
   const aussagen = (a.aussagen || []).map(x => {
     let herkunft = herkunftVon(x); const befunde = [];
     // Beschriftung selbst korrigieren, wenn das Zitat wörtlich in einem anderen Dokument steht (kein Inhalt geändert, nur Quelle/Herkunft)
@@ -211,11 +213,24 @@ const projekttreue = (gutachten.projekttreue || []).filter(p => norm(p.textstell
 rohAbschnitte.forEach(r => r.aussagen.forEach(x => {
   if ((x.herkunft === 'Kundenangabe' || x.herkunft === 'Quelle') && !x.befunde.length) return; // belegte Kundenaussage = Projekt des Kunden, nie Abweichung
   const p = projekttreue.find(p => (p.abschnitt_id === r.g.id || !p.abschnitt_id) && (norm(x.satz).includes(norm(p.textstelle)) || norm(p.textstelle).includes(norm(x.satz))));
-  if (p) { x.befunde.push('Weicht vom Projekt-Steckbrief ab: ' + p.abweichung); x.abweichung_projekt = true; }
+  if (p) { x.befunde.push('Weicht vom Projekt-Steckbrief ab' + (p.art ? ' (' + p.art + ')' : '') + ': ' + p.abweichung); x.abweichung_projekt = true; }
 }));
 
+// HART (Satz wird gelöscht) nur bei echtem Erfindungs- oder Haftungsrisiko; alles andere WEICH: Satz bleibt, Hinweis für den Berater
+const ALLE_ZAHLEN = new Set(docs.flatMap(d => zahlen(d.text).map(z => z.wert)).concat([...RECHENWERTE]));
+const istHart = (b, x) => {
+  const z = b.match(/^Zahl ([0-9.,]+)/);
+  if (z) { const v = zahlen(z[1])[0]; return !v || !ALLE_ZAHLEN.has(v.wert); } // nur Zahlen, die in KEINEM Dokument stehen, gelten als erfunden
+  if (/Quellenverweis ohne Eintrag|Quelle nicht im Quellenregister|Anreizeffekt/.test(b)) return true;
+  if (/Zitat nicht wörtlich/.test(b) && x.herkunft === 'Quelle') return true;
+  if (/Weicht vom Projekt-Steckbrief ab \((neues Ziel|neues Verfahren)/.test(b)) return true;
+  return false;
+};
+const WEICH_TEXT = b => b.replace(/^Erklärung mit Aussage über das Unternehmen – braucht Kundenbeleg|^Satz ohne Herkunft mit Aussage über das Unternehmen – braucht Kundenbeleg/, 'Aussage über das Unternehmen ohne Beleg – bitte prüfen oder als Vorschlag kennzeichnen')
+  .replace(/^Zitat nicht wörtlich in (.*)$/, 'Beleg nicht wörtlich in $1 gefunden – bitte prüfen').replace(/^Kundenangabe ohne Dokument.*$/, 'Beleg-Dokument unklar – bitte prüfen');
 const abschnitte = rohAbschnitte.map(({ g, a, aussagen: roh }) => {
-  const aussagen = roh.map(x => ({ ...x, ok: x.befunde.length === 0, gesperrt: x.befunde.length > 0 }));
+  const aussagen = roh.map(x => { const hart = x.befunde.filter(b => istHart(b, x)), weich = x.befunde.filter(b => !istHart(b, x)).map(WEICH_TEXT);
+    return { ...x, befunde: hart, hinweise: weich, ok: hart.length === 0, gesperrt: hart.length > 0 }; });
   const gesperrtNorm = new Set(aussagen.filter(x => x.gesperrt).map(x => norm(x.satz)));
   const antragSaetze = splitSaetze(a.text).filter(s => {
     if (gesperrtNorm.has(norm(s))) return false;
@@ -559,6 +574,7 @@ const checks = {
   abweichung_projekt: alle.filter(x => x.abweichung_projekt).length,
   floskeln: alle.filter(x => x.befunde.includes('Floskel/Werbesprache')).length,
   beschriftung_korrigiert: alle.filter(x => x.korrigiert).length,
+  hinweise_zu_pruefen: alle.filter(x => !x.gesperrt && (x.hinweise || []).length).length,
   ueberarbeitung_verworfen: ueberarbeitungVerworfen.length,
   literatur_kandidaten: RE ? (RE.kandidaten || []).filter(k => k.status !== 'freigegeben').length : 0,
   saetze_mit_kandidat_quelle: alle.filter(x => x.ok && x.herkunft === 'Quelle' && x.quelle_dok === 'K').length,
@@ -568,7 +584,7 @@ const checks = {
 };
 const einreichungsreif = checks.offen === 0 && checks.zur_bestaetigung === 0 && checks.saetze_mit_kandidat_quelle === 0 && checks.notizstil === 0 && checks.belege_mit_befund === 0 && checks.zahlen_ohne_beleg === 0
   && ff.einschaetzung === 'voraussichtlich förderfähig' && !kundenRoh.some(f => f.prioritaet === 1) && !bewertung.some(b => ['schwach', 'fehlt'].includes(b.note));
-const status = einreichungsreif ? 'Entwurf vollständig – fachliche Freigabe durch den Berater erforderlich' : 'NICHT EINREICHUNGSREIF – offene Informationen, Befunde oder Schwächen (siehe Beraterblatt)';
+const status = einreichungsreif ? 'Entwurf vollständig – fachliche Freigabe durch den Berater erforderlich' : 'NICHT EINREICHUNGSREIF – offene Informationen, Befunde oder Schwächen (siehe Beraterbericht)';
 const pkText = norm([form.notizen, form.unterlagen, form.firma, JSON.stringify(form)].join(' '));
 const kopfRoh = red.kopf || {};
 const titelOk = s => { const t = String(s || '').trim(); if (!t || /\[?\s*offen/i.test(t)) return '[OFFEN]'; return pkText.includes(norm(t).slice(0, 20)) || pkText.includes(norm(t.split(/[–—-]/)[0]).slice(0, 16)) ? t : '[OFFEN]'; };
@@ -653,12 +669,34 @@ const wPara = (text, opt = {}) => `<w:p>${opt.style ? '<w:pPr><w:pStyle w:val="'
 const wTabelle = rows => `<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:tblBorders>${['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(x => `<w:${x} w:val="single" w:sz="4" w:space="0" w:color="999999"/>`).join('')}</w:tblBorders></w:tblPr>` +
   rows.map((r, i) => `<w:tr>${r.map(c => `<w:tc><w:tcPr><w:tcW w:w="0" w:type="auto"/></w:tcPr>${wPara(c, i === 0 ? { b: true } : {})}</w:tc>`).join('')}</w:tr>`).join('') + '</w:tbl>';
 const absatzXml = t => String(t || '').split(/\n+/).filter(x => x.trim()).map(x => wPara(x)).join('') || wPara('[OFFEN: Inhalt fehlt – siehe Beraterblatt]');
-const wParaMark = (text, marks) => {
-  let teile = [{ t: String(text), m: false }];
-  (marks || []).forEach(mk => { teile = teile.flatMap(x => { if (x.m) return [x]; const i = x.t.indexOf(mk); return i < 0 ? [x] : [{ t: x.t.slice(0, i), m: false }, { t: mk, m: true }, { t: x.t.slice(i + mk.length), m: false }].filter(y => y.t); }); });
-  return '<w:p>' + teile.map(x => x.m ? wRun(x.t, { hl: 'cyan' }) : String(x.t).split(/(\[OFFEN[^\]]*\])/).filter(Boolean).map(t => /^\[OFFEN/.test(t) ? wRun(t, { hl: 'yellow' }) : wRun(t)).join('')).join('') + '</w:p>';
+// Word-Kommentare am Rand: Beleg je Faktenaussage, Quelle mit Link, Vorschlag zur Bestätigung, Prüfhinweise
+const kommentare = [];
+const dokTitel = id => String(id || '').split(/[^A-Z0-9]+/).filter(Boolean).map(i => (docs.find(d => d.id === i) || {}).titel || i).join(' + ');
+const kommentarText = x => {
+  const teile = [];
+  if (x.herkunft === 'Kundenangabe' && x.zitat) teile.push('Beleg (' + dokTitel(x.quelle_dok) + '): „' + String(x.zitat).slice(0, 220) + '“');
+  if (x.herkunft === 'Quelle') { const k = kandidatZu(x.zitat);
+    teile.push(k ? 'Quelle ' + k.id + ': ' + k.titel + (k.quelle ? ' – ' + k.quelle : '') + ' – ' + k.link + (k.status === 'freigegeben' ? '' : ' · Freigabe durch den Berater ausstehend') : 'Quelle (Quellenregister): „' + String(x.zitat).slice(0, 220) + '“'); }
+  if (x.herkunft === 'Zur Bestätigung') teile.push('Vorschlag des Co-Piloten – bitte mit dem Kunden bestätigen oder korrigieren.');
+  if ((x.hinweise || []).length) teile.push('Bitte prüfen: ' + x.hinweise.join('; '));
+  return teile.join(' ');
 };
-const absatzMarkiert = a => String(a.antragstext || '').split(/\n+/).filter(x => x.trim()).map(x => wParaMark(x, a.bestaetigen)).join('') || wPara('[OFFEN: Inhalt fehlt – siehe Beraterblatt]');
+const wParaMark = (text, marks) => {
+  let teile = [{ t: String(text), m: null }];
+  (marks || []).forEach(mk => { teile = teile.flatMap(x => { if (x.m) return [x]; const i = x.t.indexOf(mk.t); return i < 0 ? [x] : [{ t: x.t.slice(0, i), m: null }, { t: mk.t, m: mk }, { t: x.t.slice(i + mk.t.length), m: null }].filter(y => y.t); }); });
+  const normal = t => String(t).split(/(\[OFFEN[^\]]*\])/).filter(Boolean).map(u => /^\[OFFEN/.test(u) ? wRun(u, { hl: 'yellow' }) : wRun(u)).join('');
+  return '<w:p>' + teile.map(x => {
+    if (!x.m) return normal(x.t);
+    const lauf = x.m.hl ? wRun(x.t, { hl: x.m.hl }) : normal(x.t);
+    if (!x.m.k) return lauf;
+    const id = kommentare.length; kommentare.push({ id, text: x.m.k });
+    return '<w:commentRangeStart w:id="' + id + '"/>' + lauf + '<w:commentRangeEnd w:id="' + id + '"/><w:r><w:commentReference w:id="' + id + '"/></w:r>';
+  }).join('') + '</w:p>';
+};
+const absatzMarkiert = a => {
+  const marks = a.aussagen.filter(x => !x.gesperrt).map(x => ({ t: x.satz, hl: x.herkunft === 'Zur Bestätigung' ? 'cyan' : null, k: kommentarText(x) })).filter(m => m.t && (m.k || m.hl));
+  return String(a.antragstext || '').split(/\n+/).filter(x => x.trim()).map(x => wParaMark(x, marks)).join('') || wPara('[OFFEN: Inhalt fehlt – siehe Beraterbericht]');
+};
 const blocks = {};
 abschnitte.forEach(a => { blocks[a.platzhalter] = absatzMarkiert(a); });
 const planungOk = planung && !planung.fehler;
@@ -674,8 +712,9 @@ blocks.arbeitsplan = planungOk
   (kostenSchaetzung ? wPara('Kostenschätzung (nur Beraterblatt, Ø-Satz × PM + Aufträge): ' + eur(kostenSchaetzung) + (foerdersummeSchaetzung ? ' · Fördersumme-Orientierung ca. ' + eur(foerdersummeSchaetzung) : ''), { i: true, c: '555555' }) : wPara(kalkulation.vorschlag_hinweis, { i: true, c: '555555' })) +
   wPara('[OFFEN: Personenmonate je Arbeitspaket – nicht belegt; Vorschlag nur auf dem Beraterblatt.]');
 
-blocks.offene_fragen =
-  wPara('BERATERBLATT – expert-backed – nicht mit einreichen', { b: true, c: 'B42318' }) +
+// Beraterbericht (eigene Word-Datei): oben das Wichtige fürs nächste Treffen, Details im Anhang
+const beraterXml =
+  wPara('Beraterbericht – intern, nicht mit einreichen', { style: 'Heading1' }) +
   wPara('Status: ' + status, { b: true, c: einreichungsreif ? '0F766E' : 'B42318' }) +
   wPara('Projektstand – Treffen ' + runde + ' (' + PA.datum + ')', { style: 'Heading2' }) +
   wPara((ampel.farbe === 'rot' ? '🔴 ' : ampel.farbe === 'gelb' ? '🟡 ' : ampel.farbe === 'grün' ? '🟢 ' : '⚪ ') + ampel.text + (frist ? ' · Abgabefrist ' + frist : ''), { b: true }) +
@@ -690,6 +729,36 @@ blocks.offene_fragen =
   (akteNeu.runden.length > 1 ? wPara('Verlauf', { style: 'Heading3' }) + wTabelle([['Treffen', 'Datum', 'Wörter', '[OFFEN]', 'zur Bestätigung', 'offene Fragen', 'Ampel']].concat(akteNeu.runden.map(r =>
     [String(r.nr), r.datum, String(r.kennzahlen.woerter_antrag), String(r.kennzahlen.offene_stellen), String(r.kennzahlen.zur_bestaetigung), String(r.kennzahlen.fragen_offen), r.ampel]))) : '') +
   wPara('Projektakte für das nächste Treffen: ' + akteDateiname + ' (im Ergebnis zum Herunterladen; beim nächsten Lauf hochladen)', { i: true, c: '555555' }) +
+  wPara('Bitte prüfen – Hinweise zu Sätzen im Antrag (Satz steht im Antrag, als Kommentar markiert)', { style: 'Heading2' }) +
+  (abschnitte.flatMap(a => a.aussagen.filter(x => !x.gesperrt && (x.hinweise || []).length).map(x => wPara('☐ ' + a.id + ': „' + String(x.satz).split(/\s+/).slice(0, 10).join(' ') + ' …“ – ' + [...new Set(x.hinweise.map(h => h.split(' – ')[0]))].join('; '), { sz: 19 }))).join('') || wPara('Keine.')) +
+  wPara('Vom Kunden zu bestätigen (im Antrag türkis markiert)', { style: 'Heading2' }) +
+  (abschnitte.flatMap(a => a.bestaetigen.map(t => wPara('☐ ' + a.id + ': ' + t))).join('') || wPara('Keine.')) +
+  wPara('Quellen zur Freigabe – im Antrag zitiert', { style: 'Heading2' }) +
+  ((() => { const zit = [...new Set(alle.filter(x => x.ok && x.herkunft === 'Quelle' && x.quelle_dok === 'K').map(x => kandidatZu(x.zitat)).filter(Boolean))];
+    return zit.length ? wPara('Freigeben im nächsten Lauf: Nummern ins Feld „Literatur-Kandidaten freigeben“ eintragen (z. B. ' + zit.map(k => k.id).join(', ') + ').', { i: true, c: '555555' }) + zit.map(k => wPara('☐ ' + k.id + ' ' + k.titel + (k.quelle ? ' – ' + k.quelle : '') + ' – ' + k.link, { sz: 19 })).join('')
+      : wPara('Keine abgerufenen Quellen im Antrag zitiert. ' + ((RE && RE.kandidaten || []).length) + ' Kandidaten stehen im Anhang.'); })()) +
+  (ueberarbeitungVerworfen.length ? wPara('Hinweis: In ' + ueberarbeitungVerworfen.join(', ') + ' hat der Überarbeiter zu stark gekürzt – die Fassung des Experten wurde verwendet.', { i: true, c: '8A5A00' }) : '') +
+  wPara('Einschätzung: Förderfähigkeit und Gutachter-Sicht', { style: 'Heading2' }) +
+    wPara('Gesamteinschätzung: ' + ff.einschaetzung + ' – ' + ff.begruendung, { b: true }) +
+  wTabelle([['Kriterium', 'Status', 'Begründung', 'Fundstelle'], ...(ff.kriterien || []).map(x => [x.kriterium, x.status, x.begruendung, x.fundstelle])]) +
+  wPara('Reviewer-Bewertung', { style: 'Heading2' }) +
+  wTabelle([['Kriterium', 'Bewertung', 'Begründung'], ...bewertung.map(x => [x.kriterium, x.note, x.begruendung])]) +
+  wPara('Einwände', { style: 'Heading2' }) +
+  (einwaende.slice(0, 5).map(e => wPara(`${e.abschnitt_id} · ${e.kategorie}: ${e.einwand}`) + wPara('→ ' + (e.verbesserung || '–'), { c: '0F766E' })).join('') || wPara('Keine.')) +
+  wPara('Fehlende Unterlagen', { style: 'Heading2' }) +
+  (leitfaden.fehlende_unterlagen.map(u => wPara('☐ ' + u)).join('') || wPara('Alle Pflichtunterlagen liegen vor.')) +
+  (planung ? Planung.wordBerater(planung, { pm_notizen: pm > 0 ? pm : null }) : '') +
+  wPara('Fachliche Freigabe', { style: 'Heading2' }) +
+  wPara('Geprüft und freigegeben durch (Berater): ______________________   Datum: __________') +
+  wPara('Entwurf mit KI-Unterstützung. Antragsteller haftet für alle Angaben (§ 264 StGB). Recherchequellen: knowledge/program/research_sources.md. Datenschutz: privacy_trust.md.', { i: true, c: '555555' }) +
+  wPara('Anhang – Details für die Projektarbeit', { style: 'Heading1' }) +
+  wPara('Recherche – automatisch abgerufene Quellen (Fachliteratur und geprüfte Webquellen)', { style: 'Heading2' }) +
+  (RE && (RE.kandidaten || []).length ? wPara('Existiert nachweislich (Titel, Jahr, Link aus der Datenbank). Freigabe im nächsten Lauf: Nummern ins Feld „Literatur-Kandidaten freigeben“ (z. B. K1, K4). Genutzte, nicht freigegebene Kandidaten verhindern die Einreichungsreife.', { i: true, c: '555555' }) +
+    wTabelle([['Nr.', 'Titel / Herausgeber', 'Art', 'Link', 'Status', 'im Antrag zitiert']].concat(RE.kandidaten.map(k => [k.id, k.titel + (k.quelle ? ' – ' + k.quelle : '') + (k.jahr ? ' (' + k.jahr + ')' : ''), k.typ === 'Web' ? 'Webquelle, Zitat geprüft' : 'Fachliteratur', k.link, k.status,
+      alle.some(x => x.ok && x.herkunft === 'Quelle' && (x.quelle_dok === 'K' || x.quelle_dok === 'R1') && String(x.zitat).length > 10 && norm((k.abstract || '') + ' ' + (k.zitat_geprueft || '') + ' ' + k.titel).includes(norm(x.zitat).slice(0, 40))) ? 'ja' : '–']))) +
+    ((RE.fehler || []).length ? wPara('Abruf-Fehler: ' + RE.fehler.join('; '), { c: 'B42318' }) : '') +
+    ((RE.web_ungeprueft || []).length ? wPara('Webfundstellen, die der Code nicht bestätigen konnte – NICHT im Antrag, bitte selbst prüfen:', { b: true }) + RE.web_ungeprueft.map(w => wPara('☐ ' + (w.titel || w.url) + ' – ' + w.url + ' (' + w.grund + ')') + wPara('„' + w.zitat + '“', { i: true, c: '555555' })).join('') : '')
+    : wPara('Keine Literatur abgerufen.')) +
   wPara('Expert Gates A–D (MVP – Berater entscheidet)', { style: 'Heading2' }) +
   wPara('☐ Gate A – Strategy: ' + expertGates.A_strategy.plain) +
   ((strategy.gate_a_checkliste || []).map(c => wPara('   ☐ ' + c)).join('') || wPara('   (keine Checkliste)')) +
@@ -700,74 +769,46 @@ blocks.offene_fragen =
   wPara('☐ Gate C – Kundenkontakt: ' + expertGates.C_kunde.plain + (hatN2 ? ' · N2 liegt vor.' : '')) +
   wPara('☐ Gate D – Freigabe: ' + expertGates.D_freigabe.plain) +
   wPara('Runde 2: Antworten ins Formularfeld „antworten_runde2“ (z. B. F1: …) und Workflow erneut starten.', { i: true, c: '555555' }) +
-  (ueberarbeitungVerworfen.length ? wPara('Hinweis: In ' + ueberarbeitungVerworfen.join(', ') + ' hat der Überarbeiter zu stark gekürzt – die Fassung des Experten wurde verwendet.', { i: true, c: '8A5A00' }) : '') +
   wPara('Projekt-Steckbrief – Gate A bestätigen (Messlatte: das Projekt bleibt genau dies)', { style: 'Heading2' }) +
   (steckbrief.length ? wTabelle([['Art', 'Inhalt', 'Beleg']].concat(steckbrief.map(p => [p.art, p.inhalt, p.quelle_dok + ': „' + p.zitat + '“' + (p.ok ? '' : ' ⚠ Zitat nicht gefunden')]))) : wPara('Kein Steckbrief.')) +
   wPara('☐ Steckbrief entspricht dem Vorhaben des Kunden (Berater)') +
-  wPara('Vom Kunden zu bestätigen (im Antrag türkis markiert)', { style: 'Heading2' }) +
-  (abschnitte.flatMap(a => a.bestaetigen.map(t => wPara('☐ ' + a.id + ': ' + t))).join('') || wPara('Keine.')) +
-  wPara('Offene Annahmen – nicht im Antrag, gebündelt zur Klärung', { style: 'Heading2' }) +
-  (annahmenAlle.map(n => wPara(n.abschnitt_id + ': ' + n.annahme) + wPara('→ Rückfrage: ' + n.rueckfrage, { i: true, c: '555555' })).join('') || wPara('Keine.')) +
-  wPara('Marktanalyse – Rechnungen (Code rechnet; Ergebnis im Antrag nur mit belegten Werten)', { style: 'Heading2' }) +
-  (rechnungen.length ? wTabelle([['Nr.', 'Was', 'Formel und Werte', 'Ergebnis']].concat(rechnungen.map(r => [r.id + ' (' + r.abschnitt_id + ')', r.beschreibung,
-    r.formel + ' | ' + r.variablen.map(v => v.name + ' = ' + (v.wert === null || v.wert === undefined ? '?' : v.wert) + ' ' + (v.einheit || '') + ' [' + v.herkunft + (v.belegt ? ' ✓' : '') + ']').join('; '),
-    (r.ergebnis_text || '–') + (r.im_text ? ' (im Antrag)' : ' (nur Blatt' + (r.fehlend.length ? ' – fehlt: ' + r.fehlend.join(', ') : '') + ')')]))) : wPara('Keine Rechnungen.')) +
-  wPara('Recherche – automatisch abgerufene Quellen (Fachliteratur und geprüfte Webquellen)', { style: 'Heading2' }) +
-  (RE && (RE.kandidaten || []).length ? wPara('Existiert nachweislich (Titel, Jahr, Link aus der Datenbank). Freigabe im nächsten Lauf: Nummern ins Feld „Literatur-Kandidaten freigeben“ (z. B. K1, K4). Genutzte, nicht freigegebene Kandidaten verhindern die Einreichungsreife.', { i: true, c: '555555' }) +
-    wTabelle([['Nr.', 'Titel / Herausgeber', 'Art', 'Link', 'Status', 'im Antrag zitiert']].concat(RE.kandidaten.map(k => [k.id, k.titel + (k.quelle ? ' – ' + k.quelle : '') + (k.jahr ? ' (' + k.jahr + ')' : ''), k.typ === 'Web' ? 'Webquelle, Zitat geprüft' : 'Fachliteratur', k.link, k.status,
-      alle.some(x => x.ok && x.herkunft === 'Quelle' && (x.quelle_dok === 'K' || x.quelle_dok === 'R1') && String(x.zitat).length > 10 && norm((k.abstract || '') + ' ' + (k.zitat_geprueft || '') + ' ' + k.titel).includes(norm(x.zitat).slice(0, 40))) ? 'ja' : '–']))) +
-    ((RE.fehler || []).length ? wPara('Abruf-Fehler: ' + RE.fehler.join('; '), { c: 'B42318' }) : '') +
-    ((RE.web_ungeprueft || []).length ? wPara('Webfundstellen, die der Code nicht bestätigen konnte – NICHT im Antrag, bitte selbst prüfen:', { b: true }) + RE.web_ungeprueft.map(w => wPara('☐ ' + (w.titel || w.url) + ' – ' + w.url + ' (' + w.grund + ')') + wPara('„' + w.zitat + '“', { i: true, c: '555555' })).join('') : '')
-    : wPara('Keine Literatur abgerufen.')) +
-  wPara('Fachdossier – Themen, für die Fachliteratur nötig ist (Gate B / Recherche)', { style: 'Heading2' }) +
-  ((fach.fachdossier || []).filter(f => f.sicherheit !== 'gesichertes Grundlagenwissen').map(f => wPara('☐ ' + f.thema + ' [' + f.sicherheit + '] – ' + f.erklaerung) + wPara('Suchbegriffe: ' + f.suchbegriffe + ' · ' + (f.abschnitte || []).join(', '), { i: true, c: '555555' })).join('') || wPara('Keine.')) +
-  (planung ? Planung.wordBerater(planung, { pm_notizen: pm > 0 ? pm : null }) : '') +
   wPara('Strategy – Argumentplan', { style: 'Heading2' }) +
   ((strategy.plan || []).map(p => wPara(`${p.abschnitt_id} [${p.beleg_status}] ${p.behauptung} (${p.kriterium}) – fehlt: ${p.wenn_fehlt}`)).join('') || wPara('Kein Plan.')) +
-  wPara('Research – Stand der Technik (ungeprüft)', { style: 'Heading2' }) +
-  ((research.vergleich_stand_technik || []).map(r => wPara(`${r.abschnitt}: ${r.name_oder_ansatz} | ${r.parameter}: ${r.grenze_oder_wert} | ${r.quelle_url_oder_hinweis} [${r.status}]`)).join('') || wPara('Keine Zeilen.')) +
-  wPara('Research – Markt/Bedarf (ungeprüft)', { style: 'Heading2' }) +
-  ((research.markt_bedarf || []).map(r => wPara(`${(r.abschnitte || []).join(',')}: ${r.hinweis} ← ${r.quelle_hinweis} [${r.status}]`)).join('') || wPara('Keine Zeilen.')) +
-  wPara('Suchplan', { style: 'Heading2' }) +
-  ((research.suchplan || []).map(r => wPara(`${r.quelle_vorschlag}: ${r.anfrage} → ${(r.abschnitte || []).join(', ')}`)).join('') || wPara('Kein Suchplan.')) +
-  wPara('Förderfähigkeit (Analyst)', { style: 'Heading2' }) +
-  wPara('Gesamteinschätzung: ' + ff.einschaetzung + ' – ' + ff.begruendung, { b: true }) +
-  wTabelle([['Kriterium', 'Status', 'Begründung', 'Fundstelle'], ...(ff.kriterien || []).map(x => [x.kriterium, x.status, x.begruendung, x.fundstelle])]) +
   wPara('Spannungen / Warnsignale', { style: 'Heading2' }) +
   (spannungen.map(s => wPara(`${s.abschnitt_id}: ${s.aussage}`) + wPara('Warum: ' + s.warum_foerderung, { i: true, c: '555555' }) + (s.hypothese_blatt ? wPara('Hypothese (nur Blatt): ' + s.hypothese_blatt, { c: '1d4ed8' }) : '')).join('')
     || kernBefunde.map(x => wPara('⚠ ' + x.label + ' – „' + x.notiz + '“')).join('')
     || wPara('Keine markierten Spannungen.')) +
-  wPara('Gesprächsleitfaden – nur Kundenfragen (max. 12)', { style: 'Heading2' }) +
-  (leitfaden.gruppen.map(g => wPara(g.adressat, { style: 'Heading3' }) + g.fragen.map(f =>
-    wPara(`${f.id} (Priorität ${f.prioritaet}${f.quelle === 'Code-Regel' ? ', Code-Regel' : ''}): ${f.frage}`) + wPara(`Wofür: ${f.warum || '–'} · ${(f.abschnitte || []).join(', ')}`, { i: true, c: '555555' })).join('')).join('') || wPara('Keine.')) +
+  wPara('Entscheidung Berater', { style: 'Heading2' }) +
+  (menschlichPruefen.map(m => wPara('☐ ' + m)).join('') || wPara('Keine.')) +
+  wPara('Marktanalyse – Rechnungen (Code rechnet; Ergebnis im Antrag nur mit belegten Werten)', { style: 'Heading2' }) +
+  (rechnungen.length ? wTabelle([['Nr.', 'Was', 'Formel und Werte', 'Ergebnis']].concat(rechnungen.map(r => [r.id + ' (' + r.abschnitt_id + ')', r.beschreibung,
+    r.formel + ' | ' + r.variablen.map(v => v.name + ' = ' + (v.wert === null || v.wert === undefined ? '?' : v.wert) + ' ' + (v.einheit || '') + ' [' + v.herkunft + (v.belegt ? ' ✓' : '') + ']').join('; '),
+    (r.ergebnis_text || '–') + (r.im_text ? ' (im Antrag)' : ' (nur Blatt' + (r.fehlend.length ? ' – fehlt: ' + r.fehlend.join(', ') : '') + ')')]))) : wPara('Keine Rechnungen.')) +
+  wPara('Offene Annahmen – nicht im Antrag, gebündelt zur Klärung', { style: 'Heading2' }) +
+  (annahmenAlle.map(n => wPara(n.abschnitt_id + ': ' + n.annahme) + wPara('→ Rückfrage: ' + n.rueckfrage, { i: true, c: '555555' })).join('') || wPara('Keine.')) +
+  wPara('Fachdossier – Themen, für die Fachliteratur nötig ist (Gate B / Recherche)', { style: 'Heading2' }) +
+  ((fach.fachdossier || []).filter(f => f.sicherheit !== 'gesichertes Grundlagenwissen').map(f => wPara('☐ ' + f.thema + ' [' + f.sicherheit + '] – ' + f.erklaerung) + wPara('Suchbegriffe: ' + f.suchbegriffe + ' · ' + (f.abschnitte || []).join(', '), { i: true, c: '555555' })).join('') || wPara('Keine.')) +
+  wPara('Suchplan', { style: 'Heading2' }) +
+  ((research.suchplan || []).map(r => wPara(`${r.quelle_vorschlag}: ${r.anfrage} → ${(r.abschnitte || []).join(', ')}`)).join('') || wPara('Kein Suchplan.')) +
+  wPara('Research – Stand der Technik (ungeprüft)', { style: 'Heading2' }) +
+  ((research.vergleich_stand_technik || []).map(r => wPara(`${r.abschnitt}: ${r.name_oder_ansatz} | ${r.parameter}: ${r.grenze_oder_wert} | ${r.quelle_url_oder_hinweis} [${r.status}]`)).join('') || wPara('Keine Zeilen.')) +
+  wPara('Research – Markt/Bedarf (ungeprüft)', { style: 'Heading2' }) +
+  ((research.markt_bedarf || []).map(r => wPara(`${(r.abschnitte || []).join(',')}: ${r.hinweis} ← ${r.quelle_hinweis} [${r.status}]`)).join('') || wPara('Keine Zeilen.')) +
   wPara('Recherche (öffentlich, ungeprüft – nicht den Kunden fragen)', { style: 'Heading2' }) +
   (leitfaden.recherche.map(f => wPara(`${f.id || 'R'}: ${f.frage} · ${(f.abschnitte || []).join(', ')}`)).join('')
     || leitfaden.luecken_recherche.map(l => wPara(`${l.abschnitt_id}: ${l.was_fehlt}`)).join('')
     || wPara('Keine Recherchelücken markiert. Quellenkatalog: research_sources.md')) +
-  wPara('Entscheidung Berater', { style: 'Heading2' }) +
-  (menschlichPruefen.map(m => wPara('☐ ' + m)).join('') || wPara('Keine.')) +
   wPara('Aus dem Antrag entfernte / gesperrte Sätze', { style: 'Heading2' }) +
   (abschnitte.flatMap(a => a.entfernt.map(s => wPara(`${a.id}: ${s}`, { c: 'B42318' }))).join('') || wPara('Keine.')) +
   wPara('Vorschläge der KI (nicht im Antrag)', { style: 'Heading2' }) +
   (abschnitte.flatMap(a => a.vorschlaege.map(v => wPara(`${a.id}: ${v.text}`))).join('') || wPara('Keine.')) +
-  wPara('Reviewer-Bewertung', { style: 'Heading2' }) +
-  wTabelle([['Kriterium', 'Bewertung', 'Begründung'], ...bewertung.map(x => [x.kriterium, x.note, x.begruendung])]) +
   wPara('Editor-Änderungen', { style: 'Heading2' }) +
   ((editor.aenderungen || []).map(c => wPara(`${c.abschnitt_id}: ${c.was}`)).join('') || wPara('Keine.')) +
-  wPara('Fehlende Unterlagen', { style: 'Heading2' }) +
-  (leitfaden.fehlende_unterlagen.map(u => wPara('☐ ' + u)).join('') || wPara('Alle Pflichtunterlagen liegen vor.')) +
-  wPara('Einwände', { style: 'Heading2' }) +
-  (einwaende.map(e => wPara(`${e.abschnitt_id} · ${e.kategorie}: ${e.einwand}`) + wPara('→ ' + (e.verbesserung || '–'), { c: '0F766E' })).join('') || wPara('Keine.')) +
   wPara('Code-Prüfung', { style: 'Heading2' }) +
   hinweise.map(h => wPara(h)).join('') +
   wPara(`Belege: ${checks.belege - checks.belege_mit_befund}/${checks.belege} ok · gesperrt: ${checks.saetze_gesperrt} · Zahlen ohne Beleg: ${checks.zahlen_ohne_beleg}`) +
-  abschnitte.flatMap(a => a.aussagen.filter(x => !x.ok).map(x => wPara(`⚠ ${a.id}: ${x.befunde.join(' · ')} – „${x.satz}“`, { c: 'B42318' }))).join('') +
-  wPara('Belegverzeichnis (Antragssätze)', { style: 'Heading2' }) +
-  abschnitte.flatMap(a => a.aussagen.filter(x => !x.gesperrt).map(x => wPara(`${a.id} – ${x.satz} ← ${x.quelle_dok}: „${x.zitat}“`, { c: '555555' }))).join('') +
-  wPara('Fachliche Freigabe', { style: 'Heading2' }) +
-  wPara('Geprüft und freigegeben durch (Berater): ______________________   Datum: __________') +
-  wPara('Entwurf mit KI-Unterstützung. Antragsteller haftet für alle Angaben (§ 264 StGB). Recherchequellen: knowledge/program/research_sources.md. Datenschutz: privacy_trust.md.', { i: true, c: '555555' });
-
+  abschnitte.flatMap(a => a.aussagen.filter(x => !x.ok).map(x => wPara(`⚠ ${a.id}: ${x.befunde.join(' · ')} – „${x.satz}“`, { c: 'B42318' }))).join('');
+blocks.offene_fragen = wPara('Der Beraterbericht (Projektstand, Fragen an den Kunden, Prüfhinweise, Quellen zur Freigabe) liegt als eigene Datei bei. Belege und Hinweise stehen als Kommentare am Rand dieses Antrags.', { i: true, c: '555555' });
 let docXml = KB.docx.document;
 for (const [key, val] of Object.entries(kopf)) docXml = docXml.split('{{' + key + '}}').join(esc(val));
 for (const [key, xml] of Object.entries(blocks)) docXml = docXml.replace(new RegExp('<w:p>(?:(?!<w:p>).)*?\\{\\{' + key + '\\}\\}.*?</w:p>', 's'), xml);
@@ -792,13 +833,29 @@ function zip(files) {
 const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
 const base64 = by => { let s = ''; for (let i = 0; i < by.length; i += 3) { const n = by[i] << 16 | (by[i + 1] || 0) << 8 | (by[i + 2] || 0); s += B64[n >> 18 & 63] + B64[n >> 12 & 63] + (i + 1 < by.length ? B64[n >> 6 & 63] : '=') + (i + 2 < by.length ? B64[n & 63] : '='); } return s; };
 const akteB64 = base64(utf8(JSON.stringify(akteNeu, null, 1)));
+const CT_BASIS = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>';
+const RELS_BASIS = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+const DOCRELS_BASIS = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+const kommentareXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:comments xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+  + kommentare.map(k => '<w:comment w:id="' + k.id + '" w:author="ZIM-Co-Pilot" w:initials="CP" w:date="' + new Date().toISOString().slice(0, 19) + 'Z"><w:p><w:r><w:t xml:space="preserve">' + esc(k.text) + '</w:t></w:r></w:p></w:comment>').join('') + '</w:comments>';
 const docxB64 = base64(zip([
-  ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
-  ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
-  ['word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+  ['[Content_Types].xml', CT_BASIS.replace('</Types>', '<Override PartName="/word/comments.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.comments+xml"/></Types>')],
+  ['_rels/.rels', RELS_BASIS],
+  ['word/_rels/document.xml.rels', DOCRELS_BASIS.replace('</Relationships>', '<Relationship Id="rIdKom" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/comments" Target="comments.xml"/></Relationships>')],
   ['word/document.xml', docXml],
   ['word/styles.xml', KB.docx.styles],
+  ['word/comments.xml', kommentareXml],
 ]));
+const DOCX_RUMPF = (() => { const d = KB.docx.document; const b = d.indexOf('<w:body>') + 8; const sp = d.lastIndexOf('<w:sectPr'); return { kopf: d.slice(0, b), ende: d.slice(sp) }; })();
+const berichtXml = DOCX_RUMPF.kopf + wPara(String(form.firma || '') + ' – ZIM-Antrag – Treffen ' + runde + ' (' + PA.datum + ')', { style: 'Title' }) + beraterXml + DOCX_RUMPF.ende;
+const berichtB64 = base64(zip([
+  ['[Content_Types].xml', CT_BASIS],
+  ['_rels/.rels', RELS_BASIS],
+  ['word/_rels/document.xml.rels', DOCRELS_BASIS],
+  ['word/document.xml', berichtXml],
+  ['word/styles.xml', KB.docx.styles],
+]));
+const berichtDateiname = 'Beraterbericht_' + String(form.firma || 'Projekt').replace(/[^A-Za-z0-9ÄÖÜäöüß_-]+/g, '_') + '_Treffen' + runde + '.docx';
 const dateiname = 'ZIM_Antragsentwurf_' + String(kopf.akronym !== '[OFFEN]' ? kopf.akronym : form.firma || 'Entwurf').replace(/[^A-Za-z0-9ÄÖÜäöüß_-]+/g, '_') + '.docx';
 const MIME = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 
@@ -818,7 +875,7 @@ const td = 'style="border:1px solid #dde1e8;padding:4px 8px"';
 const html = `<div style="font-family:system-ui,sans-serif;max-width:980px;margin:auto;text-align:left;line-height:1.5;font-size:15px">
 <h2 style="margin-bottom:2px">ZIM FuE-Einzelprojekt – Antragsentwurf</h2>
 <div style="color:#555;font-size:13px">${esc(kopf.unternehmen)} · Vorhaben: ${esc(kopf.vorhabentitel)} (${esc(kopf.akronym)}) · Laufzeit: ${esc(kopf.laufzeit)}<br>${esc(G.status)}</div>
-<p><a download="${esc(dateiname)}" href="data:${MIME};base64,${docxB64}" style="display:inline-block;background:#0f766e;color:#fff;padding:9px 16px;border-radius:8px;text-decoration:none;font-weight:600">⬇ Word herunterladen (${esc(dateiname)})</a></p>
+<p><a download="${esc(dateiname)}" href="data:${MIME};base64,${docxB64}" style="display:inline-block;background:#0f766e;color:#fff;padding:9px 16px;border-radius:8px;text-decoration:none;font-weight:600">⬇ Word herunterladen (${esc(dateiname)})</a> <a download="${esc(berichtDateiname)}" href="data:${MIME};base64,${berichtB64}" style="display:inline-block;background:#1d4ed8;color:#fff;padding:9px 16px;border-radius:8px;text-decoration:none;font-weight:600">⬇ Beraterbericht (${esc(berichtDateiname)})</a></p>
 <p style="font-size:13px">${hinweise.map(esc).join('<br>')}</p>
 <p style="font-size:13px;background:#f4f6f8;padding:8px;border-radius:6px"><b>Code-Prüfung:</b> ${checks.abschnitte} Abschnitte · ${checks.belege - checks.belege_mit_befund}/${checks.belege} Belege ok · ${checks.saetze_gesperrt} Sätze gesperrt · ${checks.zahlen_ohne_beleg} Zahlen ohne Beleg · Kundenfragen: ${checks.fragen} · Recherche: ${checks.fragen_recherche} · Warnsignale ohne Kern: ${checks.warnsignale_ohne_kern} · Notizstil-Sätze: ${checks.notizstil}</p>
 <p style="font-weight:700;padding:8px 12px;border-radius:8px;background:${einreichungsreif ? '#e6f4f2;color:#0f766e' : '#fdecea;color:#b42318'}">${esc(status)}</p>
@@ -879,5 +936,5 @@ ${planung ? Planung.kurzHtml(planung) : ''}<h3>Projekt-Steckbrief (Gate A)</h3>$
 return [{
   json: { status, einreichungsreif, foerderfaehigkeit: ff, bewertung, menschlich_pruefen: menschlichPruefen, editor_aenderungen: editor.aenderungen || [],
           spannungen, luecken, research, strategy, expert_gates: expertGates, kopf, checks, hinweise, checkliste, kalkulation, planung, projektmanagement, projektakte: akteNeu, leitfaden, abschnitte, einwaende, fragen, dokumente: docs, rest_platzhalter: restPlatzhalter, dateiname, html },
-  binary: { antrag: { data: docxB64, mimeType: MIME, fileName: dateiname, fileExtension: 'docx' }, projektakte: { data: akteB64, mimeType: 'application/json', fileName: akteDateiname, fileExtension: 'json' } },
+  binary: { antrag: { data: docxB64, mimeType: MIME, fileName: dateiname, fileExtension: 'docx' }, projektakte: { data: akteB64, mimeType: 'application/json', fileName: akteDateiname, fileExtension: 'json' }, beraterbericht: { data: berichtB64, mimeType: MIME, fileName: berichtDateiname, fileExtension: 'docx' } },
 }];

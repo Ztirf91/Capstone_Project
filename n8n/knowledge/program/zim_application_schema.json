@@ -39,7 +39,8 @@
     "Problem beim Kunden/Anwender konkret (wer, was, Folge)",
     "Warum heutige Lösungen/Vorgehen nicht reichen",
     "Marktbedarf (Kundengruppe)"
-   ]
+   ],
+   "umfang_woerter": "350–500"
   },
   {
    "id": "A2",
@@ -53,7 +54,8 @@
     "Was entsteht (Produkt/Verfahren/Dienstleistung) in einem Satz",
     "Neue Funktion gegenüber heute",
     "Einsatzumgebung"
-   ]
+   ],
+   "umfang_woerter": "250–350"
   },
   {
    "id": "A3",
@@ -67,7 +69,8 @@
    "argumentation": [
     "Tabelle/Liste der Zielparameter: Größe – Einheit – Zielwert – Prüfmethode",
     "Lösungsweg in FuE-Schritten (Entwicklung, Versuche, Muster, Validierung)"
-   ]
+   ],
+   "umfang_woerter": "450–700"
   },
   {
    "id": "A4",
@@ -82,7 +85,8 @@
     "Warum der Ausgang offen ist (Vorarbeiten, Unbekannte)",
     "Wie das Projekt es untersucht",
     "Alternative/Entscheidungskriterium"
-   ]
+   ],
+   "umfang_woerter": "450–650"
   },
   {
    "id": "A5",
@@ -95,7 +99,8 @@
    "argumentation": [
     "Markt-, Kosten- und Zeitrisiken",
     "Gegenmaßnahmen"
-   ]
+   ],
+   "umfang_woerter": "250–350"
   },
   {
    "id": "A6",
@@ -109,7 +114,8 @@
    "argumentation": [
     "Bestehende Lösungen mit externer Quelle und ihren Grenzen",
     "Eigene Vorarbeiten getrennt davon (Versuch, Ergebnis, Bezugsgröße)"
-   ]
+   ],
+   "umfang_woerter": "450–700"
   },
   {
    "id": "A7",
@@ -123,7 +129,8 @@
     "Vergleich Stand der Technik vs. Ziel an gleichartigen Parametern",
     "Worin die Neuheit genau besteht",
     "Abgrenzung zu Routineentwicklung"
-   ]
+   ],
+   "umfang_woerter": "350–500"
   },
   {
    "id": "A8",
@@ -137,7 +144,8 @@
     "Team und Kompetenzen",
     "Aufträge an Dritte (Leistung, Partner)",
     "Finanzierung des Eigenanteils"
-   ]
+   ],
+   "umfang_woerter": "250–400"
   },
   {
    "id": "A9",
@@ -150,7 +158,8 @@
    "argumentation": [
     "Eigene Schutzrechte/Anmeldungen",
     "Schutzrechte Dritter (Freedom to operate)"
-   ]
+   ],
+   "umfang_woerter": "120–250"
   },
   {
    "id": "B1",
@@ -163,7 +172,8 @@
    "argumentation": [
     "Zielmärkte und Kundengruppen",
     "angestrebte Marktanteile/Stückzahlen mit Zeitpunkt"
-   ]
+   ],
+   "umfang_woerter": "350–500"
   },
   {
    "id": "B2",
@@ -176,7 +186,8 @@
    "argumentation": [
     "Markteintrittsbarrieren (Wettbewerb, Zertifizierung, Vertrieb)",
     "Strategie zur Überwindung"
-   ]
+   ],
+   "umfang_woerter": "350–500"
   },
   {
    "id": "B3",
@@ -188,7 +199,8 @@
    ],
    "argumentation": [
     "Maßnahmen (Pilotkunden, Vertrieb, Messen) mit Zeitplan"
-   ]
+   ],
+   "umfang_woerter": "300–450"
   },
   {
    "id": "B4",
@@ -201,7 +213,8 @@
    "argumentation": [
     "Technische und wirtschaftliche Zielkriterien mit Zahl und Zeitpunkt",
     "Meilensteine bis zur Markteinführung"
-   ]
+   ],
+   "umfang_woerter": "250–400"
   },
   {
    "id": "C",
@@ -215,7 +228,8 @@
     "Arbeitspakete mit Inhalt, Zeitraum, Meilenstein",
     "Personenmonate je Person/AP",
     "Aufträge an Dritte"
-   ]
+   ],
+   "umfang_woerter": "150–250 je Arbeitspaket"
   }
  ],
  "checkliste_a": [
@@ -274,5 +288,6 @@
    "rl": "4.1.4",
    "nur_wenn": "auftraege"
   }
- ]
+ ],
+ "umfang_hinweis": "Orientierung für einen vollständigen Antrag (ca. 15–20 Seiten inkl. Tabellen). Abgeleitet, nicht aus einer offiziellen Vorlage – an einer echten Vorlage nachjustieren. Der Umfang entsteht aus Substanz (Fakten, Fachwissen, Argumentation, Vorschläge), nie aus Wiederholung."
 }

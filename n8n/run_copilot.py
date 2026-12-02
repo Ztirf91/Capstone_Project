@@ -133,6 +133,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--akte", help="optional: Projektakte vom letzten Treffen (JSON-Datei)")
     ap.add_argument("--frist", help="optional: Abgabefrist YYYY-MM-DD")
+    ap.add_argument("--freigeben", help="optional: Literatur-Kandidaten freigeben, z. B. \"K1, K4\"")
     ap.add_argument("--datum", help="optional: Datum dieses Treffens YYYY-MM-DD")
     ap.add_argument("--out", help="optional: Ausgabeordner (Standard: demo/<fall>)")
     ap.add_argument("--stufe", default="", help="optional: Messstufe als Tag im Trace (z. B. stufe0)")
@@ -150,6 +151,8 @@ def main():
         form["abgabefrist"] = a.frist
     if a.datum:
         form["treffen_datum"] = a.datum
+    if a.freigeben:
+        form["quellen_freigeben"] = a.freigeben
     if a.planung:
         pl = json.loads(Path(a.planung).read_text(encoding="utf-8"))
         form["planung"] = pl.get("planung", pl)
@@ -181,6 +184,8 @@ def main():
     (out / "ergebnis.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "ergebnis.html").write_text('<!doctype html><meta charset="utf-8"><title>ZIM-Co-Pilot – Ergebnis</title><body style="background:#fafafa;padding:16px">'
                                        + res["html"] + "</body>", encoding="utf-8")
+    if "beraterbericht" in binary:
+        (out / "Beraterbericht.docx").write_bytes(base64.b64decode(binary["beraterbericht"]["data"]))
     if "projektakte" in binary:
         (out / "projektakte.json").write_bytes(base64.b64decode(binary["projektakte"]["data"]))
     if "antrag" in binary:

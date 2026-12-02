@@ -24,7 +24,8 @@ CRITERIA = (P / "zim_reviewer_criteria.md").read_text(encoding="utf-8")
 POLICY = (P / "evidence_policy.md").read_text(encoding="utf-8")
 RESEARCH = (P / "research_sources.md").read_text(encoding="utf-8")
 ids = [a["id"] for a in schema["abschnitte"]]
-SCHEMA_TXT = "\n".join(f'{a["id"]} {a["titel"]} – Leitfragen: {" | ".join(a["leitfragen"])} – Argumentation: {"; ".join(a["argumentation"])}' for a in schema["abschnitte"])
+SCHEMA_TXT = ("\n".join(f'{a["id"]} {a["titel"]} – Umfang: {a.get("umfang_woerter", "")} Wörter – Leitfragen: {" | ".join(a["leitfragen"])} – Argumentation: {"; ".join(a["argumentation"])}' for a in schema["abschnitte"])
+              + "\nHinweis zum Umfang: " + schema.get("umfang_hinweis", ""))
 
 
 def prompt(name):
@@ -102,7 +103,7 @@ SR = O({
         "kategorie": E("Beleg trägt Aussage nicht", "unbelegter Schluss", "schwaches Innovationsargument", "technisches Risiko unzureichend", "Widerspruch", "Warnsignal Förderfähigkeit", "fehlende Information", "fachlich fragwürdige Erklärung", "Füllsatz ohne Information"),
         "einwand": s, "verbesserung": s, "fundstelle": s})},
     "fragen": {"type": "array", "items": FRAGE},
-    "projekttreue": {"type": "array", "items": O({"abschnitt_id": E(*ids), "textstelle": s, "abweichung": s})},
+    "projekttreue": {"type": "array", "items": O({"abschnitt_id": E(*ids), "textstelle": s, "art": E("neues Ziel oder Zielwert", "neues Verfahren, Werkstoff oder neue Tätigkeit", "sonstige Abweichung"), "abweichung": s})},
     "menschliches_urteil": {"type": "array", "items": s}})
 SE = O({**ENTWURF, "aenderungen": {"type": "array", "items": O({"abschnitt_id": E(*ids), "was": s})}})
 rf = lambda name, sch: {"type": "json_schema", "json_schema": {"name": name, "strict": True, "schema": sch}}
