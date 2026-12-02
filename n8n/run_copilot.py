@@ -6,7 +6,7 @@ in LangSmith aufgezeichnet ("Glasbox statt Blackbox"):
   ZIM-Co-Pilot (Lauf)                       <- Metadaten: Fall, Modell je Agent, Version; Kennzahlen als Feedback
    ├─ 0a Kundendaten (Project Knowledge)    <- was der Kunde geliefert hat (M, N1, U1)
    ├─ 0b ZIM Knowledge Base (Program Kn.)   <- welche öffentlichen Quellen/Regeln die KI bekommt
-   ├─ 1 Analyst → 1b Research → 1c Strategy -> Writer → Reviewer → Editor
+   ├─ 1 Analyst → 1b Strategy → 2a Fachexperte → 2b Marktanalyst → Reviewer → Editor
    └─ Belegprüfung (Code) + Beraterblatt Gates A–D
 
   python n8n/run_copilot.py                                   # Fall A (Demo-Dossier)
@@ -26,7 +26,7 @@ from openai import OpenAI
 
 HERE = Path(__file__).resolve().parent
 load_dotenv(HERE.parent / ".env")
-client = OpenAI()
+client = OpenAI(timeout=1200, max_retries=2)  # 20 min je Anfrage (Writer braucht bis ~10 min); hängende Anfragen (z. B. nach Ruhezustand) werden wiederholt
 LS = bool(os.getenv("LANGSMITH_API_KEY"))
 if LS:
     os.environ.setdefault("LANGSMITH_TRACING", "true")
@@ -39,12 +39,13 @@ else:
         return lambda f: f
 
 CFG = json.loads((HERE / "model_config.json").read_text(encoding="utf-8"))
-ROLLEN = [("KI 1 · Analyst", "analyst", "1 Analyst & Gap Analysis", ["zim_rules", "zim_application_schema", "evidence_policy"], []),
-          ("KI 1b · Research", "research", "1b Research (Gate B)", ["research_sources", "evidence_policy"], ["Analyse"]),
-          ("KI 1c · Strategy", "strategy", "1c Strategy (Gate A)", ["zim_reviewer_criteria", "zim_rules", "evidence_policy"], ["Analyse", "Research"]),
-          ("KI 2 · Writer", "writer", "2 Writer", ["zim_application_schema", "zim_rules", "evidence_policy"], ["Analyse", "Research", "Strategy"]),
-          ("KI 3 · Reviewer", "reviewer", "3 Reviewer", ["zim_reviewer_criteria", "zim_rules"], ["Entwurf", "Strategy"]),
-          ("KI 4 · Editor", "editor", "4 Editor", ["zim_application_schema", "evidence_policy"], ["Entwurf", "Gutachten", "Strategy"])]
+ROLLEN = [("KI 1 · Analyst", "analyst", "1 Analyst & Steckbrief", ["zim_rules", "zim_application_schema", "evidence_policy"], []),
+          ("KI 1a · Websuche", "websuche", "1a Websuche (vertrauenswürdige Quellen)", ["vertrauenswuerdige_quellen"], ["Suchanfragen", "Steckbrief"]),
+          ("KI 1b · Strategy", "strategy", "1b Strategy (Gate A)", ["zim_reviewer_criteria", "zim_rules", "evidence_policy"], ["Analyse"]),
+          ("KI 2a · Fachexperte", "fachexperte", "2a Technischer Fachexperte (Teil A + C)", ["zim_application_schema", "zim_rules", "research_sources", "evidence_policy"], ["Analyse", "Strategy"]),
+          ("KI 2b · Marktanalyst", "markt", "2b Marktanalyst (Teil B)", ["zim_application_schema", "zim_rules", "research_sources", "evidence_policy"], ["Analyse", "Strategy", "Technikteil"]),
+          ("KI 3 · Reviewer", "reviewer", "3 Reviewer", ["zim_reviewer_criteria", "zim_rules"], ["Entwurf", "Steckbrief", "Strategy"]),
+          ("KI 4 · Editor", "editor", "4 Editor", ["zim_application_schema", "evidence_policy"], ["Entwurf", "Rechnungen", "Gutachten", "Strategy"])]
 
 
 def sim(**kw):
@@ -76,15 +77,32 @@ def wissensbasis():
             "einbettung": "direkt in die Prompts (kein Vektorspeicher); in n8n als Knoten 'ZIM Knowledge Base'"}
 
 
+def antwort_text(r):
+    """Text einer Modellantwort: Chat-API (choices) oder Responses-API (output → message)."""
+    if r.get("choices"):
+        return r["choices"][0]["message"]["content"]
+    return "".join(c.get("text", "") for o in r.get("output", []) if o.get("type") == "message" for c in o.get("content", []))
+
+
 def agent(knoten, rolle, titel, kb_teile, vorgaenger, form, antworten):
     @traceable(name=titel, run_type="chain", metadata={"modell": CFG[rolle]["model"], "reasoning_effort": CFG[rolle]["reasoning_effort"]})
     def _agent(liest):
         t0 = time.time()
-        r = client.chat.completions.create(**sim(cmd=knoten, form=form, antworten=antworten)).model_dump()
-        print(f"  {titel}: {time.time() - t0:.0f} s, {r['usage']['prompt_tokens']} in / {r['usage']['completion_tokens']} out")
-        return {"ergebnis": json.loads(r["choices"][0]["message"]["content"]), "_roh": r}
+        body = sim(cmd=knoten, form=form, antworten=antworten)
+        r = (client.responses.create(**body) if "tools" in body else client.chat.completions.create(**body)).model_dump()
+        u = r.get("usage") or {}
+        print(f"  {titel}: {time.time() - t0:.0f} s, {u.get('prompt_tokens', u.get('input_tokens'))} in / {u.get('completion_tokens', u.get('output_tokens'))} out")
+        return {"ergebnis": json.loads(antwort_text(r)), "_roh": r}
     out = _agent({"agent": titel, "program_knowledge": kb_teile, "project_knowledge": ["M Stammdaten", "N1 Gesprächsnotizen", "U1 Unterlagen"], "von_vorgaengern": vorgaenger})
     return out["_roh"]
+
+
+@traceable(name="1a Recherche (OpenAlex, Code, keine KI)", run_type="retriever")
+def recherche(form, antworten):
+    """Echte Fachliteratur zu den Suchanfragen des Analysten – nur fachliche Suchbegriffe verlassen das System."""
+    r = sim(cmd="recherche", form=form, antworten=antworten)
+    print(f"  1a Recherche: {len(r.get('anfragen', []))} Anfragen, {len(r.get('kandidaten', []))} Kandidaten" + (f", Fehler: {r['fehler']}" if r.get("fehler") else ""))
+    return r
 
 
 @traceable(name="5 Belegprüfung (Code, keine KI)", run_type="tool")
@@ -105,12 +123,19 @@ def lauf(form, fall):
     antworten = {}
     for knoten, rolle, titel, kb, vg in ROLLEN:
         antworten[knoten] = agent(knoten, rolle, titel, kb, vg, form, antworten)
+        if knoten == "KI 1a · Websuche":
+            antworten["Recherche (OpenAlex)"] = recherche(form, antworten)
     pr = belegpruefung(form, antworten)
     return pr["_item"]["json"]["status"], pr["_item"], antworten
 
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--akte", help="optional: Projektakte vom letzten Treffen (JSON-Datei)")
+    ap.add_argument("--frist", help="optional: Abgabefrist YYYY-MM-DD")
+    ap.add_argument("--datum", help="optional: Datum dieses Treffens YYYY-MM-DD")
+    ap.add_argument("--out", help="optional: Ausgabeordner (Standard: demo/<fall>)")
+    ap.add_argument("--stufe", default="", help="optional: Messstufe als Tag im Trace (z. B. stufe0)")
     ap.add_argument("--planung", help="optional: JSON mit Projektplanung (z. B. knowledge/projektwissen/fall_b_faserkreis_planung.json)")
     ap.add_argument("--fall", default=str(HERE / "knowledge" / "projektwissen" / "demo_dossier.json"))
     a = ap.parse_args()
@@ -119,6 +144,12 @@ def main():
     form["notizen"] = d["notizen"]
     form["vorhandene_unterlagen"] = d.get("vorhandene_unterlagen", [])
     form["unterlagen"] = "\n\n".join(u["titel"] + "\n" + u["text"] for u in d.get("unterlagen", []))
+    if a.akte:
+        form["projektakte_json"] = Path(a.akte).read_text(encoding="utf-8")
+    if a.frist:
+        form["abgabefrist"] = a.frist
+    if a.datum:
+        form["treffen_datum"] = a.datum
     if a.planung:
         pl = json.loads(Path(a.planung).read_text(encoding="utf-8"))
         form["planung"] = pl.get("planung", pl)
@@ -139,17 +170,19 @@ def main():
     fall = Path(a.fall).stem
     run_id = uuid.uuid4()
     t0 = time.time()
-    extra = {"langsmith_extra": {"run_id": run_id, "metadata": {"fall": fall, "version": "PoC v4.2", "modelle": CFG}, "tags": ["glasbox", "zim", "expert-backed", fall]}} if LS else {}
+    extra = {"langsmith_extra": {"run_id": run_id, "metadata": {"fall": fall, "version": "PoC v4.2", "modelle": CFG}, "tags": ["glasbox", "zim", "expert-backed", fall] + ([a.stufe] if a.stufe else [])}} if LS else {}
     _, item, roh = lauf(form, fall, **extra)
     res, binary = item["json"], item.get("binary", {})
     res["laufzeit_s"] = round(time.time() - t0)
-    res["usage"] = {k: v["usage"] for k, v in roh.items()}
-    out = HERE / "demo" / ("" if fall == "demo_dossier" else fall)
+    res["usage"] = {k: v["usage"] for k, v in roh.items() if isinstance(v, dict) and "usage" in v}
+    out = Path(a.out) if a.out else HERE / "demo" / ("" if fall == "demo_dossier" else fall)
     out.mkdir(parents=True, exist_ok=True)
     (out / "roh_ki_antworten.json").write_text(json.dumps({"form": form, "antworten": roh}, ensure_ascii=False), encoding="utf-8")
     (out / "ergebnis.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "ergebnis.html").write_text('<!doctype html><meta charset="utf-8"><title>ZIM-Co-Pilot – Ergebnis</title><body style="background:#fafafa;padding:16px">'
                                        + res["html"] + "</body>", encoding="utf-8")
+    if "projektakte" in binary:
+        (out / "projektakte.json").write_bytes(base64.b64decode(binary["projektakte"]["data"]))
     if "antrag" in binary:
         (out / "Antragsentwurf_Demo.docx").write_bytes(base64.b64decode(binary["antrag"]["data"]))
     c = res["checks"]

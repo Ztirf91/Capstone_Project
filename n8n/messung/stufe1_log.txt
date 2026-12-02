@@ -1,0 +1,16 @@
+D_runde2 lauf1: OK | NICHT EINREICHUNGSREIF – offene Informationen, Befunde oder Schwächen (siehe Beraterblatt) | unklar | {"abschnitte": "14/14", "belege": 60, "belege_mit_befund":
+B_runde2_planung lauf1: FEHLER  line 1440, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tscho\miniconda3\Lib\site-packages\openai\_base_client.py", line 1166, in request
+    raise APITimeoutError(request=request) from err
+openai.APITimeoutError: Request timed out. |   1c Strategy (Gate A): 10467 s, 12735 in / 6334 out
+C_blindtest lauf1: OK | NICHT EINREICHUNGSREIF – offene Informationen, Befunde oder Schwächen (siehe Beraterblatt) | unklar | {"abschnitte": "14/14", "belege": 46, "belege_mit_befund":
+B_runde2_planung lauf1: OK | NICHT EINREICHUNGSREIF – offene Informationen, Befunde oder Schwächen (siehe Beraterblatt) | unklar | {"abschnitte": "14/14", "belege": 38, "belege_mit_befund":
+C_blindtest lauf2: OK | NICHT EINREICHUNGSREIF – offene Informationen, Befunde oder Schwächen (siehe Beraterblatt) | unklar | {"abschnitte": "14/14", "belege": 48, "belege_mit_befund":
+D_runde2 lauf2: FEHLER  line 1440, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tscho\miniconda3\Lib\site-packages\openai\_base_client.py", line 1166, in request
+    raise APITimeoutError(request=request) from err
+openai.APITimeoutError: Request timed out. |   1c Strategy (Gate A): 56 s, 12931 in / 8077 out

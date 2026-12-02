@@ -1,0 +1,4 @@
+C_blindtest lauf1: OK | NICHT EINREICHUNGSREIF – offene Informationen, Befunde oder Schwächen (siehe Beraterblatt) | unklar | {"abschnitte": "14/14", "belege": 61, "belege_mit_befund":
+D_runde2 lauf1: OK | NICHT EINREICHUNGSREIF – offene Informationen, Befunde oder Schwächen (siehe Beraterblatt) | unklar | {"abschnitte": "14/14", "belege": 47, "belege_mit_befund":
+B_runde2_planung lauf1: OK | NICHT EINREICHUNGSREIF – offene Informationen, Befunde oder Schwächen (siehe Beraterblatt) | unklar | {"abschnitte": "14/14", "belege": 63, "belege_mit_befund":
+fertig: stufe4

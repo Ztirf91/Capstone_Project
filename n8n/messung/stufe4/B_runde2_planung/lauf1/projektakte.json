@@ -1,0 +1,811 @@
+{
+ "akte_version": 1,
+ "projekt": {
+  "firma": "FaserKreis GmbH (fiktiv)",
+  "angelegt": "2026-12-02"
+ },
+ "stammdaten": {
+  "firma": "FaserKreis GmbH (fiktiv)",
+  "standort": "Rudolstadt",
+  "beschaeftigte": 22,
+  "geplante_kosten_eur": 580000,
+  "antragsdatum": "2027-02-20",
+  "projektstart": "2027-04-15",
+  "laufzeit_monate": 24
+ },
+ "abgabefrist": null,
+ "dokumente": [
+  {
+   "art": "Gesprächsnotiz",
+   "titel": "Gesprächsnotizen (Treffen 1, 2026-12-02)",
+   "text": "Erstgespräch 24.11.2026 mit Fr. Wendt (GF), ca. 45 min.\n\n- FaserKreis recycelt Verbundwerkstoffe. Ausgediente Rotorblätter von Windkraftanlagen enthalten carbonfaserverstärkte Gurte, die heute meist geschreddert oder verbrannt werden.\n- Ziel: Carbonfasern aus Rotorblattgurten zurückgewinnen, mit mindestens 80 Prozent der ursprünglichen Zugfestigkeit, Durchsatz 50 kg pro Stunde.\n- Fr. Wendt: \"Nach unserer Recherche gibt es weltweit nichts Vergleichbares, wir wären die Ersten.\"\n- Verfahren: zweistufige Pyrolyse mit anschließender Oxidation der Restmatrix.\n- Fr. Wendt: \"Das technische Risiko ist gering, wir setzen auf bewährte Pyrolyse-Technik.\"\n- Laborversuche im Sommer: Fasern zurückgewonnen, Festigkeit noch nicht gemessen.\n- Markt: Rückbauunternehmen und Hersteller von Faserverbundbauteilen. Ziel ab 2030: 1.000 Tonnen pro Jahr.\n- Für die Laboranlage wurde im Herbst bereits eine Förderung aus einem Landesprogramm beantragt.\n- Eigenanteil über Gesellschafterdarlehen.",
+   "runde": 1,
+   "datum": "2026-12-02"
+  },
+  {
+   "art": "Kundenantworten",
+   "titel": "Antworten des Kunden (Treffen 1, 2026-12-02)",
+   "text": "F_messwert: In den Sommerversuchen wurde die Zugfestigkeit noch nicht gemessen; geplante Methode ist Zugversuch nach DIN EN ISO 527 an 10 Proben, Bezug: Ausgangsfaser aus demselben Gurt.\nF_risiko: Offen ist vor allem das Temperatur- und Oxidationsfenster für Carbonfasern aus Rotorblattgurten bei Skalierung auf 50 kg/h; Labor-Pyrolyse an Kleinstmengen lief, Technikumsfenster ist unklar.\nF_anreiz: Ohne ZIM würden wir die Technikumsanlage um 12–18 Monate verschieben und nur Laborversuche fortsetzen; die 50 kg/h-Linie und die Institutsprüfungen entfielen vorerst.\nF_landes: Landesförderung betrifft nur die Anschaffung der Laboranlage (Invest), nicht die FuE-Arbeitspakete AP1–AP4 dieses ZIM-Vorhabens; Kosten und Leistungen sind getrennt.\nF_abnehmer: Zwei Rückbauunternehmen haben Interesse an Mustermengen signalisiert; LOIs sind für Q3 2027 geplant. Vertrieb über Direktansprache und Messe JEC.",
+   "runde": 1,
+   "datum": "2026-12-02"
+  },
+  {
+   "art": "Unterlagen",
+   "titel": "Unterlagen des Kunden (Treffen 1, 2026-12-02)",
+   "text": "Kurzbeschreibung Technikum\nArbeitspakete AP1 Laborversuche (Monat 1–8), AP2 Technikumsanlage (Monat 6–16), AP3 Faserprüfung (Monat 12–20), AP4 Optimierung (Monat 18–24).\nPersonal: Fr. Wendt 6 Personenmonate, Verfahrenstechniker 24 Personenmonate, Laborant 18 Personenmonate.\nPrüfaufträge an ein Institut: ca. 50.000 EUR.",
+   "runde": 1,
+   "datum": "2026-12-02"
+  },
+  {
+   "art": "Freigegebene Quelle",
+   "titel": "Vom Berater freigegebene Recherche (Treffen 1, 2026-12-02)",
+   "text": "Freigegebene Recherche Gate B (Demo, Beraterübernahme – fiktive Vergleichszeilen für Qualitäts-Demo):\nVergleichsansatz einstufige Pyrolyse von CFK-Produktionsabfällen: öffentlich genannte Restfestigkeit der zurückgewonnenen Faser oft unter 70 Prozent der Ausgangsfaser.\nVergleichsansatz Schreddern und energetische Verwertung von Rotorblattgurten: keine stoffliche Rückgewinnung von Carbonfasern mit definiertem Festigkeitsziel.\nMarkt-/Bedarfshinweis: Rückbau von Windenergieanlagen erzeugt wachsende Mengen faserhaltiger Gurte; stoffliche Verwertung gilt in Fachliteratur als offene Lücke gegenüber Verbrennung und Deponierung.\nZielabgrenzung FaserKreis: mindestens 80 Prozent der ursprünglichen Zugfestigkeit bei 50 kg pro Stunde Durchsatz gegenüber den genannten Vergleichslinien.",
+   "runde": 1,
+   "datum": "2026-12-02"
+  }
+ ],
+ "planung": {
+  "hinweis": "SYNTHETISCHE Testdaten (fiktiv)",
+  "projekt": {
+   "antragsdatum": "2027-02-20",
+   "projektstart": "2027-04-15",
+   "laufzeit_monate": 24
+  },
+  "unternehmen": {
+   "beschaeftigte": 22,
+   "beschaeftigte_inkl_verbund": null,
+   "umsatz_eur": 3400000,
+   "bilanzsumme_eur": 2100000,
+   "gruendungsdatum": "2014-05-01",
+   "sitz": "Rudolstadt",
+   "landkreis": "Saalfeld-Rudolstadt",
+   "grw_region": null,
+   "zim_bewilligungen_letzte_12_monate": 0,
+   "kmu_erklaerung_geprueft": false,
+   "wert_status": "Schätzung Kunde (synthetisch)"
+  },
+  "personal": [
+   {
+    "id": "P1",
+    "rolle": "Geschäftsführerin (Fr. Wendt)",
+    "ist_geschaeftsfuehrung": true,
+    "jahresgehalt_eur": 96000,
+    "ag_beitraege_eur": null,
+    "status": "Schätzung Kunde",
+    "verfuegbarkeit_pm_pro_monat": 0.3,
+    "produktive_jahresstunden": 1600,
+    "benchmark_jahresgehalt_eur": 90000
+   },
+   {
+    "id": "P2",
+    "rolle": "Verfahrenstechniker/in",
+    "jahresgehalt_eur": 62000,
+    "ag_beitraege_eur": 12400,
+    "status": "bestätigt",
+    "verfuegbarkeit_pm_pro_monat": 1,
+    "produktive_jahresstunden": 1600
+   },
+   {
+    "id": "P3",
+    "rolle": "Laborant/in",
+    "jahresgehalt_eur": 42000,
+    "ag_beitraege_eur": 8400,
+    "status": "bestätigt",
+    "verfuegbarkeit_pm_pro_monat": 1,
+    "produktive_jahresstunden": 1600
+   }
+  ],
+  "arbeitspakete": [
+   {
+    "id": "AP1",
+    "titel": "Laborversuche",
+    "start_monat": 1,
+    "ende_monat": 8,
+    "ziel": "Prozessfenster der zweistufigen Pyrolyse mit Oxidation im Labormaßstab bestimmen",
+    "taetigkeiten": [
+     "Pyrolyseversuche an Gurtproben",
+     "Oxidation der Restmatrix",
+     "Faserentnahme für Prüfung"
+    ],
+    "meilensteine": [
+     {
+      "monat": 8,
+      "text": "Prozessfenster Labor festgelegt"
+     }
+    ],
+    "ergebnisse": [
+     "Versuchsbericht Labor"
+    ],
+    "freigabe": "Kunde bestätigt",
+    "pm_status": "bestätigt",
+    "personal": [
+     {
+      "person": "P1",
+      "pm": 2
+     },
+     {
+      "person": "P2",
+      "pm": 6
+     },
+     {
+      "person": "P3",
+      "pm": 8
+     }
+    ],
+    "kosten": [
+     {
+      "kategorie": "material",
+      "bezeichnung": "Rotorblatt-Gurtproben und Laborverbrauchsmaterial",
+      "betrag_eur": 8000,
+      "status": "bestätigt",
+      "begruendung": "Probenmaterial für Pyrolyseversuche"
+     },
+     {
+      "kategorie": "geraet",
+      "bezeichnung": "Vorhandener Labor-Pyrolyseofen (Nutzung)",
+      "status": "Schätzung Kunde",
+      "begruendung": "Versuche im Labormaßstab",
+      "geraet": {
+       "anschaffung_eur": 120000,
+       "nutzungsdauer_monate": 120,
+       "nutzungsmonate": 8,
+       "nutzungsanteil": 0.5
+      }
+     }
+    ]
+   },
+   {
+    "id": "AP2",
+    "titel": "Technikumsanlage",
+    "start_monat": 6,
+    "ende_monat": 16,
+    "ziel": "Durchsatz 50 kg pro Stunde im Technikum erreichen",
+    "taetigkeiten": [],
+    "meilensteine": [
+     {
+      "monat": 16,
+      "text": "Technikum läuft mit Zieldurchsatz"
+     }
+    ],
+    "freigabe": "offen",
+    "personal": [
+     {
+      "person": "P1",
+      "pm": 2
+     },
+     {
+      "person": "P2",
+      "pm": 10
+     },
+     {
+      "person": "P3",
+      "pm": 4
+     }
+    ],
+    "kosten": [
+     {
+      "kategorie": "material",
+      "bezeichnung": "Komponenten Umbau Technikumsreaktor",
+      "betrag_eur": 45000,
+      "status": "Schätzung Kunde",
+      "begruendung": ""
+     },
+     {
+      "kategorie": "geraet",
+      "bezeichnung": "Laboranlage (Landesprogramm beantragt)",
+      "betrag_eur": 30000,
+      "status": "Schätzung Kunde",
+      "begruendung": "Anlage für Technikumsversuche",
+      "bereits_gefoerdert": "Landesprogramm beantragt"
+     }
+    ]
+   },
+   {
+    "id": "AP3",
+    "titel": "Faserprüfung",
+    "start_monat": 12,
+    "ende_monat": 20,
+    "ziel": "Mindestens 80 Prozent der ursprünglichen Zugfestigkeit nachweisen",
+    "taetigkeiten": [
+     "Zugversuche an rückgewonnenen Fasern",
+     "Auswertung gegen Neufaser"
+    ],
+    "meilensteine": [
+     {
+      "monat": 20,
+      "text": "Festigkeitsnachweis"
+     }
+    ],
+    "freigabe": "Kunde bestätigt",
+    "pm_status": "bestätigt",
+    "personal": [
+     {
+      "person": "P1",
+      "pm": 1
+     },
+     {
+      "person": "P2",
+      "pm": 4
+     },
+     {
+      "person": "P3",
+      "pm": 6
+     }
+    ],
+    "kosten": [
+     {
+      "kategorie": "auftrag",
+      "bezeichnung": "Prüfaufträge an ein Institut",
+      "auftragnehmer": "Prüfinstitut (noch offen)",
+      "betrag_eur": 50000,
+      "status": "Schätzung Kunde",
+      "begruendung": "Zugprüfung nach Norm extern",
+      "angebot_vorhanden": false
+     },
+     {
+      "kategorie": "reise",
+      "bezeichnung": "Reisen zum Prüfinstitut",
+      "betrag_eur": 1500,
+      "status": "Schätzung Kunde",
+      "begruendung": "Begleitung der Prüfungen"
+     }
+    ]
+   },
+   {
+    "id": "AP4",
+    "titel": "Optimierung",
+    "start_monat": 18,
+    "ende_monat": 24,
+    "ziel": "",
+    "taetigkeiten": [
+     "Parameteroptimierung Technikum"
+    ],
+    "meilensteine": [
+     {
+      "monat": 24,
+      "text": "Abschlussbericht"
+     }
+    ],
+    "freigabe": "Kunde bestätigt",
+    "personal": [
+     {
+      "person": "P1",
+      "pm": 1
+     },
+     {
+      "person": "P2",
+      "pm": 4
+     }
+    ],
+    "kosten": []
+   }
+  ],
+  "andere_foerderungen": [
+   {
+    "programm": "Landesprogramm (Thüringen) – Laboranlage",
+    "typ": "Zuschuss",
+    "gegenstand": "Laboranlage",
+    "status": "beantragt",
+    "bezug_projekt": null
+   }
+  ],
+  "finanzierung": {
+   "gesellschafterdarlehen_eur": null,
+   "nachweis_vorhanden": false
+  },
+  "unterlagen_vorhanden": [
+   "Handelsregisterauszug"
+  ]
+ },
+ "vorhandene_unterlagen": [
+  "Handelsregisterauszug oder Gewerbeanmeldung"
+ ],
+ "fragen": [
+  {
+   "id": "Q1",
+   "frage": "Welche konkrete technische Unsicherheit bleibt bei der Skalierung auf 50 kg/h offen, und woran würden Sie erkennen, dass das Verfahren nicht weiterverfolgt werden sollte?",
+   "adressat": "Kunde: Entwicklung/Technik",
+   "prioritaet": 1,
+   "warum": "Für A4 braucht es ein echtes technisches Risiko plus Entscheidungskriterium.",
+   "abschnitte": [
+    "A4"
+   ],
+   "status": "offen",
+   "erstellt_runde": 1,
+   "antwort_bis": null
+  },
+  {
+   "id": "Q2",
+   "frage": "Welche Messgröße, Einheit und Prüfmethode sollen für den Durchsatz und den Festigkeitsnachweis verbindlich verwendet werden?",
+   "adressat": "Kunde: Entwicklung/Technik",
+   "prioritaet": 1,
+   "warum": "Für A3 und B4 müssen Zielparameter kontrollfähig und später prüfbar sein.",
+   "abschnitte": [
+    "A3",
+    "B4"
+   ],
+   "status": "offen",
+   "erstellt_runde": 1,
+   "antwort_bis": null
+  },
+  {
+   "id": "Q3",
+   "frage": "Welche Vergleichsverfahren kennt Ihr Team selbst bereits, die für die Abgrenzung gegenüber dem Stand der Technik relevant sind?",
+   "adressat": "Kunde: Entwicklung/Technik",
+   "prioritaet": 1,
+   "warum": "Für A6/A7 braucht es eine saubere, kundenseitige Abgrenzung zu bekannten Alternativen.",
+   "abschnitte": [
+    "A6",
+    "A7"
+   ],
+   "status": "offen",
+   "erstellt_runde": 1,
+   "antwort_bis": null
+  },
+  {
+   "id": "Q4",
+   "frage": "Können die zwei interessierten Rückbauunternehmen eine schriftliche Absichtserklärung für Mustermengen abgeben?",
+   "adressat": "Kunde: Geschäftsführung",
+   "prioritaet": 2,
+   "warum": "Für die Markteinführung sind belastbare Nachweise für Pilotkunden hilfreich.",
+   "abschnitte": [
+    "B3"
+   ],
+   "status": "offen",
+   "erstellt_runde": 1,
+   "antwort_bis": null
+  },
+  {
+   "id": "Q5",
+   "frage": "Welche Schutzrechte sind bereits vorhanden oder geplant, und gibt es eine Freedom-to-operate-Prüfung?",
+   "adressat": "Kunde: Geschäftsführung",
+   "prioritaet": 2,
+   "warum": "Für A9 fehlt jede belastbare Information zu Schutzrechten und Drittrechten.",
+   "abschnitte": [
+    "A9"
+   ],
+   "status": "offen",
+   "erstellt_runde": 1,
+   "antwort_bis": null
+  },
+  {
+   "id": "Q6",
+   "frage": "Wie verteilen sich die genannten Personalmonate und Kosten exakt auf die vier Arbeitspakete, einschließlich der Instituteinsätze?",
+   "adressat": "Kunde: Geschäftsführung",
+   "prioritaet": 2,
+   "warum": "Für C und A8 muss der Arbeits- und Kostenplan konsistent und vollständig sein.",
+   "abschnitte": [
+    "A8",
+    "C"
+   ],
+   "status": "offen",
+   "erstellt_runde": 1,
+   "antwort_bis": null
+  },
+  {
+   "id": "Q7",
+   "frage": "Welche technischen und wirtschaftlichen Zielkriterien wollen Sie je Meilenstein mit Zahl und Zeitpunkt festlegen?",
+   "adressat": "Kunde: Geschäftsführung",
+   "prioritaet": 3,
+   "warum": "Für B4 werden eindeutige, kontrollfähige Erfolgsziele benötigt.",
+   "abschnitte": [
+    "B4"
+   ],
+   "status": "offen",
+   "erstellt_runde": 1,
+   "antwort_bis": null
+  }
+ ],
+ "runden": [
+  {
+   "nr": 1,
+   "datum": "2026-12-02",
+   "neues_material": [
+    "Gesprächsnotizen",
+    "Antworten des Kunden",
+    "Unterlagen des Kunden",
+    "Vom Berater freigegebene Recherche",
+    "Projektplanung"
+   ],
+   "kennzahlen": {
+    "offene_stellen": 4,
+    "woerter_antrag": 1081,
+    "zur_bestaetigung": 2,
+    "belege_ok": 59,
+    "fragen_offen": 7,
+    "fragen_beantwortet": 0,
+    "einreichungsreif": false
+   },
+   "ampel": "grau"
+  }
+ ],
+ "hinweis": "Projektakte des ZIM-Co-Piloten. Beim nächsten Treffen zusammen mit dem neuen Material hochladen. Enthält Kundendaten – vertraulich behandeln.",
+ "kandidaten": [
+  {
+   "id": "K1",
+   "schluessel": "https://doi.org/10.1016/j.compositesa.2025.109460",
+   "titel": "Thermal recycling of wind turbine blade composites: optimizing pyrolysis and oxidation for fiber recovery",
+   "jahr": 2025,
+   "link": "https://doi.org/10.1016/j.compositesa.2025.109460",
+   "zitiert": 21,
+   "quelle": "Composites Part A Applied Science and Manufacturing",
+   "abstract": "",
+   "anfrage": "carbon fiber recovery pyrolysis oxidative treatment",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A6",
+    "A7",
+    "A4"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K2",
+   "schluessel": "https://openalex.org/W7215004177",
+   "titel": "RECOVERY OF CARBON FIBER FROM CARBON FIBER REINFORCED POLYMER WASTE VIA PYROLYSIS",
+   "jahr": 2020,
+   "link": "https://openalex.org/W7215004177",
+   "zitiert": 15,
+   "quelle": "Journal of Advanced Manufacturing Technology (JAMT)",
+   "abstract": "The increasing use of carbon fiber reinforced polymer (CFRP) in high end application industry needs for recycling technique to recover the valuable carbon fibers, reduce the waste produced and provide a closed loop for this material. Most CFRP waste have been disposed of in landfills after their expiration of service life, generating environmental problems and potential release of toxic byproducts. This paper examines the recovery of carbon fibers (rCF) via pyrolysis technique by particularly studied the influence of different atmosphere (nitrogen and combination of nitrogen and oxygen) and final heating temperature (550°C, 600°C and 650°C). Pyrolysis held under an inert atmosphere of nitrogen at the heating temperature range from 250 to 420⁰C was found significance to decompose epoxy resin components. While oxygen atmosphere at higher heating temperature was found needed to achieve a complete elimination of resin from rCF. Pyrolysis at low temperature (550°C) revealed rCF production with clean and uniform spherical shape. Thermogravimetric analysis (TGA) reveal 540°C as final heating temperature that efficiently recover CF. Morphological and structural examination of the rCF was performed via SEM and Raman spectroscopy respectively. The specific heating profile of pyrolysis technique is present to recover valuable CF from complex CFRP.",
+   "anfrage": "carbon fiber recovery pyrolysis oxidative treatment",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A6",
+    "A7",
+    "A4"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K3",
+   "schluessel": "https://doi.org/10.1021/acsomega.1c06652",
+   "titel": "Evaluation of Mechanical Properties and Pyrolysis Products of Carbon Fibers Recycled by Microwave Pyrolysis",
+   "jahr": 2022,
+   "link": "https://doi.org/10.1021/acsomega.1c06652",
+   "zitiert": 107,
+   "quelle": "ACS Omega",
+   "abstract": "Disposal of the waste from carbon fiber reinforced polymers (CFRPs) has become an urgent problem due to the increasing application of CFRPs in many industries. A novel method for the rapid recovery of carbon fibers by a microwave pyrolysis and oxidation process was proposed in this study. The resin matrix was rapidly pyrolyzed by heating CFRPs directly with microwave radiation, and then the residual carbon and organic matter on the surface of carbon fibers were removed by oxidation to obtain recycled carbon fibers (RCFs). The recovery rate of recycled carbon fibers was measured, and their mechanical properties were evaluated by tensile strength and tensile modulus tests. The results showed that, after microwave pyrolysis at 500 °C for 15 min and oxidation at 550 °C for 30 min, the maximum tensile strength of RCFs was 3042.90 MPa (about 99.42% of that of virgin carbon fibers), the tensile modulus was 239.39 GPa, and the recovery rate was about 96.5%. The microstructure and chemical composition of RCFs were characterized by scanning electron microscopy, X-ray diffraction, Raman spectroscopy, Fourier transform infrared spectroscopy, and X-ray photoelectron spectroscopy, and the components of the pyrolysis byproducts were detected by gas chromatography-mass spectrometry. These results indicate that this method is suitable for the effective recovery of high-quality carbon fibers from CFRPs.",
+   "anfrage": "carbon fiber recovery pyrolysis oxidative treatment",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A6",
+    "A7",
+    "A4"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K4",
+   "schluessel": "https://doi.org/10.1016/j.wasman.2024.09.002",
+   "titel": "Machine learning constructs the microstructure and mechanical properties that accelerate the development of CFRP pyrolysis for carbon-fiber recycling",
+   "jahr": 2024,
+   "link": "https://doi.org/10.1016/j.wasman.2024.09.002",
+   "zitiert": 18,
+   "quelle": "Waste Management",
+   "abstract": "",
+   "anfrage": "carbon fiber recovery pyrolysis oxidative treatment",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A6",
+    "A7",
+    "A4"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K5",
+   "schluessel": "https://doi.org/10.1016/j.compositesb.2021.108768",
+   "titel": "A review on recycling and reuse methods for carbon fiber/glass fiber composites waste from wind turbine blades",
+   "jahr": 2021,
+   "link": "https://doi.org/10.1016/j.compositesb.2021.108768",
+   "zitiert": 590,
+   "quelle": "Composites Part B Engineering",
+   "abstract": "",
+   "anfrage": "wind turbine blade composite recycling carbon fiber",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A6",
+    "A7",
+    "A1"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K6",
+   "schluessel": "https://doi.org/10.1016/j.compositesb.2023.110878",
+   "titel": "A study on the characteristics and thermal properties of modified regenerated carbon fiber reinforced thermoplastic composite recycled from waste wind turbine blade spar",
+   "jahr": 2023,
+   "link": "https://doi.org/10.1016/j.compositesb.2023.110878",
+   "zitiert": 116,
+   "quelle": "Composites Part B Engineering",
+   "abstract": "",
+   "anfrage": "wind turbine blade composite recycling carbon fiber",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A6",
+    "A7",
+    "A1"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K7",
+   "schluessel": "https://doi.org/10.1016/j.conbuildmat.2025.140650",
+   "titel": "Enhancing 3D-printed cementitious composites with recycled carbon fibers from wind turbine blades",
+   "jahr": 2025,
+   "link": "https://doi.org/10.1016/j.conbuildmat.2025.140650",
+   "zitiert": 14,
+   "quelle": "Construction and Building Materials",
+   "abstract": "",
+   "anfrage": "wind turbine blade composite recycling carbon fiber",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A6",
+    "A7",
+    "A1"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K8",
+   "schluessel": "https://doi.org/10.1016/j.jclepro.2018.10.286",
+   "titel": "Recycling glass fiber thermoplastic composites from wind turbine blades",
+   "jahr": 2018,
+   "link": "https://doi.org/10.1016/j.jclepro.2018.10.286",
+   "zitiert": 436,
+   "quelle": "Journal of Cleaner Production",
+   "abstract": "",
+   "anfrage": "wind turbine blade composite recycling carbon fiber",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A6",
+    "A7",
+    "A1"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K9",
+   "schluessel": "https://doi.org/10.1016/j.compscitech.2020.108314",
+   "titel": "An imine-containing epoxy vitrimer with versatile recyclability and its application in fully recyclable carbon fiber reinforced composites",
+   "jahr": 2020,
+   "link": "https://doi.org/10.1016/j.compscitech.2020.108314",
+   "zitiert": 278,
+   "quelle": "Composites Science and Technology",
+   "abstract": "",
+   "anfrage": "recycled carbon fiber tensile strength retention",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A6",
+    "A7",
+    "A3"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K10",
+   "schluessel": "https://doi.org/10.3390/applmech5040045",
+   "titel": "Strength Retention of Carbon Fiber/Epoxy Vitrimer Composite Material for Primary Structures: Towards Recyclable and Reusable Carbon Fiber Composites",
+   "jahr": 2024,
+   "link": "https://doi.org/10.3390/applmech5040045",
+   "zitiert": 8,
+   "quelle": "Applied Mechanics",
+   "abstract": "Recently, the growth of the recyclability of carbon fiber reinforced polymer (CFRP) composites has been driven by environmental and circular economic aspects. The main aim of this research work is to investigate the strength retention of a bio-based vitrimer composite reinforced with carbon fibers, which offers both recyclability and material reusability. The composite formulation consisted of an epoxy resin composed of diglycidyl ether of bioshpenol A (DGEBA) combined with tricarboxylic acid (citric acid, CA) and cardanol, which was then reinforced with carbon fibers to enhance its performance. Differential scanning calorimetry (DSC) and Fourier transform infrared (FTIR) spectroscopy were performed to analyze the chemical composition and curing behavior of the vitrimer. Mechanical testing under tensile loading at room temperature was carried out on epoxy, vitrimer, and associated carbon fiber reinforced composite materials. The results demonstrated that the DGEBA/CA/cardanol vitrimer exhibited thermomechanical properties comparable to those of an epoxy cured with petroleum-based curing agents. It was observed that the maximum tensile strength of vitrimer is about 50 MPa, which is very close to the range of epoxy resins cured with petroleum-based curing agents. Notably, the ability of the vitrimer composite to be effectively dissolved in a dimethylformamide (DMF) solvent is a significant advantage, as it enables the recovery of the fibers. The recovered carbon fiber retained ",
+   "anfrage": "recycled carbon fiber tensile strength retention",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A6",
+    "A7",
+    "A3"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K11",
+   "schluessel": "https://doi.org/10.3390/ma14216401",
+   "titel": "Recent Progress in Carbon Fiber Reinforced Polymers Recycling: A Review of Recycling Methods and Reuse of Carbon Fibers",
+   "jahr": 2021,
+   "link": "https://doi.org/10.3390/ma14216401",
+   "zitiert": 174,
+   "quelle": "Materials",
+   "abstract": "The rapid increase in the application of carbon fiber reinforced polymer (CFRP) composite materials represents a challenge to waste recycling. The circular economy approach coupled with the possibility of recovering carbon fibers from CFRP waste with similar properties to virgin carbon fibers at a much lower cost and with lower energy consumption motivate the study of CFRP recycling. Mechanical recycling methods allow the obtention of chopped composite materials, while both thermal and chemical recycling methods aim towards recovering carbon fibers. This review examines the three main recycling methods, their processes, and particularities, as well as the reuse of recycled carbon fibers in the manufacture of new composite materials.",
+   "anfrage": "recycled carbon fiber tensile strength retention",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A6",
+    "A7",
+    "A3"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K12",
+   "schluessel": "https://doi.org/10.1002/pc.28370",
+   "titel": "Development of high‐strength carbon fiber/thermoplastic epoxy resin composites and it's recyclability",
+   "jahr": 2024,
+   "link": "https://doi.org/10.1002/pc.28370",
+   "zitiert": 16,
+   "quelle": "Polymer Composites",
+   "abstract": "The realization of the recycling of epoxy resin composites has important practical significance for “carbon peak, carbon neutrality” and resource conservation, and recycling. In this study, high‐strength carbon fiber fabric reinforced thermoplastic epoxy (TPE) composites (CFF/TPE) were successfully fabricated by a laminated hot‐pressing process, and both CFF and TPE were efficiently recycled via an ultrasonication‐assisted solvent method. The CFF/TPE composites present mechanical properties (tensile strength: 705 MPa, flexural strength: 711 MPa) by optimizing the process parameters, which are comparable to those of carbon fiber reinforced thermosetting epoxy. Moreover, the tensile strength retention rates of recycled CFF and TPE are 92% and 89%, respectively. The recycled CFF can be completely reprocessed through the same hot‐pressing process, and the recycled CFF/TPE composite exhibited high efficiency reuse and excellent mechanical properties (high strength of reaching 94% of CFF/TPE). This approach provides a new strategy for the facile production of high‐performance carbon fiber reinforced epoxy composites with high efficiency recycling. Highlights Recyclable carbon fiber fabric reinforced thermoplastic epoxy composites (CFF/TPE) are fabricated by a laminated hot‐pressing process. The composite exhibits excellent mechanical properties, which is comparable to that of carbon fiber reinforced thermosetting epoxy. The carbon fiber fabric and thermoplastic epoxy can be efficie",
+   "anfrage": "recycled carbon fiber tensile strength retention",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A6",
+    "A7",
+    "A3"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K13",
+   "schluessel": "https://doi.org/10.1155/2015/243947",
+   "titel": "A Review on Natural Fiber Reinforced Polymer Composite and Its Applications",
+   "jahr": 2015,
+   "link": "https://doi.org/10.1155/2015/243947",
+   "zitiert": 1895,
+   "quelle": "International Journal of Polymer Science",
+   "abstract": "Natural fibers are getting attention from researchers and academician to utilize in polymer composites due to their ecofriendly nature and sustainability. The aim of this review article is to provide a comprehensive review of the foremost appropriate as well as widely used natural fiber reinforced polymer composites (NFPCs) and their applications. In addition, it presents summary of various surface treatments applied to natural fibers and their effect on NFPCs properties. The properties of NFPCs vary with fiber type and fiber source as well as fiber structure. The effects of various chemical treatments on the mechanical and thermal properties of natural fibers reinforcements thermosetting and thermoplastics composites were studied. A number of drawbacks of NFPCs like higher water absorption, inferior fire resistance, and lower mechanical properties limited its applications. Impacts of chemical treatment on the water absorption, tribology, viscoelastic behavior, relaxation behavior, energy absorption flames retardancy, and biodegradability properties of NFPCs were also highlighted. The applications of NFPCs in automobile and construction industry and other applications are demonstrated. It concluded that chemical treatment of the natural fiber improved adhesion between the fiber surface and the polymer matrix which ultimately enhanced physicomechanical and thermochemical properties of the NFPCs.",
+   "anfrage": "thermochemical recycling composite fibers process window",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A4",
+    "A6",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K14",
+   "schluessel": "https://doi.org/10.3390/polym17243344",
+   "titel": "Mild Two-Step Thermochemical Recovery of Clean Glass Fibers from Wind-Blade GFRP",
+   "jahr": 2025,
+   "link": "https://doi.org/10.3390/polym17243344",
+   "zitiert": 6,
+   "quelle": "Polymers",
+   "abstract": "End-of-life wind turbine blade accumulation is a growing global materials management problem and current industrial recycling routes for glass fiber-reinforced polymer composites remain limited in material recovery value. There is limited understanding on how to recover clean glass fibers while keeping thermal exposure and energy input low, and existing studies have not quantified whether very short isothermal thermal residence can still result in complete matrix removal. The hypothesis of this study is that a mild two-step thermochemical sequence can recover clean glass fibers at lower temperature and near zero isothermal dwell if pyrolysis and oxidation are separated. We used wind-blade epoxy-based GFRP in a step-batch reactor and combined TGA-based thermodynamic mapping, short pyrolysis at 425 °C, and mild oxidation at 475 °C with controlled dwell from zero to thirty minutes. We applied model-free kinetics and machine learning methods to quantify activation energy trends as a function of conversion. The thermal treatment of 425 °C for zero minutes in nitrogen, followed by 475 °C for fifteen minutes in air, resulted in mechanically sound, visually clean white fibers. These fibers retained 76% of the original tensile strength and 88% of the Young's modulus, which indicates the potential for energy-efficient GFRP recycling. The activation energy was found to be approximately 120 to 180 kJ mol-1. These findings demonstrate energy lean recycling potential for GFRP and can infor",
+   "anfrage": "thermochemical recycling composite fibers process window",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A4",
+    "A6",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K15",
+   "schluessel": "https://doi.org/10.2172/3022545",
+   "titel": "Highly Recyclable Thermosets for Lightweight Composites",
+   "jahr": 2026,
+   "link": "https://doi.org/10.2172/3022545",
+   "zitiert": 0,
+   "quelle": "OSTI OAI (U.S. Department of Energy Office of Scientific and Technical Information)",
+   "abstract": "The objective of this project, Highly Recyclable Thermosets for Lightweight Composites (DOE Award DE-EE0009297), was to develop recyclable carbon fiber–reinforced polymer (CFRP) composites that are more energy efficient to produce than existing technologies while achieving superior mechanical performance and enabling closed-loop material recovery. Specifically, the project targeted vitrimer-based composites with tensile strength at least 20% higher than baseline recyclable polypropylene composites, retention of greater than 95% of tensile strength after multiple recycling and reprocessing cycles, recovery of carbonate monomers through depolymerization, and recovery of greater than 95% of carbon fibers of reusable quality. The project was carried out by The University of Akron in collaboration with Pacific Northwest National Laboratory and Raytheon Technologies Research Center.",
+   "anfrage": "thermochemical recycling composite fibers process window",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A4",
+    "A6",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K16",
+   "schluessel": "https://doi.org/10.3390/app13085126",
+   "titel": "Physical, Mechanical, and Thermal Properties of Natural Fiber-Reinforced Epoxy Composites for Construction and Automotive Applications",
+   "jahr": 2023,
+   "link": "https://doi.org/10.3390/app13085126",
+   "zitiert": 290,
+   "quelle": "Applied Sciences",
+   "abstract": "Industrialization and population growth have significantly increased the demand for lightweight, high-strength materials for construction and automotive applications, ultimately increasing the demand for eco-friendly materials. Due to its environmental acceptability, technological feasibility, and economic viability, natural fiber-reinforced composite exhibits many potential engineering applications. However, the production and recycling of natural fibers are expensive. Researchers are now comparing natural fiber-reinforced composites with synthetic composites to determine the best materials, especially for construction and automotive engineering applications. This review paper focuses on natural fiber reinforced epoxy composites’ physical, mechanical, and thermal characteristics. These properties are critical for the effective design and use of composite materials such as construction and automotive applications. This review begins with a background of epoxy and natural fibers. The physical and chemical treatment for natural fiber composites to improve their properties is also briefly discussed, along with the critical factors affecting the physical, mechanical, and thermal properties of natural fiber-reinforced composites. Finally, concluding remarks and suggestions for future works are given.",
+   "anfrage": "thermochemical recycling composite fibers process window",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A4",
+    "A6",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K17",
+   "typ": "Web",
+   "schluessel": "https://www.wki.fraunhofer.de/en/research-projects/2023/re-sort-wind-turbine-recycling-using-pyrolysis-of-fiber-composites.html#pyrolysis is a suitable process for separating fibers from a",
+   "titel": "RE_SORT – Sustainable and economic recycling of wind turbine rotor blades using pyrolysis of fiber composites",
+   "jahr": null,
+   "link": "https://www.wki.fraunhofer.de/en/research-projects/2023/re-sort-wind-turbine-recycling-using-pyrolysis-of-fiber-composites.html",
+   "quelle": "Fraunhofer WKI",
+   "abstract": "",
+   "zitat_geprueft": "Pyrolysis is a suitable process for separating fibers from a thermoset plastic matrix. However, previous pyrolysis processes have not been able to establish themselves in the recycling of rotor blades.",
+   "anfrage": "Websuche",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A6",
+    "A7",
+    "A4"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K18",
+   "typ": "Web",
+   "schluessel": "https://www.materials.fraunhofer.de/en/business-areas/energy_and_environment/recycling-of-large-scale-composit-components-roto-blades.html#up to now, the recycling process for rotor blade materials w",
+   "titel": "Recycling of Rotor Blades",
+   "jahr": null,
+   "link": "https://www.materials.fraunhofer.de/en/business-areas/energy_and_environment/recycling-of-large-scale-composit-components-roto-blades.html",
+   "quelle": "Fraunhofer Materials",
+   "abstract": "",
+   "zitat_geprueft": "Up to now, the recycling process for rotor blade materials was a mechanical shredding of the entire composite, which was then used as a combustible or sand substitute in the cement industry, or for thermal recovery in waste incineration plants.",
+   "anfrage": "Websuche",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A1",
+    "A6",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K19",
+   "typ": "Web",
+   "schluessel": "https://www.umsicht-suro.fraunhofer.de/en/Our_Solution/chemical-recycling.html#pyrolysis demonstration plant (100kg/h) for the thermochemic",
+   "titel": "Chemical recycling",
+   "jahr": null,
+   "link": "https://www.umsicht-suro.fraunhofer.de/en/Our_Solution/chemical-recycling.html",
+   "quelle": "Fraunhofer UMSICHT",
+   "abstract": "",
+   "zitat_geprueft": "Pyrolysis demonstration plant (100kg/h) for the thermochemical treatment of composite materials",
+   "anfrage": "Websuche",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A4",
+    "A6",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K20",
+   "typ": "Web",
+   "schluessel": "https://circulareconomy.europa.eu/platform/fr/node/9603#collect information on decommissioned blades and select the ",
+   "titel": "REFRESH project is making wind energy more circular",
+   "jahr": null,
+   "link": "https://circulareconomy.europa.eu/platform/fr/node/9603",
+   "quelle": "European Circular Economy Stakeholder Platform / European Commission",
+   "abstract": "",
+   "zitat_geprueft": "Collect information on decommissioned blades and select the most suitable recycling method, taking into account the technical parameters of the blade, logistics and the current market demand for the end products of the recycling process.",
+   "anfrage": "Websuche",
+   "bereich": "Markt",
+   "abschnitte": [
+    "A1",
+    "B1",
+    "B3"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  }
+ ],
+ "planung_runde": 1,
+ "letzter_lauf": "2026-12-02"
+}

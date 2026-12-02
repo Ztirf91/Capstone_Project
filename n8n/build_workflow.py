@@ -1,6 +1,6 @@
 """Baut Glasbox MVP v1: ZIM-Co-Pilot expert-backed (Blege/Grantific-inspiriert).
 
-  Formular (M,N1,U1[,N2]) -> KB -> Analyst -> Research -> Strategy -> Writer -> Reviewer -> Editor
+  Formular (M,N1,U1[,N2]) -> KB -> Analyst -> Strategy -> Fachexperte (Teil A + C) + Marktanalyst (Teil B) -> Reviewer -> Editor
            -> Code: Belegprüfung + Word + Beraterblatt (Gates A–D) -> Ergebnisseite
 
 Program Knowledge: knowledge/program/ … Project Knowledge: nur Formular.
@@ -17,6 +17,8 @@ P = HERE / "knowledge" / "program"
 rd = lambda p: (HERE / p).read_text(encoding="utf-8")
 cfg = json.loads(rd("model_config.json"))
 schema = json.loads((P / "zim_application_schema.json").read_text(encoding="utf-8"))
+VERTRAUEN = json.loads((P / "vertrauenswuerdige_quellen.json").read_text(encoding="utf-8"))
+DOMAINS = [d["domain"] for d in VERTRAUEN["domains"]][:20]
 RULES = (P / "zim_rules.md").read_text(encoding="utf-8")
 CRITERIA = (P / "zim_reviewer_criteria.md").read_text(encoding="utf-8")
 POLICY = (P / "evidence_policy.md").read_text(encoding="utf-8")
@@ -33,21 +35,26 @@ def prompt(name):
 O = lambda props: {"type": "object", "additionalProperties": False, "required": list(props), "properties": props}
 s = {"type": "string"}
 E = lambda *v: {"type": "string", "enum": list(v)}
-DOK = E("M", "N1", "N2", "R1", "U1")
+DOK = s  # Dokument-ID (M, N1…, U1…, R1, K, P) – Existenz prüft der Code
+DOKX = s  # wie DOK, zusätzlich "–" für Erklärung/Ableitung/Zur Bestätigung  # "–" = Erklärung/Ableitung/Zur Bestätigung ohne eigenes Zitat
+HERKUNFT = E("Kundenangabe", "Quelle", "Ableitung", "Erklärung", "Zur Bestätigung")
 FRAGE = O({"frage": s, "adressat": E("Kunde: Entwicklung/Technik", "Kunde: Geschäftsführung", "Recherche", "Entscheidung Berater"),
            "prioritaet": {"type": "integer", "enum": [1, 2, 3]}, "warum": s, "abschnitte": {"type": "array", "items": E(*ids)}})
 ENTWURF = {
     "kopf": O({"vorhabentitel": s, "akronym": s}),
     "abschnitte": {"type": "array", "items": O({
         "id": E(*ids), "text": s,
-        "aussagen": {"type": "array", "items": O({"satz": s, "quelle_dok": DOK, "zitat": s,
-                                                 "art": E("Stammdaten", "Kundenangabe", "eigene Vorarbeit", "Einschätzung des Kunden", "Rechnung")})},
+        "aussagen": {"type": "array", "items": O({"satz": s, "herkunft": HERKUNFT, "quelle_dok": DOKX, "zitat": s, "basis": {"type": "array", "items": s},
+                                                 "art": E("Stammdaten", "Kundenangabe", "eigene Vorarbeit", "Einschätzung des Kunden", "Rechnung", "Erklärung", "Ableitung", "Vorschlag Unternehmensplan")})},
+        "annahmen": {"type": "array", "items": O({"annahme": s, "rueckfrage": s})},
         "vorschlaege": {"type": "array", "items": O({"text": s})}})},
     "kalkulation": O({
         "personal": {"type": "array", "items": O({"rolle": s, "personenmonate": {"type": ["number", "null"]}, "quelle_dok": DOK, "zitat": s})},
         "auftraege": {"type": "array", "items": O({"auftragnehmer": s, "betrag_eur": {"type": ["number", "null"]}, "quelle_dok": DOK, "zitat": s})}}),
 }
 SA = O({
+    "suchanfragen": {"type": "array", "items": O({"anfrage": s, "zweck": s, "bereich": E("Technik", "Markt"), "abschnitte": {"type": "array", "items": E(*ids)}})},
+    "steckbrief": {"type": "array", "items": O({"art": E("Ausgangslage", "Ziel", "Zielwert", "Ansatz", "Tätigkeit", "Anwendung", "Abgrenzung"), "inhalt": s, "quelle_dok": DOK, "zitat": s})},
     "foerderfaehigkeit": O({"einschaetzung": E("voraussichtlich förderfähig", "unklar", "kritisch"), "begruendung": s,
                             "kriterien": {"type": "array", "items": O({"kriterium": s, "status": E("erfüllt", "unklar", "nicht erfüllt"), "begruendung": s, "fundstelle": s})}}),
     "fakten": {"type": "array", "items": O({"abschnitt_id": E(*ids), "aussage": s, "quelle_dok": DOK, "zitat": s})},
@@ -63,6 +70,23 @@ SRES = O({
     "markt_bedarf": {"type": "array", "items": O({"hinweis": s, "quelle_hinweis": s, "status": E("ungeprüft"), "abschnitte": {"type": "array", "items": E(*ids)}})},
     "fragen_an_berater": {"type": "array", "items": s},
     "hinweis": s})
+SFX = O({**ENTWURF,
+    "fachdossier": {"type": "array", "items": O({"thema": s, "erklaerung": s, "abschnitte": {"type": "array", "items": E(*ids)},
+                                                 "sicherheit": E("gesichertes Grundlagenwissen", "Literatur nötig", "Einschätzung"), "suchbegriffe": s})},
+    "suchplan": SRES["properties"]["suchplan"],
+    "vergleich_stand_technik": SRES["properties"]["vergleich_stand_technik"],
+    "fachfragen": {"type": "array", "items": FRAGE},
+    "fragen_an_berater": {"type": "array", "items": s},
+    "hinweis": s})
+VARIABLE = O({"name": s, "wert": {"type": ["number", "null"]}, "einheit": s, "herkunft": E("Kundenangabe", "Quelle", "Annahme"), "quelle_dok": DOKX, "zitat": s})
+SMA = O({
+    "abschnitte": ENTWURF["abschnitte"],
+    "rechnungen": {"type": "array", "items": O({"id": s, "abschnitt_id": E(*ids), "beschreibung": s, "formel": s,
+                                                "variablen": {"type": "array", "items": VARIABLE}, "ergebnis_einheit": s})},
+    "recherche_bedarf": {"type": "array", "items": O({"frage": s, "quelle_vorschlag": s, "abschnitte": {"type": "array", "items": E(*ids)}})},
+    "marktfragen": {"type": "array", "items": FRAGE}})
+SWEB = O({"fundstellen": {"type": "array", "items": O({"url": s, "titel": s, "institution": s, "zitat": s, "aussage": s,
+                                                     "bereich": E("Technik", "Markt"), "abschnitte": {"type": "array", "items": E(*ids)}})}})
 SSTR = O({
     "foerderstory": s,
     "plan": {"type": "array", "items": O({"abschnitt_id": E(*ids), "behauptung": s, "kriterium": s,
@@ -75,27 +99,25 @@ SR = O({
     "bewertung": {"type": "array", "items": O({"kriterium": E("Innovationshöhe", "Technisches Risiko", "Stand der Technik", "Zielparameter", "Lösungsweg & Arbeitsplan", "Wirtschaftliche Verwertung", "Förderkonformität"),
                                                "note": E("stark", "ausreichend", "schwach", "fehlt"), "begruendung": s})},
     "einwaende": {"type": "array", "items": O({"abschnitt_id": E(*ids), "textstelle": s,
-        "kategorie": E("Beleg trägt Aussage nicht", "unbelegter Schluss", "schwaches Innovationsargument", "technisches Risiko unzureichend", "Widerspruch", "Warnsignal Förderfähigkeit", "fehlende Information"),
+        "kategorie": E("Beleg trägt Aussage nicht", "unbelegter Schluss", "schwaches Innovationsargument", "technisches Risiko unzureichend", "Widerspruch", "Warnsignal Förderfähigkeit", "fehlende Information", "fachlich fragwürdige Erklärung", "Füllsatz ohne Information"),
         "einwand": s, "verbesserung": s, "fundstelle": s})},
     "fragen": {"type": "array", "items": FRAGE},
+    "projekttreue": {"type": "array", "items": O({"abschnitt_id": E(*ids), "textstelle": s, "abweichung": s})},
     "menschliches_urteil": {"type": "array", "items": s}})
 SE = O({**ENTWURF, "aenderungen": {"type": "array", "items": O({"abschnitt_id": E(*ids), "was": s})}})
 rf = lambda name, sch: {"type": "json_schema", "json_schema": {"name": name, "strict": True, "schema": sch}}
 
 # Projektwissen -> Dokumente M / N1 / N2 (Runde 2) / R1 (Gate-B-Freigabe) / U1
-DOKUMENTE = ("(f => { const keys = ['firma','standort','beschaeftigte','geplante_kosten_eur','antragsdatum','projektstart','laufzeit_monate'];"
-             " const M = keys.filter(k => f[k] !== undefined && f[k] !== null && String(f[k]).trim() !== '').map(k => k + ': ' + f[k]).join('\\n');"
-             " const d = [{ id: 'M', titel: 'Stammdaten', text: M }, { id: 'N1', titel: 'Gesprächsnotizen', text: String(f.notizen || '') }];"
-             " const n2 = String(f.antworten_runde2 || '').trim();"
-             " if (n2) d.push({ id: 'N2', titel: 'Kundenantworten Runde 2 (Gate C Rücklauf)', text: n2 });"
-             " const r1 = String(f.gate_b_freigabe || '').trim();"
-             " if (r1) d.push({ id: 'R1', titel: 'Freigegebene Recherche Gate B (Stand der Technik / Markt)', text: r1 });"
-             " if (String(f.unterlagen || '').trim()) d.push({ id: 'U1', titel: 'Unterlagen', text: String(f.unterlagen) }); return d; })")
-FORM = "$('Unterlagen eingeben').first().json"
-PROJEKT = "'PROJECT KNOWLEDGE (einzige Quelle für Projektfakten):\\n\\n' + (" + DOKUMENTE + "(" + FORM + ")).map(d => '### Dokument ' + d.id + ' – ' + d.titel + '\\n' + d.text).join('\\n\\n')"
+# Dokumente (M, N…, U…, R1, P) baut der Code-Knoten "Projektakte" (projektakte.js) – über beliebig viele Treffen
+FORM = "$('Projektakte').first().json.form"
+PROJEKT_A = "'PROJECT KNOWLEDGE (einzige Quelle für Projektfakten; Dokumente aus allen bisherigen Treffen):\\n\\n' + $('Projektakte').first().json.dokumente.map(d => '### Dokument ' + d.id + ' – ' + d.titel + '\\n' + d.text).join('\\n\\n')"
+PROJEKT = "'PROJECT KNOWLEDGE (einzige Quelle für Projektfakten; Dokumente aus allen bisherigen Treffen):\\n\\n' + $('Recherche (OpenAlex)').first().json.dokumente.map(d => '### Dokument ' + d.id + ' – ' + d.titel + '\\n' + d.text).join('\\n\\n')"
 INHALT = lambda node: "$('" + node + "').first().json.choices[0].message.content"
-ENTWURF_TXT = ("JSON.parse(" + INHALT("KI 2 · Writer") + ").abschnitte.map(a => '## ' + a.id + '\\nENTWURFSTEXT: ' + a.text + '\\nBELEGE:\\n' + "
-               "a.aussagen.map(x => '- ' + x.satz + ' | Art: ' + x.art + ' | Quelle ' + x.quelle_dok + ', Zitat: ' + x.zitat).join('\\n')).join('\\n\\n')")
+MERGED = ("(() => { const f = JSON.parse(" + INHALT("KI 2a · Fachexperte") + "); const m = JSON.parse(" + INHALT("KI 2b · Marktanalyst") + ");"
+          " const b = (m.abschnitte || []).filter(a => /^B/.test(a.id)); return { kopf: f.kopf, kalkulation: f.kalkulation,"
+          " abschnitte: (f.abschnitte || []).filter(a => !/^B/.test(a.id)).concat(b) }; })()")
+ENTWURF_TXT = ("(" + MERGED + ").abschnitte.map(a => '## ' + a.id + '\\nENTWURFSTEXT: ' + a.text + '\\nBELEGE:\\n' + "
+               "a.aussagen.map(x => '- ' + x.satz + ' | Herkunft: ' + x.herkunft + ' | Quelle ' + x.quelle_dok + ', Zitat: ' + x.zitat).join('\\n')).join('\\n\\n')")
 j = lambda x: json.dumps(x, ensure_ascii=False)
 
 
@@ -117,22 +139,36 @@ def expr(rolle, system, user_js, schema_name, sch):
             ", messages: [ { role: 'system', content: $('ZIM Knowledge Base').first().json.prompts." + rolle + " }, { role: 'user', content: " + user_js + " } ], response_format: " + jl(rf(schema_name, sch)) + " }) }}")
 
 
+def expr_web(rolle, system, user_js, schema_name, sch):
+    c = cfg[rolle]
+    PROMPTS[rolle] = system
+    return ("={{ JSON.stringify({ model: " + j(c["model"]) + ", reasoning: { effort: " + j(c["reasoning_effort"]) + " }"
+            + ", tools: [ { type: 'web_search', filters: { allowed_domains: " + jl(DOMAINS) + " } } ]"
+            + ", instructions: $('ZIM Knowledge Base').first().json.prompts." + rolle
+            + ", input: " + user_js + ", text: { format: " + jl({"type": "json_schema", "name": schema_name, "strict": True, "schema": sch}) + " } }) }}")
+
+
 EXPR = {
-    "KI 1 · Analyst": expr("analyst", prompt("1_analyst.md"), PROJEKT, "analyse", SA),
-    "KI 1b · Research": expr("research", prompt("1b_research.md"),
-                             PROJEKT + " + '\\n\\n=====\\nANALYSE (Agent 1):\\n' + " + INHALT("KI 1 · Analyst"), "research", SRES),
-    "KI 1c · Strategy": expr("strategy", prompt("1c_strategy.md"),
-                             PROJEKT + " + '\\n\\n=====\\nANALYSE:\\n' + " + INHALT("KI 1 · Analyst")
-                             + " + '\\n\\n=====\\nRESEARCH (ungeprüft, Gate B):\\n' + " + INHALT("KI 1b · Research"), "strategy", SSTR),
-    "KI 2 · Writer": expr("writer", prompt("2_writer.md"),
-                          PROJEKT + " + '\\n\\n=====\\nANALYSE:\\n' + " + INHALT("KI 1 · Analyst")
-                          + " + '\\n\\n=====\\nRESEARCH (Gate B, ungeprüft):\\n' + " + INHALT("KI 1b · Research")
-                          + " + '\\n\\n=====\\nSTRATEGY (Gate A, zur Freigabe):\\n' + " + INHALT("KI 1c · Strategy"), "entwurf", SW),
-    "KI 3 · Reviewer": expr("reviewer", prompt("3_reviewer.md"), PROJEKT + " + '\\n\\n=====\\nENTWURF DES WRITERS:\\n\\n' + " + ENTWURF_TXT
-                            + " + '\\n\\n=====\\nSTRATEGY:\\n' + " + INHALT("KI 1c · Strategy"), "gutachten", SR),
-    "KI 4 · Editor": expr("editor", prompt("4_editor.md"), PROJEKT + " + '\\n\\n=====\\nENTWURF (JSON):\\n' + " + INHALT("KI 2 · Writer")
+    "KI 1 · Analyst": expr("analyst", prompt("1_analyst.md"), PROJEKT_A, "analyse", SA),
+    "KI 1a · Websuche": expr_web("websuche", prompt("1a_websuche.md"),
+                                 "'SUCHANFRAGEN DES ANALYSTEN:\\n' + JSON.stringify(JSON.parse(" + INHALT("KI 1 · Analyst") + ").suchanfragen)"
+                                 + " + '\\n\\nPROJEKT (nur zur Einordnung, Inhalte nicht in die Suche geben):\\n' + JSON.stringify(JSON.parse(" + INHALT("KI 1 · Analyst") + ").steckbrief.map(x => x.art + ': ' + x.inhalt))", "websuche", SWEB),
+    "KI 1b · Strategy": expr("strategy", prompt("1c_strategy.md"),
+                             PROJEKT + " + '\\n\\n=====\\nANALYSE:\\n' + " + INHALT("KI 1 · Analyst"), "strategy", SSTR),
+    "KI 2a · Fachexperte": expr("fachexperte", prompt("2a_fachexperte.md"),
+                                PROJEKT + " + '\\n\\n=====\\nANALYSE (inkl. Projekt-Steckbrief):\\n' + " + INHALT("KI 1 · Analyst")
+                                + " + '\\n\\n=====\\nSTRATEGY (Gate A, zur Freigabe):\\n' + " + INHALT("KI 1b · Strategy"), "fachentwurf", SFX),
+    "KI 2b · Marktanalyst": expr("markt", prompt("2b_marktanalyst.md"),
+                                 PROJEKT + " + '\\n\\n=====\\nANALYSE (inkl. Projekt-Steckbrief):\\n' + " + INHALT("KI 1 · Analyst")
+                                 + " + '\\n\\n=====\\nSTRATEGY:\\n' + " + INHALT("KI 1b · Strategy")
+                                 + " + '\\n\\n=====\\nTECHNIKTEIL (Fachexperte, zur Abstimmung):\\n' + JSON.stringify(JSON.parse(" + INHALT("KI 2a · Fachexperte") + ").abschnitte.map(a => ({ id: a.id, text: a.text })))", "marktentwurf", SMA),
+    "KI 3 · Reviewer": expr("reviewer", prompt("3_reviewer.md"), PROJEKT + " + '\\n\\n=====" + "\\nPROJEKT-STECKBRIEF (Analyst, belegt):\\n' + JSON.stringify(JSON.parse(" + INHALT("KI 1 · Analyst") + ").steckbrief)"
+                            + " + '\\n\\n=====\\nENTWURF (Teil A/C Fachexperte, Teil B Marktanalyst):\\n\\n' + " + ENTWURF_TXT
+                            + " + '\\n\\n=====\\nSTRATEGY:\\n' + " + INHALT("KI 1b · Strategy"), "gutachten", SR),
+    "KI 4 · Editor": expr("editor", prompt("4_editor.md"), PROJEKT + " + '\\n\\n=====\\nENTWURF (JSON):\\n' + JSON.stringify(" + MERGED + ")"
+                          + " + '\\n\\n=====\\nRECHNUNGEN DES MARKTANALYSTEN (Platzhalter beibehalten):\\n' + JSON.stringify(JSON.parse(" + INHALT("KI 2b · Marktanalyst") + ").rechnungen)"
                           + " + '\\n\\n=====\\nGUTACHTEN (JSON):\\n' + " + INHALT("KI 3 · Reviewer")
-                          + " + '\\n\\n=====\\nSTRATEGY:\\n' + " + INHALT("KI 1c · Strategy"), "ueberarbeitung", SE),
+                          + " + '\\n\\n=====\\nSTRATEGY:\\n' + " + INHALT("KI 1b · Strategy"), "ueberarbeitung", SE),
 }
 for nm, ex in EXPR.items():
     innen = ex[len("={{"):-len("}}")]
@@ -147,8 +183,9 @@ STYLES = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' + re.search(
           + re.search(r"<w:docDefaults>.*?</w:docDefaults>", sty, re.S).group(0) + "".join(blocks[k] for k in keep if k in blocks) + "</w:styles>")
 KB = {"gliederung": schema, "docx": {"document": vz.read("word/document.xml").decode("utf-8"), "styles": STYLES},
       "quellen": json.loads((P / "sources.json").read_text(encoding="utf-8"))["quellen"],
+      "vertrauenswuerdige_quellen": VERTRAUEN,
       "foerderregeln": json.loads((P / "zim_foerderregeln.json").read_text(encoding="utf-8"))}
-CODE = rd("checks.js").replace("__KB__", "$('ZIM Knowledge Base').first().json.code_basis").replace("__DOKUMENTE__", DOKUMENTE).replace("__PLANUNG__", rd("planung/planung.js"))
+CODE = rd("checks.js").replace("__KB__", "$('ZIM Knowledge Base').first().json.code_basis").replace("__PLANUNG__", rd("planung/planung.js"))
 KB_NODE = {
     "hinweis": "PROGRAM KNOWLEDGE – zentrale ZIM-Wissensbasis (öffentliche Quellen). Agenten + Belegprüfung. Kundendaten gehören NICHT hierher. Recherchekatalog: research_sources.md. Datenschutz: privacy_trust.md.",
     "quellen": KB["quellen"],
@@ -166,42 +203,52 @@ KB_CODE = ("// ZIM Knowledge Base (Program Knowledge) – generiert aus n8n/know
            "// Felder: quellen, zim_rules, zim_application_schema, zim_reviewer_criteria, evidence_policy, prompts (je Agent), code_basis (Vorlage/Schema für die Belegprüfung).\n"
            "return [{ json: " + j(KB_NODE) + " }];")
 
-FELDER = [("firma", "Firma", "text", True), ("standort", "Standort", "text", False),
-          ("beschaeftigte", "Beschäftigte (inkl. verbundener Unternehmen)", "number", True),
+FELDER = [("projektakte", "Projektakte vom letzten Treffen (Datei .json) – leer lassen beim ersten Treffen", "file", False),
+          ("treffen_datum", "Datum dieses Treffens", "date", False),
+          ("abgabefrist", "Abgabefrist / Zieltermin für die Einreichung", "date", False),
+          ("firma", "Firma (beim ersten Treffen)", "text", False), ("standort", "Standort", "text", False),
+          ("beschaeftigte", "Beschäftigte (inkl. verbundener Unternehmen)", "number", False),
           ("geplante_kosten_eur", "Geplante Projektkosten (EUR) – optional, oft erst aus PM × Gehälter", "number", False),
           ("durchschnitt_personalkosten_eur_pro_pm", "Ø Personalkosten je PM (EUR, optional, für Kostenschätzung)", "number", False),
-          ("antragsdatum", "Geplantes Antragsdatum", "date", True), ("projektstart", "Geplanter Projektstart", "date", True),
+          ("antragsdatum", "Geplantes Antragsdatum", "date", False), ("projektstart", "Geplanter Projektstart", "date", False),
           ("laufzeit_monate", "Laufzeit (Monate)", "number", False),
-          ("notizen", "Gesprächsnotizen (frei, so wie nach dem Erstgespräch)", "textarea", True),
-          ("unterlagen", "Unterlagen, z. B. Projektskizze (optional, nur freigegebene)", "textarea", False)]
+          ("notizen", "Gesprächsnotizen DIESES Treffens (frei)", "textarea", False),
+          ("unterlagen", "Neue Unterlagen des Kunden (Text, optional, nur freigegebene)", "textarea", False),
+          ("quellen_freigeben", "Literatur-Kandidaten freigeben (Gate B), z. B. K1, K4", "text", False)]
 nid = lambda n: str(uuid.uuid5(uuid.NAMESPACE_URL, "glasbox-v4-" + n))
 http = lambda name, pos: {"id": nid(name), "name": name, "type": "n8n-nodes-base.httpRequest", "typeVersion": 4.2, "position": pos,
     "parameters": {"method": "POST", "url": "https://api.openai.com/v1/chat/completions", "authentication": "predefinedCredentialType",
                    "nodeCredentialType": "openAiApi", "sendBody": True, "specifyBody": "json", "jsonBody": EXPR[name], "options": {"timeout": 600000}},
     "credentials": {"openAiApi": {"id": "", "name": "OpenAI account"}}}
+http_web = lambda name, pos: {**http(name, pos), "parameters": {**http(name, pos)["parameters"], "url": "https://api.openai.com/v1/responses"}}
 nodes = [
     {"id": nid("form"), "name": "Unterlagen eingeben", "type": "n8n-nodes-base.formTrigger", "typeVersion": 2.5, "position": [0, 0], "webhookId": nid("form-wh"),
-     "parameters": {"formTitle": "ZIM-Antrags-Co-Pilot (MVP v1)", "formDescription": "Runde 1: Notizen. Runde 2: antworten_runde2 (N2) + optional gate_b_freigabe (R1). Nur fiktive/öffentliche/freigegebene Daten. Gates A–D auf dem Blatt.",
-                    "formFields": {"values": [{"fieldName": n, "fieldLabel": l, "fieldType": t, "requiredField": r} for n, l, t, r in FELDER] + [
-                        {"fieldName": "antworten_runde2", "fieldLabel": "Runde 2 – Kundenantworten (optional, z. B. F1: … / F2: …)", "fieldType": "textarea", "requiredField": False},
+     "parameters": {"formTitle": "ZIM-Antrags-Co-Pilot – Treffen erfassen", "formDescription": "Ein Lauf pro Treffen mit dem Kunden. Erstes Treffen: Stammdaten + Notizen. Folgetreffen: Projektakte vom letzten Lauf hochladen + neues Material. Nur fiktive/öffentliche/freigegebene Daten.",
+                    "formFields": {"values": [{"fieldName": n, "fieldLabel": l, "fieldType": t, "requiredField": r, **({"multipleFiles": False, "acceptFileTypes": ".json"} if t == "file" else {})} for n, l, t, r in FELDER] + [
+                        {"fieldName": "antworten_runde2", "fieldLabel": "Antworten des Kunden seit dem letzten Treffen (optional, z. B. F1: … / F2: …)", "fieldType": "textarea", "requiredField": False},
                         {"fieldName": "planung_json", "fieldLabel": "Projektplanung (optional, JSON: Arbeitspakete, Personal, Kosten – siehe n8n/planung/PLANUNG.md)", "fieldType": "textarea", "requiredField": False},
-                        {"fieldName": "gate_b_freigabe", "fieldLabel": "Gate B – freigegebene SdT-/Markt-Zeilen (optional → Dokument R1)", "fieldType": "textarea", "requiredField": False},
+                        {"fieldName": "gate_b_freigabe", "fieldLabel": "Neu freigegebene Quellen für das Quellenregister (Gate B, optional)", "fieldType": "textarea", "requiredField": False},
                         {"fieldName": "vorhandene_unterlagen", "fieldLabel": "Welche Unterlagen liegen schon vor?", "fieldType": "checkbox",
                          "fieldOptions": {"values": [{"option": c["kurz"]} for c in schema["checkliste_a"]]}, "requiredField": False}]},
                     "responseMode": "lastNode", "options": {"buttonLabel": "Antragsentwurf erstellen", "path": "zim-copilot"}}},
+    {"id": nid("akte"), "name": "Projektakte", "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [110, 0],
+     "parameters": {"mode": "runOnceForAllItems", "language": "javaScript", "jsCode": rd("projektakte.js")}},
     {"id": nid("kb"), "name": "ZIM Knowledge Base", "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [220, 0],
      "parameters": {"mode": "runOnceForAllItems", "language": "javaScript", "jsCode": KB_CODE}},
-    http("KI 1 · Analyst", [400, 0]), http("KI 1b · Research", [620, 0]), http("KI 1c · Strategy", [840, 0]),
-    http("KI 2 · Writer", [1060, 0]), http("KI 3 · Reviewer", [1280, 0]), http("KI 4 · Editor", [1500, 0]),
+    http("KI 1 · Analyst", [400, 0]), http_web("KI 1a · Websuche", [455, 0]),
+    {"id": nid("recherche"), "name": "Recherche (OpenAlex)", "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [510, 0],
+     "parameters": {"mode": "runOnceForAllItems", "language": "javaScript", "jsCode": rd("recherche.js")}},
+    http("KI 1b · Strategy", [620, 0]), http("KI 2a · Fachexperte", [840, 0]),
+    http("KI 2b · Marktanalyst", [1060, 0]), http("KI 3 · Reviewer", [1280, 0]), http("KI 4 · Editor", [1500, 0]),
     {"id": nid("code"), "name": "Belegprüfung + Antrag", "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [1720, 0],
      "parameters": {"mode": "runOnceForAllItems", "language": "javaScript", "jsCode": CODE}},
     {"id": nid("end"), "name": "Ergebnis anzeigen", "type": "n8n-nodes-base.form", "typeVersion": 2.5, "position": [1940, 0], "webhookId": nid("end-wh"),
      "parameters": {"operation": "completion", "respondWith": "showText", "responseText": "={{ $json.html }}"}},
 ]
 order = [n["name"] for n in nodes]
-pos = {"Unterlagen eingeben": [0, 220], "ZIM Knowledge Base": [840, -140],
-       "KI 1 · Analyst": [400, 220], "KI 1b · Research": [620, 220], "KI 1c · Strategy": [840, 220],
-       "KI 2 · Writer": [1060, 220], "KI 3 · Reviewer": [1280, 220], "KI 4 · Editor": [1500, 220],
+pos = {"Unterlagen eingeben": [-200, 220], "Projektakte": [0, 220], "ZIM Knowledge Base": [840, -140],
+       "KI 1 · Analyst": [400, 220], "KI 1a · Websuche": [460, 360], "Recherche (OpenAlex)": [560, 360], "KI 1b · Strategy": [620, 220], "KI 2a · Fachexperte": [840, 220],
+       "KI 2b · Marktanalyst": [1060, 220], "KI 3 · Reviewer": [1280, 220], "KI 4 · Editor": [1500, 220],
        "Belegprüfung + Antrag": [1720, 220], "Ergebnis anzeigen": [1940, 220]}
 for n in nodes:
     n["position"] = pos[n["name"]]
@@ -209,7 +256,7 @@ sticky = lambda name, text, x, y, w, h, color: {"id": nid(name), "name": name, "
                                                 "parameters": {"content": text, "width": w, "height": h, "color": color}}
 nodes += [
     sticky("Notiz Knowledge Base", "## ZIM Knowledge Base (MVP)\nRegeln, Schema, Research-Katalog, Expert-Gates A–D.\nAlle Agenten: `$('ZIM Knowledge Base')`.", 720, -360, 400, 280, 4),
-    sticky("Notiz Agenten", "## MVP Pipeline (n8n)\nAnalyst → Research (B) → Strategy (A) → Writer → Reviewer → Editor\nQualität: N2 + R1 (Gate-B-Freigabe) einspielen", 380, 40, 1200, 280, 5),
+    sticky("Notiz Agenten", "## MVP Pipeline (n8n)\nAnalyst → Strategy (A) → Fachexperte (Teil A+C) → Marktanalyst (Teil B) → Reviewer → Editor\nQualität: N2 + R1 (Gate-B-Freigabe) einspielen", 380, 40, 1200, 280, 5),
     sticky("Notiz Ergebnis", "## Beraterblatt Gates A–D\nA Strategy · B Research → R1 · C Fragen → N2 · D Freigabe\nAntrag = Klasse 1 inkl. R1", 1660, 40, 380, 280, 6),
     sticky("Notiz Kundendaten", "## Project Knowledge\nM + N1 + N2 + R1 + U1\nprivacy_trust.md", -80, 40, 260, 280, 7),
 ]

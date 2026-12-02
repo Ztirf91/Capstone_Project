@@ -1,0 +1,578 @@
+{
+ "akte_version": 1,
+ "projekt": {
+  "firma": "IonFolie Rudolstadt GmbH (fiktiv)",
+  "angelegt": "2026-12-02"
+ },
+ "stammdaten": {
+  "firma": "IonFolie Rudolstadt GmbH (fiktiv)",
+  "standort": "Rudolstadt",
+  "beschaeftigte": 17,
+  "durchschnitt_personalkosten_eur_pro_pm": 6200,
+  "antragsdatum": "2027-03-05",
+  "projektstart": "2027-05-12",
+  "laufzeit_monate": 24
+ },
+ "abgabefrist": null,
+ "dokumente": [
+  {
+   "art": "Gesprächsnotiz",
+   "titel": "Gesprächsnotizen (Treffen 1, 2026-12-02)",
+   "text": "Erstgespräch 28.11.2026 mit Hr. Keller (GF) und Fr. Lange (Entwicklung), ca. 50 min.\n\n- IonFolie stellt Spezialfolien für die Wasseraufbereitung her (Sitz Rudolstadt). Heute werden Ionenaustauschermembranen zugekauft und nur konfektioniert.\n- Zielvorhaben: eigene selektive Anionenaustauschermembran mit dünner Katalysatorschicht, die Nitrat und Phosphat in einem Schritt abscheidet und gleichzeitig die Regenerationschemie um mindestens 30 Prozent senkt.\n- Messgrößen: Selektivität Nitrat gegenüber Chlorid mindestens 8:1; Durchsatz 40 Liter pro Quadratmeter und Stunde; Membranlebensdauer mindestens 2.000 Betriebsstunden; Regenerationschemikalien −30 Prozent gegenüber der heutigen Zukaufmembran.\n- Verfahren: Rolle-zu-Rolle-Beschichtung einer Polymerträgerfolie mit einer quaternären Ammoniumschicht, anschließend plasmagestützte Vernetzung bei niedriger Temperatur.\n- Laborversuche September/Oktober 2026: 12 Musterfolien à 10×10 cm. Selektivität im Mittel 5:1 gemessen; Durchsatz und Lebensdauer noch nicht gemessen.\n- Hr. Keller: \"Nach unserer Einschätzung gibt es am Markt nichts Vergleichbares mit Katalysatorschicht und Nitrat/Phosphat in einem Schritt.\"\n- Fr. Lange: \"Technisch ist das Risiko gering, die Beschichtung kennen wir aus anderen Folienprojekten.\"\n- Offene technische Unsicherheit (intern genannt, aber nicht quantifiziert): Haftung der Katalysatorschicht bei Chloridstoßbelastung.\n- Markt: kommunale Kläranlagen und Lebensmittelindustrie (Spülwasser). Hr. Keller: \"Der Markt ist enorm.\" Konkrete Mengen/Preise nicht genannt.\n- Ein Kläranlagenbetreiber in Thüringen hat Interesse an einer Pilotfläche signalisiert; schriftliche Absichtserklärung fehlt.\n- Parallel läuft eine Beratungsförderung für eine Marktstudie (kein FuE); Abgrenzung zu den ZIM-Arbeitspaketen noch nicht schriftlich fixiert.\n- Gesamtkosten des Vorhabens wurden im Gespräch nicht genannt. Hr. Keller: \"Die Zahlen machen wir mit euch bei der Projektplanung – abhängig davon, wen wir wie stark einplanen.\" Gehälter wurden nicht genannt.\n- Eigenanteil aus Gesellschafterdarlehen und Cashflow.",
+   "runde": 1,
+   "datum": "2026-12-02"
+  },
+  {
+   "art": "Kundenantworten",
+   "titel": "Antworten des Kunden (Treffen 1, 2026-12-02)",
+   "text": "F1_messung: Durchsatz und Lebensdauer wurden bisher nicht gemessen. Im Oktober 2026 lief ein Kurztest über 200 Betriebsstunden an 3 Musterfolien; danach lag die Selektivität noch bei 4:1. Durchsatz und die 2.000-Stunden-Alterung sollen im Projekt (AP3, AP4) untersucht werden.\nF2_anreiz: Ohne Förderung würden wir die eigene Membran nicht entwickeln, sondern weiter zukaufen und konfektionieren. Ein externer Prüfauftrag und eine zusätzliche Verfahrenstechnikerstelle wären ohne ZIM nicht finanzierbar.\nF3_problem: Die zugekaufte Membran entfernt Nitrat, aber kaum Phosphat. Kläranlagen brauchen dafür eine zweite Stufe mit Fällmittel. Zudem verbraucht die Regeneration nach Angabe des Kläranlagenbetreibers rund 1,2 Tonnen Kochsalz pro Monat und Anlage.\nF4_selektivitaet: Selektivität wird im Batchversuch mit Modelllösung gemessen: 50 mg/l Nitrat und 500 mg/l Chlorid, Bezug ist das Verhältnis der Abscheideraten. Abnahmekriterium: mindestens 8:1 im Mittel über 5 Muster.\nF5_durchsatz: Durchsatz soll im Durchflussprüfstand bei 2 bar und 20 °C gemessen werden; 40 Liter pro Quadratmeter und Stunde gelten für diese Bedingungen.\nF6_vergleich: Bekannt sind uns nitratselektive Anionenaustauscherharze in Säulen und Standard-Anionenaustauschermembranen aus der Elektrodialyse; beide scheiden Phosphat nicht im selben Schritt ab.\nF7_haftung: Zur Haftung der Katalysatorschicht bei Chloridstoß gibt es keine Untersuchung. Bei 2 von 12 Mustern löste sich die Schicht am Rand nach dem Trocknen; Ursache unbekannt.\nF8_loi: Der Kläranlagenbetreiber hat am 10.12.2026 eine schriftliche Absichtserklärung zur Erprobung eines Pilotmoduls von 0,5 m² im Jahr 2028 unterschrieben.\nF9_kosten: Durchschnittliche Personalkosten rund 6.200 EUR je Personenmonat (Arbeitgeberbrutto).",
+   "runde": 1,
+   "datum": "2026-12-02"
+  },
+  {
+   "art": "Unterlagen",
+   "titel": "Unterlagen des Kunden (Treffen 1, 2026-12-02)",
+   "text": "Kurzskizze FuE IonFolie (Fr. Lange, 25.11.2026)\nAP1 Rezeptur und Laborbeschichtung (Monat 1–7)\nAP2 PlasmVernetzung und Parameterfenster (Monat 5–12)\nAP3 Selektivitäts- und Durchsatzprüfungen (Monat 10–18)\nAP4 Alterung 2.000 h und Regenerationsbilanz (Monat 14–22)\nAP5 Pilotmodul 0,5 m² und Bewertung mit Praxispartner (Monat 18–24)\nPersonal: Fr. Lange 10 Personenmonate, Verfahrenstechniker 20 Personenmonate, Laborantin 16 Personenmonate.\nExterner Prüfauftrag Membranlabor (Selektivität, Alterung): ca. 42.000 EUR.\nHinweis: Personalkostensätze und Gesamtkosten noch festzulegen.",
+   "runde": 1,
+   "datum": "2026-12-02"
+  },
+  {
+   "art": "Freigegebene Quelle",
+   "titel": "Vom Berater freigegebene Recherche (Treffen 1, 2026-12-02)",
+   "text": "Freigegebene Recherche Gate B (Demo, Beraterübernahme – FIKTIVE Vergleichszeilen, keine echten Quellen):\nVergleichsansatz nitratselektive Ionenaustauscherharze in Säulen: Nitratabscheidung etabliert, Phosphat wird nicht im selben Schritt abgeschieden, Regeneration mit Kochsalzlösung erforderlich.\nVergleichsansatz Standard-Anionenaustauschermembranen der Elektrodialyse: geringe Selektivität zwischen Nitrat und Chlorid, keine Katalysatorschicht.\nVergleichsansatz Phosphatfällung mit Metallsalzen: zusätzliche Verfahrensstufe mit Fällmittelverbrauch und Schlammanfall.\nZielabgrenzung IonFolie: Nitrat und Phosphat in einem Schritt mit Selektivität mindestens 8:1 und mindestens 30 Prozent weniger Regenerationschemikalien gegenüber den genannten Vergleichsansätzen.",
+   "runde": 1,
+   "datum": "2026-12-02"
+  }
+ ],
+ "planung": null,
+ "vorhandene_unterlagen": [
+  "Handelsregisterauszug oder Gewerbeanmeldung",
+  "Jahresabschluss (letzte zwei Jahre)"
+ ],
+ "fragen": [
+  {
+   "id": "Q1",
+   "frage": "Welche konkrete technische Schwachstelle der heutigen Zukaufmembran soll als Hauptproblem im Antrag genannt werden: fehlende Phosphatentfernung, hoher Regenerationschemikalienverbrauch oder beides?",
+   "adressat": "Kunde: Entwicklung/Technik",
+   "prioritaet": 1,
+   "warum": "Für A1 und A2 braucht der Antrag einen klaren Problemsatz und eine saubere Zielbeschreibung.",
+   "abschnitte": [
+    "A1",
+    "A2"
+   ],
+   "status": "offen",
+   "erstellt_runde": 1,
+   "antwort_bis": null
+  },
+  {
+   "id": "Q2",
+   "frage": "Welche Ursache für das Ablösen der Katalysatorschicht am Rand nach dem Trocknen halten Sie nach aktuellem Stand für am wahrscheinlichsten, und wurde diese Ursache inzwischen geprüft?",
+   "adressat": "Kunde: Entwicklung/Technik",
+   "prioritaet": 1,
+   "warum": "Für A4 braucht es die offene technische Ursache und den Stand der Prüfung.",
+   "abschnitte": [
+    "A4"
+   ],
+   "status": "offen",
+   "erstellt_runde": 1,
+   "antwort_bis": null
+  },
+  {
+   "id": "Q3",
+   "frage": "Welche Personenmonate sollen den externen Prüfauftrag fachlich begleiten und welchem Arbeitspaket soll er zugeordnet werden?",
+   "adressat": "Kunde: Geschäftsführung",
+   "prioritaet": 1,
+   "warum": "Für C und A8 müssen die Ressourcen und die Kostenzuordnung belastbar sein.",
+   "abschnitte": [
+    "A8",
+    "C"
+   ],
+   "status": "offen",
+   "erstellt_runde": 1,
+   "antwort_bis": null
+  },
+  {
+   "id": "Q4",
+   "frage": "Welche Inhalte der parallel laufenden Marktstudie müssen ausdrücklich außerhalb des ZIM-Projekts bleiben, damit keine Doppelförderung entsteht?",
+   "adressat": "Kunde: Geschäftsführung",
+   "prioritaet": 1,
+   "warum": "Die Abgrenzung zur Beratungsförderung ist derzeit noch nicht schriftlich fixiert und damit förderrechtlich relevant.",
+   "abschnitte": [
+    "A5"
+   ],
+   "status": "offen",
+   "erstellt_runde": 1,
+   "antwort_bis": null
+  },
+  {
+   "id": "Q5",
+   "frage": "Welche wirtschaftlichen Zielgrößen sollen bis Projektende verbindlich genannt werden: Umsatz, Stückzahl, Referenzkunden, Folgeaufträge oder Marktanteil?",
+   "adressat": "Kunde: Geschäftsführung",
+   "prioritaet": 1,
+   "warum": "B4 ist wirtschaftlich zu dünn; ohne Zahlen bleibt das Markteinführungskonzept schwach.",
+   "abschnitte": [
+    "B4",
+    "B1",
+    "B3"
+   ],
+   "status": "offen",
+   "erstellt_runde": 1,
+   "antwort_bis": null
+  },
+  {
+   "id": "Q6",
+   "frage": "Welche Zielkundengruppe soll zuerst adressiert werden: kommunale Kläranlagen oder die Lebensmittelindustrie mit Spülwasser?",
+   "adressat": "Kunde: Geschäftsführung",
+   "prioritaet": 2,
+   "warum": "Für B1 und B3 braucht die Markteinführung eine Priorisierung.",
+   "abschnitte": [
+    "B1",
+    "B3"
+   ],
+   "status": "offen",
+   "erstellt_runde": 1,
+   "antwort_bis": null
+  },
+  {
+   "id": "Q7",
+   "frage": "Gibt es eigene Schutzrechte oder geplante Patentanmeldungen für die Membran oder die Beschichtung?",
+   "adressat": "Kunde: Geschäftsführung",
+   "prioritaet": 2,
+   "warum": "A9 ist ohne Angaben offen.",
+   "abschnitte": [
+    "A9"
+   ],
+   "status": "offen",
+   "erstellt_runde": 1,
+   "antwort_bis": null
+  },
+  {
+   "id": "Q8",
+   "frage": "Sollen IP-/FTO-Themen aktiv in den Antrag aufgenommen werden, oder bleibt es bei einem Hinweis auf offene Klärung intern?",
+   "adressat": "Kunde: Geschäftsführung",
+   "prioritaet": 3,
+   "warum": "Zu Schutzrechten gibt es derzeit keine Angaben; je nach Strategie kann das für den Antrag relevant sein, muss aber nicht zwingend vertieft werden.",
+   "abschnitte": [
+    "A9"
+   ],
+   "status": "offen",
+   "erstellt_runde": 1,
+   "antwort_bis": null
+  }
+ ],
+ "runden": [
+  {
+   "nr": 1,
+   "datum": "2026-12-02",
+   "neues_material": [
+    "Gesprächsnotizen",
+    "Antworten des Kunden",
+    "Unterlagen des Kunden",
+    "Vom Berater freigegebene Recherche"
+   ],
+   "kennzahlen": {
+    "offene_stellen": 13,
+    "woerter_antrag": 622,
+    "zur_bestaetigung": 0,
+    "belege_ok": 41,
+    "fragen_offen": 8,
+    "fragen_beantwortet": 0,
+    "einreichungsreif": false
+   },
+   "ampel": "grau"
+  }
+ ],
+ "hinweis": "Projektakte des ZIM-Co-Piloten. Beim nächsten Treffen zusammen mit dem neuen Material hochladen. Enthält Kundendaten – vertraulich behandeln.",
+ "kandidaten": [
+  {
+   "id": "K1",
+   "schluessel": "https://doi.org/10.1016/j.memsci.2024.123640",
+   "titel": "Polyamide modified anion exchange membrane by interfacial polymerization for nitrate and phosphate salt separation",
+   "jahr": 2024,
+   "link": "https://doi.org/10.1016/j.memsci.2024.123640",
+   "zitiert": 12,
+   "quelle": "Journal of Membrane Science",
+   "abstract": "",
+   "anfrage": "nitrate selective anion exchange membrane phosphate removal",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A6",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K2",
+   "schluessel": "https://doi.org/10.1016/j.memsci.2020.118000",
+   "titel": "Heterogeneous anion exchange membranes with nitrate selectivity and low electrical resistance",
+   "jahr": 2020,
+   "link": "https://doi.org/10.1016/j.memsci.2020.118000",
+   "zitiert": 62,
+   "quelle": "Journal of Membrane Science",
+   "abstract": "Selective transport of specific ions across ion-exchange membranes can be enhanced by controlling membrane properties such as hydrophobicity. Previous studies have shown that hydrophobic membranes enhance transport of ions with low hydration energy, although such membranes often have increased electrical resistance. In the present work, we study the separation of monovalent ions, specifically nitrate and chloride, using newly-designed heterogeneous anion-exchange membranes. These membranes show high selectivity for nitrate over chloride and have low electrical resistance. We use a functionalized polymeric binder (ionomer) and three ion-exchange resins with different hydrophobic groups, i.e., resins with quaternary ammonium groups and methyl, ethyl, and propyl substituents, respectively. We find that in electrolyte solutions with nitrate and chloride, nitrate over chloride selectivity in our membranes increases with increasing length of the alkyl groups. The membrane with propyl groups, i.e., which has the highest selectivity for nitrate, was further tested in electrolyte solutions containing nitrate, chloride, sulfate, and nitrate, chloride, iodate. The transport of sulfate and iodate ions across the membrane with propyl groups was 6% and 2% of the total counterions transport, respectively. For monovalent ions with similar hydrated size it is possible to report selectivity trends based on the ion hydration energy. We find that the chemical structure of the membrane can either",
+   "anfrage": "nitrate selective anion exchange membrane phosphate removal",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A6",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K3",
+   "schluessel": "https://doi.org/10.1016/j.cej.2024.153468",
+   "titel": "Selective phosphate removal with manganese oxide composite anion exchange membranes in membrane capacitive deionization",
+   "jahr": 2024,
+   "link": "https://doi.org/10.1016/j.cej.2024.153468",
+   "zitiert": 28,
+   "quelle": "Chemical Engineering Journal",
+   "abstract": "",
+   "anfrage": "nitrate selective anion exchange membrane phosphate removal",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A6",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K4",
+   "schluessel": "https://doi.org/10.1016/j.memsci.2014.12.037",
+   "titel": "Kinetic modeling and selectivity of anion exchange in Donnan dialysis",
+   "jahr": 2015,
+   "link": "https://doi.org/10.1016/j.memsci.2014.12.037",
+   "zitiert": 29,
+   "quelle": "Journal of Membrane Science",
+   "abstract": "",
+   "anfrage": "nitrate selective anion exchange membrane phosphate removal",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A6",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K5",
+   "schluessel": "https://doi.org/10.3390/polym15234492",
+   "titel": "New Quaternary Ammonium Derivatives Based on Citrus Pectin",
+   "jahr": 2023,
+   "link": "https://doi.org/10.3390/polym15234492",
+   "zitiert": 5,
+   "quelle": "Polymers",
+   "abstract": "New citrus pectin derivatives carrying pendant N,N-dimethyl-N-alkyl-N-(2-hydroxy propyl) ammonium chloride groups were achieved via polysaccharide derivatization with a mixture of N,N-dimethyl-N-alkyl amine (alkyl = ethyl, butyl, benzyl, octyl, dodecyl) and epichlorohydrin in aqueous solution. The structural characteristics of the polymers were examined via elemental analysis, conductometric titration, Fourier Transform Infrared spectroscopy (FTIR) and 1D (1H and 13C) nuclear magnetic resonance (NMR). Capillary viscosity measurements allowed for the study of viscometric behavior as well as the determination of viscosity-average molar mass for pristine polysaccharide and intrinsic viscosity ([η]) values for pectin and its derivatives. Dynamic light scattering measurements (DLS) showed that pectin-based polymers formed aggregates in aqueous solution with a unimodal distribution. Critical aggregation concentration (cac) for the hydrophobic pectin derivatives were determined using fluorescence spectroscopy. Atom force microscopy (AFM) images allowed for the investigation of the morphology of polymeric populations obtained in aqueous solution, consisting of flocs and aggregates for crude pectin and its hydrophilic derivatives and well-organized aggregates for lipophilic pectin derivatives. Antimicrobial activity, examined using the disc diffusion method, proved that all polymers were active against Staphylococcus aureus bacterium and Candida albicans yeast.",
+   "anfrage": "quaternary ammonium membrane plasma crosslinking",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A3",
+    "A4"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K6",
+   "schluessel": "https://doi.org/10.1007/s10570-024-05991-w",
+   "titel": "Durable antibacterial cotton fabrics with good performance enabled by quaternary ammonium salts",
+   "jahr": 2024,
+   "link": "https://doi.org/10.1007/s10570-024-05991-w",
+   "zitiert": 36,
+   "quelle": "Cellulose",
+   "abstract": "For addressing the issue of limited durable antibacterial cotton fabric, this study developed and synthesized quaternary ammonium salt antimicrobial agents. The chemical structure was analyzed by FTIR and 1H NMR. The cotton fabric was subjected to surface modification techniques, such as pad-dry-cure, following the careful selection of appropriate quaternary ammonium salt. The chemical state and surface morphology were evaluated through XPS and SEM. Furthermore, the cotton fabric underwent comprehensive assessments, which included antibacterial testing, laundering cycle testing, evaluation of mechanical properties, and analysis of comfort performance. The results demonstrated that the treated cotton fabric achieved a high bacteriostatic and fungistatic rate of 99.99%, 87.5%, and 99.99% against S. aureus, E. coli, and C. albicans respectively even after 50 laundering cycles, while maintaining exceptional antibacterial effectiveness and laundering durability due to the formation of covalent bonds with the cotton fabric. The treated cotton fabric met AAA grade standards for antibacterial rate without causing any significant decline in mechanical properties. Furthermore, enhancements in hydrophilicity, softness, and wrinkle resistance were observed.",
+   "anfrage": "quaternary ammonium membrane plasma crosslinking",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A3",
+    "A4"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K7",
+   "schluessel": "https://doi.org/10.3390/ijms21186617",
+   "titel": "Quaternary Ammonium Chitosans: The Importance of the Positive Fixed Charge of the Drug Delivery Systems",
+   "jahr": 2020,
+   "link": "https://doi.org/10.3390/ijms21186617",
+   "zitiert": 98,
+   "quelle": "International Journal of Molecular Sciences",
+   "abstract": "As a natural polysaccharide, chitosan has good biocompatibility, biodegradability and biosecurity. The hydroxyl and amino groups present in its structure make it an extremely versatile and chemically modifiable material. In recent years, various synthetic strategies have been used to modify chitosan, mainly to solve the problem of its insolubility in neutral physiological fluids. Thus, derivatives with negative or positive fixed charge were synthesized and used to prepare innovative drug delivery systems. Positively charged conjugates showed improved properties compared to unmodified chitosan. In this review the main quaternary ammonium derivatives of chitosan will be considered, their preparation and their applications will be described to evaluate the impact of the positive fixed charge on the improvement of the properties of the drug delivery systems based on these polymers. Furthermore, the performances of the proposed systems resulting from in vitro and ex vivo experiments will be taken into consideration, with particular attention to cytotoxicity of systems, and their ability to promote drug absorption.",
+   "anfrage": "quaternary ammonium membrane plasma crosslinking",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A3",
+    "A4"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K8",
+   "schluessel": "https://doi.org/10.3390/membranes10120417",
+   "titel": "Membrane Biofouling Control by Surface Modification of Quaternary Ammonium Compound Using Atom-Transfer Radical-Polymerization Method with Silica Nanoparticle as Interlayer",
+   "jahr": 2020,
+   "link": "https://doi.org/10.3390/membranes10120417",
+   "zitiert": 19,
+   "quelle": "Membranes",
+   "abstract": "A facile approach to fabricate antibiofouling membrane was developed by grafting quaternary ammonium compounds (QACs) onto polyvinylidene fluoride (PVDF) membrane via surface-initiated activators regenerated by electron transfer atom-transfer radical-polymerization (ARGET ATRP) method. During the modification process, a hydrophilic silica nanoparticle layer was also immobilized onto the membrane surface as an interlayer through silicification reaction for QAC grafting, which imparted the membrane with favorable surface properties (e.g., hydrophilic and negatively charged surface). The QAC-modified membrane (MQ) showed significantly improved hydrophilicity and permeability mainly due to the introduction of silica nanoparticles and exposure of hydrophilic quaternary ammonium groups instead of long alkyl chains. Furthermore, the coverage of QAC onto membrane surface enabled MQ membrane to have clear antibacterial effect, with an inhibition rate ~99.9% of Escherichia coli (Gram-negative) and Staphylococcus aureus (Gram-positive), respectively. According to the batch filtration test, MQ had better antibiofouling performance compared to the control membrane, which was ascribed to enhanced hydrophilicity and antibacterial activity. Furthermore, the MQ membrane also exhibited impressive stability of QAC upon suffering repeated fouling-cleaning tests. The modification protocols provide a new robust way to fabricate high-performance antibiofouling QAC-based membranes for wastewater tre",
+   "anfrage": "quaternary ammonium membrane plasma crosslinking",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A3",
+    "A4"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K9",
+   "schluessel": "https://doi.org/10.1016/j.jece.2020.103761",
+   "titel": "Fouling of anion exchanger by image and FTIR analyses",
+   "jahr": 2020,
+   "link": "https://doi.org/10.1016/j.jece.2020.103761",
+   "zitiert": 26,
+   "quelle": "Journal of environmental chemical engineering",
+   "abstract": "Organic fouling of an anion exchange resin results from the adsorption of the organics on its surface which block the diffusion of mobile ions inside the resin beads. As a result a decrease in a total capacity is observed. Generally the performance of anion exchangers is determined based on the breakthrough curves and studies of the adsorption kinetics. To the authors’ knowledge, the application of Fourier-transform infrared (FTIR) spectroscopy and image analysis to examine the surface changes of anion exchangers is a novel approach to this issue. The image analysis provides information about the size and the shape of the particles based on the morphological parameters and FTIR spectroscopy enables identification of the foulants. In this paper, image and FTIR analyses were applied to assess the effect of organic compounds on changes of the size and shape of a strongly basic anion exchanger in the process of treating of partially nitrificated digester reject water. The digester reject water resulted from dewatering of sludge and subjected to partial nitrification was subsequently fed through the anion exchange resin. FTIR analyses enabled identification of the foulant as humic substances, which accumulated on the beads surface and remained after regeneration. The image analyses helped to observe the changes of beads shapes from smooth and circular to uneven and oval.",
+   "anfrage": "anion exchange membrane chlorine selectivity fouling",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A4",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K10",
+   "schluessel": "https://doi.org/10.3390/membranes12121187",
+   "titel": "Electrodialysis Tartrate Stabilization of Wine Materials: Fouling and a New Approach to the Cleaning of Aliphatic Anion-Exchange Membranes",
+   "jahr": 2022,
+   "link": "https://doi.org/10.3390/membranes12121187",
+   "zitiert": 12,
+   "quelle": "Membranes",
+   "abstract": "Electrodialysis (ED) is an attractive method of tartrate stabilization of wine due to its rapidity and reagentlessness. At the same time, fouling of ion-exchange membranes by the components of wine materials is still an unsolved problem. The effect of ethanol, polyphenols (mainly anthocyanins and proanthocyanidins) and saccharides (fructose) on the fouling of aliphatic ion-exchange membranes CJMA-6 and CJMC-5 (manufactured by Hefei Chemjoy Polymer Materials Co. Ltd., Hefei, China) was analyzed using model solutions. It was shown that the mechanism and consequences of fouling are different in the absence of an electric field and during electrodialysis. In particular, a layer of colloidal particles is deposited on the surface of the CJMA-6 anion-exchange membrane in underlimiting current modes. Its thickness increases with increasing current density, apparently due to the implementation of a trap mechanism involving tartaric acid anions, as well as protons, which are products of water splitting and \"acid dissociation\". A successful attempt was made to clean CJMA-6 in operando by pumping a water-alcohol solution of KCl through the desalination compartment and changing electric field direction. It has been established that such a cleaning process suppresses the subsequent biofouling of ion-exchange membranes. In addition, selective recovery of polyphenols with high antioxidant activity is possible.",
+   "anfrage": "anion exchange membrane chlorine selectivity fouling",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A4",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K11",
+   "schluessel": "https://doi.org/10.3390/membranes12070697",
+   "titel": "A Study on Biofouling and Cleaning of Anion Exchange Membranes for Reverse Electrodialysis",
+   "jahr": 2022,
+   "link": "https://doi.org/10.3390/membranes12070697",
+   "zitiert": 23,
+   "quelle": "Membranes",
+   "abstract": "This study covers the modification, (bio)fouling characterization, use, and cleaning of commercial heterogeneous anion exchange membranes (AEMs) to evaluate their feasibility for reverse electrodialysis (RED) applications. A surface modification with poly (acrylic) acid resulted in an improved monovalent perm-selectivity (decreased sulfate membrane transport rate). Moreover, we evaluated the (bio)fouling potential of the membrane using sodium dodecyl sulfate (SDS), sodium dodecyl benzenesulfonate (SDBS), and Aeromonas hydrophila as model organic foulants and a biofoulant, respectively. A detailed characterization of the AEMs (water contact angle, ion exchange capacity (IEC), scanning electron microscopy (SEM), cyclic voltammetry (CV), and Fourier Transform Infrared (FTIR) spectra) was carried out, verifying that the presence of such foulants reduces IEC and the maximum current obtained by CV. However, only SDS and SDBS affected the contact angle values. Cleaning of the biofouled membranes using a sodium hypochlorite aqueous solution allows for (partially) recovering their initial properties. Furthermore, this work includes a fouling characterization using real surface and sea water matrixes, confirming the presence of several types of fouling microorganisms in natural streams. A lower adhesion of microorganisms (measured in terms of total bacteria counts) was observed for the modified membranes compared to the unmodified ones. Finally, we propose a cleaning strategy to mitiga",
+   "anfrage": "anion exchange membrane chlorine selectivity fouling",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A4",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K12",
+   "schluessel": "https://doi.org/10.3990/1.9789036535700",
+   "titel": "Anion exchange membrane design for reserve electrodialysis",
+   "jahr": 2013,
+   "link": "https://doi.org/10.3990/1.9789036535700",
+   "zitiert": 9,
+   "quelle": "",
+   "abstract": "Reverse electrodialysis (RED) is a clean, sustainable technology for the generation of energy from the mixing of solutions with different salinity. The ion exchange membranes are key elements in RED. Especially the study of anion exchange membranes is crucial since limited research has been done specifically for RED. This PhD thesis investigates the design and development of the RED process, focusing on fabrication, characterization and optimization of anion exchange membranes. Chapter 2 deals with the fabrication of anion exchange membranes in a simple, environmentally friendly manner. Different membrane properties and characterization methods are studied and implemented. The directions towards how to tune membrane properties specifically for RED are defined. For the first time, it was shown that tailor-made anion exchange membranes were installed in a RED stack. Chapter 3 systematically investigates the bulk membrane properties of both a series of commercially available membranes and tailor-made membranes (both anion and cation exchange membranes) and correlates these to experimental RED performance data. The results set directions to decrease the area resistance rather than to improve permselectivity because area resistances of the membranes were found to be the dominant parameter regarding RED performance. In Chapter 4, the practical potential of monovalent ion selective anion exchange membranes is investigated. As RED in natural conditions requires the use of natural sea",
+   "anfrage": "anion exchange membrane chlorine selectivity fouling",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A4",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K13",
+   "schluessel": "https://doi.org/10.1016/j.seppur.2018.07.056",
+   "titel": "Electrocoagulation as a green technology for phosphate removal from river water",
+   "jahr": 2018,
+   "link": "https://doi.org/10.1016/j.seppur.2018.07.056",
+   "zitiert": 262,
+   "quelle": "Separation and Purification Technology",
+   "abstract": "",
+   "anfrage": "phosphate removal membrane water treatment market",
+   "bereich": "Markt",
+   "abschnitte": [
+    "A1",
+    "B1",
+    "B3"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K14",
+   "schluessel": "https://doi.org/10.1016/j.jece.2021.106916",
+   "titel": "New ceramic membrane for Phosphate and oil removal",
+   "jahr": 2021,
+   "link": "https://doi.org/10.1016/j.jece.2021.106916",
+   "zitiert": 30,
+   "quelle": "Journal of environmental chemical engineering",
+   "abstract": "A novel hybrid ceramic membrane incorporated with activated carbon (AC) was prepared and tested for two distinct end uses: a) phosphate removal from treated sewage effluent (TSE), and b) oil removal from saline water. The membrane was prepared by incorporating the cheap and high surface area powdered AC (10 wt%) within an alumina (Al2O3) framework. AC incorporation enhances the adsorptive properties of the hybrid membranes and create a tortuous matrix of micro- & nano-channels, that eventually improved the overall porosity and total pore area of the membrane by 90% when compared with unmodified alumina membrane. Moreover, the modified ceramic membrane showed an increase of 71% in its hydrophilicity and an increase of 45% in its oleophobicity when compared to unmodified alumina membranes. Due to the enhancement in the porosity and hydrophilicity, the hybrid Al2O3/AC membrane showed a higher permeate flux in comparison with the unmodified membrane. The phosphate removal capacity of the modified membranes was evaluated by the treatment both of model solutions and real TSE. The novel Al2O3/AC membranes exhibited almost complete phosphate removal at 30 ppm phosphate concentration in the TSE while maintaining a high permeate flux of 18.9 L/m2.h (LMH) compared to 2.8 LMH for the unmodified alumina membranes. The prepared Al2O3/AC membrane has demonstrated oil removal efficiency between 91% and 99% at emulsified oil concentrations ranging between 500 and 5000 parts per million (ppm).",
+   "anfrage": "phosphate removal membrane water treatment market",
+   "bereich": "Markt",
+   "abschnitte": [
+    "A1",
+    "B1",
+    "B3"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K15",
+   "schluessel": "https://doi.org/10.1016/j.watres.2012.02.020",
+   "titel": "Removal of MS2, Qβ and GA bacteriophages during drinking water treatment at pilot scale",
+   "jahr": 2012,
+   "link": "https://doi.org/10.1016/j.watres.2012.02.020",
+   "zitiert": 136,
+   "quelle": "Water Research",
+   "abstract": "",
+   "anfrage": "phosphate removal membrane water treatment market",
+   "bereich": "Markt",
+   "abschnitte": [
+    "A1",
+    "B1",
+    "B3"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K16",
+   "schluessel": "https://doi.org/10.1016/j.carbpol.2022.120135",
+   "titel": "Porous fibrous bacterial cellulose/La(OH)3 membrane for superior phosphate removal from water",
+   "jahr": 2022,
+   "link": "https://doi.org/10.1016/j.carbpol.2022.120135",
+   "zitiert": 31,
+   "quelle": "Carbohydrate Polymers",
+   "abstract": "Lanthanum (La)-based nanoparticles (NPs) are promising candidates for phosphate removal owing to their inherently high affinity towards phosphate. However, significant challenges remain to be addressed before their practical deployment, especially the problems associated with their aggregation. Herein, we fabricated a high-efficient sorbent for phosphate removal through in-situ synthesizing La(OH)3 NPs on a natural support, bacterial cellulose (BC), which is pre-modified with polyethyleneimine. The resultant La(OH)3 NPs-immobilized BC with different La contents (BPLa-X) exhibited a highly fibrous porous structure, in which BPLa-3 was selected for further phosphate adsorption studies. BPLa-3 demonstrated a high adsorption capacity of 125.5 mg P g-1, and high adsorption selectivity due to the large surface area and abundant exposed active adsorption sites for phosphate. Additionally, BPLa-3 also displayed high reusability and still possessed high adsorption capacity after four consecutive cycles of adsorption-desorption. Therefore, the present adsorbent is believed to be a promising candidate for practical phosphate removal.",
+   "anfrage": "phosphate removal membrane water treatment market",
+   "bereich": "Markt",
+   "abschnitte": [
+    "A1",
+    "B1",
+    "B3"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K17",
+   "typ": "Web",
+   "schluessel": "https://www.umweltbundesamt.de/daten/umweltzustand-trends/wasser/wasserwirtschaft/oeffentliche-abwasserentsorgung#allein das kommunale abwasser deutschlands birgt ein jährlic",
+   "titel": "Öffentliche Abwasserentsorgung",
+   "jahr": null,
+   "link": "https://www.umweltbundesamt.de/daten/umweltzustand-trends/wasser/wasserwirtschaft/oeffentliche-abwasserentsorgung",
+   "quelle": "Umweltbundesamt",
+   "abstract": "",
+   "zitat_geprueft": "Allein das kommunale Abwasser Deutschlands birgt ein jährliches Reservoir von mehr als 70.000 Tonnen (t) Phosphor. Zirka 65.000 t Phosphor finden sich im Klärschlamm wieder.",
+   "anfrage": "Websuche",
+   "bereich": "Markt",
+   "abschnitte": [
+    "A1",
+    "B1",
+    "B3"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K18",
+   "typ": "Web",
+   "schluessel": "https://www.umweltbundesamt.de/themen/wasser/abwasser/faq-zur-kommunalabwasserrichtlinie-karl#herkömmliche klärverfahren, vor allem die mechanisch-biologi",
+   "titel": "FAQ zur Kommunalabwasserrichtlinie (KARL)",
+   "jahr": null,
+   "link": "https://www.umweltbundesamt.de/themen/wasser/abwasser/faq-zur-kommunalabwasserrichtlinie-karl",
+   "quelle": "Umweltbundesamt",
+   "abstract": "",
+   "zitat_geprueft": "Herkömmliche Klärverfahren, vor allem die mechanisch-biologische und die chemische Behandlung, können viele Spurenstoffe nicht ausreichend entfernen. Diese Spurenstoffe gefährden Gewässerökosysteme, Trinkwasserressourcen und langfristig auch die menschliche und aquatische Gesundheit. Die vierte Reinigungsstufe ergänzt die bisherigen drei mechanisch-biologisch-chemischen Reinigungsstufen der Abwasserreinigung, zum Beispiel mit Verfahren der Aktivkohlefiltration oder Ozonung.",
+   "anfrage": "Websuche",
+   "bereich": "Markt",
+   "abschnitte": [
+    "A1",
+    "B1",
+    "B3"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K19",
+   "typ": "Web",
+   "schluessel": "https://www.umweltbundesamt.de/themen/wasser/fluesse/nutzung-belastungen/gewaesserschutz-benoetigt-effiziente#nach artikel 8(1) karl für alle kommunalen kläranlagen ab ei",
+   "titel": "Gewässerschutz benötigt effiziente Abwasserbehandlung",
+   "jahr": null,
+   "link": "https://www.umweltbundesamt.de/themen/wasser/fluesse/nutzung-belastungen/gewaesserschutz-benoetigt-effiziente",
+   "quelle": "Umweltbundesamt",
+   "abstract": "",
+   "zitat_geprueft": "nach Artikel 8(1) KARL für alle kommunalen Kläranlagen ab einer Größe von 150.000 Einwohnerwerten (EW) und nach Artikel 8(2) KARL unter Berücksichtigung des Risikos für die aufnehmenden Gewässer für kommunale Kläranlagen ab einer Größe von 10.000 EW bis kleiner 150.000 EW.",
+   "anfrage": "Websuche",
+   "bereich": "Markt",
+   "abschnitte": [
+    "A1",
+    "B1"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K20",
+   "typ": "Web",
+   "schluessel": "https://www.igb.fraunhofer.de/en/research/greentech-solutions/membranes.html#in addition, we have established a wide range of roll-to-rol",
+   "titel": "Membranes",
+   "jahr": null,
+   "link": "https://www.igb.fraunhofer.de/en/research/greentech-solutions/membranes.html",
+   "quelle": "Fraunhofer Institute for Interfacial Engineering and Biotechnology IGB",
+   "abstract": "",
+   "zitat_geprueft": "In addition, we have established a wide range of roll-to-roll coating processes (wet chemical, plasma processes) to optimize the separation or fouling properties of membranes.",
+   "anfrage": "Websuche",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A3",
+    "A4"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K21",
+   "typ": "Web",
+   "schluessel": "https://publikationen.bibliothek.kit.edu/1000128530#in this work, several ultrafiltration (uf) membranes with en",
+   "titel": "Rapid Surface Modification of Ultrafiltration Membranes for Enhanced Antifouling Properties",
+   "jahr": null,
+   "link": "https://publikationen.bibliothek.kit.edu/1000128530",
+   "quelle": "Karlsruhe Institute of Technology (KIT)",
+   "abstract": "",
+   "zitat_geprueft": "In this work, several ultrafiltration (UF) membranes with enhanced antifouling properties were fabricated using a rapid and green surface modification method that was based on the plasma-enhanced chemical vapor deposition (PECVD).",
+   "anfrage": "Websuche",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A3",
+    "A4"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  }
+ ],
+ "letzter_lauf": "2026-12-02"
+}

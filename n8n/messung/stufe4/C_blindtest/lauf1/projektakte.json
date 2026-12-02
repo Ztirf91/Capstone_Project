@@ -1,0 +1,630 @@
+{
+ "akte_version": 1,
+ "projekt": {
+  "firma": "KlarNaht Kunststofftechnik GmbH (fiktiv)",
+  "angelegt": "2026-12-02"
+ },
+ "stammdaten": {
+  "firma": "KlarNaht Kunststofftechnik GmbH (fiktiv)",
+  "standort": "Schmalkalden",
+  "beschaeftigte": 38,
+  "geplante_kosten_eur": 430000,
+  "antragsdatum": "2027-03-10",
+  "projektstart": "2027-06-01",
+  "laufzeit_monate": 24
+ },
+ "abgabefrist": null,
+ "dokumente": [
+  {
+   "art": "Gesprächsnotiz",
+   "titel": "Gesprächsnotizen (Treffen 1, 2026-12-02)",
+   "text": "Erstgespräch 26.11.2026 mit Hr. Albrecht (GF) und Fr. Sommer (Leitung Entwicklung), ca. 60 min.\n\n- KlarNaht fertigt Spritzgussteile und Baugruppen aus Polycarbonat für Medizintechnik-Kunden, vor allem Gehäuse und mikrofluidische Kartuschen für Labordiagnostik.\n- Problem: Kartuschen aus zwei transparenten Teilen werden heute verklebt. Kleber braucht 20 Minuten Aushärtung, und Kleberreste in den Kanälen führen zu Ausschuss von rund 6 Prozent.\n- Laserdurchstrahlschweißen geht bei transparent-transparent nur mit Absorberzusatz; den lehnen die Diagnostik-Kunden ab, weil der Zusatz die optische Messung im Kanal stört.\n- Idee: absorberfreies Schweißen mit einem Thulium-Laser bei 2 µm Wellenlänge, bei der Polycarbonat selbst absorbiert, kombiniert mit einer Fokusführung, die die Schmelze nur in der Fügeebene erzeugt.\n- Vorversuch Oktober 2026 mit geliehenem Laser bei der Hochschule Schmalkalden: 10 Proben, Nahtfestigkeit im Mittel 70 Prozent des Grundmaterials, bei 3 von 10 Proben Blasen in der Naht.\n- Fr. Sommer: Ursache der Blasen vermutlich Restfeuchte im Granulat, aber nicht geprüft.\n- Ziele: Nahtfestigkeit mindestens 90 Prozent des Grundmaterials, keine Blasen bei 100 Proben in Folge, Zykluszeit höchstens 4 Sekunden pro Kartusche, Kanalbreite 200 µm ohne Verformung.\n- Hr. Albrecht: \"Den Laser wollten wir eigentlich sowieso im Sommer kaufen.\"\n- Ein Diagnostik-Hersteller hat Interesse bekundet und würde Muster testen; ein Schreiben gibt es noch nicht.\n- Hr. Albrecht: \"Der Markt für Kartuschen ist riesig.\"\n- Patente: haben selbst keine, ob es Schutzrechte zu absorberfreiem Schweißen gibt, weiß man nicht.\n- Eigenanteil aus laufendem Cashflow.",
+   "runde": 1,
+   "datum": "2026-12-02"
+  },
+  {
+   "art": "Unterlagen",
+   "titel": "Unterlagen des Kunden (Treffen 1, 2026-12-02)",
+   "text": "Projektskizze KlarNaht (Fr. Sommer, 20.11.2026)\nAP1 Werkstoff- und Feuchteuntersuchung (Monat 1–5)\nAP2 Optikkonzept Fokusführung und Laboraufbau (Monat 3–10)\nAP3 Schweißversuche und Parameterfenster (Monat 8–16)\nAP4 Prüfung Nahtfestigkeit, Dichtheit, Kanalgeometrie (Monat 14–20)\nAP5 Pilotmuster für Kunden und Bewertung (Monat 19–24)\nPersonal: Fr. Sommer 8 Personenmonate, Konstrukteur 18 Personenmonate, Verfahrenstechnikerin 22 Personenmonate.\nFuE-Auftrag Hochschule Schmalkalden (Optiksimulation, Nahtprüfung): ca. 45.000 EUR.",
+   "runde": 1,
+   "datum": "2026-12-02"
+  }
+ ],
+ "planung": null,
+ "vorhandene_unterlagen": [
+  "Handelsregisterauszug oder Gewerbeanmeldung",
+  "Jahresabschluss (letzte zwei Jahre)"
+ ],
+ "fragen": [
+  {
+   "id": "Q1",
+   "frage": "Was würde sich ohne Förderung an Startzeitpunkt, Umfang oder Ausgaben für den geplanten Laser-Kauf ändern?",
+   "adressat": "Kunde: Geschäftsführung",
+   "prioritaet": 1,
+   "warum": "Für den Anreizeffekt braucht es die Aussage des Unternehmens selbst; eine vorformulierte Begründung wäre nicht zulässig.",
+   "abschnitte": [
+    "A5"
+   ],
+   "status": "offen",
+   "erstellt_runde": 1,
+   "antwort_bis": null
+  },
+  {
+   "id": "Q2",
+   "frage": "Welche konkrete Ursache der Blasenbildung wurde inzwischen geprüft, und mit welchem Ergebnis?",
+   "adressat": "Kunde: Entwicklung/Technik",
+   "prioritaet": 1,
+   "warum": "Die bisher genannte Ursache ist nur eine Vermutung; für das technische Risiko muss der offene Punkt geklärt werden.",
+   "abschnitte": [
+    "A4"
+   ],
+   "status": "offen",
+   "erstellt_runde": 1,
+   "antwort_bis": null
+  },
+  {
+   "id": "Q3",
+   "frage": "Welche Vergleichsverfahren für transparent-transparentes Schweißen ohne Absorber kennen Sie selbst bereits?",
+   "adressat": "Kunde: Entwicklung/Technik",
+   "prioritaet": 1,
+   "warum": "Für die Abgrenzung und den späteren Wettbewerbsvergleich braucht es die kundenseitig bekannten Alternativen.",
+   "abschnitte": [
+    "A6",
+    "A7"
+   ],
+   "status": "offen",
+   "erstellt_runde": 1,
+   "antwort_bis": null
+  },
+  {
+   "id": "Q4",
+   "frage": "Ist die Aussage zur Laseranschaffung („sowieso im Sommer kaufen“) als unverbindliche Absicht zu verstehen oder war bereits eine konkrete Beschaffungsentscheidung vorbereitet?",
+   "adressat": "Kunde: Geschäftsführung",
+   "prioritaet": 1,
+   "warum": "Wichtig für die Anreizeffekt- und Vorbeginnprüfung.",
+   "abschnitte": [
+    "A8",
+    "A5"
+   ],
+   "status": "offen",
+   "erstellt_runde": 1,
+   "antwort_bis": null
+  },
+  {
+   "id": "Q5",
+   "frage": "Welche Messmethode soll die Nahtfestigkeit bei den Zielwerten prüfen?",
+   "adressat": "Kunde: Entwicklung/Technik",
+   "prioritaet": 2,
+   "warum": "Der Zielwert ist genannt, aber die Prüfmethode fehlt; sie muss für die technische Zieldefinition feststehen.",
+   "abschnitte": [
+    "A3"
+   ],
+   "status": "offen",
+   "erstellt_runde": 1,
+   "antwort_bis": null
+  },
+  {
+   "id": "Q6",
+   "frage": "Womit soll die Dichtheit der Kartusche geprüft werden?",
+   "adressat": "Kunde: Entwicklung/Technik",
+   "prioritaet": 2,
+   "warum": "Die Dichtheitsprüfung ist im Arbeitsplan genannt, aber das konkrete Prüfverfahren fehlt.",
+   "abschnitte": [
+    "A3",
+    "C"
+   ],
+   "status": "offen",
+   "erstellt_runde": 1,
+   "antwort_bis": null
+  },
+  {
+   "id": "Q7",
+   "frage": "Woran soll die Kanalgeometrie konkret gemessen werden, damit die 200 µm ohne Verformung überprüfbar sind?",
+   "adressat": "Kunde: Entwicklung/Technik",
+   "prioritaet": 2,
+   "warum": "Für den Zielwert braucht es eine konkrete Bezugsgröße und Prüfmethode.",
+   "abschnitte": [
+    "A3"
+   ],
+   "status": "offen",
+   "erstellt_runde": 1,
+   "antwort_bis": null
+  },
+  {
+   "id": "Q8",
+   "frage": "Wie sind die Personenmonate auf die fünf Arbeitspakete verteilt?",
+   "adressat": "Kunde: Entwicklung/Technik",
+   "prioritaet": 2,
+   "warum": "Für den Arbeitsplan und die Kostenableitung fehlt die Zuordnung von Aufwand zu AP.",
+   "abschnitte": [
+    "C",
+    "A8"
+   ],
+   "status": "offen",
+   "erstellt_runde": 1,
+   "antwort_bis": null
+  },
+  {
+   "id": "Q9",
+   "frage": "Gibt es bereits konkrete kundenseitige Prüf-, Freigabe- oder Zertifizierungsanforderungen für die Pilotmuster der Diagnostik-Kunden?",
+   "adressat": "Kunde: Entwicklung/Technik",
+   "prioritaet": 2,
+   "warum": "Für den Markt- und Verwertungsteil fehlen noch belastbare Zielkriterien auf Kundenseite.",
+   "abschnitte": [
+    "B2",
+    "B3"
+   ],
+   "status": "offen",
+   "erstellt_runde": 1,
+   "antwort_bis": null
+  },
+  {
+   "id": "Q10",
+   "frage": "Welche konkrete Zeitersparnis je Kartusche ergibt sich aus dem vorgesehenen Prozess statt der 20 Minuten Aushärtung?",
+   "adressat": "Kunde: Entwicklung/Technik",
+   "prioritaet": 2,
+   "warum": "Für B4 fehlt die numerische Zielgröße zur wirtschaftlichen Messbarkeit.",
+   "abschnitte": [
+    "B4"
+   ],
+   "status": "offen",
+   "erstellt_runde": 1,
+   "antwort_bis": null
+  },
+  {
+   "id": "Q11",
+   "frage": "Gibt es bereits eine schriftliche Absichtserklärung des Diagnostik-Herstellers für die Mustertests?",
+   "adressat": "Kunde: Geschäftsführung",
+   "prioritaet": 3,
+   "warum": "Ein mündliches Interesse ist genannt; für die Verwertung wäre eine schriftliche Bestätigung hilfreich.",
+   "abschnitte": [
+    "B3",
+    "B1"
+   ],
+   "status": "offen",
+   "erstellt_runde": 1,
+   "antwort_bis": null
+  }
+ ],
+ "runden": [
+  {
+   "nr": 1,
+   "datum": "2026-12-02",
+   "neues_material": [
+    "Gesprächsnotizen",
+    "Unterlagen des Kunden"
+   ],
+   "kennzahlen": {
+    "offene_stellen": 3,
+    "woerter_antrag": 1208,
+    "zur_bestaetigung": 7,
+    "belege_ok": 58,
+    "fragen_offen": 11,
+    "fragen_beantwortet": 0,
+    "einreichungsreif": false
+   },
+   "ampel": "grau"
+  }
+ ],
+ "hinweis": "Projektakte des ZIM-Co-Piloten. Beim nächsten Treffen zusammen mit dem neuen Material hochladen. Enthält Kundendaten – vertraulich behandeln.",
+ "kandidaten": [
+  {
+   "id": "K1",
+   "schluessel": "https://doi.org/10.3788/cjl201239.0703001",
+   "titel": "Research on the Properties of Through-Transmission Laser Welding of Polycarbonate",
+   "jahr": 2012,
+   "link": "https://doi.org/10.3788/cjl201239.0703001",
+   "zitiert": 0,
+   "quelle": "Chinese Journal of Lasers",
+   "abstract": "",
+   "anfrage": "through-transmission laser welding polycarbonate",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A6",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K2",
+   "schluessel": "https://doi.org/10.1016/j.matpr.2017.12.106",
+   "titel": "Optimization of Pulsed Nd:YVO4 Through Transmission Laser Welding of Transparent Acrylic and Polycarbonate",
+   "jahr": 2018,
+   "link": "https://doi.org/10.1016/j.matpr.2017.12.106",
+   "zitiert": 8,
+   "quelle": "Materials Today Proceedings",
+   "abstract": "",
+   "anfrage": "through-transmission laser welding polycarbonate",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A6",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K3",
+   "schluessel": "https://doi.org/10.1007/978-981-32-9487-5_43",
+   "titel": "The Effect of Process Parameters on Pulsed Through Transmission Laser Welding of Acrylic and Polycarbonate Sheets",
+   "jahr": 2019,
+   "link": "https://doi.org/10.1007/978-981-32-9487-5_43",
+   "zitiert": 0,
+   "quelle": "Lecture notes on multidisciplinary industrial engineering",
+   "abstract": "",
+   "anfrage": "through-transmission laser welding polycarbonate",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A6",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K4",
+   "schluessel": "https://doi.org/10.1007/s40516-015-0009-0",
+   "titel": "Empirical Modeling and Multi-Response Optimization of Laser Transmission Welding of Polycarbonate to ABS",
+   "jahr": 2015,
+   "link": "https://doi.org/10.1007/s40516-015-0009-0",
+   "zitiert": 70,
+   "quelle": "Lasers in Manufacturing and Materials Processing",
+   "abstract": "",
+   "anfrage": "through-transmission laser welding polycarbonate",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A6",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K5",
+   "schluessel": "https://doi.org/10.1088/2631-7990/ada7a7",
+   "titel": "Ultrafast laser welding of transparent materials: from principles to applications",
+   "jahr": 2025,
+   "link": "https://doi.org/10.1088/2631-7990/ada7a7",
+   "zitiert": 142,
+   "quelle": "International Journal of Extreme Manufacturing",
+   "abstract": "The ultrafast laser-matter interaction is explored to induce new pioneering principles and technologies into the realms of fundamental science and industrial production. The local thermal melting and connection properties of the ultrafast laser welding technology offer a novel method for welding of diverse transparent materials, thus having wide range of potential applications in aerospace, opto-mechanical systems, sensors, microfluidic, optics, etc. In this comprehensive review, tuning the transient electron activation processes, high-rate laser energy deposition, and dynamic evolution of plasma morphology by the temporal/spatial shaping methods have been demonstrated to facilitate the transition from conventional homogeneous transparent material welding to the more intricate realm of transparent/metal heterogeneous material welding. The welding strength and stability are also improvable through the implementation of real-time, in-situ monitoring techniques and the prompt diagnosis of welding defects. The principles of ultrafast laser welding, bottleneck problems in the welding, novel welding methods, advances in welding performance, in-situ monitoring and diagnosis, and various applications are reviewed. Finally, we offer a forward-looking perspective on the fundamental challenges within the field of ultrafast laser welding and identify key areas for future research, underscoring the imperative need for ongoing innovation and exploration.",
+   "anfrage": "2 micron laser welding polycarbonate",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A3",
+    "A4",
+    "A6",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K6",
+   "schluessel": "https://doi.org/10.4271/2011-01-0476",
+   "titel": "Weld Read-Through Defects in Laser Transmission Welding",
+   "jahr": 2011,
+   "link": "https://doi.org/10.4271/2011-01-0476",
+   "zitiert": 1,
+   "quelle": "SAE technical papers on CD-ROM/SAE technical paper series",
+   "abstract": "In Laser Transmission Welding (LTW), a laser beam passes through a transparent part and is dissipated as heat in an absorbent material through the use of laser-absorbing pigments such as carbon black (CB). This energy is then conducted further into both parts. Melting and subsequent solidification occur at the interface causing a weld to form between the two parts. Gluing or welding structures to the back of automotive Class-A panels often results in the appearance of undesirable surface deformations on the Class-A side. Through control of the laser welding and material parameters, it may be possible to use contour LTW as a means of joining structures to the back of absorbent Class-A panels without creating these unwanted surface defects. A series of lap welds was made using a range of CB levels and laser powers. A profilometer was used to measure the size and shape of the defects generated on the surface of the black part. Two types of defects were observed: ribs and sink marks. It was observed that lower powers combined with higher carbon black levels generally resulted in smaller defects. The type of defect depended on the boundary conditions between the two parts and the flow of polymer that had thermally expanded during welding (flash). If weld flash flowed into gaps between the two plates, rib defects were always observed. If flash flowed elsewhere and no gaps existed between the plates, sink marks occurred. A simple mechanism is proposed to explain these observations.",
+   "anfrage": "2 micron laser welding polycarbonate",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A3",
+    "A4",
+    "A6",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K7",
+   "schluessel": "https://openalex.org/W6997399151",
+   "titel": "Weld Read-Through Defects in Laser Transmission Welding",
+   "jahr": 2010,
+   "link": "https://openalex.org/W6997399151",
+   "zitiert": 1,
+   "quelle": "QSpace (Queen's University Library)",
+   "abstract": "Thesis (Master, Chemical Engineering) -- Queen's University, 2010-07-02 14:34:41.201",
+   "anfrage": "2 micron laser welding polycarbonate",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A3",
+    "A4",
+    "A6",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K8",
+   "schluessel": "https://openalex.org/W7218038620",
+   "titel": "Corrosion of laser weldments of aluminium",
+   "jahr": 2004,
+   "link": "https://openalex.org/W7218038620",
+   "zitiert": 0,
+   "quelle": "Adelaide Research & Scholarship (AR&S) (University of Adelaide)",
+   "abstract": "Thesis (PhDApSc(MineralsandMaterials)--University of South Australia, 2004.",
+   "anfrage": "2 micron laser welding polycarbonate",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A3",
+    "A4",
+    "A6",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K9",
+   "schluessel": "https://doi.org/10.1155/2018/4920718",
+   "titel": "A Review on Melt‐Pool Characteristics in Laser Welding of Metals",
+   "jahr": 2018,
+   "link": "https://doi.org/10.1155/2018/4920718",
+   "zitiert": 265,
+   "quelle": "Advances in Materials Science and Engineering",
+   "abstract": "Laser welding of metals involves with formation of a melt‐pool and subsequent rapid solidification, resulting in alteration of properties and the microstructure of the welded metal. Understanding and predicting relationships between laser welding process parameters, such as laser speed and welding power, and melt‐pool characteristics have been the subjects of many studies in literature because this knowledge is critical to controlling and improving laser welding. Recent advances in metal additive manufacturing processes have renewed interest in the melt‐pool studies because in many of these processes, part fabrication involves small moving melt‐pools. The present work is a critical review of the literature on experimental and modeling studies on laser welding, with the focus being on the influence of process parameters on geometry, thermodynamics, fluid dynamics, microstructure, and porosity characteristics of the melt‐pool. These data may inform future experimental laser welding studies and may be used for verification and validation of results obtained in future melt‐pool modeling studies.",
+   "anfrage": "laser welding focus control melt zone",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A3",
+    "A4",
+    "A6",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K10",
+   "schluessel": "https://doi.org/10.1088/0957-0233/7/8/001",
+   "titel": "Real-time focus control in laser welding",
+   "jahr": 1996,
+   "link": "https://doi.org/10.1088/0957-0233/7/8/001",
+   "zitiert": 28,
+   "quelle": "Measurement Science and Technology",
+   "abstract": "We describe a focus control system for Nd:YAG laser welding based on a non-intrusive optical sensor incorporated into the fibre delivery system to detect light generated by the process. This broadband light is separated into two wavelength bands. Simple electronic processing gives an error signal proportional to focal error as a result of chromatic aberrations in the optical delivery system. Focus control is demonstrated for bead-on-plate welds in different materials of varying thicknesses and at various welding speeds. The system was demonstrated with both pulsed and CW laser welding.",
+   "anfrage": "laser welding focus control melt zone",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A3",
+    "A4",
+    "A6",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K11",
+   "schluessel": "https://doi.org/10.1016/j.phpro.2010.08.024",
+   "titel": "Elucidation of laser welding phenomena and factors affecting weld penetration and welding defects",
+   "jahr": 2010,
+   "link": "https://doi.org/10.1016/j.phpro.2010.08.024",
+   "zitiert": 300,
+   "quelle": "Physics Procedia",
+   "abstract": "The behavior and effect of a plasma plume on the weld penetration are greatly different between CO2 laser welding and YAG, disk or fiber laser welding. The effects of the power and the power density on the weld penetration are elucidated. Spattering leading to the formation of underfilled weld beads is controlled by inclining the laser beam. Porosity is formed from bubbles generated from the tip of the keyhole at low welding speed or from the middle part of the keyhole at high laser power density. Cracking easily occurs in pulsed spot welding of aluminum alloys.",
+   "anfrage": "laser welding focus control melt zone",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A3",
+    "A4",
+    "A6",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K12",
+   "schluessel": "https://doi.org/10.1016/j.phpro.2015.11.042",
+   "titel": "Laser Welding Process – A Review of Keyhole Welding Modelling",
+   "jahr": 2015,
+   "link": "https://doi.org/10.1016/j.phpro.2015.11.042",
+   "zitiert": 207,
+   "quelle": "Physics Procedia",
+   "abstract": "Laser welding is used in several industrial applications. It can be distinguished between conduction mode and keyhole mode welding, between pulsed wave and cw laser welding and between CO2-lasers with a wavelength of 10 μm and various laser types of about 1 μm wavelength. A deeper understanding of laser welding allows improving weld quality, process control and process efficiency. It requires a complementary combination of precise modelling and experimental investigations. The here presented review focuses on modelling of laser keyhole welding, for both wavelength regimes. First, the fundamentals of the laser welding process and its physics such as beam propagation, keyhole formation and melt pool dynamics are addressed. The main approaches for modeling energy transfer from laser beam to keyhole surface as well as fluid flow in the material are then discussed. The most relevant publications are systematically structured, particularly categorized with regard to the respective physical phenomena addressed. Finally some open questions are underlined.",
+   "anfrage": "laser welding focus control melt zone",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A3",
+    "A4",
+    "A6",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K13",
+   "schluessel": "https://openalex.org/W816255571",
+   "titel": "Polymers in microfluidics",
+   "jahr": 2004,
+   "link": "https://openalex.org/W816255571",
+   "zitiert": 0,
+   "quelle": "OpenGrey (Institut de l'Information Scientifique et Technique)",
+   "abstract": "There is great interest in miniaturized analytical systems for life science research, the clinical environment, drug discovery, biotechnology, quality control, and environmental monitoring and numerous articles have been written which predict the success of microfluidic based systems. It was demonstrated m this work that a microfluidic flow system could be quickly and easily manufactured in a research lab environment without the need for clean room facilities. The microfluidic device was created using polymethyhnethacrylate, a CO2 laser and an standard oven. The device was designed, manufactured and ready for use within three hours. This work also investigated a chemiluminescent system which was intended for use in protease assays in the microfluidic device. This work also focused on the use of photoinitiated polymer monoliths, with immobilized tannic acid, as protein preconcentrators. The function of the monolithic devices was demonstrated by pumping low concentration solutions of BSA BODIPY® FL through the monolith. Both loading and elution were done using pressure. It was shown that BSA could be concentrated on and successfully eluted from the monolith. The elution volume for a 125 nI monolith was found to be 4 Ill. Therefore an injection of a 60 III sample of 1 x 10-'\\1 BSA BODIPY ® FL gave rise to a concentration factor of 15. The pH optimum for the binding of BSA BODIPY ® FL was found to be pH 8.0 and the loading capacity of the tannic acid monolith was found to be 0.6 ",
+   "anfrage": "microfluidic cartridge polymer welding defects",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A1",
+    "A4",
+    "A6",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K14",
+   "schluessel": "https://doi.org/10.31390/gradschool_dissertations.221",
+   "titel": "Multiphase flows in polymer microfluidic systems",
+   "jahr": 2009,
+   "link": "https://doi.org/10.31390/gradschool_dissertations.221",
+   "zitiert": 3,
+   "quelle": "Louisiana State University",
+   "abstract": "Continuous delivery of segmented reagents using pressure-driven multiphase flow in microchannels is a promising technology for high throughput microfluidic bioassays. Separation and encapsulation of the target reagents with another inert fluid provide many advantages over single phase flow in microfluidic applications of biotechnology. In order to achieve these advantages and control these multiphase flows, it is necessary to understand their generation and transport characteristics as influenced by geometrical miniaturization, channel wall properties, the effects of surfactants and operating conditions. For gas-liquid two-phase flow, dry air and deionized water were driven into hot embossed PMMA microchannels with 200 μm square test microchannels. Flow regimes, flow maps and the lengths of the gas bubbles and liquid plugs in terms of the liquid volumetric flow ratio (βL) were determined. Continuous generation of regular segmented flow was also discussed. Three sub-regimes of the Segmented flow were identified based on the statistical phase length scales observed over a substantial test channel length. For the liquid-liquid segmented flow, deionized water and perfluorocarbon with a surfactant were used as test fluids in the hot embossed polycarbonate microchannels. The effects of three expansion ratios from the injection to the test channels of 2, 4, and 16 were investigated comparing the flow regimes, transitions and maps in terms of a fixed carrier fluid volumetric flow rat",
+   "anfrage": "microfluidic cartridge polymer welding defects",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A1",
+    "A4",
+    "A6",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K15",
+   "schluessel": "https://openalex.org/W2281407946",
+   "titel": "Evaluation of mixing efficiency in a microfluidic cartridge using a finite element method",
+   "jahr": 2015,
+   "link": "https://openalex.org/W2281407946",
+   "zitiert": 2,
+   "quelle": "Tampere University of Technology Institutional Repository",
+   "abstract": "In-vitro diagnostics has shifted from using laboratories to analyze samples, to Point-of-Care devices. These devices offer rapid, near-to-patient analysis, either at the patient’s home or the doctor’s office. Most Point-of-Care devices use microfluidic principles, since they use small volumes of fluids, handled by microscale channels. When comparing the Point-of-Care devices to conventional testing methods, they benefit from a much smaller reagent consumption, but suffer when it comes to sensitivity and detection limit. The objective of this research was to study how the mixing performance of a microfluidic immunoassay cartridge can be enhanced. For this purpose, several micromixer geometries, from literature, were studied using a finite element method approach, which was used to characterize and optimize the system. The mixing efficiency of these micromixer was evaluated by measuring the relative concentration variance of the structures at the outlet against the one inlet, a measure which has also been used in other studies. After the most effective structure was identified, the impact of various parameters, such as pressure, channel length, element width and height, were studied using the same methods. For selecting a micromixer design, along with the mixing efficiency, other parameters were taken into account. These parameters were the probability of air droplet formation, which heavily affects the immunoassay performance, and the manufacturing complexity, which directly i",
+   "anfrage": "microfluidic cartridge polymer welding defects",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A1",
+    "A4",
+    "A6",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K16",
+   "schluessel": "https://doi.org/10.3390/mi12030319",
+   "titel": "Fabrication Methods for Microfluidic Devices: An Overview",
+   "jahr": 2021,
+   "link": "https://doi.org/10.3390/mi12030319",
+   "zitiert": 567,
+   "quelle": "Micromachines",
+   "abstract": "Microfluidic devices offer the potential to automate a wide variety of chemical and biological operations that are applicable for diagnostic and therapeutic operations with higher efficiency as well as higher repeatability and reproducibility. Polymer based microfluidic devices offer particular advantages including those of cost and biocompatibility. Here, we describe direct and replication approaches for manufacturing of polymer microfluidic devices. Replications approaches require fabrication of mould or master and we describe different methods of mould manufacture, including mechanical (micro-cutting; ultrasonic machining), energy-assisted methods (electrodischarge machining, micro-electrochemical machining, laser ablation, electron beam machining, focused ion beam (FIB) machining), traditional micro-electromechanical systems (MEMS) processes, as well as mould fabrication approaches for curved surfaces. The approaches for microfluidic device fabrications are described in terms of low volume production (casting, lamination, laser ablation, 3D printing) and high-volume production (hot embossing, injection moulding, and film or sheet operations).",
+   "anfrage": "microfluidic cartridge polymer welding defects",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A1",
+    "A4",
+    "A6",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K17",
+   "typ": "Web",
+   "schluessel": "https://www.ilt.fraunhofer.de/en/press/press-releases/2020/7-10-completion-nrw-project-sequlas.html#the process makes use of a thulium fiber laser, which offers",
+   "titel": "Goodbye Absorbers: High-Precision Laser Welding of Plastics",
+   "jahr": null,
+   "link": "https://www.ilt.fraunhofer.de/en/press/press-releases/2020/7-10-completion-nrw-project-sequlas.html",
+   "quelle": "Fraunhofer-Institut für Lasertechnik ILT",
+   "abstract": "",
+   "zitat_geprueft": "The process makes use of a thulium fiber laser, which offers a particular advantage: Since plastics absorb the corresponding wavelength well, the process does not require additional absorbers such as soot.",
+   "anfrage": "Websuche",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A3",
+    "A4",
+    "A6",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K18",
+   "typ": "Web",
+   "schluessel": "https://www.ilt.fraunhofer.de/en/press/press-releases/2020/7-10-completion-nrw-project-sequlas.html#however, this form of absorber-free laser transmission weldi",
+   "titel": "Goodbye Absorbers: High-Precision Laser Welding of Plastics",
+   "jahr": null,
+   "link": "https://www.ilt.fraunhofer.de/en/press/press-releases/2020/7-10-completion-nrw-project-sequlas.html",
+   "quelle": "Fraunhofer-Institut für Lasertechnik ILT",
+   "abstract": "",
+   "zitat_geprueft": "However, this form of absorber-free laser transmission welding has a problem: Volume absorption creates a heat-affected zone (HAZ) that extends vertically over the entire cross-section of the component. The thermal expansion during the melting process promotes the formation of blowholes and cracks, which cause leaks in the seam structure.",
+   "anfrage": "Websuche",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A1",
+    "A4",
+    "A6",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K19",
+   "typ": "Web",
+   "schluessel": "https://www.ipt.fraunhofer.de/en/technologies/laser-technologies/laser-process-control.html#in-line monitoring of the focus position",
+   "titel": "Process monitoring for laser material processing",
+   "jahr": null,
+   "link": "https://www.ipt.fraunhofer.de/en/technologies/laser-technologies/laser-process-control.html",
+   "quelle": "Fraunhofer-Institut für Produktionstechnologie IPT",
+   "abstract": "",
+   "zitat_geprueft": "In-line monitoring of the focus position",
+   "anfrage": "Websuche",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A3",
+    "A4",
+    "A6",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K20",
+   "typ": "Web",
+   "schluessel": "https://www.ipt.fraunhofer.de/en/technologies/laser-technologies/laser-process-control.html#therefore, thorough monitoring and precise control of the pr",
+   "titel": "Process monitoring for laser material processing",
+   "jahr": null,
+   "link": "https://www.ipt.fraunhofer.de/en/technologies/laser-technologies/laser-process-control.html",
+   "quelle": "Fraunhofer-Institut für Produktionstechnologie IPT",
+   "abstract": "",
+   "zitat_geprueft": "Therefore, thorough monitoring and precise control of the process is essential in laser micromachining.",
+   "anfrage": "Websuche",
+   "bereich": "Technik",
+   "abschnitte": [
+    "A3",
+    "A4",
+    "A6",
+    "A7"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  },
+  {
+   "id": "K21",
+   "typ": "Web",
+   "schluessel": "https://cordis.europa.eu/article/id/442488-hybrid-manufacturing-of-microfluidics-devices-benefits-medical-diagnostics#this unique, internationally leading pilot production line, ",
+   "titel": "Hybrid manufacturing of microfluidics devices benefits medical diagnostics",
+   "jahr": null,
+   "link": "https://cordis.europa.eu/article/id/442488-hybrid-manufacturing-of-microfluidics-devices-benefits-medical-diagnostics",
+   "quelle": "European Commission / CORDIS",
+   "abstract": "",
+   "zitat_geprueft": "This unique, internationally leading pilot production line, could open up new market opportunities in the biomedical industry",
+   "anfrage": "Websuche",
+   "bereich": "Markt",
+   "abschnitte": [
+    "A1",
+    "B1",
+    "B2",
+    "B3"
+   ],
+   "runde": 1,
+   "status": "abgerufen"
+  }
+ ],
+ "letzter_lauf": "2026-12-02"
+}

@@ -1,0 +1,8 @@
+D_runde2 lauf1: OK | NICHT EINREICHUNGSREIF – offene Informationen, Befunde oder Schwächen (siehe Beraterblatt) | unklar | {"abschnitte": "14/14", "belege": 37, "belege_mit_befund":
+B_runde2_planung lauf2: OK | NICHT EINREICHUNGSREIF – offene Informationen, Befunde oder Schwächen (siehe Beraterblatt) | unklar | {"abschnitte": "14/14", "belege": 39, "belege_mit_befund":
+C_blindtest lauf2: OK | NICHT EINREICHUNGSREIF – offene Informationen, Befunde oder Schwächen (siehe Beraterblatt) | unklar | {"abschnitte": "14/14", "belege": 36, "belege_mit_befund":
+B_runde2_planung lauf3: OK | NICHT EINREICHUNGSREIF – offene Informationen, Befunde oder Schwächen (siehe Beraterblatt) | unklar | {"abschnitte": "14/14", "belege": 44, "belege_mit_befund":
+C_blindtest lauf3: OK | NICHT EINREICHUNGSREIF – offene Informationen, Befunde oder Schwächen (siehe Beraterblatt) | unklar | {"abschnitte": "14/14", "belege": 33, "belege_mit_befund":
+D_runde2 lauf2: OK | NICHT EINREICHUNGSREIF – offene Informationen, Befunde oder Schwächen (siehe Beraterblatt) | unklar | {"abschnitte": "14/14", "belege": 45, "belege_mit_befund":
+D_runde2 lauf3: OK | NICHT EINREICHUNGSREIF – offene Informationen, Befunde oder Schwächen (siehe Beraterblatt) | unklar | {"abschnitte": "14/14", "belege": 53, "belege_mit_befund":
+fertig: stufe0

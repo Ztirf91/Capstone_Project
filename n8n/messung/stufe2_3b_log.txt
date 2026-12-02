@@ -1,0 +1,13 @@
+D_runde2 lauf1: FEHLER e 1213, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'Your project has reached its configured enforced spend limit. Update your limit at https://platform.openai.com/settings/proj_S3a3QbEhywyy2vnXoMeWv3D6/limits.', 'type': 'insufficient_quota', 'param': None, 'code': 'project_spend_limit_exceeded'}} |   1b Strategy (Gate A): 51 s, 11233 in / 6721 out
+C_blindtest lauf1: FEHLER e 1213, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'Your project has reached its configured enforced spend limit. Update your limit at https://platform.openai.com/settings/proj_S3a3QbEhywyy2vnXoMeWv3D6/limits.', 'type': 'insufficient_quota', 'param': None, 'code': 'project_spend_limit_exceeded'}} |   1b Strategy (Gate A): 58 s, 9742 in / 8397 out
+B_runde2_planung lauf1: FEHLER  line 1440, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tscho\miniconda3\Lib\site-packages\openai\_base_client.py", line 1166, in request
+    raise APITimeoutError(request=request) from err
+openai.APITimeoutError: Request timed out. |   1b Strategy (Gate A): 26 s, 10930 in / 3358 out
+fertig: stufe2_3b

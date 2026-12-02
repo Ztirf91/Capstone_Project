@@ -1,0 +1,2 @@
+D_runde2 lauf1: OK | NICHT EINREICHUNGSREIF – offene Informationen, Befunde oder Schwächen (siehe Beraterblatt) | voraussichtlich förderfähig | {"abschnitte": "14/14", "belege": 70,
+C_blindtest lauf1: OK | NICHT EINREICHUNGSREIF – offene Informationen, Befunde oder Schwächen (siehe Beraterblatt) | unklar | {"abschnitte": "14/14", "belege": 59, "belege_mit_befund":

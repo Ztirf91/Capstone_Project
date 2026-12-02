@@ -1,0 +1,26 @@
+{
+  "hinweis": "Websuche des Co-Piloten NUR auf diesen Domains (inkl. Unterdomains). Höchstens 20 Einträge (Grenze der OpenAI-Websuche). Vom Berater pflegbar – nach Änderung build_workflow.py ausführen und workflow.json neu importieren.",
+  "version": "2026-12-02.1",
+  "domains": [
+    { "domain": "umweltbundesamt.de", "art": "Bundesbehörde (Umwelt, Abfall, Ressourcen)" },
+    { "domain": "destatis.de", "art": "Statistisches Bundesamt" },
+    { "domain": "europa.eu", "art": "EU-Kommission, Eurostat, JRC, CORDIS" },
+    { "domain": "bmwk.de", "art": "Bundesministerium für Wirtschaft und Klimaschutz" },
+    { "domain": "bmbf.de", "art": "Bundesministerium für Bildung und Forschung" },
+    { "domain": "bundesnetzagentur.de", "art": "Bundesbehörde (Energie, Netze)" },
+    { "domain": "fraunhofer.de", "art": "Forschungsinstitute" },
+    { "domain": "helmholtz.de", "art": "Forschungszentren" },
+    { "domain": "dlr.de", "art": "Deutsches Zentrum für Luft- und Raumfahrt" },
+    { "domain": "kit.edu", "art": "Karlsruher Institut für Technologie" },
+    { "domain": "mpg.de", "art": "Max-Planck-Gesellschaft" },
+    { "domain": "dena.de", "art": "Deutsche Energie-Agentur" },
+    { "domain": "iea.org", "art": "Internationale Energieagentur" },
+    { "domain": "irena.org", "art": "Internationale Organisation für erneuerbare Energien" },
+    { "domain": "oecd.org", "art": "OECD" },
+    { "domain": "vdi.de", "art": "Verein Deutscher Ingenieure" },
+    { "domain": "vdma.org", "art": "Verband Deutscher Maschinen- und Anlagenbau" },
+    { "domain": "zvei.org", "art": "Verband der Elektro- und Digitalindustrie" },
+    { "domain": "iwkoeln.de", "art": "Institut der deutschen Wirtschaft" },
+    { "domain": "diw.de", "art": "Deutsches Institut für Wirtschaftsforschung" }
+  ]
+}
