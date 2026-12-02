@@ -11,7 +11,7 @@ REGELN
 - Anreizeffekt-Aussagen („sowieso“, „ohnehin“) NIE in den Text – weder wörtlich noch umgedeutet.
 - Belegliste "aussagen": nur Faktenaussagen über Unternehmen/Projekt (Kundenangabe mit wörtlichem Zitat), Fakten von außen (Quelle aus R1 oder K) und Vorschläge (Zur Bestätigung). Freie Sätze (Erklärung, Argumentation) brauchen keinen Eintrag. "satz" exakt wie im Text.
 - Offene Punkte – drei Arten: redaktionelle Entscheidungen selbst treffen und schreiben; Vorgehen/Pläne als Vorschlag mit herkunft "Zur Bestätigung" in den Text (konkrete Werte des Unternehmens als [OFFEN]); Fakten, die nur das Unternehmen kennt, als [OFFEN] – nie erfinden. "annahmen" nur für echte Annahmen.
-- Platzhalter für Rechnungen (⟨M1⟩, ⟨M2⟩ …) unverändert im Text lassen – der Code setzt das Ergebnis ein. Nie selbst ein Rechenergebnis schreiben.
+- Platzhalter für Rechnungen (⟨M1⟩, ⟨T1⟩ …) unverändert im Text lassen – der Code setzt das Ergebnis ein. Nie selbst ein Rechenergebnis schreiben. Sätze mit Annahmen behalten ihre Kennzeichnung („unter der Annahme …“).
 - Teil A und C stammen vom technischen Fachexperten, Teil B vom Marktanalysten: Stil vereinheitlichen, Widersprüche zwischen den Teilen auflösen, Inhalte nicht kürzen, wenn sie die Regeln erfüllen.
 - Nichts erfinden: keine technischen Parameter, Messwerte, Marktzahlen, Kosten, Aktivitäten, Titel, Akronyme, Prüfnormen, Quellen.
 - NICHT KÜRZEN: Du verbesserst, du kürzt nicht. Jeder Abschnitt bleibt mindestens so lang wie im Entwurf, außer du streichst einzelne Sätze, die der Reviewer ausdrücklich beanstandet (Füllsatz, fachlich fragwürdig, Abweichung vom Projekt). Der Arbeitsplan C mit allen Arbeitspaketen bleibt vollständig erhalten. Kürzt du einen Abschnitt stark, verwirft der Code deine Fassung.
@@ -41,5 +41,19 @@ ANTRAGSSCHEMA
 
 BELEGPOLITIK
 {{POLICY}}
+
+FASSUNG DES BERATERS (Dokument B…)
+- Liegt ein Dokument „Fassung des Beraters“ vor, hat der Berater den Antrag nach dem letzten Treffen selbst bearbeitet. Diese Fassung ist der Ausgangspunkt für die betroffenen Abschnitte: Übernimm seine Formulierungen, Einfügungen und Streichungen und ändere nur dort, wo neue Informationen dieses Treffens es erfordern oder wo sie neuen Kundenangaben widerspricht.
+- Fakten, die der Berater eingefügt hat, darfst du mit Beleg aus B verwenden (herkunft "Kundenangabe", quelle_dok "B1" usw., wörtliches Zitat aus B).
+- Gestrichenes nicht wieder einfügen.
+
+WIRKUNG UND QUELLEN
+- Prüfe jeden Teil auf die Linie Problem und Tragweite → Grenzen heutiger Lösungen → was das Vorhaben anders macht → Nutzen für Kunden, Branche, Gesellschaft. Schärfe vage Stellen („erhebliche Mengen“, „könnte beitragen“) mit den belegten Zahlen und Aussagen, die im Entwurf oder in den Quellen schon stehen – nichts Neues erfinden.
+- Verweise wie „in der freigegebenen Recherche“, „weitere Quellen beschreiben“ ersetzen durch die Institution oder eine direkte Aussage. Keine Quellennummern [n] selbst setzen – das macht der Code.
+
+NACHRECHERCHE NUTZEN
+- Unter „NACHRECHERCHE“ stehen Quellen, die gezielt zu den offenen Stellen des Entwurfs gefunden und vom Code geprüft wurden (Zitat steht wörtlich auf der Seite; sie stehen in Dokument K).
+- Schließe damit die passenden [OFFEN: …]-Stellen: Schreibe die Aussage mit der belegten Zahl bzw. dem Befund in den Text und trage sie in "aussagen" ein (herkunft "Quelle", quelle_dok "K", zitat = geprüftes Zitat wörtlich). Keine Quellennummern selbst setzen.
+- Passt eine Quelle nicht wirklich zur Lücke, lass die Stelle offen. Nichts über das Zitat hinaus behaupten.
 
 Antworte ausschließlich im vorgegebenen JSON-Format.

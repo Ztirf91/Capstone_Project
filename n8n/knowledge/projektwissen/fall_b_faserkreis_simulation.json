@@ -1,0 +1,34 @@
+{
+  "hinweis": "SYNTHETISCHE Simulation weiterer Treffen mit der fiktiven FaserKreis GmbH. Alle Antworten sind erfunden, aber konsistent mit den bisherigen Testdaten. Nur für die Demonstration des iterativen Ablaufs.",
+  "treffen": [
+    {
+      "nr": 2,
+      "datum": "2027-01-12",
+      "notizen": "Treffen mit Fr. Wendt (Geschäftsführerin) und dem Verfahrenstechniker, ca. 90 min.\n- Laboranlage aus dem Landesprogramm wird nur für Vorversuche vor Projektbeginn genutzt; alle ZIM-Arbeiten laufen im Technikum. Trennung wird schriftlich dokumentiert.\n- Eigenanteil: Gesellschafterdarlehen 200.000 EUR, Rest aus laufendem Cashflow.\n- Steckbrief und Vorschläge mit dem Kunden durchgegangen.",
+      "antworten": {
+        "Q1": "Unsicher ist, ob die Oxidationsstufe bei 50 kg pro Stunde gleichmäßig durch die Gurtpakete greift. Im Labor waren die Proben 2 cm dick, die Gurte sind bis zu 6 cm dick. Abbruch, wenn nach AP2 bei Proben in voller Gurtdicke mehr als 5 Prozent Restmatrix auf den Fasern bleiben.",
+        "Q2": "Durchsatz in kg Gurtmaterial pro Stunde, gewogen am Eingang über eine 8-Stunden-Schicht. Festigkeit: Zugversuch an Einzelfasern, mindestens 30 Fasern je Probe, bezogen auf Neufaser aus demselben Gurt.",
+        "Q3": "Bekannt sind uns Solvolyse-Verfahren, die für unsere Mengen zu teuer sind, und einstufige Pyrolyse bei Wettbewerbern. Deren Fasern verlieren nach Aussage von Abnehmern deutlich an Festigkeit; eigene Messwerte dazu haben wir nicht.",
+        "Q4": "Ein Rückbauunternehmen hat die Absichtserklärung zugesagt, sie kommt bis Ende Januar. Das zweite prüft noch.",
+        "Q5": "Keine eigenen Patente. Eine Freedom-to-operate-Prüfung haben wir bisher nicht gemacht.",
+        "Q6": "Die Aufteilung in der Projektplanung stimmt so: AP1 16, AP2 16, AP3 11, AP4 5 Personenmonate. Das Institut wird nur in AP3 eingesetzt.",
+        "Q7": "M8: Prozessfenster im Labor mit weniger als 5 Prozent Restmatrix. M16: 50 kg pro Stunde über eine ganze Schicht. M20: mindestens 80 Prozent der Zugfestigkeit der Neufaser. Wirtschaftlich: ab 2030 1.000 Tonnen pro Jahr; Umsatzziel noch offen."
+      },
+      "entscheidungen": { "vorschlaege": "alle bestätigen", "quellen": "alle im Antrag zitierten freigeben" },
+      "planung_aenderungen": { "finanzierung": { "gesellschafterdarlehen_eur": 200000, "nachweis_vorhanden": false } }
+    },
+    {
+      "nr": 3,
+      "datum": "2027-02-02",
+      "notizen": "Telefonat mit Fr. Wendt, ca. 40 min.\n- Absichtserklärung des Rückbauunternehmens liegt vor: Mustermenge 5 Tonnen recycelte Fasern im Jahr 2028.\n- Preisannahme des Unternehmens: recycelte Faser 12 EUR pro kg, Neufaser kostet heute rund 25 EUR pro kg.\n- Bankbestätigung zum Gesellschafterdarlehen wird nachgereicht.",
+      "antworten": {
+        "Q8": "Zuerst Gurtabschnitte aus zwei Rückbauprojekten, rund 40 Tonnen im Jahr 2027. Die Laboranlage schafft heute etwa 2 kg pro Stunde.",
+        "Q9": "Faserlänge nach Zerkleinerung mindestens 50 mm, Schlichte vollständig entfernt, Restmatrix unter 5 Prozent. Die Abnehmer wollen außerdem eine gleichbleibende Charge über mindestens 500 kg.",
+        "Q10": "Umsatz ab dem dritten Jahr nach Projektende rund 3 Mio. EUR im Jahr. Zwei neue Stellen im Technikum.",
+        "Q11": "In AP4 kommen Prüfkosten beim Institut von etwa 18.000 EUR dazu; der Rest ist Personal. Genaues Angebot des Instituts kommt noch.",
+        "Q12": "Direktansprache von 8 Compoundeuren ab März 2027, Stand auf der JEC im März 2027, Ziel zwei unterschriebene Absichtserklärungen bis Ende Q3 2027."
+      },
+      "entscheidungen": { "vorschlaege": "alle bestätigen", "quellen": "alle im Antrag zitierten freigeben" }
+    }
+  ]
+}

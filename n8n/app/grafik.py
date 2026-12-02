@@ -37,7 +37,7 @@ def gantt(planung):
     reihen = list(df["AP"])
     basis = alt.Chart(df).encode(y=alt.Y("AP:N", sort=reihen, title=None, axis=alt.Axis(labelLimit=260, labelFontSize=12)))
     balken = basis.mark_bar(cornerRadius=4, height=18).encode(
-        x=alt.X("Beginn:T", title=None, axis=alt.Axis(format="%b %Y", grid=True, gridColor="#eef2f4", labelAngle=0)), x2="Ende:T",
+        x=alt.X("Beginn:T", title=None, axis=alt.Axis(format="%-m/%y", grid=True, gridColor="#eef2f4", labelAngle=0)), x2="Ende:T",
         color=alt.Color("Freigabe:N", scale=alt.Scale(domain=["vom Kunden bestätigt", "noch offen"], range=[TEAL, GRAU]), legend=alt.Legend(orient="top", title=None)),
         tooltip=["AP", "Monate", alt.Tooltip("PM:Q", title="Personenmonate"), "Ziel", "Freigabe"])
     text = basis.mark_text(align="left", dx=6, color="#fff", fontSize=11, fontWeight="bold").encode(x="Beginn:T", text=alt.Text("PM:Q", format=".0f"))
@@ -69,7 +69,7 @@ def auslastung(planung):
     for (pid, m), v in last.items():
         p = pers.get(pid, {})
         verf = float(p.get("verfuegbarkeit_pm_pro_monat") or 1)
-        zeilen.append({"Person": p.get("rolle", pid), "Monat": _monat(start, m).strftime("%m/%y"), "Nr": m, "PM": round(v, 2), "Verfügbar": verf,
+        zeilen.append({"Person": p.get("rolle", pid), "Monat": f"{_monat(start, m).month}/{_monat(start, m):%y}", "Nr": m, "PM": round(v, 2), "Verfügbar": verf,
                        "Zustand": "überbucht" if v > verf + 1e-9 else ("hoch" if v > 0.9 * verf else "im Rahmen")})
     df = pd.DataFrame(zeilen)
     monate = [x for _, x in sorted({(r["Nr"], r["Monat"]) for r in zeilen})]

@@ -28,10 +28,16 @@ process.stdin.on('end', async () => {
       daten['Recherche (Quellenprüfung)'] = (await new AsyncFunction('$', '$input', node('Recherche (Quellenprüfung)').parameters.jsCode).call(helfer, $, null))[0].json;
     } else daten['Recherche (Quellenprüfung)'] = { dokumente: daten['Projektakte'].dokumente, kandidaten: (daten['Projektakte'].akte || {}).kandidaten || [], anfragen: [], fehler: ['nicht abgerufen'] };
   }
+  // Nachrecherche (Quellenprüfung): derselbe Prüfcode, Fundstellen aus KI 2c, aufbauend auf der ersten Recherche
+  if (node('Nachrecherche (Quellenprüfung)') && !daten['Nachrecherche (Quellenprüfung)'] && cmd === 'nachrecherche') {
+    const helfer = { helpers: { httpRequest: async o => { const r = await fetch(o.url, { headers: o.headers || {}, signal: AbortSignal.timeout(o.timeout || 20000) }); if (!r.ok) throw new Error('HTTP ' + r.status); return o.json === false ? r.text() : r.json(); } } };
+    daten['Nachrecherche (Quellenprüfung)'] = (await new AsyncFunction('$', '$input', node('Nachrecherche (Quellenprüfung)').parameters.jsCode).call(helfer, $, null))[0].json;
+  }
   let out;
   if (cmd === 'code') out = new Function('$', '$input', node('Belegprüfung + Antrag').parameters.jsCode)($, { first: () => ({ json: daten['KI 4 · Editor'] }) })[0];
   else if (cmd === 'akte') out = daten['Projektakte'];
   else if (cmd === 'recherche') out = daten['Recherche (Quellenprüfung)'];
+  else if (cmd === 'nachrecherche') out = daten['Nachrecherche (Quellenprüfung)'];
   else out = JSON.parse(ausdruck(node(cmd).parameters.jsonBody, daten['Projektakte'] ? daten['Projektakte'].form : form, $));
   process.stdout.write(JSON.stringify(out));
 });

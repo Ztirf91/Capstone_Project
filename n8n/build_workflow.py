@@ -22,6 +22,7 @@ VERTRAUEN = json.loads((P / "vertrauenswuerdige_quellen.json").read_text(encodin
 RULES = (P / "zim_rules.md").read_text(encoding="utf-8")
 CRITERIA = (P / "zim_reviewer_criteria.md").read_text(encoding="utf-8")
 POLICY = (P / "evidence_policy.md").read_text(encoding="utf-8")
+MUSTER = (P / "antragsmuster.md").read_text(encoding="utf-8")
 RESEARCH = (P / "research_sources.md").read_text(encoding="utf-8")
 ids = [a["id"] for a in schema["abschnitte"]]
 SCHEMA_TXT = ("\n".join(f'{a["id"]} {a["titel"]} – Umfang: {a.get("umfang_woerter", "")} Wörter – Leitfragen: {" | ".join(a["leitfragen"])} – Argumentation: {"; ".join(a["argumentation"])}' for a in schema["abschnitte"])
@@ -30,7 +31,7 @@ SCHEMA_TXT = ("\n".join(f'{a["id"]} {a["titel"]} – Umfang: {a.get("umfang_woer
 
 def prompt(name):
     return (rd("prompts/" + name).replace("{{RULES}}", RULES).replace("{{SCHEMA}}", SCHEMA_TXT)
-            .replace("{{CRITERIA}}", CRITERIA).replace("{{POLICY}}", POLICY).replace("{{RESEARCH}}", RESEARCH))
+            .replace("{{CRITERIA}}", CRITERIA).replace("{{POLICY}}", POLICY).replace("{{RESEARCH}}", RESEARCH).replace("{{MUSTER}}", MUSTER))
 
 
 O = lambda props: {"type": "object", "additionalProperties": False, "required": list(props), "properties": props}
@@ -79,15 +80,18 @@ SFX = O({**ENTWURF,
     "fachfragen": {"type": "array", "items": FRAGE},
     "fragen_an_berater": {"type": "array", "items": s},
     "hinweis": s})
-VARIABLE = O({"name": s, "wert": {"type": ["number", "null"]}, "einheit": s, "herkunft": E("Kundenangabe", "Quelle", "Annahme"), "quelle_dok": DOKX, "zitat": s})
+VARIABLE = O({"name": s, "wert": {"type": ["number", "null"]}, "einheit": s, "herkunft": E("Kundenangabe", "Quelle", "Annahme"), "quelle_dok": DOKX, "zitat": s, "begruendung": s})
+RECHNUNG = {"type": "array", "items": O({"id": s, "abschnitt_id": E(*ids), "beschreibung": s, "formel": s,
+                                          "variablen": {"type": "array", "items": VARIABLE}, "ergebnis_einheit": s})}
+SFX["properties"]["rechnungen"] = RECHNUNG
+SFX["required"] = list(SFX["properties"])
 SMA = O({
     "abschnitte": ENTWURF["abschnitte"],
-    "rechnungen": {"type": "array", "items": O({"id": s, "abschnitt_id": E(*ids), "beschreibung": s, "formel": s,
-                                                "variablen": {"type": "array", "items": VARIABLE}, "ergebnis_einheit": s})},
+    "rechnungen": RECHNUNG,
     "recherche_bedarf": {"type": "array", "items": O({"frage": s, "quelle_vorschlag": s, "abschnitte": {"type": "array", "items": E(*ids)}})},
     "marktfragen": {"type": "array", "items": FRAGE}})
 SWEB = O({"fundstellen": {"type": "array", "items": O({"url": s, "titel": s, "institution": s, "jahr": s, "zitat": s, "aussage": s,
-                                                     "bereich": E("Technik", "Markt"), "abschnitte": {"type": "array", "items": E(*ids)}})}})
+                                                     "zu_frage": s, "bereich": E("Technik", "Markt"), "abschnitte": {"type": "array", "items": E(*ids)}})}})
 SSTR = O({
     "foerderstory": s,
     "plan": {"type": "array", "items": O({"abschnitt_id": E(*ids), "behauptung": s, "kriterium": s,
@@ -113,7 +117,13 @@ rf = lambda name, sch: {"type": "json_schema", "json_schema": {"name": name, "st
 FORM = "$('Projektakte').first().json.form"
 PROJEKT_A = "'PROJECT KNOWLEDGE (einzige Quelle für Projektfakten; Dokumente aus allen bisherigen Treffen):\\n\\n' + $('Projektakte').first().json.dokumente.map(d => '### Dokument ' + d.id + ' – ' + d.titel + '\\n' + d.text).join('\\n\\n')"
 PROJEKT = "'PROJECT KNOWLEDGE (einzige Quelle für Projektfakten; Dokumente aus allen bisherigen Treffen):\\n\\n' + $('Recherche (Quellenprüfung)').first().json.dokumente.map(d => '### Dokument ' + d.id + ' – ' + d.titel + '\\n' + d.text).join('\\n\\n')"
+PROJEKT_N = "'PROJECT KNOWLEDGE (einzige Quelle für Projektfakten; Dokumente aus allen bisherigen Treffen, inkl. Nachrecherche):\\n\\n' + $('Nachrecherche (Quellenprüfung)').first().json.dokumente.map(d => '### Dokument ' + d.id + ' – ' + d.titel + '\\n' + d.text).join('\\n\\n')"
 INHALT = lambda node: "$('" + node + "').first().json.choices[0].message.content"
+LUECKEN = ("'LÜCKEN AUS DEM ENTWURF (nur mit externen Quellen zu schließen):\\n' + JSON.stringify((JSON.parse(" + INHALT("KI 2b · Marktanalyst") + ").recherche_bedarf || [])"
+           ".map(r => ({ luecke: r.frage, suchhinweis: r.quelle_vorschlag, abschnitte: r.abschnitte }))"
+           ".concat((JSON.parse(" + INHALT("KI 2a · Fachexperte") + ").fachdossier || []).filter(f => f.sicherheit === 'Literatur nötig')"
+           ".map(f => ({ luecke: f.thema + ': ' + f.erklaerung, suchhinweis: f.suchbegriffe, abschnitte: f.abschnitte }))))"
+           " + '\\n\\nBEREITS VORHANDENE QUELLEN (nicht erneut liefern):\\n' + ($('Recherche (Quellenprüfung)').first().json.kandidaten || []).map(k => k.link).join('\\n')")
 MERGED = ("(() => { const f = JSON.parse(" + INHALT("KI 2a · Fachexperte") + "); const m = JSON.parse(" + INHALT("KI 2b · Marktanalyst") + ");"
           " const b = (m.abschnitte || []).filter(a => /^B/.test(a.id)); return { kopf: f.kopf, kalkulation: f.kalkulation,"
           " abschnitte: (f.abschnitte || []).filter(a => !/^B/.test(a.id)).concat(b) }; })()")
@@ -163,11 +173,13 @@ EXPR = {
                                  PROJEKT + " + '\\n\\n=====\\nANALYSE (inkl. Projekt-Steckbrief):\\n' + " + INHALT("KI 1 · Analyst")
                                  + " + '\\n\\n=====\\nSTRATEGY:\\n' + " + INHALT("KI 1b · Strategy")
                                  + " + '\\n\\n=====\\nTECHNIKTEIL (Fachexperte, zur Abstimmung):\\n' + JSON.stringify(JSON.parse(" + INHALT("KI 2a · Fachexperte") + ").abschnitte.map(a => ({ id: a.id, text: a.text })))", "marktentwurf", SMA),
-    "KI 3 · Reviewer": expr("reviewer", prompt("3_reviewer.md"), PROJEKT + " + '\\n\\n=====" + "\\nPROJEKT-STECKBRIEF (Analyst, belegt):\\n' + JSON.stringify(JSON.parse(" + INHALT("KI 1 · Analyst") + ").steckbrief)"
+    "KI 2c · Nachrecherche": expr_web("nachrecherche", prompt("2c_nachrecherche.md"), LUECKEN, "nachrecherche", SWEB),
+    "KI 3 · Reviewer": expr("reviewer", prompt("3_reviewer.md"), PROJEKT_N +" + '\\n\\n=====" + "\\nPROJEKT-STECKBRIEF (Analyst, belegt):\\n' + JSON.stringify(JSON.parse(" + INHALT("KI 1 · Analyst") + ").steckbrief)"
                             + " + '\\n\\n=====\\nENTWURF (Teil A/C Fachexperte, Teil B Marktanalyst):\\n\\n' + " + ENTWURF_TXT
                             + " + '\\n\\n=====\\nSTRATEGY:\\n' + " + INHALT("KI 1b · Strategy"), "gutachten", SR),
-    "KI 4 · Editor": expr("editor", prompt("4_editor.md"), PROJEKT + " + '\\n\\n=====\\nENTWURF (JSON):\\n' + JSON.stringify(" + MERGED + ")"
-                          + " + '\\n\\n=====\\nRECHNUNGEN DES MARKTANALYSTEN (Platzhalter beibehalten):\\n' + JSON.stringify(JSON.parse(" + INHALT("KI 2b · Marktanalyst") + ").rechnungen)"
+    "KI 4 · Editor": expr("editor", prompt("4_editor.md"), PROJEKT_N +" + '\\n\\n=====\\nENTWURF (JSON):\\n' + JSON.stringify(" + MERGED + ")"
+                          + " + '\\n\\n=====\\nRECHNUNGEN (Platzhalter beibehalten):\\n' + JSON.stringify((JSON.parse(" + INHALT("KI 2b · Marktanalyst") + ").rechnungen || []).concat(JSON.parse(" + INHALT("KI 2a · Fachexperte") + ").rechnungen || []))"
+                          + " + '\\n\\n=====\\nNACHRECHERCHE (neu gefunden zu den Lücken, vom Code geprüft, steht in Dokument K):\\n' + JSON.stringify(($('Nachrecherche (Quellenprüfung)').first().json.nachrecherche_neu || []).map(k => ({ id: k.id, zu_luecke: k.zu_frage, institution: k.quelle, jahr: k.jahr, geprueftes_zitat: k.zitat_geprueft })))"
                           + " + '\\n\\n=====\\nGUTACHTEN (JSON):\\n' + " + INHALT("KI 3 · Reviewer")
                           + " + '\\n\\n=====\\nSTRATEGY:\\n' + " + INHALT("KI 1b · Strategy"), "ueberarbeitung", SE),
 }
@@ -219,7 +231,7 @@ FELDER = [("projektakte", "Projektakte vom letzten Treffen (Datei .json) – lee
 nid = lambda n: str(uuid.uuid5(uuid.NAMESPACE_URL, "glasbox-v4-" + n))
 http = lambda name, pos: {"id": nid(name), "name": name, "type": "n8n-nodes-base.httpRequest", "typeVersion": 4.2, "position": pos,
     "parameters": {"method": "POST", "url": "https://api.openai.com/v1/chat/completions", "authentication": "predefinedCredentialType",
-                   "nodeCredentialType": "openAiApi", "sendBody": True, "specifyBody": "json", "jsonBody": EXPR[name], "options": {"timeout": 600000}},
+                   "nodeCredentialType": "openAiApi", "sendBody": True, "specifyBody": "json", "jsonBody": EXPR[name], "options": {"timeout": 240000}},
     "credentials": {"openAiApi": {"id": "", "name": "OpenAI account"}}}
 http_web = lambda name, pos: {**http(name, pos), "parameters": {**http(name, pos)["parameters"], "url": "https://api.openai.com/v1/responses"}}
 nodes = [
@@ -240,7 +252,10 @@ nodes = [
     {"id": nid("recherche"), "name": "Recherche (Quellenprüfung)", "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [510, 0],
      "parameters": {"mode": "runOnceForAllItems", "language": "javaScript", "jsCode": rd("recherche.js")}},
     http("KI 1b · Strategy", [620, 0]), http("KI 2a · Fachexperte", [840, 0]),
-    http("KI 2b · Marktanalyst", [1060, 0]), http("KI 3 · Reviewer", [1280, 0]), http("KI 4 · Editor", [1500, 0]),
+    http("KI 2b · Marktanalyst", [1060, 0]), http_web("KI 2c · Nachrecherche", [1120, 0]),
+    {"id": nid("nachrecherche"), "name": "Nachrecherche (Quellenprüfung)", "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [1170, 0],
+     "parameters": {"mode": "runOnceForAllItems", "language": "javaScript", "jsCode": rd("recherche.js").replace("const WEB_KNOTEN = 'KI 1a · Websuche';", "const WEB_KNOTEN = 'KI 2c · Nachrecherche';").replace("const BASIS_KNOTEN = '';", "const BASIS_KNOTEN = 'Recherche (Quellenprüfung)';")}},
+    http("KI 3 · Reviewer", [1280, 0]), http("KI 4 · Editor", [1500, 0]),
     {"id": nid("code"), "name": "Belegprüfung + Antrag", "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [1720, 0],
      "parameters": {"mode": "runOnceForAllItems", "language": "javaScript", "jsCode": CODE}},
     {"id": nid("end"), "name": "Ergebnis anzeigen", "type": "n8n-nodes-base.form", "typeVersion": 2.5, "position": [1940, 0], "webhookId": nid("end-wh"),
@@ -249,7 +264,7 @@ nodes = [
 order = [n["name"] for n in nodes]
 pos = {"Unterlagen eingeben": [-200, 220], "Projektakte": [0, 220], "ZIM Knowledge Base": [840, -140],
        "KI 1 · Analyst": [400, 220], "KI 1a · Websuche": [460, 360], "Recherche (Quellenprüfung)": [560, 360], "KI 1b · Strategy": [620, 220], "KI 2a · Fachexperte": [840, 220],
-       "KI 2b · Marktanalyst": [1060, 220], "KI 3 · Reviewer": [1280, 220], "KI 4 · Editor": [1500, 220],
+       "KI 2b · Marktanalyst": [1060, 220], "KI 2c · Nachrecherche": [1120, 360], "Nachrecherche (Quellenprüfung)": [1220, 360], "KI 3 · Reviewer": [1280, 220], "KI 4 · Editor": [1500, 220],
        "Belegprüfung + Antrag": [1720, 220], "Ergebnis anzeigen": [1940, 220]}
 for n in nodes:
     n["position"] = pos[n["name"]]

@@ -3,7 +3,8 @@
  "websuche": {"model": "gpt-5.4-mini", "reasoning_effort": "low"},
  "strategy": {"model": "gpt-5.4-mini", "reasoning_effort": "medium"},
  "fachexperte": {"model": "gpt-5.4-mini", "reasoning_effort": "low"},
- "markt": {"model": "gpt-5.4-mini", "reasoning_effort": "medium"},
+ "markt": {"model": "gpt-5.4-mini", "reasoning_effort": "low"},
  "reviewer": {"model": "gpt-5.4-mini", "reasoning_effort": "low"},
- "editor": {"model": "gpt-5.4-mini", "reasoning_effort": "low"}
+ "editor": {"model": "gpt-5.4-mini", "reasoning_effort": "low"},
+ "nachrecherche": {"model": "gpt-5.4-mini", "reasoning_effort": "low"}
 }

@@ -16,6 +16,18 @@ BESTANDEN  K5 Finanzdaten/Verbund fehlen → nie "bestätigt", offene Punkte
 BESTANDEN  K6 Jung: Gründung genau 10 Jahre vor Antrag → 45 %; einen Tag früher → 40 %
 BESTANDEN  K7 GRW: true → 45 %; unbekannt → 40 % mit "bis 45 % möglich"
 BESTANDEN  K8 Widersprüchliche Beschäftigtenzahl (Stammdaten vs. Planung) → Warnung
+BESTANDEN  S1 Klein, älter als 10 Jahre, Kreis teilweise GRW (Berlin) → 45 %
+BESTANDEN  S2 Klein, älter als 10 Jahre, abgeglichener Kreis außerhalb der Kulisse (München) → 40 %, nichts offen
+BESTANDEN  S3 Klein, am Stichtag genau 10 Jahre alt → 45 % (auch ohne GRW)
+BESTANDEN  S4 Klein, älter als 10 Jahre, Region offen → "40 % Grundsatz, bis zu 45 % nach Standortprüfung"
+BESTANDEN  S5 Klein, Gründung unbekannt, Region ja → 45 % bereits bestimmt
+BESTANDEN  S6 Klein, Gründung unbekannt, Region nein → 40 % bis zu 45 % nach Prüfung des Gründungsdatums
+BESTANDEN  S7 Klein, Gründung und Region unbekannt → 40 % bis zu 45 % nach Prüfung beider
+BESTANDEN  S8 Mittleres Unternehmen → 35 %, keine Regionalabfrage
+BESTANDEN  S9 Weiteres mittelständisches Unternehmen (A3.1.1 b, 300 inkl. Verbund) → 25 %; ohne Verbundangabe nur bedingt
+BESTANDEN  S10 Unternehmensgröße unbekannt → kein Satz, "offen" kenntlich
+BESTANDEN  S11 Größe nur vom Berater gewählt ("klein") → Satz bedingt
+BESTANDEN  S12 Ohne Antragsdatum: Prüfstichtag = heute, als Vorprüfung gekennzeichnet
 BESTANDEN  V1 Antrag 31.12.2024 → Anlage 2 (120.000 € Deckel, 25 % Aufträge, 550.000 €)
 BESTANDEN  V2 Antrag 01.01.2025 → RL2025; 01.07.2027 → kein Regelwerk (Fehler)
 BESTANDEN  M1 Fehlendes Gehalt → keine Schätzung, offene Frage, Personalkosten 0
@@ -43,4 +55,4 @@ BESTANDEN  F7 Spielraum wird nur informativ ausgewiesen, nie in Kosten übernomm
 BESTANDEN  H1 Word: Teil C mit Arbeitspaketen, Zeitplan, Personal, Kosten- und Jahresplan; Beraterblatt mit Befunden und Fragen
 BESTANDEN  H2 Kurzfassung für n8n verweist auf den Word-Bericht
 
-44/44 bestanden
+56/56 bestanden

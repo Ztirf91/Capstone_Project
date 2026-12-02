@@ -5,7 +5,7 @@ Ein Antrag ist ein **Projekt mit beliebig vielen Treffen** bis zur Abgabefrist. 
 ## Ein Lauf = ein Treffen
 
 ```
-Formular ─► Projektakte ─► Analyse ─► Websuche ─► Recherche ─► Strategie ─► Fachexperte ─► Marktanalyst ─► Gutachter ─► Überarbeiter ─► Prüfcode ─► Word + Projektakte
+Formular ─► Projektakte ─► Analyse ─► Websuche ─► Recherche ─► Strategie ─► Fachexperte ─► Marktanalyst ─► Nachrecherche ─► Quellenprüfung ─► Gutachter ─► Lektor ─► Prüfcode ─► Word + Projektakte
             (Code)          (KI)       (KI,         (Code:      (KI)         (KI: Teil A    (KI: Teil B)    (KI)         (KI)              (Code)
                                        seriöse      Zitat-              + Arbeitsplan)
                                        Quellen)     prüfung)
@@ -21,8 +21,9 @@ Formular ─► Projektakte ─► Analyse ─► Websuche ─► Recherche ─�
 | **Strategie** | Argumentationslinie (Gate A) |
 | **Fachexperte** | schreibt Teil A und den Arbeitsplan (je Arbeitspaket ausführlich) |
 | **Marktanalyst** | schreibt Teil B (Markteinführungskonzept); Rechnungen als Formel – der Code rechnet |
-| **Gutachter / Überarbeiter** | Bewertung, Einwände, Projekttreue; Umsetzung |
-| **Prüfcode** | Herkunft je Satz, Zitate, Zahlen, Quellen, Floskeln; Planung/Kosten; Projektstand; Word + Projektakte |
+| **Nachrecherche** | Websuche gezielt zu den Lücken, die Fachexperte und Marktanalyst melden; der Code prüft jedes Zitat auf der Seite. Neue Quellen sind als „Nachrecherche zu …“ gekennzeichnet (Word-Kommentar, App, Beraterbericht) |
+| **Gutachter / Lektor** | Bewertung, Einwände, Projekttreue; der Lektor setzt um und schließt `[OFFEN]`-Stellen mit den Quellen der Nachrecherche |
+| **Prüfcode** | Quellennummern [n] im Text und Quellenverzeichnis; Herkunft je Satz, Zitate, Zahlen, Quellen, Floskeln; Planung/Kosten; Projektstand; Word + Projektakte |
 
 ## Regeln für jeden Satz im Antrag
 

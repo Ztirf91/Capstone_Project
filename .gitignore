@@ -15,3 +15,6 @@ n8n/app_daten/
 ~$*
 __pycache__/
 n8n/messung/*_log.txt
+
+# Reale Antragsauszüge (Rechte Dritter) – nur lokal
+n8n/knowledge/privat/

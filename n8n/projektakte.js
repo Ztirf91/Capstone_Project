@@ -60,6 +60,16 @@ freigabeIds.forEach(id => {
   akte.dokumente.push({ art: 'Freigegebene Quelle', titel: 'Freigegebene Literatur ' + k.id + ' (Treffen ' + runde + ', ' + datum + ')', text, runde, datum });
   neu.push('Freigabe ' + k.id);
 });
+// Vom Berater bearbeitete Fassung des Antrags (aus der App, letzter Stand vor diesem Treffen) → Dokument B: gilt als Beleg mit Herkunft „Berater“
+let bfNeu = null;
+try { bfNeu = (f.berater_fassung && typeof f.berater_fassung === 'object') ? f.berater_fassung : (gesetzt(f.berater_fassung) ? JSON.parse(f.berater_fassung) : null); } catch (e) { akteFehler += ' Fassung des Beraters nicht lesbar: ' + e.message; }
+if (bfNeu && Object.keys(bfNeu).length) {
+  const text = Object.keys(bfNeu).sort().map(id => 'Abschnitt ' + id + ':' + NL + String((bfNeu[id] || {}).text || '').trim()).join(NL + NL);
+  if (text.trim() && !akte.dokumente.some(d => String(d.text).trim() === text.trim())) {
+    akte.dokumente.push({ art: 'Beraterfassung', titel: 'Fassung des Beraters (bearbeitet nach Treffen ' + (runde - 1) + ')', text, runde, datum });
+    neu.push('Fassung des Beraters');
+  }
+}
 let planungNeu = null;
 try { planungNeu = (f.planung && typeof f.planung === 'object') ? f.planung : (gesetzt(f.planung_json) ? JSON.parse(f.planung_json) : null); } catch (e) { akteFehler += ' Planung nicht lesbar: ' + e.message; }
 if (planungNeu) { akte.planung = planungNeu.planung || planungNeu; akte.planung_runde = runde; neu.push('Projektplanung'); }
@@ -74,9 +84,10 @@ if (sbNeu && (sbNeu.punkte || []).length) { akte.steckbrief = { ...sbNeu, runde 
 // 4) Dokumente für Agenten und Prüfcode
 const sd = akte.stammdaten;
 const docs = [{ id: 'M', art: 'Stammdaten', titel: 'Stammdaten', runde: 0, text: KEYS.filter(k => gesetzt(sd[k])).map(k => k + ': ' + sd[k]).join(NL) }];
-let n = 0, u = 0; const register = [];
+let n = 0, u = 0, bz = 0; const register = [];
 akte.dokumente.forEach(d => {
   if (d.art === 'Freigegebene Quelle') { register.push('[Q' + (register.length + 1) + '] ' + d.text); return; }
+  if (d.art === 'Beraterfassung') { docs.push({ id: 'B' + (++bz), art: d.art, titel: d.titel, runde: d.runde, text: d.text }); return; }
   if (d.art === 'Unterlagen') docs.push({ id: 'U' + (++u), art: d.art, titel: d.titel, runde: d.runde, text: d.text });
   else docs.push({ id: 'N' + (++n), art: d.art, titel: d.titel, runde: d.runde, text: d.text });
 });
@@ -99,5 +110,5 @@ if (pl && (pl.arbeitspakete || []).length) {
 // 5) Zusammengeführtes Formular (kompatibel zum Prüfcode)
 const textVon = art => akte.dokumente.filter(d => d.art === art).map(d => d.text).join(NL + NL);
 const form = { ...sd, abgabefrist: akte.abgabefrist, notizen: textVon('Gesprächsnotiz'), antworten_runde2: textVon('Kundenantworten'), unterlagen: textVon('Unterlagen'),
-  gate_b_freigabe: register.join(NL + NL), planung: akte.planung || null, vorhandene_unterlagen: akte.vorhandene_unterlagen, treffen_datum: datum };
+  gate_b_freigabe: register.join(NL + NL), planung: akte.planung || null, vorhandene_unterlagen: akte.vorhandene_unterlagen, treffen_datum: datum, berater_texte: f.berater_texte || null };
 return [{ json: { form, akte, dokumente: docs, runde, datum, neu_in_dieser_runde: neu, akte_fehler: akteFehler } }];

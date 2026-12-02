@@ -21,8 +21,8 @@ from pathlib import Path
 
 N8N = Path(__file__).resolve().parent.parent
 DATEN = N8N / "app_daten" / "projekte"
-SCHRITTE = ["1 Analyst", "1a Websuche", "1a Recherche", "1b Strategy", "2a Technischer Fachexperte", "2b Marktanalyst", "3 Reviewer", "4 Editor"]
-SCHRITT_NAMEN = ["Analyse", "Websuche", "Recherche", "Strategie", "Fachexperte (Technik)", "Marktanalyst", "Gutachter", "Überarbeiter"]
+SCHRITTE = ["1 Analyst", "1a Websuche", "1a Recherche", "1b Strategy", "2a Technischer Fachexperte", "2b Marktanalyst", "2c Nachrecherche", "3 Reviewer", "4 Editor"]
+SCHRITT_NAMEN = ["Analyse", "Websuche", "Recherche", "Strategie", "Fachexperte (Technik)", "Marktanalyst", "Nachrecherche", "Gutachter", "Überarbeiter"]
 
 
 def _lies(p, standard=None):
@@ -64,11 +64,18 @@ def speichere_projekt(k, daten):
     _schreib(ordner(k) / "projekt.json", daten)
 
 
-def neues_projekt(stammdaten, frist):
+ANTRAGSARTEN = {"zim_einzelprojekt": "ZIM-Einzelprojekt"}  # erweiterbar (z. B. ZIM-Kooperationsprojekt, weitere Programme)
+
+
+def antragsart_name(p):
+    return ANTRAGSARTEN.get((p or {}).get("antragsart") or "zim_einzelprojekt", (p or {}).get("antragsart") or "ZIM-Einzelprojekt")
+
+
+def neues_projekt(stammdaten, frist, antragsart="zim_einzelprojekt"):
     k = kuerzel_aus(stammdaten.get("firma", "projekt"))
     while (ordner(k) / "projekt.json").exists():
         k += "-2"
-    speichere_projekt(k, {"stammdaten": stammdaten, "abgabefrist": frist, "angelegt": dt.date.today().isoformat()})
+    speichere_projekt(k, {"stammdaten": stammdaten, "abgabefrist": frist, "antragsart": antragsart, "angelegt": dt.date.today().isoformat()})
     return k
 
 
@@ -87,6 +94,78 @@ def ergebnis(k, nr=None):
         return None
     nr = nr or l[-1]
     return _lies(ordner(k) / "laeufe" / str(nr) / "ergebnis.json")
+
+
+def mail_entwuerfe(p, offene, firma=""):
+    """Fragen je Ansprechpartner bündeln (nach Zuständigkeit) und als Mail-Entwurf formulieren. Versand macht der Berater selbst."""
+    kontakte = [x for x in (p.get("kontakte") or []) if (x.get("name") or "").strip()]
+    def bereich(q):
+        a = str(q.get("adressat", "")).replace("Kunde:", "").strip().lower()
+        return "Entwicklung/Technik" if ("technik" in a or "entwicklung" in a) else ("Kaufmännisch/Finanzen" if ("finanz" in a or "kaufm" in a) else "Geschäftsführung")
+    def kontakt_fuer(b):
+        for x in kontakte:
+            if x.get("zustaendig") == b:
+                return x
+        return next((x for x in kontakte if x.get("zustaendig") in ("alle Fragen", "Geschäftsführung")), kontakte[0] if kontakte else None)
+    gruppen = {}
+    for q in sorted(offene, key=lambda q: (q.get("prioritaet", 3), q.get("antwort_bis") or "")):
+        x = kontakt_fuer(bereich(q))
+        schl = (x or {}).get("mail") or (x or {}).get("name") or bereich(q)
+        gruppen.setdefault(schl, {"kontakt": x, "bereich": bereich(q), "fragen": []})["fragen"].append(q)
+    out = []
+    for schl, g in gruppen.items():
+        x = g["kontakt"] or {}
+        name = x.get("name") or g["bereich"]
+
+        bis = min([q.get("antwort_bis") for q in g["fragen"] if q.get("antwort_bis")] or [None])
+        bis_txt = ""
+        if bis:
+            bis_txt = " bis zum " + dt.date.fromisoformat(bis).strftime("%d.%m.%Y")
+        zeilen = []
+        for i, q in enumerate(g["fragen"], 1):
+            zeilen.append(f"{i}. {q['frage']}" + (" (besonders wichtig)" if q.get("prioritaet") == 1 else ""))
+        NL = "\n"
+        anrede = f"Guten Tag {x['name'].strip()}," if x.get("name") else "Guten Tag,"
+        text = (anrede + NL + NL
+                + f"für den ZIM-Antrag{(' der ' + firma) if firma else ''} fehlen uns noch einige Angaben, die nur Sie liefern können. "
+                + f"Wir wären dankbar für eine kurze Rückmeldung{bis_txt} – Stichpunkte genügen, Unterlagen gern als Anhang." + NL + NL
+                + NL.join(zeilen) + NL + NL
+                + "Wenn sich etwas leichter im Gespräch klären lässt, sagen Sie gern Bescheid – dann nehmen wir es ins nächste Treffen." + NL + NL
+                + "Vielen Dank und viele Grüße")
+        out.append({"schluessel": re.sub(r"[^A-Za-z0-9]+", "_", schl)[:40], "an_name": name, "an_mail": x.get("mail") or "",
+                    "betreff": f"ZIM-Antrag: {len(g['fragen'])} offene Fragen" + (f" (Antwort bis {dt.date.fromisoformat(bis).strftime('%d.%m.')})" if bis else ""),
+                    "text": text, "fragen": g["fragen"]})
+    return out
+
+
+def mailto(an, betreff, text):
+    from urllib.parse import quote
+    return f"mailto:{an}?subject={quote(betreff)}&body={quote(text)}"
+
+
+def verlauf(k):
+    """Je Treffen: was eingegeben wurde, was der Berater entschieden hat, was daraus wurde (Prüfpfad)."""
+    a = akte(k) or {}
+    fragen = a.get("fragen", [])
+    kand = {x["id"]: x for x in a.get("kandidaten", [])}
+    out = []
+    for nr in laeufe(k):
+        o = ordner(k) / "laeufe" / str(nr)
+        ein, e = _lies(o / "eingabe.json", {}), _lies(o / "ergebnis.json", {})
+        ent = _lies(o / "entscheidungen_uebernommen.json", {})
+        pm = e.get("projektmanagement", {})
+        out.append({
+            "nr": nr, "datum": pm.get("datum") or "", "ordner": o,
+            "notizen": ein.get("notizen", ""), "antworten": ein.get("antworten_runde2", ""),
+            "unterlagen": "\n\n".join(u.get("text", "") for u in ein.get("unterlagen", [])), "eigene_quellen": ein.get("gate_b_freigabe", ""),
+            "vorschlaege": [v for v in ent.get("vorschlaege", {}).values() if v.get("status") not in (None, "offen")],
+            "quellen": [kand.get(q, {"id": q}) for q, ja in ent.get("quellen", {}).items() if ja],
+            "beantwortet": [q for q in fragen if q.get("beantwortet_runde") == nr],
+            "neu_gefragt": [q for q in fragen if q.get("erstellt_runde") == nr],
+            "woerter": sum(len(re.sub(r"\[OFFEN[^\]]*\]", " ", x.get("antragstext", "")).split()) for x in e.get("abschnitte", [])),
+            "offen": (e.get("checks") or {}).get("offen"),
+        })
+    return out
 
 
 def lauf_ordner(k, nr=None):
@@ -167,6 +246,80 @@ def rechne_planung(pl, kontext=None):
     return json.loads(r.stdout)
 
 
+def berater_texte(k):
+    """Vom Berater bearbeitete Abschnitte des aktuellen Antrags: {abschnitt_id: {text, am, art}}."""
+    return _lies(ordner(k) / "berater_texte.json", {})
+
+
+def speichere_berater_texte(k, d):
+    _schreib(ordner(k) / "berater_texte.json", {a: v for a, v in d.items() if v and str(v.get("text", "")).strip()})
+
+
+def planung_aendert_arbeitsplan(alt, neu):
+    """True, wenn sich etwas geändert hat, das im Text von Teil C steht (Arbeitspakete, Personal, Laufzeit, Start)."""
+    sicht = lambda p: json.dumps({"ap": (p or {}).get("arbeitspakete"), "pers": (p or {}).get("personal"),
+                                  "pr": {x: ((p or {}).get("projekt") or {}).get(x) for x in ("projektstart", "laufzeit_monate")}}, sort_keys=True, ensure_ascii=False)
+    return sicht(alt) != sicht(neu)
+
+
+def teil_c_an_planung(k, alt_planung=None):
+    """Planung wurde geändert → Fließtext von Teil C per KI anpassen (nur die geänderten Stellen) und als aktuelle Fassung speichern.
+    → Liste der Änderungen (aus dem Planungsvergleich des Codes)."""
+    import ki_anpassung
+    l = laeufe(k)
+    if not l:
+        return []
+    o = ordner(k) / "laeufe" / str(l[-1])
+    roh, e = _lies(o / "roh_ki_antworten.json"), _lies(o / "ergebnis.json", {})
+    if not roh or "form" not in roh:
+        return []
+    bt = berater_texte(k)
+    bisher = (bt.get("C") or {}).get("text") or next((a.get("antragstext", "") for a in e.get("abschnitte", []) if a["id"] == "C"), "")
+    form = dict(roh["form"], planung=planung(k))
+    liste, betroffen = ki_anpassung.planung_aenderungen(alt_planung, planung(k)) if alt_planung else ([], {"*"})
+    if alt_planung and not liste:
+        return []
+    text, _ = ki_anpassung.teil_c_anpassen(re.sub(r"[ \t]*\[\d+\]", "", bisher), form, liste, betroffen)
+    bt["C"] = {"text": text, "am": dt.datetime.now().isoformat(timespec="minutes"), "art": "KI: an die Projektplanung angepasst", "aenderungen": liste}
+    speichere_berater_texte(k, bt)
+    return liste
+
+
+def antrag_aktualisieren(k):
+    """Planung geändert → Antrag des letzten Laufs ohne KI neu berechnen (Arbeitsplan, Zeitplan, Kosten in Teil C, Prüfungen).
+    Der KI-Fließtext bleibt; er wird beim nächsten Lauf an die neue Planung angepasst. Gibt die Laufnummer zurück (oder None)."""
+    l, pl = laeufe(k), planung(k)
+    if not l:
+        return None
+    o = ordner(k) / "laeufe" / str(l[-1])
+    roh = _lies(o / "roh_ki_antworten.json")
+    if not roh or "form" not in roh:
+        return None
+    if pl:
+        roh["form"]["planung"] = pl
+    roh["form"]["berater_texte"] = berater_texte(k) or None
+    r = subprocess.run(["node", str(N8N / "n8n_sim.js")], input=json.dumps({"cmd": "code", "form": roh["form"], "antworten": roh["antworten"]}, ensure_ascii=False),
+                       capture_output=True, text=True, encoding="utf-8")
+    if r.returncode:
+        raise RuntimeError(r.stderr[-500:])
+    import base64
+    item = json.loads(r.stdout)
+    res, alt = item["json"], _lies(o / "ergebnis.json", {})
+    for key in ("laufzeit_s", "usage"):
+        if key in alt:
+            res[key] = alt[key]
+    res["planung_aktualisiert"] = dt.datetime.now().isoformat(timespec="minutes")
+    _schreib(o / "roh_ki_antworten.json", roh)
+    _schreib(o / "ergebnis.json", res)
+    (o / "ergebnis.html").write_text('<!doctype html><meta charset="utf-8"><body style="background:#fafafa;padding:16px">' + res.get("html", "") + "</body>", encoding="utf-8")
+    for key, datei in (("antrag", "Antragsentwurf_Demo.docx"), ("beraterbericht", "Beraterbericht.docx")):
+        if key in item.get("binary", {}):
+            (o / datei).write_bytes(base64.b64decode(item["binary"][key]["data"]))
+    if isinstance(res.get("projektakte"), dict) and res["projektakte"].get("akte_version"):
+        _schreib(o / "projektakte.json", res["projektakte"]); _schreib(ordner(k) / "akte.json", res["projektakte"])
+    return l[-1]
+
+
 # ---------------- Unterlagen (Text aus Dateien) ----------------
 def text_aus_datei(name, daten):
     n = name.lower()
@@ -197,6 +350,8 @@ def starte_lauf(k, datum, notizen, antworten, unterlagen, quellen_text):
             "unterlagen": [{"titel": "Unterlagen des Kunden", "text": unterlagen}] if unterlagen.strip() else [], "vorhandene_unterlagen": p.get("vorhandene_unterlagen", [])}
     if steckbrief(k):
         fall["steckbrief"] = steckbrief(k)
+    if berater_texte(k):
+        fall["berater_fassung"] = berater_texte(k)
     _schreib(ziel / "eingabe.json", fall)
     befehl = [sys.executable, str(N8N / "run_copilot.py"), "--fall", str(ziel / "eingabe.json"), "--out", str(ziel), "--datum", datum]
     if alt:
@@ -229,6 +384,8 @@ def lauf_status(k):
         (ordner(k) / "lauf_aktiv.json").unlink(missing_ok=True)
         alt = entscheidungen(k)
         _schreib(ziel / "entscheidungen_uebernommen.json", alt)
+        if (ordner(k) / "berater_texte.json").exists():
+            shutil.move(str(ordner(k) / "berater_texte.json"), str(ziel / "berater_fassung_uebernommen.json"))
         speichere_entscheidungen(k, {"vorschlaege": {}, "quellen": {}, "hinweise": {}, "fragen": alt.get("fragen", {})})
         return "fertig", 1.0, erledigt, log[-1500:]
     lebt = _prozess_lebt(a["pid"])
@@ -265,11 +422,13 @@ def demo_anlegen():
         e = _lies(src / "ergebnis.json"); roh = _lies(src / "roh_ki_antworten.json", {})
         form = roh.get("form", {})
         sd = {kk: form.get(kk) for kk in ("firma", "standort", "beschaeftigte", "geplante_kosten_eur", "antragsdatum", "projektstart", "laufzeit_monate") if form.get(kk) not in (None, "")}
+        if sd.get("standort") == "Rudolstadt":  # fiktiver Testfall: Sitz Rudolstadt
+            sd.update(plz="07407", ort="Rudolstadt")
         k = kuerzel_aus(sd.get("firma", fall))
         if (ordner(k) / "projekt.json").exists():
             continue
         speichere_projekt(k, {"stammdaten": sd, "abgabefrist": (dt.date.today() + dt.timedelta(days=tage)).isoformat() if tage else None,
-                              "angelegt": dt.date.today().isoformat(), "hinweis": "SYNTHETISCHER Testfall (Demo)"})
+                              "antragsart": "zim_einzelprojekt", "angelegt": dt.date.today().isoformat(), "hinweis": "SYNTHETISCHER Testfall (Demo)"})
         ziel = ordner(k) / "laeufe" / "1"
         shutil.copytree(src, ziel, dirs_exist_ok=True)
         if (src / "projektakte.json").exists():

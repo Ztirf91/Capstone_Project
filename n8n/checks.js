@@ -3,7 +3,9 @@
 // Ausgabe: JSON, HTML (Antrag + Beraterblatt), Word-Antrag (A–C gereinigt) + binary.
 const KB = __KB__;
 const PA = $('Projektakte').first().json; // Projektakte: alle Treffen bisher + dieses Treffen
-const RE = (() => { try { return $('Recherche (Quellenprüfung)').first().json || null; } catch (e) { return null; } })(); // echte Literatur-Kandidaten K
+const RE1 = (() => { try { return $('Recherche (Quellenprüfung)').first().json || null; } catch (e) { return null; } })();
+const RE2 = (() => { try { return $('Nachrecherche (Quellenprüfung)').first().json || null; } catch (e) { return null; } })(); // Nachrecherche zu den Lücken aus dem Entwurf
+const RE = RE2 || RE1; // echte Literatur-Kandidaten K
 const dokumente = () => (RE && RE.dokumente) || PA.dokumente;
 const QUELL_DOCS = ['R1', 'K']; // Quellenregister (freigegeben) und Recherche-Kandidaten (Freigabe ausstehend)
 
@@ -18,7 +20,7 @@ function zahlen(text) {
   return [...t.matchAll(/(?<![\p{L}\d.,])\d+(?:[.,]\d+)*/gu)].map(m => {
     let x = m[0]; if (/^\d{1,3}(\.\d{3})+$/.test(x)) x = x.replace(/\./g, '');
     return { roh: m[0], wert: parseFloat(x.replace(',', '.')) };
-  });
+  }).flatMap(z => /^\d{1,3}(,\d{3})+$/.test(z.roh) ? [z, { roh: z.roh, wert: parseFloat(z.roh.replace(/,/g, '')) }] : [z]); // englisch "83,000" = 83.000
 }
 // Zitatprüfung: Teile (mit „…“ getrennt) müssen je wörtlich in der Quelle stehen; Aufzählungszeichen ignoriert;
 // höchstens EIN Wort mit Tippfehler (Editierdistanz ≤ 2) toleriert → markiert als 'Tippfehler im Zitat'.
@@ -91,7 +93,7 @@ const red = (() => {
 })();
 const pr = { einwaende: gutachten.einwaende || [], fragen: (analyse.fragen || []).concat(fach.fachfragen || [], markt.marktfragen || [], gutachten.fragen || []) };
 const docs = dokumente(form);
-const KURZNAME = d => d.id === 'M' ? 'Stammdaten' : d.id === 'P' ? 'Projektplanung' : d.id === 'R1' ? 'freigegebene Quellen' : d.id === 'K' ? 'recherchierte Quellen'
+const KURZNAME = d => /^B[0-9]/.test(d.id) ? 'Fassung des Beraters' + (d.runde ? ' (Treffen ' + d.runde + ')' : '') : d.id === 'M' ? 'Stammdaten' : d.id === 'P' ? 'Projektplanung' : d.id === 'R1' ? 'freigegebene Quellen' : d.id === 'K' ? 'recherchierte Quellen'
   : d.id === 'S' ? 'Projekt-Steckbrief' : (d.art === 'Kundenantworten' ? 'Antworten des Kunden' : d.art === 'Unterlagen' ? 'Unterlagen des Kunden' : 'Gesprächsnotizen') + (d.runde ? ' (Treffen ' + d.runde + ')' : '');
 const dokName = id => { const ns = String(id || '').split(/[^A-Z0-9]+/).filter(Boolean).map(i => docs.find(d => d.id === i)).filter(Boolean).map(KURZNAME);
   return !ns.length ? 'den Unterlagen' : ns.length > 2 ? 'den Unterlagen des Kunden' : ns.join(' bzw. '); };
@@ -283,33 +285,57 @@ function formelRechnen(formel, werte) {
   const summe = () => { let v = produkt(); while (t[i] === '+' || t[i] === '-') { const op = t[i++]; const w = produkt(); v = op === '+' ? v + w : v - w; } return v; };
   const v = summe(); if (i !== t.length) throw new Error('Rest nach Formel'); return v;
 }
-const rechnungen = (markt.rechnungen || []).map(r => {
+const rechnungen = (markt.rechnungen || []).concat(fach.rechnungen || []).map(r => {
   const variablen = (r.variablen || []).map(v => {
     let belegt = false;
     if (v.wert !== null && v.wert !== undefined && (v.herkunft === 'Kundenangabe' || v.herkunft === 'Quelle')) {
+      v.quelle_dok = /^K[0-9]+$/i.test(String(v.quelle_dok || '')) ? 'K' : (/^Q[0-9]+$/i.test(String(v.quelle_dok || '')) ? 'R1' : v.quelle_dok); // Einzelnummer → Dokument
       const d = docs.find(k => k.id === v.quelle_dok);
-      belegt = !!d && (v.herkunft !== 'Quelle' || QUELL_DOCS.includes(v.quelle_dok)) && zitatPruefen(d.text, v.zitat).ok && zahlen(v.zitat).some(z => z.wert === Number(v.wert));
+      // Einheiten im Zitat zulassen: "3 Mio. EUR" = 3000000, "5 Tonnen" = 5000 kg – nur wenn das Wort im Zitat steht
+      const zt = String(v.zitat || '');
+      const faktoren = [1].concat(/mio\b|million/i.test(zt) ? [1e6] : [], /mrd\b|milliarde/i.test(zt) ? [1e9] : [], /tsd\b|tausend/i.test(zt) ? [1e3] : [],
+        /tonne|\d\s*t\b/i.test(zt) ? [1e3] : []);
+      const passt = z => faktoren.some(f => Math.abs(z.wert * f - Number(v.wert)) < 1e-9 * Math.max(1, Math.abs(Number(v.wert))));
+      belegt = !!d && (v.herkunft !== 'Quelle' || QUELL_DOCS.includes(v.quelle_dok)) && zitatPruefen(d.text, v.zitat).ok && zahlen(v.zitat).some(passt);
     }
-    return { ...v, belegt };
+    // Annahme: erlaubt, wenn Wert und nachvollziehbare Begründung vorhanden – im Text als Annahme zu kennzeichnen
+    const annahme = !belegt && v.herkunft === 'Annahme' && v.wert !== null && v.wert !== undefined && String(v.begruendung || '').trim().length >= 15;
+    return { ...v, belegt, annahme };
   });
   let ergebnis = null, fehler = '';
   const werte = {}; variablen.forEach(v => { werte[v.name] = v.wert; });
   try { const x = formelRechnen(String(r.formel || ''), werte); if (Number.isFinite(x)) ergebnis = x; else fehler = 'Werte fehlen'; } catch (e) { fehler = 'Formel nicht auswertbar: ' + e.message; }
-  const fehlend = variablen.filter(v => !v.belegt).map(v => v.name + (v.herkunft === 'Annahme' ? ' (Annahme)' : ' (nicht belegt)'));
+  const annahmen = variablen.filter(v => v.annahme);
+  const fehlend = variablen.filter(v => !v.belegt && !v.annahme).map(v => v.name + (v.herkunft === 'Annahme' ? ' (Annahme ohne Wert oder Begründung)' : ' (nicht belegt)'));
   const imText = ergebnis !== null && !fehlend.length;
   const fmt = x => (Math.abs(x) >= 100 ? Math.round(x) : Math.round(x * 100) / 100).toLocaleString('de-DE');
-  return { ...r, variablen, ergebnis, ergebnis_text: ergebnis === null ? null : fmt(ergebnis) + (r.ergebnis_einheit ? ' ' + r.ergebnis_einheit : ''), im_text: imText, fehlend, fehler };
+  return { ...r, variablen, ergebnis, ergebnis_zahl: ergebnis === null ? null : fmt(ergebnis), ergebnis_text: ergebnis === null ? null : fmt(ergebnis) + (r.ergebnis_einheit ? ' ' + r.ergebnis_einheit : ''), im_text: imText, fehlend, fehler, annahmen };
 });
-const rechnungEinsetzen = t => String(t || '').replace(/⟨\s*(M\d+)\s*⟩/g, (m, id) => {
+const ANNAHME_WORT = /annahme|angenommen|unterstellt|geschätzt|schätzung|szenario|unter der voraussetzung|ausgegangen/i;
+const rechnungEinsetzen = t => String(t || '').replace(/⟨\s*([MT]\d+)\s*⟩/g, (m, id, pos, ganz) => {
   const r = rechnungen.find(x => x.id === id);
+  if (r) r.platziert = true;
+  if (r && r.im_text && r.annahmen.length) { r.annahme_gekennzeichnet = r.annahme_gekennzeichnet || ANNAHME_WORT.test(ganz.slice(Math.max(0, pos - 350), pos + 120)); }
   if (!r) return '[OFFEN: Rechnung ' + id + ' fehlt]';
-  return r.im_text ? r.ergebnis_text : '[OFFEN: Ergebnis ' + id + ' – ' + (r.beschreibung || '') + '; fehlt: ' + (r.fehlend.join(', ') || r.fehler) + ']';
+  return r.im_text ? r.ergebnis_zahl : '[OFFEN: Ergebnis ' + id + ' – ' + (r.beschreibung || '') + '; fehlt: ' + (r.fehlend.join(', ') || r.fehler) + ']';
 });
 abschnitte.forEach(a => { a.antragstext = rechnungEinsetzen(a.antragstext); a.bestaetigen = a.bestaetigen.map(rechnungEinsetzen); });
 
+// 0) Fassung des Beraters (in der App bearbeitet und gespeichert): ersetzt den Abschnittstext. Der Berater verantwortet sie;
+//    Belege, Vorschläge und Quellen bleiben, soweit der Satz unverändert vorkommt. Quellennummern [n] setzt der Code neu.
+const BERATER = (() => { try { const b = form.berater_texte; return b ? (typeof b === 'string' ? JSON.parse(b) : b) : {}; } catch (e) { return {}; } })();
+abschnitte.forEach(a => {
+  const b = BERATER[a.id];
+  if (!b || typeof b.text !== 'string') return;
+  const t = b.text.replace(/[ 	]*\[\d+\]/g, '').trim();
+  a.antragstext = t; a.vom_berater = { am: b.am || '', art: b.art || 'Berater' };
+  a.aussagen = a.aussagen.filter(x => x.satz && t.includes(x.satz));
+  a.bestaetigen = a.aussagen.filter(x => x.ok && x.herkunft === 'Zur Bestätigung').map(x => x.satz);
+});
+
 // 1a) Rechnung durch Code: Personalaufwand in C, falls nicht schon genannt
 const abC = abschnitte.find(a => a.id === 'C');
-if (abC && pm0 > 0 && !zahlen(abC.antragstext).some(z => z.wert === pm0)) {
+if (abC && !abC.vom_berater && pm0 > 0 && !zahlen(abC.antragstext).some(z => z.wert === pm0)) {
   const satz = `Der Personalaufwand beträgt insgesamt ${pm0} Personenmonate` + (lz0 ? `, das entspricht ${fte0.toFixed(1).replace('.', ',')} Vollzeitäquivalenten über ${lz0} Monate.` : '.');
   abC.antragstext = (abC.antragstext ? abC.antragstext + ' ' : '') + satz;
   abC.aussagen.push({ satz, herkunft: 'Ableitung', basis: [], quelle_dok: 'Code', zitat: 'Summe der belegten Kalkulationszeilen', art: 'Rechnung', ok: true, gesperrt: false, befunde: [], verankert: true, vom_code: true });
@@ -340,7 +366,7 @@ WARNSIGNALE.forEach(w => {
     kernBefunde.push({ id: w.id, label: w.label, notiz: treffer, abschnitte: w.abschnitte });
     // Kernsatz in den ersten Zielabschnitt setzen, wenn fehlend
     const ziel = abschnitte.find(a => a.id === w.abschnitte[0]);
-    if (ziel && !norm(ziel.antragstext).includes(norm(treffer).slice(0, 40))) {
+    if (ziel && !ziel.vom_berater && !norm(ziel.antragstext).includes(norm(treffer).slice(0, 40))) {
       const satz = 'Nach Angaben des Unternehmens: ' + treffer.replace(/^(?:Fr|Hr)\.\s*\w+:\s*[„"]?|[„"]$/g, '').trim();
       ziel.antragstext = (ziel.antragstext ? ziel.antragstext + ' ' : '') + satz;
       ziel.aussagen.push({ satz, herkunft: 'Kundenangabe', basis: [], quelle_dok: 'N1', zitat: treffer, art: 'Kundenangabe', ok: true, gesperrt: false, befunde: [], verankert: true, vom_code: true });
@@ -351,7 +377,7 @@ WARNSIGNALE.forEach(w => {
 // 1c) Kein leerer Abschnitt: Lücken des Analysten (sonst Leitfragen) als [OFFEN] einsetzen
 abschnitte.forEach(a => {
   const woerterOhneOffen = String(a.antragstext || '').replace(/\[OFFEN[^\]]*\]/g, ' ').split(/\s+/).filter(Boolean).length;
-  if (woerterOhneOffen >= 5 || /\[OFFEN/.test(a.antragstext || '')) return;
+  if (a.vom_berater || woerterOhneOffen >= 5 || /\[OFFEN/.test(a.antragstext || '')) return;
   const was = luecken.filter(l => l.abschnitt_id === a.id).map(l => l.was_fehlt + (l.adresse ? ' (' + l.adresse + ')' : ''));
   const offenText = '[OFFEN: ' + (was.length ? was.join('; ') : a.argumentation.join('; ')) + ']';
   a.antragstext = ((a.antragstext || '') + ' ' + offenText).trim();
@@ -395,7 +421,9 @@ spannungen.forEach(s => {
     s.hypothese_blatt = 'Nur der Kunde kann das wahrheitsgemäß beantworten – keine Begründung vorformulieren (Erklärung zum Anreizeffekt, Risiko § 264 StGB).';
 });
 const menschlichPruefen = (gutachten.menschliches_urteil || []).map(m => 'Fachurteil: ' + m)
-  .concat(spannungen.filter(s => s.hypothese_blatt).map(s => `Prüffrage zu Spannung ${s.abschnitt_id} („${s.aussage}“): ${s.hypothese_blatt}`));
+  .concat(spannungen.filter(s => s.hypothese_blatt).map(s => `Prüffrage zu Spannung ${s.abschnitt_id} („${s.aussage}“): ${s.hypothese_blatt}`))
+  .concat(rechnungen.filter(r => r.im_text && r.annahmen.length).map(r => `Annahme in Rechnung ${r.id} (${r.abschnitt_id}) prüfen: ` + r.annahmen.map(v => v.name + ' = ' + v.wert + ' ' + (v.einheit || '') + ' – ' + v.begruendung).join('; ')
+    + (r.annahme_gekennzeichnet || !r.platziert ? '' : ' ⚠ im Antragstext nicht als Annahme benannt')));
 
 const wortSet = t => new Set(norm(t).replace(/[^a-zäöüß0-9]+/g, ' ').split(' ').filter(w => w.length > 4));
 const aehnlich = (a, b) => { const A = wortSet(a), B = wortSet(b); if (!A.size || !B.size) return false; let n = 0; A.forEach(w => { if (B.has(w)) n++; }); return n / Math.min(A.size, B.size) >= 0.6; };
@@ -589,6 +617,7 @@ const checks = {
   literatur_kandidaten: RE ? (RE.kandidaten || []).filter(k => k.status !== 'freigegeben').length : 0,
   saetze_mit_kandidat_quelle: alle.filter(x => x.ok && x.herkunft === 'Quelle' && x.quelle_dok === 'K').length,
   rechnungen: rechnungen.length, rechnungen_im_text: rechnungen.filter(r => r.im_text).length,
+  rechnungen_mit_annahme: rechnungen.filter(r => r.im_text && r.annahmen.length).length, annahmen_nicht_benannt: rechnungen.filter(r => r.im_text && r.platziert && r.annahmen.length && !r.annahme_gekennzeichnet).length,
   fachdossier_literatur_noetig: (fach.fachdossier || []).filter(f => f.sicherheit === 'Literatur nötig').length,
   steckbrief_punkte: steckbrief.length + ' (' + steckbrief.filter(p => !p.ok).length + ' ohne gültiges Zitat)',
 };
@@ -621,7 +650,10 @@ let qNr = fragenAkte.reduce((m, q) => Math.max(m, Number(String(q.id).replace(/\
 // a) Bisher offene Fragen: in diesem Treffen beantwortet? sonst gelten sie als beim Kunden angefragt
 fragenAkte.forEach(q => {
   if (q.status === 'beantwortet' || q.status === 'entfallen') return;
-  const e = erledigt.find(x => aehnlich(x.frage, q.frage));
+  // Zuerst über die Fragennummer: die App speichert Antworten als "Q1 (Frage): Antwort" (eindeutig, kein Raten)
+  const perId = antwortDocs.filter(d => d.runde === runde).map(d => d.text).join(String.fromCharCode(10)).split(/\n+/)
+    .find(z => z.trim().startsWith(q.id + ' (') || z.trim().startsWith(q.id + ':'));
+  const e = perId ? { antwort: perId.trim() } : erledigt.find(x => aehnlich(x.frage, q.frage));
   if (e) { q.status = 'beantwortet'; q.beantwortet_runde = runde; q.antwort = e.antwort; }
   else if (q.status === 'offen' && q.erstellt_runde < runde) { q.status = 'beim Kunden'; q.angefragt_runde = q.erstellt_runde; }
 });
@@ -631,6 +663,7 @@ const gesehen = new Set();
 aktuelleKundenfragen.forEach(f => {
   const q = fragenAkte.find(q => q.status !== 'beantwortet' && q.status !== 'entfallen' && aehnlich(q.frage, f.frage));
   if (q) { q.prioritaet = Math.min(q.prioritaet || 3, f.prioritaet || 3); q.warum = f.warum || q.warum; q.abschnitte = f.abschnitte || q.abschnitte; gesehen.add(q.id); }
+  else if (fragenAkte.some(q => q.status === 'beantwortet' && q.beantwortet_runde === runde && aehnlich(q.frage, f.frage))) { /* gerade beantwortet – nicht neu anlegen */ }
   else { const neuQ = { id: 'Q' + (++qNr), frage: f.frage, adressat: f.adressat, prioritaet: f.prioritaet, warum: f.warum || '', abschnitte: f.abschnitte || [], status: 'offen', erstellt_runde: runde }; fragenAkte.push(neuQ); gesehen.add(neuQ.id); }
 });
 // c) Offene Fragen, die die KI nicht mehr stellt: als "prüfen" markieren statt still zu löschen
@@ -680,6 +713,50 @@ const wPara = (text, opt = {}) => `<w:p>${opt.style ? '<w:pPr><w:pStyle w:val="'
 const wTabelle = rows => `<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:tblBorders>${['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(x => `<w:${x} w:val="single" w:sz="4" w:space="0" w:color="999999"/>`).join('')}</w:tblBorders></w:tblPr>` +
   rows.map((r, i) => `<w:tr>${r.map(c => `<w:tc><w:tcPr><w:tcW w:w="0" w:type="auto"/></w:tcPr>${wPara(c, i === 0 ? { b: true } : {})}</w:tc>`).join('')}</w:tr>`).join('') + '</w:tbl>';
 const absatzXml = t => String(t || '').split(/\n+/).filter(x => x.trim()).map(x => wPara(x)).join('') || wPara('[OFFEN: Inhalt fehlt – siehe Beraterblatt]');
+// Quellenangaben im Text: [n] hinter jedem Satz mit externer Quelle + Quellenverzeichnis – vom Code aus den geprüften Quelldaten, nicht von der KI
+const AKTE_KAND = ((PA.akte || {}).kandidaten || []);
+const quelleMeta = z => kandidatZu(z) || AKTE_KAND.find(k => String(z || '').length > 10 && norm(k.titel + ' ' + (k.abstract || '') + ' ' + (k.zitat_geprueft || '')).includes(norm(z).slice(0, 40))) || null;
+// Umformulierte Quellensätze (z. B. durch den Lektor) behalten ihre Quelle: Original nicht mehr im Text → ähnlichsten Satz im Text als Quelle kennzeichnen
+abschnitte.forEach(a => {
+  const t = String(a.antragstext || '');
+  a.aussagen.filter(x => x.herkunft === 'Quelle' && !x.gesperrt && x.satz && !t.includes(x.satz)).forEach(o => {
+    const neu = a.aussagen.find(y => y !== o && y.herkunft !== 'Quelle' && y.herkunft !== 'Kundenangabe' && y.satz && t.includes(y.satz) && aehnlich(y.satz, o.satz));
+    if (neu) { neu.herkunft = 'Quelle'; neu.zitat = o.zitat; neu.quelle_dok = o.quelle_dok; neu.umformuliert_aus = o.satz; neu.ok = true;
+      neu.hinweise = (neu.hinweise || []).concat('Umformulierter Quellensatz – bitte prüfen, ob er die Quelle noch richtig wiedergibt'); }
+  });
+});
+const literatur = [];
+abschnitte.forEach(a => a.aussagen.forEach(x => {
+  if (x.herkunft !== 'Quelle' || x.gesperrt || !x.satz || !String(a.antragstext || '').includes(x.satz)) return;
+  let k = quelleMeta(x.zitat);
+  if (!k) { // vom Berater eingebrachte Quelle (Quellenregister, freier Text): Eintrag suchen, fehlende Literaturangabe sichtbar machen
+    const r1 = (docs.find(d => d.id === 'R1') || {}).text || '';
+    const LF = String.fromCharCode(10);
+    const eintrag = r1.split(LF + LF).find(e => normQ(e).includes(normQ(x.zitat).slice(0, 40))) || '';
+    if (!eintrag) return;
+    const link = (eintrag.match(/https?:[^\s)]+/) || [''])[0];
+    k = { quelle: 'Vom Berater eingebrachte Quelle', titel: eintrag.replace(/^\[Q\d+\]\s*/, '').split(LF)[0].slice(0, 140), link: link || 'R1:' + eintrag.slice(0, 40), jahr: '', status: 'freigegeben', ohne_angabe: !link };
+    if (!link) x.hinweise = (x.hinweise || []).concat('Quelle ohne Literaturangabe – bitte Titel, Herausgeber, Jahr und Link im Quellenverzeichnis ergänzen');
+  }
+  let i = literatur.findIndex(l => l.link === k.link); if (i < 0) { literatur.push(k); i = literatur.length - 1; }
+  x.quelle_nr = i + 1;
+  const marke = ' [' + (i + 1) + ']';
+  if (!a.antragstext.includes(x.satz + marke)) a.antragstext = a.antragstext.replace(x.satz, x.satz + marke);
+}));
+const quellenverzeichnis = literatur.map((k, i) => '[' + (i + 1) + '] ' + (k.ohne_angabe ? '[OFFEN: Literaturangabe – ' + k.titel + ']' : (k.quelle || '') + ' (' + (k.jahr || 'o. J.') + '): ' + k.titel + '. ' + k.link) + (k.status === 'freigegeben' ? '' : ' – Freigabe durch den Berater ausstehend') + (k.anfrage === 'Nachrecherche' ? ' – Nachrecherche zu: ' + String(k.zu_frage || '').slice(0, 140) : ''));
+// Nachrecherche dieses Laufs: je Lücke, was gefunden und was davon im Antrag zitiert wurde (für Beraterbericht und App)
+const nachrecherche = (() => {
+  const luecken = (markt.recherche_bedarf || []).map(r => ({ luecke: r.frage, abschnitte: r.abschnitte || [] }))
+    .concat((fach.fachdossier || []).filter(f => f.sicherheit === 'Literatur nötig').map(f => ({ luecke: f.thema + ': ' + f.erklaerung, abschnitte: f.abschnitte || [] })));
+  const neu = (RE2 && RE2.nachrecherche_neu) || [];
+  const zitiert = new Set(literatur.map(k => k.id));
+  return { gelaufen: !!RE2, luecken: luecken.map(l => ({ ...l, gefunden: neu.filter(k => norm(k.zu_frage) && (norm(k.zu_frage) === norm(l.luecke) || aehnlich(k.zu_frage, l.luecke)))
+    .map(k => ({ id: k.id, quelle: k.quelle, titel: k.titel, link: k.link, im_antrag: zitiert.has(k.id) })) })),
+    neu: neu.map(k => ({ id: k.id, quelle: k.quelle, titel: k.titel, link: k.link, zu_frage: k.zu_frage, im_antrag: zitiert.has(k.id) })),
+    verworfen: ((RE2 && RE2.web_ungeprueft) || []).filter(w => w.nachrecherche).map(w => ({ url: w.url, grund: w.grund })) };
+})();
+checks.nachrecherche_neu = nachrecherche.neu.length; checks.nachrecherche_im_antrag = nachrecherche.neu.filter(k => k.im_antrag).length;
+checks.nachrecherche_luecken_offen = nachrecherche.luecken.filter(l => !l.gefunden.length).length;
 // Word-Kommentare am Rand: Beleg je Faktenaussage, Quelle mit Link, Vorschlag zur Bestätigung, Prüfhinweise
 const kommentare = [];
 const dokTitel = dokName;
@@ -687,7 +764,7 @@ const kommentarText = x => {
   const teile = [];
   if (x.herkunft === 'Kundenangabe' && x.zitat) teile.push('Beleg (' + dokTitel(x.quelle_dok) + '): „' + String(x.zitat).slice(0, 220) + '“');
   if (x.herkunft === 'Quelle') { const k = kandidatZu(x.zitat);
-    teile.push(k ? 'Quelle ' + k.id + ': ' + k.titel + (k.quelle ? ' – ' + k.quelle : '') + ' – ' + k.link + (k.status === 'freigegeben' ? '' : ' · Freigabe durch den Berater ausstehend') : 'Quelle (Quellenregister): „' + String(x.zitat).slice(0, 220) + '“'); }
+    teile.push(k ? 'Quelle ' + k.id + ': ' + k.titel + (k.quelle ? ' – ' + k.quelle : '') + ' – ' + k.link + (k.anfrage === 'Nachrecherche' ? ' · gefunden in der Nachrecherche zu: „' + String(k.zu_frage || '').slice(0, 160) + '“' : '') + (k.status === 'freigegeben' ? '' : ' · Freigabe durch den Berater ausstehend') : 'Quelle (Quellenregister): „' + String(x.zitat).slice(0, 220) + '“'); }
   if (x.herkunft === 'Zur Bestätigung') teile.push('Vorschlag des Co-Piloten – bitte mit dem Kunden bestätigen oder korrigieren.');
   if ((x.hinweise || []).length) teile.push('Bitte prüfen: ' + x.hinweise.join('; '));
   return teile.join(' ');
@@ -723,6 +800,7 @@ blocks.arbeitsplan = planungOk
   (kostenSchaetzung ? wPara('Kostenschätzung (nur Beraterblatt, Ø-Satz × PM + Aufträge): ' + eur(kostenSchaetzung) + (foerdersummeSchaetzung ? ' · Fördersumme-Orientierung ca. ' + eur(foerdersummeSchaetzung) : ''), { i: true, c: '555555' }) : wPara(kalkulation.vorschlag_hinweis, { i: true, c: '555555' })) +
   wPara('[OFFEN: Personenmonate je Arbeitspaket – nicht belegt; Vorschlag nur auf dem Beraterblatt.]');
 
+if (quellenverzeichnis.length) blocks.arbeitsplan += wPara('Quellenverzeichnis', { style: 'Heading2' }) + quellenverzeichnis.map(t => wPara(t.replace(/ – Nachrecherche zu: .*$/, '').replace(/ – Freigabe durch den Berater ausstehend$/, ''))).join('');
 // Beraterbericht (eigene Word-Datei): oben das Wichtige fürs nächste Treffen, Details im Anhang
 const beraterXml =
   wPara('Beraterbericht – intern, nicht mit einreichen', { style: 'Heading1' }) +
@@ -731,6 +809,7 @@ const beraterXml =
   wPara((ampel.farbe === 'rot' ? '🔴 ' : ampel.farbe === 'gelb' ? '🟡 ' : ampel.farbe === 'grün' ? '🟢 ' : '⚪ ') + ampel.text + (frist ? ' · Abgabefrist ' + frist : ''), { b: true }) +
   (PA.akte_fehler ? wPara('⚠ ' + PA.akte_fehler, { c: 'B42318' }) : '') +
   wPara('Neu in diesem Treffen: ' + (PA.neu_in_dieser_runde.join(', ') || 'kein neues Material')) +
+  (abschnitte.some(a => a.vom_berater) ? wPara('Selbst bearbeitet (vom Berater verantwortet, nicht automatisch belegprüfbar): ' + abschnitte.filter(a => a.vom_berater).map(a => a.id + ' (' + (a.vom_berater.art || 'Berater') + (a.vom_berater.am ? ', ' + String(a.vom_berater.am).replace('T', ' ') : '') + ')').join('; '), { i: true }) : '') +
   (aenderungen.length ? wTabelle([['Seit dem letzten Treffen', 'vorher', 'jetzt']].concat(aenderungen.map(x => [x.was, String(x.vorher), String(x.jetzt)]))) : '') +
   wPara('Was wir noch vom Kunden brauchen (Engpass)', { style: 'Heading3' }) +
   (offeneFragen.length ? wTabelle([['Nr.', 'Frage', 'An', 'Prio', 'Status', 'Antwort bis']].concat(offeneFragen.slice().sort((a, b) => a.prioritaet - b.prioritaet).map(q =>
@@ -789,11 +868,16 @@ const beraterXml =
   (spannungen.map(s => wPara(`${s.abschnitt_id}: ${s.aussage}`) + wPara('Warum: ' + s.warum_foerderung, { i: true, c: '555555' }) + (s.hypothese_blatt ? wPara('Hypothese (nur Blatt): ' + s.hypothese_blatt, { c: '1d4ed8' }) : '')).join('')
     || kernBefunde.map(x => wPara('⚠ ' + x.label + ' – „' + x.notiz + '“')).join('')
     || wPara('Keine markierten Spannungen.')) +
+  (nachrecherche.gelaufen ? wPara('Nachrecherche in diesem Lauf (Lücken aus dem Entwurf, gezielt im Internet gesucht, Zitate vom Code auf der Seite geprüft)', { style: 'Heading2' }) +
+    (nachrecherche.luecken.length ? nachrecherche.luecken.map(l => wPara('• ' + l.luecke + ' (' + l.abschnitte.join(', ') + ')', { b: true }) +
+      (l.gefunden.length ? l.gefunden.map(g => wPara('   ✓ ' + g.id + ' ' + (g.quelle || '') + ': ' + g.titel + ' – ' + g.link + (g.im_antrag ? ' · im Antrag zitiert' : ' · nicht verwendet'))).join('')
+        : wPara('   – nichts Belastbares gefunden, Lücke bleibt offen', { i: true, c: '555555' }))).join('') : wPara('Keine Lücken gemeldet.')) +
+    (nachrecherche.verworfen.length ? wPara('Verworfen (' + nachrecherche.verworfen.length + '): ' + nachrecherche.verworfen.map(v => v.url + ' – ' + v.grund).join('; '), { i: true, c: '555555' }) : '') : '') +
   wPara('Entscheidung Berater', { style: 'Heading2' }) +
   (menschlichPruefen.map(m => wPara('☐ ' + m)).join('') || wPara('Keine.')) +
-  wPara('Marktanalyse – Rechnungen (Code rechnet; Ergebnis im Antrag nur mit belegten Werten)', { style: 'Heading2' }) +
+  wPara('Rechnungen (Code rechnet; im Antrag nur mit belegten Werten oder begründeten, im Text benannten Annahmen)', { style: 'Heading2' }) +
   (rechnungen.length ? wTabelle([['Nr.', 'Was', 'Formel und Werte', 'Ergebnis']].concat(rechnungen.map(r => [r.id + ' (' + r.abschnitt_id + ')', r.beschreibung,
-    r.formel + ' | ' + r.variablen.map(v => v.name + ' = ' + (v.wert === null || v.wert === undefined ? '?' : v.wert) + ' ' + (v.einheit || '') + ' [' + v.herkunft + (v.belegt ? ' ✓' : '') + ']').join('; '),
+    r.formel + ' | ' + r.variablen.map(v => v.name + ' = ' + (v.wert === null || v.wert === undefined ? '?' : v.wert) + ' ' + (v.einheit || '') + ' [' + v.herkunft + (v.belegt ? ' ✓' : '') + (v.annahme ? ': ' + v.begruendung : '') + ']').join('; ') + (r.annahmen && r.annahmen.length && r.im_text && r.platziert && !r.annahme_gekennzeichnet ? ' ⚠ Annahme im Antragstext nicht als solche benannt' : ''),
     (r.ergebnis_text || '–') + (r.im_text ? ' (im Antrag)' : ' (nur Blatt' + (r.fehlend.length ? ' – fehlt: ' + r.fehlend.join(', ') : '') + ')')]))) : wPara('Keine Rechnungen.')) +
   wPara('Offene Annahmen – nicht im Antrag, gebündelt zur Klärung', { style: 'Heading2' }) +
   (annahmenAlle.map(n => wPara(n.abschnitt_id + ': ' + n.annahme) + wPara('→ Rückfrage: ' + n.rueckfrage, { i: true, c: '555555' })).join('') || wPara('Keine.')) +
@@ -945,7 +1029,7 @@ ${menschlichPruefen.map(m => `<div>☐ ${esc(m)}</div>`).join('') || '<p>Keine.<
 ${planung ? Planung.kurzHtml(planung) : ''}<h3>Projekt-Steckbrief (Gate A)</h3>${steckbrief.map(p => `<div>${p.ok ? '✓' : '⚠'} <b>${esc(p.art)}:</b> ${esc(p.inhalt)} <span style="color:#777">(${esc(p.quelle_dok)})</span></div>`).join('') || '<p>–</p>'}<h3>Vom Kunden zu bestätigen</h3>${abschnitte.flatMap(a => a.bestaetigen.map(t => `<div>☐ ${esc(a.id)}: ${esc(t)}</div>`)).join('') || '<p>Keine.</p>'}<h3>Marktanalyse – Rechnungen</h3>${rechnungen.map(r => `<div>${esc(r.id)} (${esc(r.abschnitt_id)}): ${esc(r.beschreibung)} = <b>${esc(r.ergebnis_text || '–')}</b> ${r.im_text ? '✓ im Antrag' : '· nur Blatt' + (r.fehlend.length ? ' – fehlt: ' + esc(r.fehlend.join(', ')) : '')}<br><span style="color:#555;font-size:13px">${esc(r.formel)}</span></div>`).join('') || '<p>Keine.</p>'}<h3>Recherche – abgerufene Quellen (Freigabe: K-Nummern im nächsten Lauf)</h3>${RE && (RE.kandidaten || []).length ? RE.kandidaten.map(k => `<div style="font-size:13.5px">${esc(k.id)} · ${k.typ === 'Web' ? '🌐 ' : '📄 '}${esc(k.titel)} ${esc(k.quelle ? '– ' + k.quelle : '')} (${esc(k.jahr || '–')}) · <a href="${esc(k.link)}" style="color:#1d4ed8">${esc(k.link)}</a> <i>[${esc(k.status)}]</i></div>`).join('') : '<p>Keine.</p>'}${RE && (RE.web_ungeprueft || []).length ? '<h3>Webfundstellen – nicht bestätigt, bitte selbst prüfen</h3>' + RE.web_ungeprueft.map(w => `<div style="font-size:13.5px">☐ <a href="${esc(w.url)}">${esc(w.titel || w.url)}</a> – ${esc(w.grund)}</div>`).join('') : ''}<h3>Fachdossier – Literatur nötig</h3>${(fach.fachdossier || []).filter(f => f.sicherheit !== 'gesichertes Grundlagenwissen').map(f => `<div>☐ ${esc(f.thema)} [${esc(f.sicherheit)}] – ${esc(f.erklaerung)}<br><span style="color:#555;font-size:13px">Suchbegriffe: ${esc(f.suchbegriffe)}</span></div>`).join('') || '<p>Keine.</p>'}<h3>Offene Annahmen</h3>${annahmenAlle.map(n => `<div>${esc(n.abschnitt_id)}: ${esc(n.annahme)}<br><span style="color:#555">→ ${esc(n.rueckfrage)}</span></div>`).join('') || '<p>Keine.</p>'}<p style="font-size:12px;color:#666;margin-top:16px">KI schreibt Klasse-1-Sätze, Code sperrt Befunde und rechnet, der Berater entscheidet. Datenschutz: privacy_trust.md. Keine automatische Nachricht an den Kunden, keine Einreichung.</p></div>`;
 
 return [{
-  json: { status, einreichungsreif, steckbrief, steckbrief_bestaetigt: steckbriefBestaetigt, foerderfaehigkeit: ff, bewertung, menschlich_pruefen: menschlichPruefen, editor_aenderungen: editor.aenderungen || [],
+  json: { status, einreichungsreif, quellenverzeichnis, nachrecherche, steckbrief, steckbrief_bestaetigt: steckbriefBestaetigt, foerderfaehigkeit: ff, bewertung, menschlich_pruefen: menschlichPruefen, editor_aenderungen: editor.aenderungen || [],
           spannungen, luecken, research, strategy, expert_gates: expertGates, kopf, checks, hinweise, checkliste, kalkulation, planung, projektmanagement, projektakte: akteNeu, leitfaden, abschnitte, einwaende, fragen, dokumente: docs, rest_platzhalter: restPlatzhalter, dateiname, html },
   binary: { antrag: { data: docxB64, mimeType: MIME, fileName: dateiname, fileExtension: 'docx' }, projektakte: { data: akteB64, mimeType: 'application/json', fileName: akteDateiname, fileExtension: 'json' }, beraterbericht: { data: berichtB64, mimeType: MIME, fileName: berichtDateiname, fileExtension: 'docx' } },
 }];

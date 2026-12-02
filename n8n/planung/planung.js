@@ -29,36 +29,75 @@ const Planung = (function () {
   // Größenklasse und Fördersatz – nie allein nach Beschäftigten "bestätigt"
   function einstufen(u, rw, antragsdatum, kontext) {
     const g = rw.groessenklassen, fs = rw.foerdersaetze_einzelprojekt;
-    const e = { klasse: null, foerdersatz: null, foerdersatz_moeglich_bis: null, status: 'vorläufig', gruende: [], offen: [], konflikte: [], fundstelle: fs.fundstelle };
+    // Prüfstichtag: Antragsdatum (Zeitpunkt der Antragstellung, vgl. A3.1.1 b). Ohne Antragsdatum: Vorprüfung mit heutigem Datum.
+    // Die RL nennt für "junge Unternehmen" (Fn. 69) keinen ausdrücklichen Stichtag – hier wird der Zeitpunkt der Antragstellung angesetzt.
+    const heute = (kontext && kontext.heute) || new Date().toISOString().slice(0, 10);
+    const stichtag = datum(antragsdatum) ? { iso: datum(antragsdatum).iso, art: 'Antragsdatum' } : { iso: heute, art: 'Vorprüfung (heutiges Datum, kein Antragsdatum)' };
+    const pct = x => Math.round(x * 100) + ' %';
+    const e = { klasse: null, foerdersatz: null, foerdersatz_moeglich_bis: null, bedingt: false, anzeige: '', grund: '', status: 'vorläufig', gruende: [], offen: [], konflikte: [],
+      fundstelle: fs.fundstelle, stichtag: stichtag.iso, stichtag_art: stichtag.art, standort: u.standort || null };
     const bEigen = num(u.beschaeftigte), bVerbund = num(u.beschaeftigte_inkl_verbund);
     const b = bVerbund != null ? bVerbund : bEigen;
     const umsatz = num(u.umsatz_eur), bilanz = num(u.bilanzsumme_eur);
+    const angabe = ['klein', 'mittel', 'nach_3_1_1_b'].includes(u.groesse_angabe) ? u.groesse_angabe : null; // vom Berater gewählt, falls Rohdaten fehlen
     if (kontext && num(kontext.beschaeftigte) != null && bEigen != null && num(kontext.beschaeftigte) !== bEigen)
       e.konflikte.push(`Beschäftigte widersprüchlich: Stammdaten ${kontext.beschaeftigte}, Planung ${bEigen}`);
-    if (b == null) { e.offen.push('Beschäftigtenzahl (inkl. verbundener/Partnerunternehmen)'); e.status = 'unklar'; return e; }
-    if (bVerbund == null) e.offen.push('Beschäftigte, Umsatz, Bilanzsumme inkl. verbundener/Partnerunternehmen (KMU-Erklärung)');
-    const finFehlt = umsatz == null && bilanz == null;
-    if (finFehlt) e.offen.push('Jahresumsatz und Jahresbilanzsumme');
-    const passt = k => b < g[k].beschaeftigte_unter && (finFehlt || (umsatz != null && umsatz <= g[k].umsatz_max_eur) || (bilanz != null && bilanz <= g[k].bilanzsumme_max_eur));
-    if (passt('klein')) e.klasse = 'klein';
-    else if (passt('mittel')) e.klasse = 'mittel';
-    else if (b < rw.antragsberechtigt.b_beschaeftigte_unter) e.klasse = 'nach_3_1_1_b';
-    else { e.klasse = 'nicht_antragsberechtigt'; e.status = 'ausgeschlossen'; e.gruende.push(`≥ ${rw.antragsberechtigt.b_beschaeftigte_unter} Beschäftigte: für Einzelprojekte nicht antragsberechtigt (${rw.antragsberechtigt.fundstelle})`); return e; }
-    if (e.klasse !== 'klein' && b < g.klein.beschaeftigte_unter) e.gruende.push('Weniger als 50 Beschäftigte, aber Umsatz UND Bilanzsumme über 10 Mio. € → nicht "klein"');
-    if (e.klasse === 'nach_3_1_1_b' && b < g.mittel.beschaeftigte_unter) e.gruende.push('Finanzschwellen für "mittel" überschritten → Unternehmen nach Nr. 3.1.1 b');
-    e.gruende.push(`${b} Beschäftigte${bVerbund != null ? ' inkl. Verbund' : ' (eigene; Verbund ungeprüft)'}` + (finFehlt ? ', Finanzdaten fehlen' : `, Umsatz ${eur(umsatz)}, Bilanzsumme ${eur(bilanz)}`));
+    if (b == null) {
+      if (!angabe) {
+        e.offen.push('Unternehmensgröße (Beschäftigte inkl. verbundener/Partnerunternehmen, Umsatz, Bilanzsumme)'); e.status = 'unklar';
+        e.anzeige = 'offen – Unternehmensgröße noch nicht bekannt'; e.grund = 'Unternehmensgröße fehlt'; return e;
+      }
+      e.klasse = angabe; e.gruende.push('Größenklasse laut Angabe des Beraters – nicht aus Rohdaten nach EU-KMU-Definition abgeleitet');
+      e.offen.push('Beschäftigte, Umsatz, Bilanzsumme inkl. verbundener/Partnerunternehmen (KMU-Erklärung)');
+    } else {
+      if (bVerbund == null) e.offen.push('Beschäftigte, Umsatz, Bilanzsumme inkl. verbundener/Partnerunternehmen (KMU-Erklärung)');
+      const finFehlt = umsatz == null && bilanz == null;
+      if (finFehlt) e.offen.push('Jahresumsatz und Jahresbilanzsumme');
+      const passt = k => b < g[k].beschaeftigte_unter && (finFehlt || (umsatz != null && umsatz <= g[k].umsatz_max_eur) || (bilanz != null && bilanz <= g[k].bilanzsumme_max_eur));
+      if (passt('klein')) e.klasse = 'klein';
+      else if (passt('mittel')) e.klasse = 'mittel';
+      else if (b < rw.antragsberechtigt.b_beschaeftigte_unter) e.klasse = 'nach_3_1_1_b';
+      else {
+        e.klasse = 'nicht_antragsberechtigt'; e.status = 'ausgeschlossen'; e.anzeige = 'nicht antragsberechtigt';
+        e.grund = `≥ ${rw.antragsberechtigt.b_beschaeftigte_unter} Beschäftigte inkl. verbundener/Partnerunternehmen`;
+        e.gruende.push(`≥ ${rw.antragsberechtigt.b_beschaeftigte_unter} Beschäftigte: für Einzelprojekte nicht antragsberechtigt (${rw.antragsberechtigt.fundstelle})`); return e;
+      }
+      if (e.klasse !== 'klein' && b < g.klein.beschaeftigte_unter) e.gruende.push('Weniger als 50 Beschäftigte, aber Umsatz UND Bilanzsumme über 10 Mio. € → nicht "klein"');
+      if (e.klasse === 'nach_3_1_1_b' && b < g.mittel.beschaeftigte_unter) e.gruende.push('Finanzschwellen für "mittel" überschritten → Unternehmen nach Nr. 3.1.1 b');
+      e.gruende.push(`${b} Beschäftigte${bVerbund != null ? ' inkl. Verbund' : ' (eigene; Verbund ungeprüft)'}` + (finFehlt ? ', Finanzdaten fehlen' : `, Umsatz ${eur(umsatz)}, Bilanzsumme ${eur(bilanz)}`));
+    }
     if (e.klasse === 'klein') {
-      const gr = datum(u.gruendungsdatum), ad = datum(antragsdatum);
-      // "nicht länger als zehn Jahre zurückliegt": Gründung + 10 Jahre ≥ Antragsdatum
-      const jung = (gr && ad) ? vergleich({ y: gr.y + rw.jung.max_jahre_seit_gruendung, m: gr.m, d: gr.d }, ad) >= 0 : null;
-      if (gr && ad) e.gruende.push(`Gründung ${gr.iso}: ${jung ? 'jung (≤ 10 Jahre)' : 'nicht jung (> 10 Jahre)'} (${rw.jung.fundstelle})`);
+      const gr = datum(u.gruendungsdatum), st = datum(stichtag.iso);
+      // "nicht länger als zehn Jahre zurückliegt": Gründung + 10 Jahre ≥ Stichtag (genau zehn Jahre zählen noch)
+      const jung = gr ? vergleich({ y: gr.y + rw.jung.max_jahre_seit_gruendung, m: gr.m, d: gr.d }, st) >= 0 : null;
+      if (gr) e.gruende.push(`Gründung ${gr.iso}: ${jung ? 'jung (≤ 10 Jahre)' : 'nicht jung (> 10 Jahre)'} zum Stichtag ${stichtag.iso} (${stichtag.art}; ${rw.jung.fundstelle})`);
       else e.offen.push('Gründungsdatum (für Satz "kleine junge Unternehmen")');
       const grw = u.grw_region === true ? true : u.grw_region === false ? false : null;
-      if (grw === null) e.offen.push(`GRW-Zugehörigkeit des Standorts${u.landkreis ? ' (' + u.landkreis + ')' : ''} – Berater bestätigt anhand der BMWK-Liste`);
-      if (jung === true || grw === true) { e.foerdersatz = fs.klein_jung; e.gruende.push(jung ? 'kleines junges Unternehmen' : 'kleines Unternehmen in GRW-Region'); }
-      else { e.foerdersatz = fs.klein; if (grw === null || jung === null) e.foerdersatz_moeglich_bis = fs.klein_grw; }
-    } else if (e.klasse === 'mittel') e.foerdersatz = fs.mittel;
-    else e.foerdersatz = fs.nach_3_1_1_b;
+      const sto = u.standort || {};
+      const kreisTxt = sto.kreis_name ? `${sto.kreis_name} (${sto.kreis})` : (u.landkreis || '');
+      if (grw === true) e.gruende.push(`Standort ${kreisTxt}: strukturschwache Region (${sto.fundstelle || 'GRW-Fördergebiet'})`);
+      else if (grw === false) e.gruende.push(`Standort ${kreisTxt}: nicht im GRW-Fördergebiet`);
+      else if (jung !== true) e.offen.push(`ZIM-Regionalstatus des Standorts${kreisTxt ? ' (' + kreisTxt + ')' : ''} – amtliche Gemeinde bestätigen`);
+      if (jung === true || grw === true) {
+        e.foerdersatz = fs.klein_jung;
+        e.grund = jung === true && grw === true ? 'kleines junges Unternehmen; zugleich strukturschwache Region'
+          : jung === true ? 'kleines junges Unternehmen (Gründung ≤ 10 Jahre)' : 'kleines Unternehmen in strukturschwacher Region';
+      } else {
+        e.foerdersatz = fs.klein;
+        if (grw === null || jung === null) {
+          e.foerdersatz_moeglich_bis = fs.klein_grw;
+          const was = jung === false && grw === null ? 'Standortprüfung' : jung === null && grw === false ? 'Prüfung des Gründungsdatums' : 'Prüfung von Gründungsdatum und Standort';
+          e.anzeige = `${pct(fs.klein)} Grundsatz, bis zu ${pct(fs.klein_grw)} nach ${was}`;
+          e.grund = 'kleines Unternehmen – erhöhter Satz noch offen (jung oder strukturschwache Region, jeder Grund genügt)';
+        } else e.grund = 'kleines Unternehmen, älter als zehn Jahre, Standort außerhalb der strukturschwachen Regionen';
+      }
+    } else if (e.klasse === 'mittel') { e.foerdersatz = fs.mittel; e.grund = 'mittleres Unternehmen (Standort und Gründungsdatum ohne Einfluss)'; }
+    else {
+      e.foerdersatz = fs.nach_3_1_1_b; e.grund = 'weiteres mittelständisches Unternehmen nach A3.1.1 b';
+      if (bVerbund == null) { e.bedingt = true; e.anzeige = `${pct(fs.nach_3_1_1_b)} – bedingt: nur antragsberechtigt, wenn inkl. verbundener/Partnerunternehmen weniger als ${rw.antragsberechtigt.b_beschaeftigte_unter} Beschäftigte (A3.1.1 b)`; }
+    }
+    if (angabe && !e.bedingt) { e.bedingt = true; e.anzeige = (e.anzeige || pct(e.foerdersatz)) + ' – bedingt: Größenklasse noch nicht nachgewiesen'; }
+    if (!e.anzeige) e.anzeige = pct(e.foerdersatz);
     if (!e.offen.length && !e.konflikte.length && u.kmu_erklaerung_geprueft === true) e.status = 'bestätigt';
     else if (!e.offen.length && !e.konflikte.length) e.offen.push('KMU-Erklärung/Einstufungserklärung durch Berater geprüft (Nr. 6.1.1 a)');
     return e;

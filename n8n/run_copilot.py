@@ -26,7 +26,7 @@ from openai import OpenAI
 
 HERE = Path(__file__).resolve().parent
 load_dotenv(HERE.parent / ".env")
-client = OpenAI(timeout=1200, max_retries=2)  # 20 min je Anfrage (Writer braucht bis ~10 min); hängende Anfragen (z. B. nach Ruhezustand) werden wiederholt
+client = OpenAI(timeout=240, max_retries=3)  # 20 min je Anfrage (Writer braucht bis ~10 min); hängende Anfragen (z. B. nach Ruhezustand) werden wiederholt
 LS = bool(os.getenv("LANGSMITH_API_KEY"))
 if LS:
     os.environ.setdefault("LANGSMITH_TRACING", "true")
@@ -44,6 +44,7 @@ ROLLEN = [("KI 1 · Analyst", "analyst", "1 Analyst & Steckbrief", ["zim_rules",
           ("KI 1b · Strategy", "strategy", "1b Strategy (Gate A)", ["zim_reviewer_criteria", "zim_rules", "evidence_policy"], ["Analyse"]),
           ("KI 2a · Fachexperte", "fachexperte", "2a Technischer Fachexperte (Teil A + C)", ["zim_application_schema", "zim_rules", "research_sources", "evidence_policy"], ["Analyse", "Strategy"]),
           ("KI 2b · Marktanalyst", "markt", "2b Marktanalyst (Teil B)", ["zim_application_schema", "zim_rules", "research_sources", "evidence_policy"], ["Analyse", "Strategy", "Technikteil"]),
+          ("KI 2c · Nachrecherche", "nachrecherche", "2c Nachrecherche (Lücken aus dem Entwurf)", ["vertrauenswuerdige_quellen"], ["Recherchebedarf", "Fachdossier"]),
           ("KI 3 · Reviewer", "reviewer", "3 Reviewer", ["zim_reviewer_criteria", "zim_rules"], ["Entwurf", "Steckbrief", "Strategy"]),
           ("KI 4 · Editor", "editor", "4 Editor", ["zim_application_schema", "evidence_policy"], ["Entwurf", "Rechnungen", "Gutachten", "Strategy"])]
 
@@ -105,6 +106,17 @@ def recherche(form, antworten):
     return r
 
 
+@traceable(name="2c Nachrecherche (Quellenprüfung, Code, keine KI)", run_type="retriever")
+def nachrecherche(form, antworten):
+    """Prüft die Fundstellen der Nachrecherche zu den Lücken aus dem Entwurf (Zitat muss wörtlich auf der Seite stehen)."""
+    r = sim(cmd="nachrecherche", form=form, antworten=antworten)
+    neu = r.get("nachrecherche_neu", [])
+    print(f"  2c Nachrecherche geprüft: {r.get('nachrecherche_gesucht', 0)} Fundstellen, {len(neu)} neue Quellen")
+    for k in neu:
+        print(f"     {k['id']} {k.get('quelle', '')} – zu: {str(k.get('zu_frage', ''))[:90]}")
+    return r
+
+
 @traceable(name="5 Belegprüfung (Code, keine KI)", run_type="tool")
 def belegpruefung(form, antworten):
     item = sim(cmd="code", form=form, antworten=antworten)
@@ -125,6 +137,8 @@ def lauf(form, fall):
         antworten[knoten] = agent(knoten, rolle, titel, kb, vg, form, antworten)
         if knoten == "KI 1a · Websuche":
             antworten["Recherche (Quellenprüfung)"] = recherche(form, antworten)
+        if knoten == "KI 2c · Nachrecherche":
+            antworten["Nachrecherche (Quellenprüfung)"] = nachrecherche(form, antworten)
     pr = belegpruefung(form, antworten)
     return pr["_item"]["json"]["status"], pr["_item"], antworten
 
@@ -147,6 +161,8 @@ def main():
     form["unterlagen"] = "\n\n".join(u["titel"] + "\n" + u["text"] for u in d.get("unterlagen", []))
     if d.get("steckbrief"):
         form["steckbrief_json"] = json.dumps(d["steckbrief"], ensure_ascii=False)
+    if d.get("berater_fassung"):
+        form["berater_fassung"] = json.dumps(d["berater_fassung"], ensure_ascii=False)
     if a.akte:
         form["projektakte_json"] = Path(a.akte).read_text(encoding="utf-8")
     if a.frist:

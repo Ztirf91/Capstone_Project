@@ -10,6 +10,7 @@ FÜR JEDE FUNDSTELLE
 - jahr: Erscheinungsjahr, falls auf der Seite angegeben, sonst leer.
 - zitat: 1–2 Sätze, WÖRTLICH und zeichengenau so, wie sie auf dieser Seite stehen (gleiche Sprache, gleiche Zahlen, keine Auslassungen, keine Umformulierung). Der Code ruft die Seite ab und prüft das Zitat – nicht wörtliche Zitate werden verworfen.
 - aussage: kurz, was das Zitat für das Vorhaben belegt.
+- zu_frage: die Suchanfrage des Analysten, zu der die Fundstelle gehört.
 - bereich: "Technik" oder "Markt"; abschnitte: wo im Antrag es hilft.
 
 REGELN
