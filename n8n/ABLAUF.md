@@ -6,18 +6,18 @@ Ein Antrag ist ein **Projekt mit beliebig vielen Treffen** bis zur Abgabefrist. 
 
 ```
 Formular ─► Projektakte ─► Analyse ─► Websuche ─► Recherche ─► Strategie ─► Fachexperte ─► Marktanalyst ─► Gutachter ─► Überarbeiter ─► Prüfcode ─► Word + Projektakte
-            (Code)          (KI)       (KI, nur     (Code:      (KI)         (KI: Teil A    (KI: Teil B)    (KI)         (KI)              (Code)
-                                       vertrauens-  Literatur +              + Arbeitsplan)
-                                       würdige      Zitat-
-                                       Seiten)      prüfung)
+            (Code)          (KI)       (KI,         (Code:      (KI)         (KI: Teil A    (KI: Teil B)    (KI)         (KI)              (Code)
+                                       seriöse      Zitat-              + Arbeitsplan)
+                                       Quellen)     prüfung)
+                                       
 ```
 
 | Schritt | Was passiert |
 |---|---|
 | **Projektakte** (Code) | Akte vom letzten Treffen + neues Material → alle Dokumente (M Stammdaten, N1… Gespräche/Antworten, U1… Unterlagen, R1 Quellenregister, P Planung) |
 | **Analyst** | Projekt-Steckbrief (Messlatte: das Projekt bleibt genau dies), Lücken, Förderfähigkeit, Suchanfragen |
-| **Websuche** | OpenAI-Websuche nur auf Domains aus `knowledge/program/vertrauenswuerdige_quellen.json` (Behörden, Statistikämter, Forschungsinstitute, Verbände) |
-| **Recherche** (Code) | Fachliteratur aus OpenAlex + **eigener Abruf jeder Webseite**: Kandidat nur, wenn das Zitat wörtlich auf der Seite steht |
+| **Websuche** | OpenAI-Websuche nach seriösen Quellen (Beratungshäuser, Verbände, Institute, Behörden, Statistikämter, Fachpresse); Sperrliste und Einordnung in `knowledge/program/vertrauenswuerdige_quellen.json` |
+| **Recherche** (Code) | **eigener Abruf jeder Webseite**: Kandidat nur, wenn das Zitat wörtlich auf der Seite steht; gesperrte Seiten nie, unbekannte mit Hinweis „Seriosität prüfen“ |
 | **Strategie** | Argumentationslinie (Gate A) |
 | **Fachexperte** | schreibt Teil A und den Arbeitsplan (je Arbeitspaket ausführlich) |
 | **Marktanalyst** | schreibt Teil B (Markteinführungskonzept); Rechnungen als Formel – der Code rechnet |

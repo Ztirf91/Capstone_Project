@@ -141,6 +141,15 @@ def uebernahme_text(k):
     return "\n".join(zeilen), ", ".join(quellen)
 
 
+# ---------------- Projekt-Steckbrief (vom Berater bestätigt/ergänzt) ----------------
+def steckbrief(k):
+    return _lies(ordner(k) / "steckbrief.json")
+
+
+def speichere_steckbrief(k, punkte, bestaetigt):
+    _schreib(ordner(k) / "steckbrief.json", {"punkte": punkte, "bestaetigt": bestaetigt, "datum": dt.date.today().isoformat() if bestaetigt else None})
+
+
 # ---------------- Planung ----------------
 def planung(k):
     return _lies(ordner(k) / "planung.json")
@@ -186,6 +195,8 @@ def starte_lauf(k, datum, notizen, antworten, unterlagen, quellen_text):
     antworten_ges = "\n".join(x for x in [antworten.strip(), uebernahme.strip()] if x)
     fall = {"stammdaten": p.get("stammdaten", {}), "notizen": notizen, "antworten_runde2": antworten_ges, "gate_b_freigabe": quellen_text,
             "unterlagen": [{"titel": "Unterlagen des Kunden", "text": unterlagen}] if unterlagen.strip() else [], "vorhandene_unterlagen": p.get("vorhandene_unterlagen", [])}
+    if steckbrief(k):
+        fall["steckbrief"] = steckbrief(k)
     _schreib(ziel / "eingabe.json", fall)
     befehl = [sys.executable, str(N8N / "run_copilot.py"), "--fall", str(ziel / "eingabe.json"), "--out", str(ziel), "--datum", datum]
     if alt:

@@ -66,6 +66,11 @@ if (planungNeu) { akte.planung = planungNeu.planung || planungNeu; akte.planung_
 const vu = Array.isArray(f.vorhandene_unterlagen) ? f.vorhandene_unterlagen : (gesetzt(f.vorhandene_unterlagen) ? String(f.vorhandene_unterlagen).split(/[,;]/) : []);
 akte.vorhandene_unterlagen = [...new Set((akte.vorhandene_unterlagen || []).concat(vu.map(x => String(x).trim()).filter(Boolean)))];
 
+// Projekt-Steckbrief: vom Berater bestätigt/ergänzt (aus der App) → verbindliche Grundlage, Dokument S
+let sbNeu = null;
+try { sbNeu = (f.steckbrief && typeof f.steckbrief === 'object') ? f.steckbrief : (gesetzt(f.steckbrief_json) ? JSON.parse(f.steckbrief_json) : null); } catch (e) { akteFehler += ' Steckbrief nicht lesbar: ' + e.message; }
+if (sbNeu && (sbNeu.punkte || []).length) { akte.steckbrief = { ...sbNeu, runde }; if (sbNeu.bestaetigt) neu.push('Projekt-Steckbrief bestätigt'); }
+
 // 4) Dokumente für Agenten und Prüfcode
 const sd = akte.stammdaten;
 const docs = [{ id: 'M', art: 'Stammdaten', titel: 'Stammdaten', runde: 0, text: KEYS.filter(k => gesetzt(sd[k])).map(k => k + ': ' + sd[k]).join(NL) }];
@@ -76,6 +81,9 @@ akte.dokumente.forEach(d => {
   else docs.push({ id: 'N' + (++n), art: d.art, titel: d.titel, runde: d.runde, text: d.text });
 });
 if (register.length) docs.push({ id: 'R1', art: 'Quellenregister', titel: 'Quellenregister (vom Berater freigegebene Recherche)', runde: runde, text: register.join(NL + NL) });
+if (akte.steckbrief && akte.steckbrief.bestaetigt && (akte.steckbrief.punkte || []).length)
+  docs.push({ id: 'S', art: 'Projekt-Steckbrief', titel: 'Projekt-Steckbrief (vom Berater bestätigt' + (akte.steckbrief.datum ? ' am ' + akte.steckbrief.datum : '') + ')', runde: akte.steckbrief.runde || runde,
+    text: akte.steckbrief.punkte.map(p => p.art + ': ' + p.inhalt).join(NL) });
 const pl = akte.planung;
 if (pl && (pl.arbeitspakete || []).length) {
   const ok = st => st !== 'Benchmark' && st !== 'offen'; const pers = {}; (pl.personal || []).forEach(x => { pers[x.id] = x.rolle; });

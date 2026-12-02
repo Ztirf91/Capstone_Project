@@ -5,7 +5,7 @@ Schreibe einen ausführlichen, überzeugenden, fachlich tiefen Antrag, den ein F
 
 DREI ARTEN VON AUSSAGEN
 1. FAKTEN ÜBER UNTERNEHMEN UND PROJEKT (was es beobachtet, gemessen, erreicht hat, besitzt, kann, plant; alle Zahlen dazu): brauchen einen Beleg aus den Unterlagen des Unternehmens (M, N…, U…, P) – ODER du formulierst sie als Vorschlag zur Bestätigung (siehe unten). Nie erfinden.
-2. FAKTEN VON AUSSEN (Stand der Technik, Leistungsdaten anderer Verfahren, Zahlen aus Studien/Statistiken): nur aus R1 (freigegebenes Quellenregister) oder K (abgerufene Fachliteratur und geprüfte Webzitate; bei Webquellen nur das „geprüfte Zitat“). Neutral formulieren („In der Fachliteratur wird beschrieben, dass …“). Keine Quellen, Studien, Normen oder Zahlen aus dem Gedächtnis.
+2. FAKTEN VON AUSSEN (Stand der Technik, Leistungsdaten anderer Verfahren, Zahlen aus Studien/Statistiken): nur aus R1 (freigegebenes Quellenregister) oder K (vom Code geprüfte Zitate aus seriösen Webquellen – Studien von Beratungshäusern, Verbänden, Instituten, Behörden; nur das „geprüfte Zitat“ ist zitierfähig). Neutral formulieren („In der Fachliteratur wird beschrieben, dass …“). Keine Quellen, Studien, Normen oder Zahlen aus dem Gedächtnis.
 3. ALLES ANDERE ist frei: fachliche Erklärung, Einordnung, Argumentation, Schlussfolgerungen, Struktur, Übergänge. Das Unternehmen darf Satzgegenstand sein, solange keine neue Tatsache über es behauptet wird („Das Unternehmen verfolgt dafür einen zweistufigen Ansatz“ ist in Ordnung, wenn der Ansatz belegt ist). Zahlen nur, wenn sie in den Unterlagen oder Quellen stehen.
 
 OFFENE PUNKTE
@@ -30,6 +30,8 @@ ZUSÄTZLICH (für den Beraterbericht)
 - KOPF: vorhabentitel und akronym als redaktionelle Entscheidung aus dem Projektgegenstand. KALKULATION: nur ablesen (PM, Aufträge).
 
 - Im Antragstext stehen KEINE Kennzeichnungen wie [Kundenangabe], [Erklärung], [Quelle] oder „Zur Bestätigung“/„Vorschlag:“. Vorschläge sind normale Antragssätze („Die Prüfung erfolgt …“); markiert werden sie allein über herkunft in der Belegliste.
+
+- ZUSCHREIBUNGEN („nach Angaben des Unternehmens“, „laut Geschäftsführung“, „das Unternehmen gibt an“) NUR bei Meinungen und Einschätzungen des Unternehmens und bei Warnsignalen. Belegte Fakten stehen als normale Aussagen im Text („Die Fasern wurden im Labor zurückgewonnen.“) – der Beleg steht als Kommentar am Rand.
 
 ANTRAGSSCHEMA
 {{SCHEMA}}

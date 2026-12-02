@@ -97,9 +97,9 @@ def agent(knoten, rolle, titel, kb_teile, vorgaenger, form, antworten):
     return out["_roh"]
 
 
-@traceable(name="1a Recherche (OpenAlex, Code, keine KI)", run_type="retriever")
+@traceable(name="1a Recherche (Quellenprüfung, Code, keine KI)", run_type="retriever")
 def recherche(form, antworten):
-    """Echte Fachliteratur zu den Suchanfragen des Analysten – nur fachliche Suchbegriffe verlassen das System."""
+    """Prüft die Fundstellen der Websuche durch eigenen Seitenabruf (Zitat muss wörtlich auf der Seite stehen)."""
     r = sim(cmd="recherche", form=form, antworten=antworten)
     print(f"  1a Recherche: {len(r.get('anfragen', []))} Anfragen, {len(r.get('kandidaten', []))} Kandidaten" + (f", Fehler: {r['fehler']}" if r.get("fehler") else ""))
     return r
@@ -124,7 +124,7 @@ def lauf(form, fall):
     for knoten, rolle, titel, kb, vg in ROLLEN:
         antworten[knoten] = agent(knoten, rolle, titel, kb, vg, form, antworten)
         if knoten == "KI 1a · Websuche":
-            antworten["Recherche (OpenAlex)"] = recherche(form, antworten)
+            antworten["Recherche (Quellenprüfung)"] = recherche(form, antworten)
     pr = belegpruefung(form, antworten)
     return pr["_item"]["json"]["status"], pr["_item"], antworten
 
@@ -145,6 +145,8 @@ def main():
     form["notizen"] = d["notizen"]
     form["vorhandene_unterlagen"] = d.get("vorhandene_unterlagen", [])
     form["unterlagen"] = "\n\n".join(u["titel"] + "\n" + u["text"] for u in d.get("unterlagen", []))
+    if d.get("steckbrief"):
+        form["steckbrief_json"] = json.dumps(d["steckbrief"], ensure_ascii=False)
     if a.akte:
         form["projektakte_json"] = Path(a.akte).read_text(encoding="utf-8")
     if a.frist:

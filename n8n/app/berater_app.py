@@ -67,7 +67,7 @@ def seite_projekte():
         c = st.columns([4, 1, 5, 1, 4, 1, 4])
         c[0].markdown('<div class="gb-schritt"><b>1 · Treffen erfassen</b><br>Sie tragen ein, was Sie vom Kunden haben: Gesprächsnotizen, Antworten auf offene Fragen, Unterlagen, Projektplanung.</div>', unsafe_allow_html=True)
         c[1].markdown('<div class="gb-pfeil">→</div>', unsafe_allow_html=True)
-        c[2].markdown('<div class="gb-schritt"><b>2 · Co-Pilot schreibt (ca. 25 Min.)</b><br>Analyse → Recherche in Fachliteratur und bei Behörden/Instituten → <b>Fachexperte</b> schreibt Technik und Arbeitsplan → <b>Marktanalyst</b> schreibt das Markteinführungskonzept → <b>Gutachter</b> prüft wie die Bewertung → Überarbeitung → <b>Prüfcode</b> streicht alles Erfundene.</div>', unsafe_allow_html=True)
+        c[2].markdown('<div class="gb-schritt"><b>2 · Co-Pilot schreibt (ca. 25 Min.)</b><br>Analyse → Websuche nach Studien (Beratungshäuser, Verbände, Institute, Behörden), jedes Zitat vom Code geprüft → <b>Fachexperte</b> schreibt Technik und Arbeitsplan → <b>Marktanalyst</b> schreibt das Markteinführungskonzept → <b>Gutachter</b> prüft wie die Bewertung → Überarbeitung → <b>Prüfcode</b> streicht alles Erfundene.</div>', unsafe_allow_html=True)
         c[3].markdown('<div class="gb-pfeil">→</div>', unsafe_allow_html=True)
         c[4].markdown('<div class="gb-schritt"><b>3 · Sie prüfen</b><br>Antrag lesen. Rechts daneben: Vorschläge mit dem Kunden klären, zitierte Quellen gegenlesen, Prüfhinweise abhaken.</div>', unsafe_allow_html=True)
         c[5].markdown('<div class="gb-pfeil">→</div>', unsafe_allow_html=True)
@@ -208,7 +208,7 @@ def antrag_html(a, punkte):
         ps = nach_satz.get(s, [])
         kl = (["best"] if any(p["typ"] == "vorschlag" for p in ps) else []) + (["pruef"] if any(p["typ"] == "hinweis" for p in ps) else []) \
             + (["quelle"] if any(p["typ"] == "quelle" for p in ps) else []) + (["beleg"] if s in belegt and not ps else [])
-        tip = f"Beleg ({belegt[s].get('quelle_dok')}): „{belegt[s].get('zitat', '')[:200]}“" if s in belegt else ""
+        tip = f"Beleg aus {belegt[s].get('quelle_name') or 'den Unterlagen'}: „{belegt[s].get('zitat', '')[:200]}“" if s in belegt else ""
         marken = "".join(f'<sup class="nr nr-{p["typ"]}">{p["nr"]}</sup>' for p in ps)
         t = t.replace(s, f"\x01{n}\x02", 1)
         platz[n] = f'<span class="{" ".join(kl)}" title="{html.escape(tip)}">{html.escape(s)}</span>{marken}'
@@ -252,14 +252,17 @@ def seite_ergebnis():
         st.markdown("""Links steht der **Antrag**, Abschnitt für Abschnitt. Rechts daneben steht alles, was **Sie** in diesem Abschnitt tun müssen – mit Nummern, die im Text wieder auftauchen.
 
 - <span style="background:#ccf3f3">&nbsp;Türkis&nbsp;</span> = **Vorschlag** des Co-Piloten (z. B. Prüfmethode, Vorgehen). Er steht im Antrag, muss aber vom Kunden bestätigt werden.
-- <span style="border-bottom:2px solid #2563eb">Blau unterstrichen</span> = stützt sich auf eine **Quelle** (Fachartikel oder Behörde/Institut). Rechts sehen Sie die zitierte Stelle und den Link – kurz prüfen, dann freigeben.
+- <span style="border-bottom:2px solid #2563eb">Blau unterstrichen</span> = stützt sich auf eine **Quelle** (z. B. Studie eines Beratungshauses, Verbands, Instituts oder einer Behörde). Rechts sehen Sie die zitierte Stelle und den Link – kurz prüfen, dann freigeben.
 - <span style="text-decoration:underline wavy #d97706">Orange gewellt</span> = **Prüfhinweis** des Prüfcodes. Der Satz bleibt stehen; bitte ansehen.
 - <span style="background:#fff1a8">&nbsp;[OFFEN]&nbsp;</span> = Information, die nur der Kunde liefern kann → steht als Frage in der Fragenliste.
-- <span style="border-bottom:1px dotted #0f766e">Fein unterstrichen</span> = belegt durch Unterlagen des Kunden (Mauszeiger zeigt den Beleg).
+- <span style="border-bottom:1px dotted #0f766e">Fein unterstrichen</span> = belegt durch Unterlagen des Kunden (Mauszeiger zeigt, aus welcher Unterlage der Beleg stammt).
 
 Ihre Entscheidungen werden sofort gespeichert und beim **nächsten Treffen** automatisch übernommen.""", unsafe_allow_html=True)
 
-    t = st.tabs(["📄 Antrag prüfen", f"❓ Fragen an den Kunden ({len(offene)})", "🗓 Nächstes Treffen", "⚖ Gutachter-Sicht", "📚 Weitere gefundene Literatur", "⬇ Dateien"])
+    sb = pj.steckbrief(k)
+    if not (sb or {}).get("bestaetigt"):
+        st.warning("**Projekt-Steckbrief noch nicht bestätigt.** Er legt fest, was genau das Projekt ist – der Co-Pilot darf es erklären, aber nicht verändern. Bitte im Reiter „Projekt-Steckbrief“ mit dem Kunden durchgehen und bestätigen.")
+    t = st.tabs(["📄 Antrag prüfen", "🧭 Projekt-Steckbrief", f"❓ Fragen an den Kunden ({len(offene)})", "🗓 Nächstes Treffen", "⚖ Gutachter-Sicht", "📚 Weitere gefundene Quellen", "⬇ Dateien"])
     with t[0]:
         teile = {"A": "Teil A – Projektbeschreibung", "B": "Teil B – Markteinführungskonzept", "C": "Teil C – Arbeitsplan"}
         zaehl = {tl: sum(len(je[a["id"]][0]) for a in abschn if a["teil"] == tl) for tl in teile}
@@ -305,7 +308,7 @@ Ihre Entscheidungen werden sofort gespeichert und beim **nächsten Treffen** aut
                             st.markdown(f"<span class='nr nr-quelle'>{pt['nr']}</span> **Quelle – kurz gegenlesen** <span class='gb-klein'>({pt['abschnitt']})</span>", unsafe_allow_html=True)
                             st.markdown(f"<span class='gb-klein'>Zitierte Stelle:</span><br><i>„{html.escape(str(pt['x'].get('zitat', ''))[:400])}“</i>", unsafe_allow_html=True)
                             if kd:
-                                st.markdown(f"<span class='gb-klein'>{'🌐 Webseite' if kd.get('typ') == 'Web' else '📄 Fachartikel'}: [{html.escape(kd.get('titel', ''))}]({kd.get('link', '')}) – {html.escape(kd.get('quelle', '') or '')} {kd.get('jahr') or ''}</span>", unsafe_allow_html=True)
+                                st.markdown(f"<span class='gb-klein'>🌐 [{html.escape(kd.get('titel', ''))}]({kd.get('link', '')}) – <b>{html.escape(kd.get('quelle', '') or '')}</b> {kd.get('jahr') or ''}<br>Art der Quelle: {html.escape(kd.get('kategorie') or 'Fachartikel')}</span>", unsafe_allow_html=True)
                                 frei = kd.get("status") == "freigegeben"
                                 ja = st.checkbox("Geprüft – Quelle passt und ist richtig wiedergegeben" if not frei else "Bereits freigegeben", value=frei or ent["quellen"].get(kd["id"], False), disabled=frei, key=f"q_{kd['id']}_{h}")
                                 if not frei and ja != ent["quellen"].get(kd["id"], False):
@@ -323,6 +326,20 @@ Ihre Entscheidungen werden sofort gespeichert und beim **nächsten Treffen** aut
                                     + (f"<br><span class='gb-klein'>Antwort bis {q['antwort_bis']}</span>" if q.get("antwort_bis") else ""), unsafe_allow_html=True)
                         st.caption("Antwort beim nächsten Treffen auf der Seite „Treffen erfassen“ eintragen.")
     with t[1]:
+        st.markdown("""**Der Projekt-Steckbrief beschreibt genau das Projekt des Kunden** – Ziel, Zielwerte, technischer Ansatz, Arbeitspakete, Anwendung. Er ist die Messlatte für den ganzen Antrag: Der Co-Pilot darf alles erklären und ausformulieren, aber kein neues Ziel, kein anderes Verfahren und keinen anderen Zielwert einführen.
+Gehen Sie ihn mit dem Kunden durch, korrigieren oder ergänzen Sie Punkte und bestätigen Sie ihn. Ab dem nächsten Treffen ist der bestätigte Steckbrief verbindlich.""")
+        basis = (sb or {}).get("punkte") or [{"art": x.get("art"), "inhalt": x.get("inhalt"), "beleg": f"{x.get('quelle_name') or x.get('quelle_dok')}: „{x.get('zitat', '')}“"} for x in e.get("steckbrief", [])]
+        df_sb = st.data_editor(pd.DataFrame(basis, columns=["art", "inhalt", "beleg"]), num_rows="dynamic", use_container_width=True, key="ed_steckbrief",
+                               column_config={"art": st.column_config.SelectboxColumn("Art", options=["Ausgangslage", "Ziel", "Zielwert", "Ansatz", "Tätigkeit", "Anwendung", "Abgrenzung"], required=True),
+                                              "inhalt": st.column_config.TextColumn("Inhalt", width="large", required=True), "beleg": st.column_config.TextColumn("Beleg (aus den Unterlagen)", disabled=True)})
+        punkte_sb = [{"art": r["art"], "inhalt": str(r["inhalt"]).strip(), "beleg": r.get("beleg") if isinstance(r.get("beleg"), str) else "vom Berater ergänzt"} for r in df_sb.to_dict("records") if r.get("art") and str(r.get("inhalt") or "").strip()]
+        c1, c2, c3 = st.columns([1, 1, 3])
+        if c1.button("Entwurf speichern"):
+            pj.speichere_steckbrief(k, punkte_sb, False); st.success("Gespeichert (noch nicht bestätigt)."); st.rerun()
+        if c2.button("✓ Steckbrief bestätigen", type="primary"):
+            pj.speichere_steckbrief(k, punkte_sb, True); st.success("Bestätigt – gilt ab dem nächsten Treffen als verbindliche Grundlage."); st.rerun()
+        c3.caption(("✅ Bestätigt am " + sb["datum"]) if (sb or {}).get("bestaetigt") else "Noch nicht bestätigt. Ergänzte Punkte gelten als Angabe des Beraters.")
+    with t[2]:
         if offene:
             df = pd.DataFrame([{"Nr.": q["id"], "Frage": q["frage"], "An": str(q.get("adressat", "")).replace("Kunde: ", ""), "Prio": q.get("prioritaet"),
                                 "Abschnitte": ", ".join(q.get("abschnitte") or []), "Status": q.get("status"), "Antwort bis": q.get("antwort_bis") or "–"} for q in sorted(offene, key=lambda q: q.get("prioritaet", 3))])
@@ -331,7 +348,7 @@ Ihre Entscheidungen werden sofort gespeichert und beim **nächsten Treffen** aut
             st.download_button("Fragen als E-Mail-Text herunterladen", mail, file_name="Fragen_an_Kunden.txt")
         else:
             st.info("Keine offenen Fragen.")
-    with t[2]:
+    with t[3]:
         st.markdown("**Tagesordnung für das nächste Treffen**")
         for i, x in enumerate(pm.get("tagesordnung", [])):
             st.markdown(f"{i + 1}. {x}")
@@ -341,7 +358,7 @@ Ihre Entscheidungen werden sofort gespeichert und beim **nächsten Treffen** aut
         if len(pm.get("verlauf", [])) > 1:
             st.line_chart(pd.DataFrame([{"Treffen": r["nr"], "Wörter im Antrag": r["kennzahlen"]["woerter_antrag"], "offene Fragen": r["kennzahlen"]["fragen_offen"]} for r in pm["verlauf"]]).set_index("Treffen"))
         st.page_link(SEITEN["treffen"], label="→ Nächstes Treffen erfassen", icon="📝")
-    with t[3]:
+    with t[4]:
         ff = e.get("foerderfaehigkeit", {})
         st.markdown(f"**Förderfähigkeit (Einschätzung):** {ff.get('einschaetzung', '–')} – {ff.get('begruendung', '')}")
         if e.get("bewertung"):
@@ -349,16 +366,16 @@ Ihre Entscheidungen werden sofort gespeichert und beim **nächsten Treffen** aut
         st.markdown("**Wichtigste Einwände des Gutachter-Assistenten**")
         for x in e.get("einwaende", [])[:8]:
             st.markdown(f"- **{x['abschnitt_id']} · {x['kategorie']}:** {x['einwand']}  \n  → _{x.get('verbesserung', '')}_")
-    with t[4]:
+    with t[5]:
         zit = set(qu)
         rest = [kd for kd in kandidaten if kd["id"] not in zit and kd.get("status") != "freigegeben"]
-        st.caption("Vom Co-Piloten gefunden (existieren nachweislich), aber im Antrag NICHT zitiert. Zum Stöbern – wenn etwas passt, beim nächsten Treffen unter „Selbst recherchierte Quellen“ mit der passenden Stelle eintragen.")
+        st.caption("Vom Co-Piloten gefunden und geprüft (das Zitat steht wörtlich auf der Seite), aber im Antrag NICHT verwendet. Zum Stöbern – wenn etwas passt, beim nächsten Treffen unter „Selbst recherchierte Quellen“ eintragen.")
         for kd in rest:
             txt_ = kd.get("zitat_geprueft") or kd.get("abstract") or ""
-            with st.expander(f"{'🌐' if kd.get('typ') == 'Web' else '📄'} {kd.get('titel', '')[:110]} ({kd.get('jahr') or kd.get('quelle', '')})"):
+            with st.expander(f"🌐 {kd.get('titel', '')[:100]} – {kd.get('quelle', '')} ({kd.get('kategorie') or 'Fachartikel'})"):
                 st.markdown(f"[Original öffnen]({kd.get('link', '')}) · {html.escape(kd.get('quelle', '') or '')}")
                 st.write(txt_[:1200] or "Keine Zusammenfassung verfügbar.")
-    with t[5]:
+    with t[6]:
         lo = pj.lauf_ordner(k)
         st.caption("Der Antrag enthält Belege, Quellen und Prüfhinweise als Kommentare am Rand. Der Beraterbericht fasst Projektstand, Fragen und Tagesordnung zusammen.")
         for datei, label_ in (("Antragsentwurf_Demo.docx", "Antrag (Word, mit Kommentaren)"), ("Beraterbericht.docx", "Beraterbericht (Word)"), ("projektakte.json", "Projektakte (Sicherung)")):

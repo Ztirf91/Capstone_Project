@@ -10,7 +10,7 @@
    - **Alles andere ist frei:** Erklärung, Fachwissen, Argumentation, Ableitung, Struktur. Zahlen nur, wenn sie in Unterlagen oder Quellen stehen.
    - Offene Punkte: Redaktionelles entscheidet die KI; Vorgehen/Pläne als Vorschlag zur Bestätigung; Fakten, die nur der Kunde kennt, als `[OFFEN]` + Frage.
    - **Prüfung:** Gelöscht wird nur bei echtem Risiko – erfundene Zahl (in keinem Dokument), Quelle ohne Prüfung, Quellenverweis aus dem Gedächtnis, Anreizeffekt, neues Ziel/Zielwert/Verfahren/Tätigkeit. Alles andere bleibt im Text und wird als Kommentar zur Prüfung markiert.
-   - Ausführlich schreiben (Umfang je Abschnitt laut Schema), mit Substanz statt Wiederholung. Vermutungen bleiben Vermutungen, Meinungen bleiben Meinungen.
+   - Ausführlich schreiben (Umfang je Abschnitt laut Schema), mit Substanz statt Wiederholung. Vermutungen bleiben Vermutungen, Meinungen bleiben Meinungen. Zuschreibungen („nach Angaben des Unternehmens“) nur bei Meinungen/Einschätzungen und Warnsignalen – belegte Fakten als normale Aussage, Beleg am Rand.
 
 2. **Vorschlag (Klasse 2)** — nur in `vorschlaege` / auf dem Beraterblatt.
    - Hypothesen, Argumentationsideen, typische Barrieren, Neuheitsformulierung, Prozessfenster, erfundene Titel, Prüfnamen, die der Kunde nicht genannt hat.

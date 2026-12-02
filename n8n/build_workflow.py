@@ -18,7 +18,7 @@ rd = lambda p: (HERE / p).read_text(encoding="utf-8")
 cfg = json.loads(rd("model_config.json"))
 schema = json.loads((P / "zim_application_schema.json").read_text(encoding="utf-8"))
 VERTRAUEN = json.loads((P / "vertrauenswuerdige_quellen.json").read_text(encoding="utf-8"))
-DOMAINS = [d["domain"] for d in VERTRAUEN["domains"]][:20]
+# Websuche offen für seriöse Quellen; Einordnung und Sperrliste prüft der Code (recherche.js)
 RULES = (P / "zim_rules.md").read_text(encoding="utf-8")
 CRITERIA = (P / "zim_reviewer_criteria.md").read_text(encoding="utf-8")
 POLICY = (P / "evidence_policy.md").read_text(encoding="utf-8")
@@ -86,7 +86,7 @@ SMA = O({
                                                 "variablen": {"type": "array", "items": VARIABLE}, "ergebnis_einheit": s})},
     "recherche_bedarf": {"type": "array", "items": O({"frage": s, "quelle_vorschlag": s, "abschnitte": {"type": "array", "items": E(*ids)}})},
     "marktfragen": {"type": "array", "items": FRAGE}})
-SWEB = O({"fundstellen": {"type": "array", "items": O({"url": s, "titel": s, "institution": s, "zitat": s, "aussage": s,
+SWEB = O({"fundstellen": {"type": "array", "items": O({"url": s, "titel": s, "institution": s, "jahr": s, "zitat": s, "aussage": s,
                                                      "bereich": E("Technik", "Markt"), "abschnitte": {"type": "array", "items": E(*ids)}})}})
 SSTR = O({
     "foerderstory": s,
@@ -112,7 +112,7 @@ rf = lambda name, sch: {"type": "json_schema", "json_schema": {"name": name, "st
 # Dokumente (M, N…, U…, R1, P) baut der Code-Knoten "Projektakte" (projektakte.js) – über beliebig viele Treffen
 FORM = "$('Projektakte').first().json.form"
 PROJEKT_A = "'PROJECT KNOWLEDGE (einzige Quelle für Projektfakten; Dokumente aus allen bisherigen Treffen):\\n\\n' + $('Projektakte').first().json.dokumente.map(d => '### Dokument ' + d.id + ' – ' + d.titel + '\\n' + d.text).join('\\n\\n')"
-PROJEKT = "'PROJECT KNOWLEDGE (einzige Quelle für Projektfakten; Dokumente aus allen bisherigen Treffen):\\n\\n' + $('Recherche (OpenAlex)').first().json.dokumente.map(d => '### Dokument ' + d.id + ' – ' + d.titel + '\\n' + d.text).join('\\n\\n')"
+PROJEKT = "'PROJECT KNOWLEDGE (einzige Quelle für Projektfakten; Dokumente aus allen bisherigen Treffen):\\n\\n' + $('Recherche (Quellenprüfung)').first().json.dokumente.map(d => '### Dokument ' + d.id + ' – ' + d.titel + '\\n' + d.text).join('\\n\\n')"
 INHALT = lambda node: "$('" + node + "').first().json.choices[0].message.content"
 MERGED = ("(() => { const f = JSON.parse(" + INHALT("KI 2a · Fachexperte") + "); const m = JSON.parse(" + INHALT("KI 2b · Marktanalyst") + ");"
           " const b = (m.abschnitte || []).filter(a => /^B/.test(a.id)); return { kopf: f.kopf, kalkulation: f.kalkulation,"
@@ -144,7 +144,7 @@ def expr_web(rolle, system, user_js, schema_name, sch):
     c = cfg[rolle]
     PROMPTS[rolle] = system
     return ("={{ JSON.stringify({ model: " + j(c["model"]) + ", reasoning: { effort: " + j(c["reasoning_effort"]) + " }"
-            + ", tools: [ { type: 'web_search', filters: { allowed_domains: " + jl(DOMAINS) + " } } ]"
+            + ", tools: [ { type: 'web_search' } ]"
             + ", instructions: $('ZIM Knowledge Base').first().json.prompts." + rolle
             + ", input: " + user_js + ", text: { format: " + jl({"type": "json_schema", "name": schema_name, "strict": True, "schema": sch}) + " } }) }}")
 
@@ -237,7 +237,7 @@ nodes = [
     {"id": nid("kb"), "name": "ZIM Knowledge Base", "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [220, 0],
      "parameters": {"mode": "runOnceForAllItems", "language": "javaScript", "jsCode": KB_CODE}},
     http("KI 1 · Analyst", [400, 0]), http_web("KI 1a · Websuche", [455, 0]),
-    {"id": nid("recherche"), "name": "Recherche (OpenAlex)", "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [510, 0],
+    {"id": nid("recherche"), "name": "Recherche (Quellenprüfung)", "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [510, 0],
      "parameters": {"mode": "runOnceForAllItems", "language": "javaScript", "jsCode": rd("recherche.js")}},
     http("KI 1b · Strategy", [620, 0]), http("KI 2a · Fachexperte", [840, 0]),
     http("KI 2b · Marktanalyst", [1060, 0]), http("KI 3 · Reviewer", [1280, 0]), http("KI 4 · Editor", [1500, 0]),
@@ -248,7 +248,7 @@ nodes = [
 ]
 order = [n["name"] for n in nodes]
 pos = {"Unterlagen eingeben": [-200, 220], "Projektakte": [0, 220], "ZIM Knowledge Base": [840, -140],
-       "KI 1 · Analyst": [400, 220], "KI 1a · Websuche": [460, 360], "Recherche (OpenAlex)": [560, 360], "KI 1b · Strategy": [620, 220], "KI 2a · Fachexperte": [840, 220],
+       "KI 1 · Analyst": [400, 220], "KI 1a · Websuche": [460, 360], "Recherche (Quellenprüfung)": [560, 360], "KI 1b · Strategy": [620, 220], "KI 2a · Fachexperte": [840, 220],
        "KI 2b · Marktanalyst": [1060, 220], "KI 3 · Reviewer": [1280, 220], "KI 4 · Editor": [1500, 220],
        "Belegprüfung + Antrag": [1720, 220], "Ergebnis anzeigen": [1940, 220]}
 for n in nodes:

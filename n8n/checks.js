@@ -3,7 +3,7 @@
 // Ausgabe: JSON, HTML (Antrag + Beraterblatt), Word-Antrag (A–C gereinigt) + binary.
 const KB = __KB__;
 const PA = $('Projektakte').first().json; // Projektakte: alle Treffen bisher + dieses Treffen
-const RE = (() => { try { return $('Recherche (OpenAlex)').first().json || null; } catch (e) { return null; } })(); // echte Literatur-Kandidaten K
+const RE = (() => { try { return $('Recherche (Quellenprüfung)').first().json || null; } catch (e) { return null; } })(); // echte Literatur-Kandidaten K
 const dokumente = () => (RE && RE.dokumente) || PA.dokumente;
 const QUELL_DOCS = ['R1', 'K']; // Quellenregister (freigegeben) und Recherche-Kandidaten (Freigabe ausstehend)
 
@@ -91,6 +91,10 @@ const red = (() => {
 })();
 const pr = { einwaende: gutachten.einwaende || [], fragen: (analyse.fragen || []).concat(fach.fachfragen || [], markt.marktfragen || [], gutachten.fragen || []) };
 const docs = dokumente(form);
+const KURZNAME = d => d.id === 'M' ? 'Stammdaten' : d.id === 'P' ? 'Projektplanung' : d.id === 'R1' ? 'freigegebene Quellen' : d.id === 'K' ? 'recherchierte Quellen'
+  : d.id === 'S' ? 'Projekt-Steckbrief' : (d.art === 'Kundenantworten' ? 'Antworten des Kunden' : d.art === 'Unterlagen' ? 'Unterlagen des Kunden' : 'Gesprächsnotizen') + (d.runde ? ' (Treffen ' + d.runde + ')' : '');
+const dokName = id => { const ns = String(id || '').split(/[^A-Z0-9]+/).filter(Boolean).map(i => docs.find(d => d.id === i)).filter(Boolean).map(KURZNAME);
+  return !ns.length ? 'den Unterlagen' : ns.length > 2 ? 'den Unterlagen des Kunden' : ns.join(' bzw. '); };
 const G = KB.gliederung;
 const spannungen = analyse.spannungen || [];
 const luecken = analyse.luecken || [];
@@ -135,7 +139,7 @@ const FIRMENKERN = String(form.firma || '').replace(/\([^)]*\)/g, ' ').replace(/
 const UNTERNEHMEN_RE = /\b(?:das|dem|des|die)\s+(?:Unternehmen|Firma|Antragsteller(?:in)?)\b|\b(?:die|der|dem)\s+Geschäftsführ|\bder Kunde\b/i;
 const ueberFirma = s => UNTERNEHMEN_RE.test(s) || FIRMENKERN.some(w => String(s).toLowerCase().includes(w));
 const QUELLVERWEIS = /et al\.|\bStudien?\b|\bdoi\b|https?:|www\.|\(\s*[A-ZÄÖÜ][a-zäöüß-]+,?\s+(?:19|20)\d{2}\s*\)|\blaut\s+(?:einer|der|dem|des)?\s*\S*\s*(?:Bericht|Statistik|Erhebung|Untersuchung|Marktanalyse)|\b(?:DIN|ISO|VDI|ASTM)\s*(?:EN\s*)?(?:ISO\s*)?\d/i;
-const SLOP = /bahnbrechend|revolution(?:är|ier)|wegweisend|zukunftsweisend|ganzheitlich|Schlüsseltechnologie|Paradigmenwechsel|einzigartig|game.?changer|state of the art|in der heutigen (?:Zeit|schnelllebigen)|von entscheidender Bedeutung|enormes? Potenzial|völlig neue Maßstäbe/i;
+const SLOP = /bahnbrechend|revolution(?:är|ier)|wegweisend|zukunftsweisend|ganzheitlich|Schlüsseltechnologie|Paradigmenwechsel|einzigartig|game.?changer|state of the art|in der heutigen (?:Zeit|schnelllebigen)|von (?:entscheidender|großer|zentraler) Bedeutung|enormes? Potenzial|völlig neue Maßstäbe|spielt eine (?:entscheidende|zentrale|wichtige|maßgebliche) Rolle|es ist (?:wichtig|entscheidend) zu (?:betonen|beachten)|zusammenfassend lässt sich|einen (?:wichtigen|wesentlichen|entscheidenden) Beitrag (?:leisten|zu leisten)|Mehrwert (?:schaffen|bieten|generieren)|maßgeschneidert|innovative Lösung|nicht zuletzt/i;
 const ohneOffen = s => String(s || '').replace(/\[OFFEN[^\]]*\]/g, ' ');
 
 // Pass 1: Grundprüfung je Beleg
@@ -161,9 +165,9 @@ const rohAbschnitte = G.abschnitte.map(g => {
     const mitZitat = herkunft === 'Kundenangabe' || herkunft === 'Quelle';
     if (mitZitat) {
       const d = docsVon(x.quelle_dok);
-      if (!d) befunde.push(herkunft === 'Quelle' ? 'Quelle nicht im Quellenregister (nur freigegebene Recherche R1)' : 'Kundenangabe ohne Dokument (' + x.quelle_dok + ')');
+      if (!d) befunde.push(herkunft === 'Quelle' ? 'Quelle weder vom Berater freigegeben noch vom Co-Piloten geprüft' : 'Kundenangabe ohne Dokument (' + x.quelle_dok + ')');
       else { const zp = zitatPruefen(d.text, x.zitat); if (!zp.ok) befunde.push('Zitat nicht wörtlich in ' + x.quelle_dok); else if (zp.tippfehler) x.hinweis_zitat = 'Tippfehler im Zitat toleriert – Wortlaut prüfen'; }
-      if (herkunft === 'Quelle' && !String(x.quelle_dok).split(/[^A-Z0-9]+/).filter(Boolean).every(id => QUELL_DOCS.includes(id))) befunde.push('Quelle nicht im Quellenregister (nur freigegebene Recherche R1 oder abgerufene Literatur K)');
+      if (herkunft === 'Quelle' && !String(x.quelle_dok).split(/[^A-Z0-9]+/).filter(Boolean).every(id => QUELL_DOCS.includes(id))) befunde.push('Quelle weder vom Berater freigegeben noch vom Co-Piloten geprüft');
       const zq = zahlen(x.zitat).map(z => z.wert), zz = new Set(zq);
       if (x.art === 'Rechnung') { zz.add(Math.round(zq.reduce((n, v) => n + v, 0) * 10) / 10); RECHENWERTE.forEach(v => zz.add(v)); }
       zahlen(ohneOffen(x.satz)).filter(z => !zz.has(z.wert)).forEach(z => befunde.push('Zahl ' + z.roh + (x.art === 'Rechnung' ? ' rechnerisch nicht nachvollziehbar' : ' nicht im Zitat')));
@@ -221,16 +225,21 @@ const ALLE_ZAHLEN = new Set(docs.flatMap(d => zahlen(d.text).map(z => z.wert)).c
 const istHart = (b, x) => {
   const z = b.match(/^Zahl ([0-9.,]+)/);
   if (z) { const v = zahlen(z[1])[0]; return !v || !ALLE_ZAHLEN.has(v.wert); } // nur Zahlen, die in KEINEM Dokument stehen, gelten als erfunden
-  if (/Quellenverweis ohne Eintrag|Quelle nicht im Quellenregister|Anreizeffekt/.test(b)) return true;
+  if (/Quellenverweis ohne Eintrag|Quelle nicht im Quellenregister|Quelle weder vom Berater freigegeben|Anreizeffekt/.test(b)) return true;
   if (/Zitat nicht wörtlich/.test(b) && x.herkunft === 'Quelle') return true;
   if (/Weicht vom Projekt-Steckbrief ab \((neues Ziel|neues Verfahren)/.test(b)) return true;
   return false;
 };
 const WEICH_TEXT = b => b.replace(/^Erklärung mit Aussage über das Unternehmen – braucht Kundenbeleg|^Satz ohne Herkunft mit Aussage über das Unternehmen – braucht Kundenbeleg/, 'Aussage über das Unternehmen ohne Beleg – bitte prüfen oder als Vorschlag kennzeichnen')
-  .replace(/^Zitat nicht wörtlich in (.*)$/, 'Beleg nicht wörtlich in $1 gefunden – bitte prüfen').replace(/^Kundenangabe ohne Dokument.*$/, 'Beleg-Dokument unklar – bitte prüfen');
+  .replace(/^Zitat nicht wörtlich in (.*)$/, (m, ids) => { const n = dokName(ids); return 'Die angegebene Belegstelle wurde ' + (/^den /.test(n) ? 'in ' + n : 'in „' + n + '“') + ' nicht wörtlich gefunden – bitte prüfen, ob die Aussage stimmt'; })
+  .replace(/^Kundenangabe ohne Dokument.*$/, 'Unklar, aus welcher Unterlage die Angabe stammt – bitte prüfen')
+  .replace(/^Zahl ([0-9.,]+) (nicht im Zitat|ohne Beleg.*)$/, 'Die Zahl $1 steht nicht in der angegebenen Belegstelle – bitte prüfen')
+  .replace(/^Ableitung ohne belegte Basis$/, 'Schlussfolgerung ohne erkennbare Grundlage im Text – bitte prüfen')
+  .replace(/^Notizsatz in Ich-\/Wir-Form übernommen – umformulieren$/, 'Satz in Wir-Form – in die dritte Person umformulieren')
+  .replace(/^Floskel\/Werbesprache$/, 'Werbesprache – sachlicher formulieren');
 const abschnitte = rohAbschnitte.map(({ g, a, aussagen: roh }) => {
   const aussagen = roh.map(x => { const hart = x.befunde.filter(b => istHart(b, x)), weich = x.befunde.filter(b => !istHart(b, x)).map(WEICH_TEXT);
-    return { ...x, befunde: hart, hinweise: weich, ok: hart.length === 0, gesperrt: hart.length > 0 }; });
+    return { ...x, quelle_name: x.quelle_dok && x.quelle_dok !== '–' ? dokName(x.quelle_dok) : '', befunde: hart, hinweise: weich, ok: hart.length === 0, gesperrt: hart.length > 0 }; });
   const gesperrtNorm = new Set(aussagen.filter(x => x.gesperrt).map(x => norm(x.satz)));
   const antragSaetze = splitSaetze(a.text).filter(s => {
     if (gesperrtNorm.has(norm(s))) return false;
@@ -252,7 +261,8 @@ const abschnitte = rohAbschnitte.map(({ g, a, aussagen: roh }) => {
     notizstil, wortgleich, bestaetigen, annahmen, argumentation: g.argumentation || [], entfernt: aussagen.filter(x => x.gesperrt).map(x => x.satz) };
 });
 // Projekt-Steckbrief (Analyst) – Zitate geprüft; Messlatte für die Projekttreue, Berater bestätigt an Gate A
-const steckbrief = (analyse.steckbrief || []).map(p => { const d = docs.find(k => k.id === p.quelle_dok); return { ...p, ok: !!d && zitatPruefen(d.text, p.zitat).ok }; });
+const steckbriefBestaetigt = !!((PA.akte || {}).steckbrief || {}).bestaetigt;
+const steckbrief = (analyse.steckbrief || []).map(p => { const d = docs.find(k => k.id === p.quelle_dok); return { ...p, quelle_name: dokName(p.quelle_dok), ok: !!d && zitatPruefen(d.text, p.zitat).ok }; });
 const annahmenAlle = abschnitte.flatMap(a => a.annahmen);
 
 // 1b) Rechnungen des Marktanalysten – der Code rechnet; Ergebnis in den Text nur, wenn alle Werte belegt sind
@@ -570,7 +580,7 @@ const checks = {
   saetze_ohne_herkunft: alle.filter(x => x.ohne_herkunft).length,
   zur_bestaetigung: abschnitte.reduce((n, a) => n + a.bestaetigen.length, 0),
   annahmen_blatt: annahmenAlle.length,
-  quellen_nicht_im_register: alle.filter(x => x.befunde.some(b => /Quellenregister/.test(b))).length,
+  quellen_nicht_im_register: alle.filter(x => x.befunde.some(b => /Quellenregister|Quelle weder vom Berater freigegeben/.test(b))).length,
   abweichung_projekt: alle.filter(x => x.abweichung_projekt).length,
   floskeln: alle.filter(x => x.befunde.includes('Floskel/Werbesprache')).length,
   beschriftung_korrigiert: alle.filter(x => x.korrigiert).length,
@@ -582,7 +592,7 @@ const checks = {
   fachdossier_literatur_noetig: (fach.fachdossier || []).filter(f => f.sicherheit === 'Literatur nötig').length,
   steckbrief_punkte: steckbrief.length + ' (' + steckbrief.filter(p => !p.ok).length + ' ohne gültiges Zitat)',
 };
-const einreichungsreif = checks.offen === 0 && checks.zur_bestaetigung === 0 && checks.saetze_mit_kandidat_quelle === 0 && checks.notizstil === 0 && checks.belege_mit_befund === 0 && checks.zahlen_ohne_beleg === 0
+const einreichungsreif = steckbriefBestaetigt && checks.offen === 0 && checks.zur_bestaetigung === 0 && checks.saetze_mit_kandidat_quelle === 0 && checks.notizstil === 0 && checks.belege_mit_befund === 0 && checks.zahlen_ohne_beleg === 0
   && ff.einschaetzung === 'voraussichtlich förderfähig' && !kundenRoh.some(f => f.prioritaet === 1) && !bewertung.some(b => ['schwach', 'fehlt'].includes(b.note));
 const status = einreichungsreif ? 'Entwurf vollständig – fachliche Freigabe durch den Berater erforderlich' : 'NICHT EINREICHUNGSREIF – offene Informationen, Befunde oder Schwächen (siehe Beraterbericht)';
 const pkText = norm([form.notizen, form.unterlagen, form.firma, JSON.stringify(form)].join(' '));
@@ -648,6 +658,7 @@ const nachAdressat = {}; offeneFragen.slice().sort((a, b) => a.prioritaet - b.pr
 const bestaetigenListe = abschnitte.flatMap(a => a.bestaetigen.map(t => ({ abschnitt: a.id, text: t })));
 const tagesordnung = [
   'Stand des Antrags seit dem letzten Treffen: ' + (vorher ? aenderungen.map(x => x.was + ' ' + x.vorher + ' → ' + x.jetzt).join('; ') : 'erstes Treffen – Projekt und Ziele klären'),
+  !steckbriefBestaetigt ? 'Projekt-Steckbrief mit dem Kunden durchgehen und bestätigen (Messlatte: genau dieses Projekt)' : null,
   bestaetigenListe.length ? 'Vorschläge im Antrag bestätigen oder korrigieren (' + bestaetigenListe.length + ', im Antrag türkis markiert)' : null,
   offeneFragen.length ? 'Offene Fragen klären: ' + Object.entries(nachAdressat).map(([a, qs]) => a + ' (' + qs.length + ')').join(', ') : null,
   leitfaden.fehlende_unterlagen.length ? 'Fehlende Unterlagen anfordern (' + leitfaden.fehlende_unterlagen.length + ')' : null,
@@ -671,7 +682,7 @@ const wTabelle = rows => `<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:tblB
 const absatzXml = t => String(t || '').split(/\n+/).filter(x => x.trim()).map(x => wPara(x)).join('') || wPara('[OFFEN: Inhalt fehlt – siehe Beraterblatt]');
 // Word-Kommentare am Rand: Beleg je Faktenaussage, Quelle mit Link, Vorschlag zur Bestätigung, Prüfhinweise
 const kommentare = [];
-const dokTitel = id => String(id || '').split(/[^A-Z0-9]+/).filter(Boolean).map(i => (docs.find(d => d.id === i) || {}).titel || i).join(' + ');
+const dokTitel = dokName;
 const kommentarText = x => {
   const teile = [];
   if (x.herkunft === 'Kundenangabe' && x.zitat) teile.push('Beleg (' + dokTitel(x.quelle_dok) + '): „' + String(x.zitat).slice(0, 220) + '“');
@@ -752,9 +763,9 @@ const beraterXml =
   wPara('Geprüft und freigegeben durch (Berater): ______________________   Datum: __________') +
   wPara('Entwurf mit KI-Unterstützung. Antragsteller haftet für alle Angaben (§ 264 StGB). Recherchequellen: knowledge/program/research_sources.md. Datenschutz: privacy_trust.md.', { i: true, c: '555555' }) +
   wPara('Anhang – Details für die Projektarbeit', { style: 'Heading1' }) +
-  wPara('Recherche – automatisch abgerufene Quellen (Fachliteratur und geprüfte Webquellen)', { style: 'Heading2' }) +
+  wPara('Recherche – gefundene und geprüfte Quellen (Websuche)', { style: 'Heading2' }) +
   (RE && (RE.kandidaten || []).length ? wPara('Existiert nachweislich (Titel, Jahr, Link aus der Datenbank). Freigabe im nächsten Lauf: Nummern ins Feld „Literatur-Kandidaten freigeben“ (z. B. K1, K4). Genutzte, nicht freigegebene Kandidaten verhindern die Einreichungsreife.', { i: true, c: '555555' }) +
-    wTabelle([['Nr.', 'Titel / Herausgeber', 'Art', 'Link', 'Status', 'im Antrag zitiert']].concat(RE.kandidaten.map(k => [k.id, k.titel + (k.quelle ? ' – ' + k.quelle : '') + (k.jahr ? ' (' + k.jahr + ')' : ''), k.typ === 'Web' ? 'Webquelle, Zitat geprüft' : 'Fachliteratur', k.link, k.status,
+    wTabelle([['Nr.', 'Titel / Herausgeber', 'Art', 'Link', 'Status', 'im Antrag zitiert']].concat(RE.kandidaten.map(k => [k.id, k.titel + (k.quelle ? ' – ' + k.quelle : '') + (k.jahr ? ' (' + k.jahr + ')' : ''), (k.kategorie || (k.typ === 'Web' ? 'Webquelle' : 'Fachartikel')) + ', Zitat geprüft', k.link, k.status,
       alle.some(x => x.ok && x.herkunft === 'Quelle' && (x.quelle_dok === 'K' || x.quelle_dok === 'R1') && String(x.zitat).length > 10 && norm((k.abstract || '') + ' ' + (k.zitat_geprueft || '') + ' ' + k.titel).includes(norm(x.zitat).slice(0, 40))) ? 'ja' : '–']))) +
     ((RE.fehler || []).length ? wPara('Abruf-Fehler: ' + RE.fehler.join('; '), { c: 'B42318' }) : '') +
     ((RE.web_ungeprueft || []).length ? wPara('Webfundstellen, die der Code nicht bestätigen konnte – NICHT im Antrag, bitte selbst prüfen:', { b: true }) + RE.web_ungeprueft.map(w => wPara('☐ ' + (w.titel || w.url) + ' – ' + w.url + ' (' + w.grund + ')') + wPara('„' + w.zitat + '“', { i: true, c: '555555' })).join('') : '')
@@ -769,8 +780,8 @@ const beraterXml =
   wPara('☐ Gate C – Kundenkontakt: ' + expertGates.C_kunde.plain + (hatN2 ? ' · N2 liegt vor.' : '')) +
   wPara('☐ Gate D – Freigabe: ' + expertGates.D_freigabe.plain) +
   wPara('Runde 2: Antworten ins Formularfeld „antworten_runde2“ (z. B. F1: …) und Workflow erneut starten.', { i: true, c: '555555' }) +
-  wPara('Projekt-Steckbrief – Gate A bestätigen (Messlatte: das Projekt bleibt genau dies)', { style: 'Heading2' }) +
-  (steckbrief.length ? wTabelle([['Art', 'Inhalt', 'Beleg']].concat(steckbrief.map(p => [p.art, p.inhalt, p.quelle_dok + ': „' + p.zitat + '“' + (p.ok ? '' : ' ⚠ Zitat nicht gefunden')]))) : wPara('Kein Steckbrief.')) +
+  wPara('Projekt-Steckbrief – ' + (steckbriefBestaetigt ? 'vom Berater bestätigt' : 'noch NICHT bestätigt (in der App bestätigen)'), { style: 'Heading2' }) +
+  (steckbrief.length ? wTabelle([['Art', 'Inhalt', 'Beleg']].concat(steckbrief.map(p => [p.art, p.inhalt, dokName(p.quelle_dok) + ': „' + p.zitat + '“' + (p.ok ? '' : ' ⚠ Zitat nicht gefunden')]))) : wPara('Kein Steckbrief.')) +
   wPara('☐ Steckbrief entspricht dem Vorhaben des Kunden (Berater)') +
   wPara('Strategy – Argumentplan', { style: 'Heading2' }) +
   ((strategy.plan || []).map(p => wPara(`${p.abschnitt_id} [${p.beleg_status}] ${p.behauptung} (${p.kriterium}) – fehlt: ${p.wenn_fehlt}`)).join('') || wPara('Kein Plan.')) +
@@ -863,7 +874,7 @@ const MIME = 'application/vnd.openxmlformats-officedocument.wordprocessingml.doc
 function markiert(a) {
   let t = a.antragstext || a.text || ''; const m = [];
   const setze = (s, html) => { if (!s) return; const i = t.indexOf(s); if (i < 0) return; m.push(html); t = t.slice(0, i) + '\u0001' + (m.length - 1) + '\u0002' + t.slice(i + s.length); };
-  a.aussagen.filter(x => !x.gesperrt).forEach(x => setze(x.satz, `<span style="border-bottom:2px solid ${x.ok ? '#8fd0c6' : '#e5484d'}${x.herkunft === 'Zur Bestätigung' ? ';background:#d7f5f5' : ''}" title="${esc(x.herkunft)}${x.zitat ? ' – ' + esc(x.quelle_dok) + ': „' + esc(x.zitat) + '“' : ''}">${esc(x.satz)}</span>`));
+  a.aussagen.filter(x => !x.gesperrt).forEach(x => setze(x.satz, `<span style="border-bottom:2px solid ${x.ok ? '#8fd0c6' : '#e5484d'}${x.herkunft === 'Zur Bestätigung' ? ';background:#d7f5f5' : ''}" title="${esc(x.herkunft)}${x.zitat ? ' – ' + esc(dokName(x.quelle_dok)) + ': „' + esc(x.zitat) + '“' : ''}">${esc(x.satz)}</span>`));
   return esc(t).replace(/\[OFFEN[^\]]*\]/g, s => `<span style="background:#fff3a8">${s}</span>`).replace(/\u0001(\d+)\u0002/g, (s, i) => m[+i]).replace(/\n/g, '<br>');
 }
 const box = a => `<div style="border:1px solid #dde1e8;border-radius:8px;padding:10px 14px;margin:8px 0;background:#fff"><b>${esc(a.id)} · ${esc(a.titel)}</b><p style="margin:6px 0">${markiert(a) || '<i style="color:#888">[leer – siehe Beraterblatt]</i>'}</p>
@@ -934,7 +945,7 @@ ${menschlichPruefen.map(m => `<div>☐ ${esc(m)}</div>`).join('') || '<p>Keine.<
 ${planung ? Planung.kurzHtml(planung) : ''}<h3>Projekt-Steckbrief (Gate A)</h3>${steckbrief.map(p => `<div>${p.ok ? '✓' : '⚠'} <b>${esc(p.art)}:</b> ${esc(p.inhalt)} <span style="color:#777">(${esc(p.quelle_dok)})</span></div>`).join('') || '<p>–</p>'}<h3>Vom Kunden zu bestätigen</h3>${abschnitte.flatMap(a => a.bestaetigen.map(t => `<div>☐ ${esc(a.id)}: ${esc(t)}</div>`)).join('') || '<p>Keine.</p>'}<h3>Marktanalyse – Rechnungen</h3>${rechnungen.map(r => `<div>${esc(r.id)} (${esc(r.abschnitt_id)}): ${esc(r.beschreibung)} = <b>${esc(r.ergebnis_text || '–')}</b> ${r.im_text ? '✓ im Antrag' : '· nur Blatt' + (r.fehlend.length ? ' – fehlt: ' + esc(r.fehlend.join(', ')) : '')}<br><span style="color:#555;font-size:13px">${esc(r.formel)}</span></div>`).join('') || '<p>Keine.</p>'}<h3>Recherche – abgerufene Quellen (Freigabe: K-Nummern im nächsten Lauf)</h3>${RE && (RE.kandidaten || []).length ? RE.kandidaten.map(k => `<div style="font-size:13.5px">${esc(k.id)} · ${k.typ === 'Web' ? '🌐 ' : '📄 '}${esc(k.titel)} ${esc(k.quelle ? '– ' + k.quelle : '')} (${esc(k.jahr || '–')}) · <a href="${esc(k.link)}" style="color:#1d4ed8">${esc(k.link)}</a> <i>[${esc(k.status)}]</i></div>`).join('') : '<p>Keine.</p>'}${RE && (RE.web_ungeprueft || []).length ? '<h3>Webfundstellen – nicht bestätigt, bitte selbst prüfen</h3>' + RE.web_ungeprueft.map(w => `<div style="font-size:13.5px">☐ <a href="${esc(w.url)}">${esc(w.titel || w.url)}</a> – ${esc(w.grund)}</div>`).join('') : ''}<h3>Fachdossier – Literatur nötig</h3>${(fach.fachdossier || []).filter(f => f.sicherheit !== 'gesichertes Grundlagenwissen').map(f => `<div>☐ ${esc(f.thema)} [${esc(f.sicherheit)}] – ${esc(f.erklaerung)}<br><span style="color:#555;font-size:13px">Suchbegriffe: ${esc(f.suchbegriffe)}</span></div>`).join('') || '<p>Keine.</p>'}<h3>Offene Annahmen</h3>${annahmenAlle.map(n => `<div>${esc(n.abschnitt_id)}: ${esc(n.annahme)}<br><span style="color:#555">→ ${esc(n.rueckfrage)}</span></div>`).join('') || '<p>Keine.</p>'}<p style="font-size:12px;color:#666;margin-top:16px">KI schreibt Klasse-1-Sätze, Code sperrt Befunde und rechnet, der Berater entscheidet. Datenschutz: privacy_trust.md. Keine automatische Nachricht an den Kunden, keine Einreichung.</p></div>`;
 
 return [{
-  json: { status, einreichungsreif, foerderfaehigkeit: ff, bewertung, menschlich_pruefen: menschlichPruefen, editor_aenderungen: editor.aenderungen || [],
+  json: { status, einreichungsreif, steckbrief, steckbrief_bestaetigt: steckbriefBestaetigt, foerderfaehigkeit: ff, bewertung, menschlich_pruefen: menschlichPruefen, editor_aenderungen: editor.aenderungen || [],
           spannungen, luecken, research, strategy, expert_gates: expertGates, kopf, checks, hinweise, checkliste, kalkulation, planung, projektmanagement, projektakte: akteNeu, leitfaden, abschnitte, einwaende, fragen, dokumente: docs, rest_platzhalter: restPlatzhalter, dateiname, html },
   binary: { antrag: { data: docxB64, mimeType: MIME, fileName: dateiname, fileExtension: 'docx' }, projektakte: { data: akteB64, mimeType: 'application/json', fileName: akteDateiname, fileExtension: 'json' }, beraterbericht: { data: berichtB64, mimeType: MIME, fileName: berichtDateiname, fileExtension: 'docx' } },
 }];

@@ -20,18 +20,18 @@ process.stdin.on('end', async () => {
     daten['Projektakte'] = (await new AsyncFunction('$', '$input', node('Projektakte').parameters.jsCode).call(helfer, $, { first: () => ({ json: form, binary: {} }) }))[0].json;
   }
   if (node('ZIM Knowledge Base')) daten['ZIM Knowledge Base'] = new Function('$', '$input', node('ZIM Knowledge Base').parameters.jsCode)($, null)[0].json;
-  // Recherche (OpenAlex): einmal je Lauf abrufen (cmd "recherche") und vom Runner als Antwort mitgeben; ohne Abruf: nur Akte-Dokumente
-  if (node('Recherche (OpenAlex)') && !daten['Recherche (OpenAlex)']) {
+  // Recherche (Quellenprüfung): einmal je Lauf abrufen (cmd "recherche") und vom Runner als Antwort mitgeben; ohne Abruf: nur Akte-Dokumente
+  if (node('Recherche (Quellenprüfung)') && !daten['Recherche (Quellenprüfung)']) {
     if (cmd === 'recherche') {
       const helfer = { helpers: { httpRequest: async o => { const u = new URL(o.url); Object.entries(o.qs || {}).forEach(([k, v]) => u.searchParams.set(k, v));
         const r = await fetch(u, { headers: o.headers || {}, signal: AbortSignal.timeout(o.timeout || 20000) }); if (!r.ok) throw new Error('HTTP ' + r.status); return o.json === false ? r.text() : r.json(); } } };
-      daten['Recherche (OpenAlex)'] = (await new AsyncFunction('$', '$input', node('Recherche (OpenAlex)').parameters.jsCode).call(helfer, $, null))[0].json;
-    } else daten['Recherche (OpenAlex)'] = { dokumente: daten['Projektakte'].dokumente, kandidaten: (daten['Projektakte'].akte || {}).kandidaten || [], anfragen: [], fehler: ['nicht abgerufen'] };
+      daten['Recherche (Quellenprüfung)'] = (await new AsyncFunction('$', '$input', node('Recherche (Quellenprüfung)').parameters.jsCode).call(helfer, $, null))[0].json;
+    } else daten['Recherche (Quellenprüfung)'] = { dokumente: daten['Projektakte'].dokumente, kandidaten: (daten['Projektakte'].akte || {}).kandidaten || [], anfragen: [], fehler: ['nicht abgerufen'] };
   }
   let out;
   if (cmd === 'code') out = new Function('$', '$input', node('Belegprüfung + Antrag').parameters.jsCode)($, { first: () => ({ json: daten['KI 4 · Editor'] }) })[0];
   else if (cmd === 'akte') out = daten['Projektakte'];
-  else if (cmd === 'recherche') out = daten['Recherche (OpenAlex)'];
+  else if (cmd === 'recherche') out = daten['Recherche (Quellenprüfung)'];
   else out = JSON.parse(ausdruck(node(cmd).parameters.jsonBody, daten['Projektakte'] ? daten['Projektakte'].form : form, $));
   process.stdout.write(JSON.stringify(out));
 });

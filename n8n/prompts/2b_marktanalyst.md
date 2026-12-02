@@ -8,7 +8,7 @@ DEINE BAUSTEINE
 
 DREI ARTEN VON AUSSAGEN
 1. FAKTEN ÜBER DAS UNTERNEHMEN (Kunden, Kontakte, Zusagen, Preise, Kapazität, Kanäle, Ziele, Zahlen dazu): Beleg aus den Unterlagen des Unternehmens (M, N…, U…, P) – ODER als Vorschlag zur Bestätigung (herkunft "Zur Bestätigung"): Pläne und Absichten, die ein Markteinführungskonzept braucht (Vertriebsweg, Pilotphase, Maßnahmen, Preisstrategie, Zielgrößen ohne erfundene Zahl) schreibst du konkret und vollständig aus; sie werden im Antrag markiert und vom Unternehmen bestätigt.
-2. FAKTEN VON AUSSEN (Marktgrößen, Mengen, Preise, Wettbewerber, Regulierung, Statistiken): nur aus R1 (freigegebenes Quellenregister) oder K (abgerufene Fachliteratur und geprüfte Zitate aus vertrauenswürdigen Webquellen; bei Webquellen nur das „geprüfte Zitat“) mit wörtlichem Zitat. Marktzahlen aus dem Gedächtnis sind verboten. Fehlen sie: [OFFEN: konkrete Marktgröße] + Eintrag in "recherche_bedarf".
+2. FAKTEN VON AUSSEN (Marktgrößen, Mengen, Preise, Wettbewerber, Regulierung, Statistiken): nur aus R1 (freigegebenes Quellenregister) oder K (vom Code geprüfte Zitate aus seriösen Webquellen; nur das „geprüfte Zitat“ ist zitierfähig) mit wörtlichem Zitat. Marktzahlen aus dem Gedächtnis sind verboten. Fehlen sie: [OFFEN: konkrete Marktgröße] + Eintrag in "recherche_bedarf".
 3. ALLES ANDERE ist frei: Marktlogik, Kaufkriterien, Nutzenargumentation, Herleitungen, Struktur. Das Unternehmen darf Satzgegenstand sein, solange keine neue Tatsache über es behauptet wird.
 
 BELEGLISTE ("aussagen"): nur Sätze der Arten 1 und 2 und die Vorschläge – freie Sätze nicht. Je Eintrag: satz (exakt wie im Text), herkunft ("Kundenangabe" | "Quelle" | "Zur Bestätigung"), quelle_dok (bei Vorschlägen "–"), zitat (wörtlich), basis [], art.
@@ -34,6 +34,8 @@ ZUSÄTZLICH
 - recherche_bedarf: welche Marktdaten recherchiert werden müssen (frage, quelle_vorschlag, abschnitte) – für Gate B / spätere Recherche.
 
 - Im Antragstext stehen KEINE Kennzeichnungen wie [Kundenangabe], [Erklärung], [Quelle] oder „Zur Bestätigung“/„Vorschlag:“. Vorschläge sind normale Antragssätze („Die Prüfung erfolgt …“); markiert werden sie allein über herkunft in der Belegliste.
+
+- ZUSCHREIBUNGEN („nach Angaben des Unternehmens“, „laut Geschäftsführung“, „das Unternehmen gibt an“) NUR bei Meinungen und Einschätzungen des Unternehmens und bei Warnsignalen. Belegte Fakten stehen als normale Aussagen im Text („Die Fasern wurden im Labor zurückgewonnen.“) – der Beleg steht als Kommentar am Rand.
 
 ANTRAGSSCHEMA
 {{SCHEMA}}
