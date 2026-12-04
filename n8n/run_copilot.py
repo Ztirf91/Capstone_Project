@@ -39,6 +39,7 @@ else:
         return lambda f: f
 
 CFG = json.loads((HERE / "model_config.json").read_text(encoding="utf-8"))
+ABSCHNITTSWEISE = {"fachexperte", "markt"}  # jeder Abschnitt ein eigener, paralleler Aufruf (mehr Tiefe je Abschnitt)
 ROLLEN = [("KI 1 · Analyst", "analyst", "1 Analyst & Steckbrief", ["zim_rules", "zim_application_schema", "evidence_policy"], []),
           ("KI 1a · Websuche", "websuche", "1a Websuche (vertrauenswürdige Quellen)", ["vertrauenswuerdige_quellen"], ["Suchanfragen", "Steckbrief"]),
           ("KI 1b · Strategy", "strategy", "1b Strategy (Gate A)", ["zim_reviewer_criteria", "zim_rules", "evidence_policy"], ["Analyse"]),
@@ -90,7 +91,11 @@ def agent(knoten, rolle, titel, kb_teile, vorgaenger, form, antworten):
     def _agent(liest):
         t0 = time.time()
         body = sim(cmd=knoten, form=form, antworten=antworten)
-        r = (client.responses.create(**body) if "tools" in body else client.chat.completions.create(**body)).model_dump()
+        if rolle in ABSCHNITTSWEISE:
+            import abschnittsweise
+            r = abschnittsweise.schreiben(client, body, rolle)
+        else:
+            r = (client.responses.create(**body) if "tools" in body else client.chat.completions.create(**body)).model_dump()
         u = r.get("usage") or {}
         print(f"  {titel}: {time.time() - t0:.0f} s, {u.get('prompt_tokens', u.get('input_tokens'))} in / {u.get('completion_tokens', u.get('output_tokens'))} out")
         return {"ergebnis": json.loads(antwort_text(r)), "_roh": r}
@@ -140,6 +145,26 @@ def lauf(form, fall):
         if knoten == "KI 2c · Nachrecherche":
             antworten["Nachrecherche (Quellenprüfung)"] = nachrecherche(form, antworten)
     pr = belegpruefung(form, antworten)
+    # Offene Fragen mit den neuen Inputs abgleichen (Antworten stehen meist unsortiert in Notizen und Mails)
+    try:
+        import fragen_buendeln
+        ab, bericht = fragen_buendeln.abgleichen(client, {**CFG["reviewer"], "reasoning_effort": "medium"}, pr["_item"]["json"])
+        print(f"  Fragen abgleichen: {bericht}")
+        if ab:
+            form["fragen_abgleich"] = ab
+            pr = belegpruefung(form, antworten)
+    except Exception as ex:  # Verbesserung, kein Pflichtschritt – ohne Abgleich gilt die Zuordnung je Frage
+        print(f"  Fragen abgleichen übersprungen: {ex}")
+    # Fragen an den Kunden bündeln (Doppelungen, schon Beantwortetes) – danach Prüfcode erneut (ohne KI-Kosten)
+    try:
+        import fragen_buendeln
+        b, bericht = fragen_buendeln.buendeln(client, {**CFG["reviewer"], "reasoning_effort": "medium"}, pr["_item"]["json"])
+        print(f"  Fragen bündeln: {bericht}")
+        if b:
+            form["fragen_buendelung"] = b
+            pr = belegpruefung(form, antworten)
+    except Exception as ex:  # Bündeln ist eine Verbesserung, kein Pflichtschritt
+        print(f"  Fragen bündeln übersprungen: {ex}")
     return pr["_item"]["json"]["status"], pr["_item"], antworten
 
 
@@ -161,8 +186,18 @@ def main():
     form["unterlagen"] = "\n\n".join(u["titel"] + "\n" + u["text"] for u in d.get("unterlagen", []))
     if d.get("steckbrief"):
         form["steckbrief_json"] = json.dumps(d["steckbrief"], ensure_ascii=False)
+    if d.get("eingaenge"):
+        form["eingaenge"] = json.dumps(d["eingaenge"], ensure_ascii=False)
     if d.get("berater_fassung"):
         form["berater_fassung"] = json.dumps(d["berater_fassung"], ensure_ascii=False)
+    if d.get("abbildungen"):  # vom Berater übernommene Abbildungen (Pfade) → als Base64 ins Formular, der Prüfcode bettet sie in Word ein
+        import base64 as _b64
+        form["abbildungen"] = json.dumps([{**{k: v for k, v in x.items() if k != "pfad"}, "b64": _b64.b64encode(Path(x["pfad"]).read_bytes()).decode()}
+                                          for x in d["abbildungen"] if Path(x.get("pfad", "")).exists()], ensure_ascii=False)
+    if d.get("hausregeln"):  # freigegebene Erfahrungsregeln der Beratung (aus Bescheiden und Berater-Feedback)
+        form["hausregeln"] = d["hausregeln"]
+    if d.get("berater_hinweis"):  # Notiz aus dem Berater-Urteil: Arbeitsauftrag an den Lektor (keine Fakten)
+        form["berater_hinweis"] = d["berater_hinweis"]
     if a.akte:
         form["projektakte_json"] = Path(a.akte).read_text(encoding="utf-8")
     if a.frist:
@@ -198,7 +233,7 @@ def main():
     res["usage"] = {k: v["usage"] for k, v in roh.items() if isinstance(v, dict) and "usage" in v}
     out = Path(a.out) if a.out else HERE / "demo" / ("" if fall == "demo_dossier" else fall)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "roh_ki_antworten.json").write_text(json.dumps({"form": form, "antworten": roh}, ensure_ascii=False), encoding="utf-8")
+    (out / "roh_ki_antworten.json").write_text(json.dumps({"form": {k: v for k, v in form.items() if k != "abbildungen"}, "antworten": roh}, ensure_ascii=False), encoding="utf-8")  # Bilder liegen im Projektordner
     (out / "ergebnis.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "ergebnis.html").write_text('<!doctype html><meta charset="utf-8"><title>ZIM-Co-Pilot – Ergebnis</title><body style="background:#fafafa;padding:16px">'
                                        + res["html"] + "</body>", encoding="utf-8")

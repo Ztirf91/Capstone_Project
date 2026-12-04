@@ -6,3 +6,5 @@ matplotlib
 openpyxl
 lxml
 pypdf
+pymupdf
+pillow

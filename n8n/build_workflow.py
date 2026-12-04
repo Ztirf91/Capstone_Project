@@ -55,7 +55,7 @@ ENTWURF = {
         "auftraege": {"type": "array", "items": O({"auftragnehmer": s, "betrag_eur": {"type": ["number", "null"]}, "quelle_dok": DOK, "zitat": s})}}),
 }
 SA = O({
-    "suchanfragen": {"type": "array", "items": O({"anfrage": s, "zweck": s, "bereich": E("Technik", "Markt"), "abschnitte": {"type": "array", "items": E(*ids)}})},
+    "suchanfragen": {"type": "array", "items": O({"anfrage": s, "gesuchte_kennzahl": s, "zweck": s, "bereich": E("Technik", "Markt"), "abschnitte": {"type": "array", "items": E(*ids)}})},
     "steckbrief": {"type": "array", "items": O({"art": E("Ausgangslage", "Ziel", "Zielwert", "Ansatz", "Tätigkeit", "Anwendung", "Abgrenzung"), "inhalt": s, "quelle_dok": DOK, "zitat": s})},
     "foerderfaehigkeit": O({"einschaetzung": E("voraussichtlich förderfähig", "unklar", "kritisch"), "begruendung": s,
                             "kriterien": {"type": "array", "items": O({"kriterium": s, "status": E("erfüllt", "unklar", "nicht erfüllt"), "begruendung": s, "fundstelle": s})}}),
@@ -79,6 +79,12 @@ SFX = O({**ENTWURF,
     "vergleich_stand_technik": SRES["properties"]["vergleich_stand_technik"],
     "fachfragen": {"type": "array", "items": FRAGE},
     "fragen_an_berater": {"type": "array", "items": s},
+    "abbildungen": {"type": "array", "items": O({"abschnitt_id": E(*ids), "was": s, "warum": s, "anfrage_an_kunde": s})},
+    "arbeitsplan_vorschlag": {"type": "array", "items": O({"id": s, "titel": s, "start_monat": {"type": ["integer", "null"]}, "ende_monat": {"type": ["integer", "null"]}, "ziel": s,
+                                                           "taetigkeiten": {"type": "array", "items": s}, "meilensteine": {"type": "array", "items": O({"monat": {"type": ["integer", "null"]}, "text": s})},
+                                                           "personal": {"type": "array", "items": O({"rolle": s, "name": s, "qualifikation": s, "pm": {"type": ["number", "null"]}})}})},
+    "kostenvorschlaege": {"type": "array", "items": O({"ap": s, "kategorie": E("material", "geraet", "reise", "sonstige", "auftrag"), "bezeichnung": s,
+                                                       "betrag_eur": {"type": ["number", "null"]}, "herleitung": s, "herkunft": E("Kundenangabe", "Vorschlag")})},
     "hinweis": s})
 VARIABLE = O({"name": s, "wert": {"type": ["number", "null"]}, "einheit": s, "herkunft": E("Kundenangabe", "Quelle", "Annahme"), "quelle_dok": DOKX, "zitat": s, "begruendung": s})
 RECHNUNG = {"type": "array", "items": O({"id": s, "abschnitt_id": E(*ids), "beschreibung": s, "formel": s,
@@ -89,9 +95,11 @@ SMA = O({
     "abschnitte": ENTWURF["abschnitte"],
     "rechnungen": RECHNUNG,
     "recherche_bedarf": {"type": "array", "items": O({"frage": s, "quelle_vorschlag": s, "abschnitte": {"type": "array", "items": E(*ids)}})},
+    "abbildungen": {"type": "array", "items": O({"abschnitt_id": E(*ids), "was": s, "warum": s, "suchbegriffe": s})},
     "marktfragen": {"type": "array", "items": FRAGE}})
 SWEB = O({"fundstellen": {"type": "array", "items": O({"url": s, "titel": s, "institution": s, "jahr": s, "zitat": s, "aussage": s,
-                                                     "zu_frage": s, "bereich": E("Technik", "Markt"), "abschnitte": {"type": "array", "items": E(*ids)}})}})
+                                                     "zu_frage": s, "bereich": E("Technik", "Markt"), "abschnitte": {"type": "array", "items": E(*ids)},
+                                                     "bild_url": s, "lizenz": s})}})
 SSTR = O({
     "foerderstory": s,
     "plan": {"type": "array", "items": O({"abschnitt_id": E(*ids), "behauptung": s, "kriterium": s,
@@ -116,19 +124,31 @@ rf = lambda name, sch: {"type": "json_schema", "json_schema": {"name": name, "st
 # Dokumente (M, N…, U…, R1, P) baut der Code-Knoten "Projektakte" (projektakte.js) – über beliebig viele Treffen
 FORM = "$('Projektakte').first().json.form"
 PROJEKT_A = "'PROJECT KNOWLEDGE (einzige Quelle für Projektfakten; Dokumente aus allen bisherigen Treffen):\\n\\n' + $('Projektakte').first().json.dokumente.map(d => '### Dokument ' + d.id + ' – ' + d.titel + '\\n' + d.text).join('\\n\\n')"
-PROJEKT = "'PROJECT KNOWLEDGE (einzige Quelle für Projektfakten; Dokumente aus allen bisherigen Treffen):\\n\\n' + $('Recherche (Quellenprüfung)').first().json.dokumente.map(d => '### Dokument ' + d.id + ' – ' + d.titel + '\\n' + d.text).join('\\n\\n')"
-PROJEKT_N = "'PROJECT KNOWLEDGE (einzige Quelle für Projektfakten; Dokumente aus allen bisherigen Treffen, inkl. Nachrecherche):\\n\\n' + $('Nachrecherche (Quellenprüfung)').first().json.dokumente.map(d => '### Dokument ' + d.id + ' – ' + d.titel + '\\n' + d.text).join('\\n\\n')"
+# Erfahrungsregeln der Beratung (aus Bescheiden und Berater-Feedback, vom Berater freigegeben) – stehen vor dem Projektwissen jedes Agenten
+HAUSREGELN = ("(($('Unterlagen eingeben').first().json.hausregeln || '').trim() ? 'ERFAHRUNGSREGELN DER BERATUNG (aus früheren Anträgen und Bescheiden, vom Berater freigegeben – beachten; "
+              "sie ersetzen keine Belege und erlauben keine unwahren Angaben):\\n' + $('Unterlagen eingeben').first().json.hausregeln + '\\n\\n=====\\n' : '') + ")
+PROJEKT = HAUSREGELN + "'PROJECT KNOWLEDGE (einzige Quelle für Projektfakten; Dokumente aus allen bisherigen Treffen):\\n\\n' + $('Recherche (Quellenprüfung)').first().json.dokumente.map(d => '### Dokument ' + d.id + ' – ' + d.titel + '\\n' + d.text).join('\\n\\n')"
+PROJEKT_N = HAUSREGELN + "'PROJECT KNOWLEDGE (einzige Quelle für Projektfakten; Dokumente aus allen bisherigen Treffen, inkl. Nachrecherche):\\n\\n' + $('Nachrecherche (Quellenprüfung)').first().json.dokumente.map(d => '### Dokument ' + d.id + ' – ' + d.titel + '\\n' + d.text).join('\\n\\n')"
 INHALT = lambda node: "$('" + node + "').first().json.choices[0].message.content"
 LUECKEN = ("'LÜCKEN AUS DEM ENTWURF (nur mit externen Quellen zu schließen):\\n' + JSON.stringify((JSON.parse(" + INHALT("KI 2b · Marktanalyst") + ").recherche_bedarf || [])"
            ".map(r => ({ luecke: r.frage, suchhinweis: r.quelle_vorschlag, abschnitte: r.abschnitte }))"
            ".concat((JSON.parse(" + INHALT("KI 2a · Fachexperte") + ").fachdossier || []).filter(f => f.sicherheit === 'Literatur nötig')"
            ".map(f => ({ luecke: f.thema + ': ' + f.erklaerung, suchhinweis: f.suchbegriffe, abschnitte: f.abschnitte }))))"
+           " + '\\n\\nABBILDUNGEN FÜR TEIL B (PFLICHT: je Grafik eine Seite liefern, auf der sie eingebettet ist – zu_frage beginnt mit ABBILDUNG:, Bildunterschrift wörtlich als zitat):\\n' + JSON.stringify((JSON.parse(" + INHALT("KI 2b · Marktanalyst") + ").abbildungen || []).map(b => ({ abbildung: b.was, abschnitt: b.abschnitt_id, warum: b.warum, suchbegriffe: b.suchbegriffe })))"
            " + '\\n\\nBEREITS VORHANDENE QUELLEN (nicht erneut liefern):\\n' + ($('Recherche (Quellenprüfung)').first().json.kandidaten || []).map(k => k.link).join('\\n')")
 MERGED = ("(() => { const f = JSON.parse(" + INHALT("KI 2a · Fachexperte") + "); const m = JSON.parse(" + INHALT("KI 2b · Marktanalyst") + ");"
           " const b = (m.abschnitte || []).filter(a => /^B/.test(a.id)); return { kopf: f.kopf, kalkulation: f.kalkulation,"
           " abschnitte: (f.abschnitte || []).filter(a => !/^B/.test(a.id)).concat(b) }; })()")
 ENTWURF_TXT = ("(" + MERGED + ").abschnitte.map(a => '## ' + a.id + '\\nENTWURFSTEXT: ' + a.text + '\\nBELEGE:\\n' + "
                "a.aussagen.map(x => '- ' + x.satz + ' | Herkunft: ' + x.herkunft + ' | Quelle ' + x.quelle_dok + ', Zitat: ' + x.zitat).join('\\n')).join('\\n\\n')")
+# Stil-Aufträge für den Lektor (reiner Code, kein zusätzlicher KI-Aufruf): dieselben Muster wie im Prüfcode (checks.js, KI_STIL)
+_chk = (HERE / "checks.js").read_text(encoding="utf-8")
+KI_STIL_SRC = "\n".join(z for z in _chk[_chk.index("const KI_STIL = ["):_chk.index("const kiStil = ")].split("\n") if not z.strip().startswith("//"))
+STIL_LISTE = ("(() => { " + KI_STIL_SRC + "\n const mer = " + MERGED + "; const out = [];"
+              " (mer.abschnitte || []).forEach(a => { const zitate = (a.aussagen || []).map(x => x.zitat || '').join(' ');"
+              " String(a.text || '').split(/(?<=[.!?])\\s+|\\n+/).forEach(s => { const t = KI_STIL.find(([re]) => re.test(s) && !re.test(zitate));"
+              " if (t && s.trim().length > 20) out.push({ abschnitt: a.id, satz: s.trim(), problem: t[1] }); }); });"
+              " return out; })()")
 j = lambda x: json.dumps(x, ensure_ascii=False)
 
 
@@ -179,9 +199,11 @@ EXPR = {
                             + " + '\\n\\n=====\\nSTRATEGY:\\n' + " + INHALT("KI 1b · Strategy"), "gutachten", SR),
     "KI 4 · Editor": expr("editor", prompt("4_editor.md"), PROJEKT_N +" + '\\n\\n=====\\nENTWURF (JSON):\\n' + JSON.stringify(" + MERGED + ")"
                           + " + '\\n\\n=====\\nRECHNUNGEN (Platzhalter beibehalten):\\n' + JSON.stringify((JSON.parse(" + INHALT("KI 2b · Marktanalyst") + ").rechnungen || []).concat(JSON.parse(" + INHALT("KI 2a · Fachexperte") + ").rechnungen || []))"
-                          + " + '\\n\\n=====\\nNACHRECHERCHE (neu gefunden zu den Lücken, vom Code geprüft, steht in Dokument K):\\n' + JSON.stringify(($('Nachrecherche (Quellenprüfung)').first().json.nachrecherche_neu || []).map(k => ({ id: k.id, zu_luecke: k.zu_frage, institution: k.quelle, jahr: k.jahr, geprueftes_zitat: k.zitat_geprueft })))"
+                          + " + '\\n\\n=====\\nNACHRECHERCHE (neu gefunden zu den Lücken, vom Code geprüft, steht in Dokument K):\\n' + JSON.stringify(($('Nachrecherche (Quellenprüfung)').first().json.nachrecherche_neu || []).map(k => ({ id: k.id, zu_luecke: k.zu_frage, institution: k.quelle, jahr: k.jahr, geprueftes_zitat: k.zitat_geprueft, auszuege: k.auszug || '' })))"
                           + " + '\\n\\n=====\\nGUTACHTEN (JSON):\\n' + " + INHALT("KI 3 · Reviewer")
-                          + " + '\\n\\n=====\\nSTRATEGY:\\n' + " + INHALT("KI 1b · Strategy"), "ueberarbeitung", SE),
+                          + " + '\\n\\n=====\\nSTRATEGY:\\n' + " + INHALT("KI 1b · Strategy")
+                          + " + (($('Unterlagen eingeben').first().json.berater_hinweis || '').trim() ? '\\n\\n=====\\nHINWEISE DES BERATERS (Arbeitsauftrag aus seinem Urteil zur letzten Fassung – umsetzen, aber keine neuen Fakten erfinden):\\n' + $('Unterlagen eingeben').first().json.berater_hinweis : '')"
+                          + " + '\\n\\n=====\\nSTIL-AUFTRÄGE – PFLICHT, zum Schluss erledigen (vom Code gefunden; jeden dieser Sätze im Ergebnis umformulieren, Inhalt und Beleg bleiben gleich):\\n' + JSON.stringify(" + STIL_LISTE + ")", "ueberarbeitung", SE),
 }
 for nm, ex in EXPR.items():
     innen = ex[len("={{"):-len("}}")]
@@ -194,6 +216,34 @@ blocks = {m.group(1): m.group(0) for m in re.finditer(r'<w:style [^>]*w:styleId=
 keep = ["Normal", "Title", "Subtitle", "Heading1", "Heading2", "Heading3", "Heading1Char", "Heading2Char", "TitleChar", "SubtitleChar", "DefaultParagraphFont", "TableNormal"]
 STYLES = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' + re.search(r"<w:styles[^>]*>", sty).group(0)
           + re.search(r"<w:docDefaults>.*?</w:docDefaults>", sty, re.S).group(0) + "".join(blocks[k] for k in keep if k in blocks) + "</w:styles>")
+# Typografie des Antrags: Arial 10,5 pt, 1,25-zeilig, Blocksatz mit Silbentrennung (Deutsch), klare Überschriften,
+# Teil A/B/C je auf neuer Seite, Aufzählung "Liste", Fußzeile mit Seitenzahl
+FARBE, FARBE2 = "0F5E59", "134E4A"
+_rpr = lambda sz, farbe="1F2933", fett=False: (f'<w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>{"<w:b/><w:bCs/>" if fett else ""}'
+                                               f'<w:color w:val="{farbe}"/><w:sz w:val="{sz}"/><w:szCs w:val="{sz}"/><w:lang w:val="de-DE"/></w:rPr>')
+NEUE_STILE = {
+    "Normal": '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/>'
+              '<w:pPr><w:spacing w:before="0" w:after="160" w:line="300" w:lineRule="auto"/><w:jc w:val="both"/></w:pPr>' + _rpr(21) + '</w:style>',
+    "Title": '<w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/>'
+             '<w:pPr><w:spacing w:before="0" w:after="120" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/></w:pPr>' + _rpr(44, FARBE, True) + '</w:style>',
+    "Subtitle": '<w:style w:type="paragraph" w:styleId="Subtitle"><w:name w:val="Subtitle"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/>'
+                '<w:pPr><w:spacing w:after="360"/><w:jc w:val="left"/></w:pPr>' + _rpr(26, "52606D") + '</w:style>',
+    "Heading1": '<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:uiPriority w:val="9"/><w:qFormat/>'
+                '<w:pPr><w:keepNext/><w:keepLines/><w:pageBreakBefore/><w:pBdr><w:bottom w:val="single" w:sz="8" w:space="6" w:color="' + FARBE + '"/></w:pBdr>'
+                '<w:spacing w:before="0" w:after="280" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/><w:outlineLvl w:val="0"/></w:pPr>' + _rpr(32, FARBE, True) + '</w:style>',
+    "Heading2": '<w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:uiPriority w:val="9"/><w:qFormat/>'
+                '<w:pPr><w:keepNext/><w:keepLines/><w:spacing w:before="360" w:after="120" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/><w:outlineLvl w:val="1"/></w:pPr>' + _rpr(25, FARBE2, True) + '</w:style>',
+    "Heading3": '<w:style w:type="paragraph" w:styleId="Heading3"><w:name w:val="heading 3"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:uiPriority w:val="9"/><w:qFormat/>'
+                '<w:pPr><w:keepNext/><w:spacing w:before="240" w:after="80"/><w:jc w:val="left"/><w:outlineLvl w:val="2"/></w:pPr>' + _rpr(22, FARBE2, True) + '</w:style>',
+    "Liste": '<w:style w:type="paragraph" w:customStyle="1" w:styleId="Liste"><w:name w:val="Aufzählung Antrag"/><w:basedOn w:val="Normal"/><w:qFormat/>'
+             '<w:pPr><w:tabs><w:tab w:val="left" w:pos="397"/></w:tabs><w:spacing w:after="80"/><w:ind w:left="397" w:hanging="283"/><w:jc w:val="left"/></w:pPr></w:style>',
+    "Fusszeile": '<w:style w:type="paragraph" w:customStyle="1" w:styleId="Fusszeile"><w:name w:val="Fußzeile Antrag"/><w:basedOn w:val="Normal"/>'
+                 '<w:pPr><w:spacing w:after="0"/><w:jc w:val="right"/></w:pPr>' + _rpr(16, "6B7280") + '</w:style>',
+}
+for sid, xml in NEUE_STILE.items():
+    alt = re.search(r'<w:style [^>]*w:styleId="%s"[^>]*>.*?</w:style>' % sid, STYLES, re.S)
+    STYLES = STYLES.replace(alt.group(0), xml) if alt else STYLES.replace("</w:styles>", xml + "</w:styles>")
+STYLES = re.sub(r'<w:lang w:val="en-US"', '<w:lang w:val="de-DE"', STYLES)
 KB = {"gliederung": schema, "docx": {"document": vz.read("word/document.xml").decode("utf-8"), "styles": STYLES},
       "quellen": json.loads((P / "sources.json").read_text(encoding="utf-8"))["quellen"],
       "vertrauenswuerdige_quellen": VERTRAUEN,

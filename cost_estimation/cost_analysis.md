@@ -25,19 +25,25 @@
 | Evaluation: 10 cases with answer key, time logs, blind expert comparison | 4 | 3,200 |
 | Training (AI Act Art. 4) and rollout to 5 pilot consultants | 2 | 1,600 |
 | **Total** | **24** | **≈ €19,000** |
+| **Offer to the firm (fixed price, 04.12.2026)** | | **€15,000** |
 
 \*Assumption. Internal staff cost of the consultancy (€75/h ≈ €600/day) would be ≈ €14,000. Plus a legal/data-protection review ≈ €2–4k (estimate).
 
 ## 3. Benefit and break-even (hypotheses)
 
+*Revised 03.12.2026: the copilot is first tested in the Erfurt branch (about 10 staff, about 10 ZIM single-project applications per year). The full calculation is in `round2/roi_and_risk.md`.*
+
 | Scenario | Assumption | Benefit per year |
 |---|---|---|
-| **Conservative (firm view)** | 120 ZIM-type applications × 60 h, 30% time saved, €75/h | ≈ 2,160 h ≈ **€162k** (ZIM only; incl. EU applications ≈ €250k, see `use_cases.md`) |
-| **Pilot target (client view)** | 6 → 1 consultant day per application at €1,250 | **€6,150 less per application** (82%); at 120 applications ≈ €738k in capacity or price room |
+| **Erfurt pilot, conservative** | 10 applications × 60 h, 30% time saved, €75/h | 180 h ≈ **€13.5k** |
+| **Erfurt pilot, target (client view)** | 6 → 1 consultant day per application at €1,250 | **€6,150 less per application** (82%); at 10 applications ≈ €61.5k in capacity or price room |
+| **Year 2, LIFE in Erfurt** (extension €15k fixed) | 4 applications at €20k fixed instead of 2 at €35k today, 30% time saved; success fee 5% of €2m at 20% probability | expected margin **+€34.6k** against today (fixed fees alone −€5.4k); 10 ZIM + 4 LIFE in 1,120 h instead of 1,100 h for 10 ZIM + 2 LIFE today |
+| **Firm-wide, if rolled out later (not part of the current calculation)** | 120 ZIM-type applications × 60 h, 30% time saved, €75/h | ≈ 2,160 h ≈ **€162k** (ZIM only; incl. EU applications ≈ €250k, see `use_cases.md`) |
 
-**Break-even of the MVP (≈ €19–23k):**
-- conservative case: after about **1.5–2 months** of use;
-- pilot target: after about **4 applications**.
+**Break-even of the MVP (offered at a fixed price of €15,000, plus ≈ €3k legal review and ≈ €4.5k running cost per year in the pilot):**
+- Erfurt alone, conservative case: after about **2 years** (month 24);
+- Erfurt alone, pilot target: after about **9 months**;
+- ZIM and LIFE together (year 1 Erfurt ZIM, year 2 Erfurt adds LIFE: 4 applications at €20k instead of 2 at €35k), conservative case: **during year 2** in expectation; later if no LIFE application wins.
 
 **Main uncertainties:**
 1. Real time saved (H2, H8: measure in the pilot).

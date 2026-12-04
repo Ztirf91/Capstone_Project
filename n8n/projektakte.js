@@ -49,6 +49,17 @@ MATERIAL.forEach(([feld, art, titel]) => {
   akte.dokumente.push({ art, titel: titel + ' (Treffen ' + runde + ', ' + datum + ')', text, runde, datum });
   neu.push(titel);
 });
+// Neuer Input vom Kunden (aus der App): je Kontakt – Treffen, Telefonat, E-Mail – ein eigenes Dokument mit Kanal und Datum
+let eing = [];
+try { eing = Array.isArray(f.eingaenge) ? f.eingaenge : (gesetzt(f.eingaenge) ? JSON.parse(f.eingaenge) : []); } catch (e) { akteFehler += ' Inputs nicht lesbar: ' + e.message; }
+eing.forEach(x => {
+  const text = String(x.text || '').trim();
+  if (!text || akte.dokumente.some(d => String(d.text).trim() === text)) return;
+  const kanal = x.art || 'Kontakt';
+  const titel = (kanal === 'E-Mail' ? 'E-Mail des Kunden' : kanal) + (x.von ? ' (' + x.von + ')' : '') + ' vom ' + String(x.datum || datum).slice(0, 10);
+  akte.dokumente.push({ art: kanal === 'E-Mail' ? 'Kundenantworten' : 'Gesprächsnotiz', titel, text, runde, datum: String(x.datum || datum).slice(0, 10), kanal });
+  neu.push(titel);
+});
 // Literatur-Kandidaten (K…) aus der Recherche freigeben → dauerhaft ins Quellenregister
 const freigabeIds = String(f.quellen_freigeben || '').toUpperCase().match(/K[0-9]+/g) || [];
 akte.kandidaten = akte.kandidaten || [];
@@ -56,7 +67,7 @@ freigabeIds.forEach(id => {
   const k = akte.kandidaten.find(x => x.id === id);
   if (!k || k.status === 'freigegeben') return;
   k.status = 'freigegeben'; k.freigegeben_runde = runde;
-  const text = '[' + k.id + '] ' + k.titel + ' (' + (k.jahr || 'o. J.') + ')' + (k.quelle ? '. ' + k.quelle : '') + '. ' + k.link + (k.abstract ? NL + 'Abstract: ' + k.abstract : '');
+  const text = '[' + k.id + '] ' + k.titel + ' (' + (k.jahr || 'o. J.') + ')' + (k.quelle ? '. ' + k.quelle : '') + '. ' + k.link + (k.abstract ? NL + 'Abstract: ' + k.abstract : '') + (k.zitat_geprueft ? NL + 'Geprüftes Zitat: ' + k.zitat_geprueft : '') + (k.auszug ? NL + 'Auszüge aus der Quelle (wörtlich): ' + k.auszug : '');
   akte.dokumente.push({ art: 'Freigegebene Quelle', titel: 'Freigegebene Literatur ' + k.id + ' (Treffen ' + runde + ', ' + datum + ')', text, runde, datum });
   neu.push('Freigabe ' + k.id);
 });
@@ -89,7 +100,7 @@ akte.dokumente.forEach(d => {
   if (d.art === 'Freigegebene Quelle') { register.push('[Q' + (register.length + 1) + '] ' + d.text); return; }
   if (d.art === 'Beraterfassung') { docs.push({ id: 'B' + (++bz), art: d.art, titel: d.titel, runde: d.runde, text: d.text }); return; }
   if (d.art === 'Unterlagen') docs.push({ id: 'U' + (++u), art: d.art, titel: d.titel, runde: d.runde, text: d.text });
-  else docs.push({ id: 'N' + (++n), art: d.art, titel: d.titel, runde: d.runde, text: d.text });
+  else docs.push({ id: 'N' + (++n), art: d.art, titel: d.titel, runde: d.runde, text: d.text, kanal: d.kanal || '' });
 });
 if (register.length) docs.push({ id: 'R1', art: 'Quellenregister', titel: 'Quellenregister (vom Berater freigegebene Recherche)', runde: runde, text: register.join(NL + NL) });
 if (akte.steckbrief && akte.steckbrief.bestaetigt && (akte.steckbrief.punkte || []).length)
@@ -110,5 +121,5 @@ if (pl && (pl.arbeitspakete || []).length) {
 // 5) Zusammengeführtes Formular (kompatibel zum Prüfcode)
 const textVon = art => akte.dokumente.filter(d => d.art === art).map(d => d.text).join(NL + NL);
 const form = { ...sd, abgabefrist: akte.abgabefrist, notizen: textVon('Gesprächsnotiz'), antworten_runde2: textVon('Kundenantworten'), unterlagen: textVon('Unterlagen'),
-  gate_b_freigabe: register.join(NL + NL), planung: akte.planung || null, vorhandene_unterlagen: akte.vorhandene_unterlagen, treffen_datum: datum, berater_texte: f.berater_texte || null };
+  gate_b_freigabe: register.join(NL + NL), planung: akte.planung || null, vorhandene_unterlagen: akte.vorhandene_unterlagen, treffen_datum: datum, berater_texte: f.berater_texte || null, fragen_buendelung: f.fragen_buendelung || null, fragen_abgleich: f.fragen_abgleich || null, abbildungen: f.abbildungen || null };
 return [{ json: { form, akte, dokumente: docs, runde, datum, neu_in_dieser_runde: neu, akte_fehler: akteFehler } }];

@@ -156,7 +156,10 @@ def verlauf(k):
         pm = e.get("projektmanagement", {})
         out.append({
             "nr": nr, "datum": pm.get("datum") or "", "ordner": o,
-            "notizen": ein.get("notizen", ""), "antworten": ein.get("antworten_runde2", ""),
+            "notizen": ((ein.get("notizen") or "") + (chr(10) * 2 if ein.get("notizen") and ein.get("eingaenge") else "")
+                        + (chr(10) * 2).join(f"{KANAELE.get(x.get('art'), '•')} {x.get('art')} vom {x.get('datum')}" + (f" ({x['von']})" if x.get("von") else "") + ":" + chr(10) + x.get("text", "")
+                                             for x in ein.get("eingaenge", []))),
+            "antworten": ein.get("antworten_runde2", ""),
             "unterlagen": "\n\n".join(u.get("text", "") for u in ein.get("unterlagen", [])), "eigene_quellen": ein.get("gate_b_freigabe", ""),
             "vorschlaege": [v for v in ent.get("vorschlaege", {}).values() if v.get("status") not in (None, "offen")],
             "quellen": [kand.get(q, {"id": q}) for q, ja in ent.get("quellen", {}).items() if ja],
@@ -210,12 +213,13 @@ def uebernahme_text(k):
     d = entscheidungen(k)
     zeilen = []
     for v in d.get("vorschlaege", {}).values():
+        was = ("„" + v["teil"] + "“ (in: " + v["satz"] + ")") if v.get("teil") else v["satz"]
         if v.get("status") == "bestätigt":
-            zeilen.append("Vom Kunden bestätigt: " + v["satz"])
+            zeilen.append("Vom Kunden bestätigt: " + was)
         elif v.get("status") == "geändert" and v.get("text", "").strip():
-            zeilen.append("Vom Kunden korrigiert (statt des Vorschlags „" + v["satz"] + "“): " + v["text"].strip())
+            zeilen.append("Vom Kunden korrigiert (statt des Vorschlags " + was + "): " + v["text"].strip())
         elif v.get("status") == "abgelehnt":
-            zeilen.append("Vom Kunden verworfen, bitte nicht erneut vorschlagen: " + v["satz"])
+            zeilen.append("Vom Kunden verworfen, bitte nicht erneut vorschlagen: " + was)
     quellen = sorted([q for q, ja in d.get("quellen", {}).items() if ja], key=lambda x: int(re.sub(r"\D", "", x) or 0))
     return "\n".join(zeilen), ", ".join(quellen)
 
@@ -298,7 +302,8 @@ def antrag_aktualisieren(k):
     if pl:
         roh["form"]["planung"] = pl
     roh["form"]["berater_texte"] = berater_texte(k) or None
-    r = subprocess.run(["node", str(N8N / "n8n_sim.js")], input=json.dumps({"cmd": "code", "form": roh["form"], "antworten": roh["antworten"]}, ensure_ascii=False),
+    form = dict(roh["form"], abbildungen=json.dumps(abbildungen_fuer_lauf(k, mit_bild=True), ensure_ascii=False))  # Bilder nur für die Berechnung, nicht in roh speichern
+    r = subprocess.run(["node", str(N8N / "n8n_sim.js")], input=json.dumps({"cmd": "code", "form": form, "antworten": roh["antworten"]}, ensure_ascii=False),
                        capture_output=True, text=True, encoding="utf-8")
     if r.returncode:
         raise RuntimeError(r.stderr[-500:])
@@ -317,7 +322,316 @@ def antrag_aktualisieren(k):
             (o / datei).write_bytes(base64.b64decode(item["binary"][key]["data"]))
     if isinstance(res.get("projektakte"), dict) and res["projektakte"].get("akte_version"):
         _schreib(o / "projektakte.json", res["projektakte"]); _schreib(ordner(k) / "akte.json", res["projektakte"])
+        _korrektur_in_akte(k)
     return l[-1]
+
+
+# ---------------- Fragen: Korrektur durch den Berater ----------------
+def fragen_aktuell(k, e=None):
+    """Alle Fragen des letzten Laufs, mit den Korrekturen des Beraters für diesen Lauf (Abgleich der KI überstimmt)."""
+    e = e or ergebnis(k) or {}
+    fragen = [dict(q) for q in (e.get("projektmanagement") or {}).get("fragen_alle") or (e.get("projektakte") or {}).get("fragen") or []]
+    korr = (projekt(k) or {}).get("fragen_korrektur") or {}
+    lauf = (laeufe(k) or [0])[-1]
+    for q in fragen:
+        c = korr.get(q["id"])
+        if c and c.get("lauf") == lauf:
+            q["status"] = c["status"]; q["korrigiert"] = c.get("am", "")
+            if c["status"] == "beantwortet" and not q.get("antwort"):
+                q["antwort"] = "vom Berater als erledigt markiert"
+    return fragen
+
+
+def frage_status_setzen(k, qid, status):
+    """Berater korrigiert den Status einer Frage ('beantwortet' oder 'beim Kunden'). Gilt für den aktuellen Lauf und geht in die Akte für den nächsten Lauf."""
+    p = projekt(k)
+    korr = p.setdefault("fragen_korrektur", {})
+    korr[qid] = {"status": status, "lauf": (laeufe(k) or [0])[-1], "am": dt.datetime.now().isoformat(timespec="minutes")}
+    speichere_projekt(k, p)
+    a = akte(k)
+    if a:
+        for q in a.get("fragen", []):
+            if q["id"] == qid:
+                q["status"] = status
+                if status == "beantwortet" and not q.get("antwort"):
+                    q["antwort"] = "vom Berater als erledigt markiert"
+        _schreib(ordner(k) / "akte.json", a)
+
+
+def _korrektur_in_akte(k):
+    """Nach einer Neuberechnung: Korrekturen des Beraters wieder in die Akte übernehmen."""
+    a, korr, lauf = akte(k), (projekt(k) or {}).get("fragen_korrektur") or {}, (laeufe(k) or [0])[-1]
+    if not a or not korr:
+        return
+    for q in a.get("fragen", []):
+        c = korr.get(q["id"])
+        if c and c.get("lauf") == lauf:
+            q["status"] = c["status"]
+    _schreib(ordner(k) / "akte.json", a)
+
+
+# ---------------- Abbildungen (Kunde: Teil A, Internet: Teil B) ----------------
+BILD_MAX_BREITE = 1800  # Pixel – größere Bilder werden verkleinert (Word-Datei bleibt handlich)
+
+
+def abbildungen(k):
+    return _lies(ordner(k) / "abbildungen.json", [])
+
+
+def _abb_speichern(k, liste):
+    _schreib(ordner(k) / "abbildungen.json", liste)
+
+
+def abbildung_hinzufuegen(k, daten, dateiname, abschnitt, titel, quelle, herkunft, **extra):
+    """Bild speichern (PNG/JPEG; andere Formate → PNG), Größe merken. herkunft: 'Kunde' oder 'Internet'."""
+    from PIL import Image
+    bild = Image.open(io.BytesIO(daten))
+    bild.load()
+    if bild.width > BILD_MAX_BREITE:
+        bild = bild.resize((BILD_MAX_BREITE, round(bild.height * BILD_MAX_BREITE / bild.width)))
+    fmt = "JPEG" if (bild.format or "").upper() in ("JPEG", "JPG") and bild.mode == "RGB" else "PNG"
+    if fmt == "PNG" and bild.mode not in ("RGB", "RGBA", "L", "P"):
+        bild = bild.convert("RGBA")
+    liste = abbildungen(k)
+    nr = max([x["id"] for x in liste] + [0]) + 1
+    ziel = ordner(k) / "abbildungen" / f"abbildung_{nr}.{'jpg' if fmt == 'JPEG' else 'png'}"
+    ziel.parent.mkdir(parents=True, exist_ok=True)
+    bild.save(ziel, fmt)
+    quelle = (quelle or "").strip() or ("Unterlagen des Kunden" if herkunft == "Kunde" else dateiname)  # Quellenangabe ist Pflicht
+    eintrag = {"id": nr, "abschnitt": abschnitt, "titel": titel.strip(), "quelle": quelle, "herkunft": herkunft, "datei": ziel.name,
+               "mime": "image/jpeg" if fmt == "JPEG" else "image/png", "breite_px": bild.width, "hoehe_px": bild.height,
+               "original": dateiname, "am": dt.datetime.now().isoformat(timespec="minutes"), **extra}
+    liste.append(eintrag)
+    _abb_speichern(k, liste)
+    return eintrag
+
+
+def kandidat_bild(kandidat):
+    """Bilddaten einer gefundenen Marktgrafik: Bilddatei von der Seite oder – bei Berichten – die Grafik der PDF-Seite (ausgeschnitten)."""
+    import urllib.request
+    if kandidat.get("pdf_seite"):
+        if str(N8N) not in sys.path:
+            sys.path.insert(0, str(N8N))
+        import pdf_seite
+        return pdf_seite.aus_url(kandidat["bild_url"], int(kandidat["pdf_seite"]))
+    req = urllib.request.Request(kandidat["bild_url"], headers={"User-Agent": "Mozilla/5.0 (compatible; Glasbox-Recherchepruefung)"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read()
+
+
+def abbildung_aus_internet(k, kandidat, abschnitt, titel):
+    """Marktgrafik eines geprüften Recherche-Kandidaten herunterladen und übernehmen (Nutzungsrecht hat der Berater bestätigt)."""
+    daten = kandidat_bild(kandidat)
+    quelle = (kandidat.get("quelle") or "") + (f" ({kandidat['jahr']})" if kandidat.get("jahr") else "") + f", {kandidat.get('link', '')}"
+    return abbildung_hinzufuegen(k, daten, kandidat["bild_url"].split("/")[-1] + (f" (Seite {kandidat['pdf_seite']})" if kandidat.get("pdf_seite") else ""), abschnitt, titel, quelle, "Internet",
+                                 kandidat_id=kandidat.get("id"), bild_url=kandidat["bild_url"], lizenz=kandidat.get("lizenz", ""), rechte_geklaert=True)
+
+
+def abbildung_aendern(k, nr, **felder):
+    liste = abbildungen(k)
+    for x in liste:
+        if x["id"] == nr:
+            x.update(felder)
+    _abb_speichern(k, liste)
+
+
+def abbildung_loeschen(k, nr):
+    liste = abbildungen(k)
+    for x in [x for x in liste if x["id"] == nr]:
+        (ordner(k) / "abbildungen" / x["datei"]).unlink(missing_ok=True)
+    _abb_speichern(k, [x for x in liste if x["id"] != nr])
+
+
+def abbildungen_fuer_lauf(k, mit_bild=False):
+    """Für Lauf und Neuberechnung: Abbildungen in Antragsreihenfolge (A1 … B4), mit Pfad bzw. Base64."""
+    import base64
+    reihenfolge = ["A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9", "B1", "B2", "B3", "B4", "C"]
+    out = []
+    for x in sorted([x for x in abbildungen(k) if x.get("abschnitt") in reihenfolge], key=lambda x: (reihenfolge.index(x["abschnitt"]), x["id"])):  # nur zugeordnete
+        pfad = ordner(k) / "abbildungen" / x["datei"]
+        if not pfad.exists():
+            continue
+        e = {f: x.get(f) for f in ("id", "abschnitt", "titel", "quelle", "mime", "breite_px", "hoehe_px", "datei", "herkunft")}
+        e.update({"b64": base64.b64encode(pfad.read_bytes()).decode()} if mit_bild else {"pfad": str(pfad)})
+        out.append(e)
+    g = personal_grafik(k)  # Teil C, Unterabschnitt Personalplanung: automatisch aus der Projektplanung
+    if g:
+        pfad = ordner(k) / "abbildungen" / g["datei"]
+        g.update({"b64": base64.b64encode(pfad.read_bytes()).decode()} if mit_bild else {"pfad": str(pfad)})
+        out.append(g)
+    return out
+
+
+def personal_zeilen(pl):
+    """Personen mit Einsatz: [(person, {AP-ID: PM}, Summe)] in Reihenfolge der Personalliste."""
+    aps = pl.get("arbeitspakete") or []
+    out = []
+    for pe in pl.get("personal") or []:
+        je = {a["id"]: sum((z.get("pm") or 0) for z in a.get("personal", []) if z.get("person") == pe.get("id")) for a in aps}
+        if any(je.values()):
+            out.append((pe, je, sum(je.values())))
+    return out
+
+
+def person_name(pe):
+    """„Tobias Brandt“ + Rolle, sonst nur die Rolle."""
+    rolle = (pe.get("rolle") or pe.get("id") or "").strip()
+    return (pe.get("name") or "").strip(), rolle
+
+
+def personal_grafik(k):
+    """Personaleinsatz als Matrix Person × Arbeitspaket: Zelle = Personenmonate, je dunkler desto mehr; Summen am Rand.
+    → Abbildungs-Eintrag (abschnitt C, id „personal“) oder None, wenn noch keine Personenmonate geplant sind."""
+    pl, p = planung(k), projekt(k) or {}
+    if not pl:
+        return None
+    zeilen, aps = personal_zeilen(pl), pl.get("arbeitspakete") or []
+    if not zeilen or not aps:
+        return None
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.colors import LinearSegmentedColormap
+    TEXT, GRAU, HELL = "#1f2933", "#64748b", "#f1f5f9"
+    cmap = LinearSegmentedColormap.from_list("teal", ["#d5efe9", "#0f766e"])
+    maxv = max(v for _, je, _ in zeilen for v in je.values()) or 1
+    n_r, n_c = len(zeilen), len(aps)
+    fig, ax = plt.subplots(figsize=(1.15 * (n_c + 1) + 2.6, 0.62 * (n_r + 1) + 1.0), dpi=200)
+    zelle = lambda x, y, farbe: ax.add_patch(plt.Rectangle((x + 0.04, y + 0.06), 0.92, 0.88, color=farbe, linewidth=0))
+    for i, (pe, je, summe) in enumerate(zeilen):
+        y = n_r - i
+        for j, a in enumerate(aps):
+            v = je.get(a["id"]) or 0
+            if v:
+                anteil = 0.25 + 0.75 * v / maxv
+                zelle(j, y, cmap(anteil))
+                ax.text(j + 0.5, y + 0.5, f"{v:g}".replace(".", ","), ha="center", va="center", fontsize=9, fontweight="bold",
+                        color="white" if anteil > 0.6 else TEXT)
+            else:
+                zelle(j, y, HELL)
+                ax.text(j + 0.5, y + 0.5, "–", ha="center", va="center", fontsize=9, color="#94a3b8")
+        zelle(n_c + 0.15, y, "#e2e8f0")
+        ax.text(n_c + 0.65, y + 0.5, f"{summe:g}".replace(".", ","), ha="center", va="center", fontsize=9, fontweight="bold", color=TEXT)
+        name, rolle = person_name(pe)
+        ax.text(-0.15, y + 0.62 if name else y + 0.5, name or rolle, ha="right", va="center", fontsize=8.5, color=TEXT, fontweight="bold" if name else "normal")
+        if name:
+            ax.text(-0.15, y + 0.3, rolle[:42], ha="right", va="center", fontsize=7.5, color=GRAU)
+    for j, a in enumerate(aps):  # Spaltensummen
+        s_ = sum(je.get(a["id"]) or 0 for _, je, _ in zeilen)
+        zelle(j, 0, "#e2e8f0")
+        ax.text(j + 0.5, 0.5, f"{s_:g}".replace(".", ","), ha="center", va="center", fontsize=9, fontweight="bold", color=TEXT)
+        ax.text(j + 0.5, n_r + 1.32, a["id"], ha="center", va="bottom", fontsize=8.5, fontweight="bold", color=TEXT)
+        ax.text(j + 0.5, n_r + 1.02, (a.get("titel") or "")[:16], ha="center", va="bottom", fontsize=6.5, color=GRAU)
+    gesamt = sum(z[2] for z in zeilen)
+    zelle(n_c + 0.15, 0, "#cbd5e1")
+    ax.text(n_c + 0.65, 0.5, f"{gesamt:g}".replace(".", ","), ha="center", va="center", fontsize=9.5, fontweight="bold", color=TEXT)
+    ax.text(n_c + 0.65, n_r + 1.32, "Summe", ha="center", va="bottom", fontsize=8.5, fontweight="bold", color=TEXT)
+    ax.text(-0.15, 0.5, "Summe je AP", ha="right", va="center", fontsize=8.5, fontweight="bold", color=TEXT)
+    ax.set_xlim(-0.1, n_c + 1.2)
+    ax.set_ylim(-0.1, n_r + 1.75)
+    ax.axis("off")
+    ax.set_title("Personaleinsatz in Personenmonaten (PM) – je dunkler, desto höher der Einsatz", fontsize=8.5, color=GRAU, loc="left", pad=4)
+    fig.tight_layout()
+    ziel = ordner(k) / "abbildungen" / "personaleinsatz_teil_c.png"
+    ziel.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(ziel, facecolor="white", bbox_inches="tight")
+    plt.close(fig)
+    from PIL import Image
+    w, h = Image.open(ziel).size
+    return {"id": "personal", "abschnitt": "C", "titel": "Personaleinsatz je Person und Arbeitspaket (Personenmonate)",
+            "quelle": "Projektplanung " + (p.get("stammdaten", {}).get("firma") or ""), "mime": "image/png", "breite_px": w, "hoehe_px": h,
+            "datei": ziel.name, "herkunft": "Planung"}
+
+
+def arbeitsplan_grafik(k):
+    """Grafik für Teil C aus der Projektplanung: Zeitplan der Arbeitspakete mit Meilensteinen, Personenmonaten und Kosten je AP.
+    Nur wenn Arbeitspakete mit Zeitraum vorliegen. → Abbildungs-Eintrag (abschnitt C) oder None."""
+    pl, p = planung(k), projekt(k) or {}
+    if not pl or not any(a.get("start_monat") and a.get("ende_monat") for a in pl.get("arbeitspakete", [])):
+        return None
+    try:
+        r = rechne_planung(pl, p.get("stammdaten", {}))
+    except Exception:  # noqa: BLE001
+        return None
+    balken = [b for b in (r.get("gantt") or {}).get("balken", []) if b.get("start") and b.get("ende")]
+    if not balken:
+        return None
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    kosten = {x["ap"]: x for x in r.get("ap_kosten") or []}
+    monate = (r.get("gantt") or {}).get("monate") or []
+    L = max([r["gantt"].get("laufzeit") or 0] + [b["ende"] for b in balken])
+    TEAL, TEXT, GRAU = "#0f766e", "#1f2933", "#64748b"
+    fig, ax = plt.subplots(figsize=(8.6, 0.55 * len(balken) + 1.4), dpi=200)
+    for i, b in enumerate(balken):
+        y = len(balken) - 1 - i
+        ax.barh(y, b["ende"] - b["start"] + 1, left=b["start"] - 0.5, height=0.4, color=TEAL)
+        for m in b.get("meilensteine") or []:
+            if m.get("monat"):
+                ax.plot(m["monat"] + 0.5, y, marker="D", markersize=6, color=TEXT, markeredgecolor="white", markeredgewidth=1.2, zorder=3)
+        kz = kosten.get(b["id"]) or {}
+        pm = b.get("pm") if b.get("pm") is not None else kz.get("pm")
+        summe = kz.get("summe_geplant") or 0
+        info = (f"{pm:g} PM" if pm is not None else "PM offen") + " · " + (f"{summe:,.0f} €".replace(",", ".") if summe else "Kosten offen")
+        ax.text(L + 0.9, y, info, va="center", ha="left", fontsize=8, color=TEXT)
+    ax.set_yticks(range(len(balken)))
+    ax.set_yticklabels([f"{b['id']} {b.get('titel', '')}"[:38] for b in reversed(balken)], fontsize=8, color=TEXT)
+    schritt = 3 if L > 12 else 1
+    ticks = list(range(1, L + 1, schritt))
+    ax.set_xticks(ticks)
+    ax.set_xticklabels([monate[t - 1]["label"] if t - 1 < len(monate) else f"M{t}" for t in ticks], fontsize=7, color=GRAU)
+    ax.set_xlim(0.5, L + 1)
+    ax.grid(axis="x", color="#e2e8f0", linewidth=0.8)
+    ax.set_axisbelow(True)
+    for sp in ("top", "right", "left"):
+        ax.spines[sp].set_visible(False)
+    ax.spines["bottom"].set_color("#cbd5e1")
+    ax.tick_params(length=0)
+    gesamt_pm = sum((kosten.get(b["id"]) or {}).get("pm") or 0 for b in balken)
+    gesamt_eur = sum((kosten.get(b["id"]) or {}).get("summe_geplant") or 0 for b in balken)
+    ax.set_title(f"Laufzeit {L} Monate · {gesamt_pm:g} Personenmonate · geplante Kosten {gesamt_eur:,.0f} €".replace(",", ".") + "   ◆ Meilenstein",
+                 fontsize=8.5, color=GRAU, loc="left", pad=8)
+    fig.tight_layout()
+    ziel = ordner(k) / "abbildungen" / "arbeitsplan_teil_c.png"
+    ziel.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(ziel, facecolor="white", bbox_inches="tight")
+    plt.close(fig)
+    from PIL import Image
+    w, h = Image.open(ziel).size
+    return {"id": "plan", "abschnitt": "C", "titel": "Arbeitsplan – Zeitraum, Meilensteine, Personenmonate und geplante Kosten je Arbeitspaket",
+            "quelle": "Projektplanung " + (p.get("stammdaten", {}).get("firma") or ""), "mime": "image/png", "breite_px": w, "hoehe_px": h,
+            "datei": ziel.name, "herkunft": "Planung"}
+
+
+def arbeitsplan_aus_antrag(k):
+    """Leere Projektplanung mit dem strukturierten Arbeitsplan aus dem Antragsentwurf (Fachexperte) befüllen.
+    Personen, Zeiträume und PM sind Vorschläge (Status „offen“) – Namen, Gehälter und PM klärt der Berater mit dem Kunden."""
+    e, pl = ergebnis(k) or {}, dict(planung(k) or {})
+    vor = e.get("arbeitsplan_vorschlag") or []
+    if not vor:
+        return 0
+    personen, aps = [], []
+    for a in vor:
+        einsatz = []
+        for z in a.get("personal") or []:
+            schl = (z.get("name") or z.get("rolle") or "").strip().lower()
+            if not schl:
+                continue
+            p_ = next((x for x in personen if x["_schl"] == schl), None)
+            if not p_:
+                p_ = {"id": f"P{len(personen) + 1}", "rolle": z.get("rolle") or "", "name": z.get("name") or "", "qualifikation": z.get("qualifikation") or "",
+                      "status": "offen", "_schl": schl}
+                personen.append(p_)
+            einsatz.append({"person": p_["id"], "pm": z.get("pm")})
+        aps.append({"id": a.get("id"), "titel": a.get("titel", ""), "start_monat": a.get("start_monat"), "ende_monat": a.get("ende_monat"), "ziel": a.get("ziel", ""),
+                    "taetigkeiten": a.get("taetigkeiten") or [], "meilensteine": [m for m in a.get("meilensteine") or [] if m.get("monat")],
+                    "freigabe": "offen", "personal": einsatz, "kosten": []})
+    pl["personal"] = [{k_: v for k_, v in x.items() if k_ != "_schl" and v != ""} for x in personen]
+    pl["arbeitspakete"] = aps
+    pl.setdefault("hinweis", "Arbeitsplan aus dem Antragsentwurf übernommen – mit dem Kunden abstimmen")
+    speichere_planung(k, pl)
+    return len(aps)
 
 
 # ---------------- Unterlagen (Text aus Dateien) ----------------
@@ -339,7 +653,73 @@ def lauf_aktiv(k):
     return _lies(ordner(k) / "lauf_aktiv.json")
 
 
-def starte_lauf(k, datum, notizen, antworten, unterlagen, quellen_text):
+# ---------------- Neuer Input vom Kunden (Treffen, Telefonat, E-Mail) ----------------
+KANAELE = {"Treffen": "🤝", "Telefonat": "📞", "E-Mail": "✉️"}
+
+
+def eingang(k):
+    return _lies(ordner(k) / "eingang.json", [])
+
+
+def input_hinzufuegen(k, art, datum, text, antworten=None, von="", unterlagen=""):
+    """Input sammeln – noch kein Lauf. antworten: {Frage-ID: Antworttext}."""
+    l = eingang(k)
+    l.append({"id": max([x["id"] for x in l] + [0]) + 1, "art": art, "datum": datum, "von": von, "text": text.strip(),
+              "antworten": {q: t.strip() for q, t in (antworten or {}).items() if t and t.strip()}, "unterlagen": unterlagen.strip(),
+              "erfasst_am": dt.datetime.now().isoformat(timespec="minutes"), "eingearbeitet_in": None})
+    _schreib(ordner(k) / "eingang.json", l)
+
+
+def input_loeschen(k, nid):
+    _schreib(ordner(k) / "eingang.json", [x for x in eingang(k) if x["id"] != nid])
+
+
+def input_offen(k):
+    return [x for x in eingang(k) if not x.get("eingearbeitet_in")]
+
+
+def antworten_eingegangen(k):
+    """Antworten aus gesammelten, noch nicht eingearbeiteten Inputs: {Frage-ID: 'E-Mail vom …'}."""
+    out = {}
+    for x in input_offen(k):
+        for q in x.get("antworten", {}):
+            out[q] = f"{x['art']} vom {x['datum']}"
+    return out
+
+
+def mail_gesendet(k, an_name, fragen_ids, datum=None):
+    """Mail an den Kunden als gesendet vermerken → Fragen gelten als „per E-Mail angefragt“."""
+    p = projekt(k)
+    datum = datum or dt.date.today().isoformat()
+    p.setdefault("mails", []).append({"an": an_name, "datum": datum, "fragen": list(fragen_ids)})
+    for q in fragen_ids:
+        p.setdefault("fragen_angefragt", {})[q] = {"per": "E-Mail", "am": datum, "an": an_name}
+    speichere_projekt(k, p)
+
+
+def eingaenge_fuer_lauf(k):
+    """Gesammelte Inputs → Liste für den Lauf (je Kontakt ein Dokument mit Kanal, Datum und den Antworten je Frage-ID)."""
+    fragen = {q["id"]: q["frage"] for q in (akte(k) or {}).get("fragen", [])}
+    out = []
+    for x in input_offen(k):
+        text = x.get("text", "")
+        if x.get("antworten"):
+            NL = chr(10)
+            text += (NL + NL if text else "") + "Antworten auf offene Fragen:" + NL + NL.join(f"{q} ({fragen.get(q, '')}): {t}" for q, t in x["antworten"].items())
+        out.append({"id": x["id"], "art": x["art"], "datum": x["datum"], "von": x.get("von", ""), "text": text})
+    return out
+
+
+def starte_lauf_aus_eingang(k, quellen_text=""):
+    """Alle gesammelten Inputs in einem Lauf einarbeiten."""
+    offen = input_offen(k)
+    eing = eingaenge_fuer_lauf(k)
+    unterl = (chr(10) * 2).join(x["unterlagen"] for x in offen if x.get("unterlagen"))
+    datum = max([x["datum"] for x in offen] + [dt.date.today().isoformat()]) if offen else dt.date.today().isoformat()
+    return starte_lauf(k, datum, "", "", unterl, quellen_text, eingaenge=eing)
+
+
+def starte_lauf(k, datum, notizen, antworten, unterlagen, quellen_text, eingaenge=None):
     p, alt = projekt(k), akte(k)
     nr = (laeufe(k)[-1] if laeufe(k) else 0) + 1
     ziel = ordner(k) / "laeufe" / str(nr)
@@ -352,8 +732,18 @@ def starte_lauf(k, datum, notizen, antworten, unterlagen, quellen_text):
         fall["steckbrief"] = steckbrief(k)
     if berater_texte(k):
         fall["berater_fassung"] = berater_texte(k)
+    if eingaenge:
+        fall["eingaenge"] = eingaenge
+    if abbildungen_fuer_lauf(k):
+        fall["abbildungen"] = abbildungen_fuer_lauf(k)
+    import pm  # hier, nicht oben: pm baut auf diesem Modul auf
+    if pm.hausregeln_text():
+        fall["hausregeln"] = pm.hausregeln_text()
+    urteil = p.get("berater_urteil") or {}
+    if (urteil.get("notiz") or "").strip() and str(urteil.get("fassung", "")).split("|")[0] == str(nr - 1):
+        fall["berater_hinweis"] = urteil["notiz"].strip()  # „Was fehlt noch?“ zur letzten Fassung → Arbeitsauftrag an den Lektor
     _schreib(ziel / "eingabe.json", fall)
-    befehl = [sys.executable, str(N8N / "run_copilot.py"), "--fall", str(ziel / "eingabe.json"), "--out", str(ziel), "--datum", datum]
+    befehl = [sys.executable, "-u", str(N8N / "run_copilot.py"), "--fall", str(ziel / "eingabe.json"), "--out", str(ziel), "--datum", datum]
     if alt:
         _schreib(ziel / "akte_vorher.json", alt)
         befehl += ["--akte", str(ziel / "akte_vorher.json")]
@@ -365,8 +755,8 @@ def starte_lauf(k, datum, notizen, antworten, unterlagen, quellen_text):
     if freigaben:
         befehl += ["--freigeben", freigaben]
     log = open(ziel / "protokoll.txt", "w", encoding="utf-8")
-    proc = subprocess.Popen(befehl, stdout=log, stderr=subprocess.STDOUT, cwd=str(N8N.parent), env=dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1"))
-    _schreib(ordner(k) / "lauf_aktiv.json", {"pid": proc.pid, "nr": nr, "start": dt.datetime.now().isoformat(timespec="seconds")})
+    proc = subprocess.Popen(befehl, stdout=log, stderr=subprocess.STDOUT, cwd=str(N8N.parent), env=dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1", PYTHONUNBUFFERED="1"))
+    _schreib(ordner(k) / "lauf_aktiv.json", {"pid": proc.pid, "nr": nr, "start": dt.datetime.now().isoformat(timespec="seconds"), "inputs": [x["id"] for x in (eingaenge or [])]})
     return nr
 
 
@@ -387,6 +777,12 @@ def lauf_status(k):
         if (ordner(k) / "berater_texte.json").exists():
             shutil.move(str(ordner(k) / "berater_texte.json"), str(ziel / "berater_fassung_uebernommen.json"))
         speichere_entscheidungen(k, {"vorschlaege": {}, "quellen": {}, "hinweise": {}, "fragen": alt.get("fragen", {})})
+        if a.get("inputs"):  # eingearbeitete Inputs vermerken
+            l = eingang(k)
+            for x in l:
+                if x["id"] in a["inputs"]:
+                    x["eingearbeitet_in"] = a["nr"]
+            _schreib(ordner(k) / "eingang.json", l)
         return "fertig", 1.0, erledigt, log[-1500:]
     lebt = _prozess_lebt(a["pid"])
     if not lebt:

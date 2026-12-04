@@ -13,6 +13,15 @@ FÜR JEDE FUNDSTELLE
 - zu_frage: die Lücke, zu der die Fundstelle gehört (Text der Lücke unverändert übernehmen).
 - bereich: "Technik" oder "Markt"; abschnitte: betroffene Abschnitte.
 
+ABBILDUNGEN FÜR TEIL B (falls im Input gelistet – PFLICHTTEIL, nicht überspringen)
+- Suche zu JEDER gewünschten Marktgrafik eine Webseite, auf der eine passende Grafik (Diagramm, Schaubild, Infografik) als Bild eingebettet ist: Pressemitteilungen und Statistikseiten von Verbänden, Behörden, Statistikämtern und Instituten sind am ergiebigsten. Je Grafik 1–2 Seiten. Diese Einträge zählen nicht zu den 8 Fundstellen für Lücken.
+- url: die genaue HTML-Seite mit der Grafik (bevorzugt keine PDF-Datei, keine Startseite, keine Bildersuche).
+- zu_frage: „ABBILDUNG: “ gefolgt vom Text der gewünschten Abbildung, unverändert aus dem Input. bereich: "Markt". abschnitte: der Abschnitt aus dem Input.
+- zitat: die Bildunterschrift, die Überschrift der Grafik oder der Satz direkt bei der Grafik, WÖRTLICH wie auf der Seite. aussage: was die Grafik zeigt (Größe, Zeitraum, Herausgeber).
+- bild_url: nur wenn du die direkte Adresse der Bilddatei sicher kennst, sonst leer – der Code sucht die Bilddatei selbst im Quelltext der Seite und prüft sie.
+- lizenz: was die Seite zur Nutzung sagt (z. B. „CC BY 4.0“, „Nachdruck mit Quellenangabe gestattet“); steht nichts da: „unbekannt“.
+- Für normale Fundstellen (Lücken) bild_url und lizenz leer lassen.
+
 REGELN
 - Nur Inhalte, die auf der Seite tatsächlich stehen. Nichts aus dem Gedächtnis.
 - Keine Firmennamen, Personen oder vertraulichen Projektdetails in die Suche geben – nur fachliche Begriffe.

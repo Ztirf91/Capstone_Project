@@ -1,0 +1,289 @@
+{
+ "A Erfurt only (main case, fixed 290/month)": {
+  "stress (15% saved)": {
+   "value_per_year": 6750,
+   "net_per_year": 2270,
+   "breakeven_month": null,
+   "net12": -15730,
+   "roi12": -70,
+   "net36": -11190,
+   "roi36": -36
+  },
+  "external anchor (20%)": {
+   "value_per_year": 9000,
+   "net_per_year": 4520,
+   "breakeven_month": 48,
+   "net12": -13480,
+   "roi12": -60,
+   "net36": -4440,
+   "roi36": -14
+  },
+  "base (30% saved)": {
+   "value_per_year": 13500,
+   "net_per_year": 9020,
+   "breakeven_month": 24,
+   "net12": -8980,
+   "roi12": -40,
+   "net36": 9060,
+   "roi36": 29
+  },
+  "pilot target (5 days saved)": {
+   "value_per_year": 30000,
+   "net_per_year": 25520,
+   "breakeven_month": 9,
+   "net12": 7520,
+   "roi12": 33,
+   "net36": 58560,
+   "roi36": 186
+  }
+ },
+ "B Erfurt only, cautious upkeep (fixed 740/month)": {
+  "stress (15% saved)": {
+   "net_per_year": -3130,
+   "breakeven_month": null,
+   "net12": -21130,
+   "roi12": -76,
+   "net36": -27390,
+   "roi36": -57
+  },
+  "external anchor (20%)": {
+   "net_per_year": -880,
+   "breakeven_month": null,
+   "net12": -18880,
+   "roi12": -68,
+   "net36": -20640,
+   "roi36": -43
+  },
+  "base (30% saved)": {
+   "net_per_year": 3620,
+   "breakeven_month": 60,
+   "net12": -14380,
+   "roi12": -52,
+   "net36": -7140,
+   "roi36": -15
+  },
+  "pilot target (5 days saved)": {
+   "net_per_year": 20120,
+   "breakeven_month": 11,
+   "net12": 2120,
+   "roi12": 8,
+   "net36": 42360,
+   "roi36": 89
+  }
+ },
+ "C Erfurt pilot 12 months, then firm-wide": {
+  "stress (15% saved)": {
+   "breakeven_month": 17,
+   "net12": -15730,
+   "roi12": -70,
+   "net36": 63110,
+   "roi36": 111
+  },
+  "external anchor (20%)": {
+   "breakeven_month": 15,
+   "net12": -13480,
+   "roi12": -60,
+   "net36": 103160,
+   "roi36": 181
+  },
+  "base (30% saved)": {
+   "breakeven_month": 14,
+   "net12": -8980,
+   "roi12": -40,
+   "net36": 183260,
+   "roi36": 321
+  },
+  "pilot target (5 days saved)": {
+   "breakeven_month": 9,
+   "net12": 7520,
+   "roi12": 33,
+   "net36": 476960,
+   "roi36": 836
+  }
+ },
+ "C base case, rollout one year later (month 25)": {
+  "breakeven_month": 24,
+  "net12": -8980,
+  "roi12": -40,
+  "net36": 96160,
+  "roi36": 217
+ },
+ "Erfurt: hours saved per application to cover RUNNING cost": {
+  "fixed_290": 6.0,
+  "fixed_740": 13.2
+ },
+ "Erfurt: hours saved per application to pay back within 36 months": {
+  "fixed_290": 14.0,
+  "fixed_740": 21.2
+ },
+ "Erfurt: applications per year to cover running cost at base case (18 h)": 2.8,
+ "Erfurt base case with 15 applications per year, net per year": 15270,
+ "money spent by the end of the pilot year (one-off + 12 months running + AI)": {
+  "fixed_290": 22480,
+  "fixed_740": 27880,
+  "value_of_hours_base_case": 13500,
+  "value_of_hours_pilot_target": 30000
+ },
+ "LIFE in Erfurt, per application": {
+  "stress (15% saved)": {
+   "hours": 212.5,
+   "internal_cost": 16038,
+   "margin_fixed_fee": 3962,
+   "expected_success_fee": 20000,
+   "expected_margin": 23963,
+   "per_year_fixed_fee_only": 15850,
+   "per_year_expected": 95850
+  },
+  "external anchor (20%)": {
+   "hours": 200.0,
+   "internal_cost": 15100,
+   "margin_fixed_fee": 4900,
+   "expected_success_fee": 20000,
+   "expected_margin": 24900,
+   "per_year_fixed_fee_only": 19600,
+   "per_year_expected": 99600
+  },
+  "base (30% saved)": {
+   "hours": 175.0,
+   "internal_cost": 13225,
+   "margin_fixed_fee": 6775,
+   "expected_success_fee": 20000,
+   "expected_margin": 26775,
+   "per_year_fixed_fee_only": 27100,
+   "per_year_expected": 107100
+  },
+  "without copilot at 20k": {
+   "hours": 250,
+   "margin_fixed_fee": 1250
+  },
+  "probability of no success fee in a year (4 applications)": 0.41,
+  "expected revenue per year": {
+   "fixed": 80000,
+   "success": 80000
+  }
+ },
+ "LIFE step vs today (4 at 20k with the copilot, base case)": {
+  "with_copilot_fixed": 27100,
+  "with_copilot_expected": 107100,
+  "today 2 at 35k": {
+   "today_fixed": 32500,
+   "today_expected": 72500,
+   "change_fixed": -5400,
+   "change_expected": 34600
+  },
+  "today 3 at 35k": {
+   "today_fixed": 48750,
+   "today_expected": 108750,
+   "change_fixed": -21650,
+   "change_expected": -1650
+  },
+  "today 4 at 35k": {
+   "today_fixed": 65000,
+   "today_expected": 145000,
+   "change_fixed": -37900,
+   "change_expected": -37900
+  }
+ },
+ "LIFE variants vs today (2 at 35k)": {
+  "4 at 20k": {
+   "change_fixed": -5400,
+   "change_expected": 34600,
+   "hours": 700.0
+  },
+  "4 at 25k": {
+   "change_fixed": 14600,
+   "change_expected": 54600,
+   "hours": 700.0
+  },
+  "4 at 35k": {
+   "change_fixed": 54600,
+   "change_expected": 94600,
+   "hours": 700.0
+  },
+  "6 at 20k": {
+   "change_fixed": 8150,
+   "change_expected": 88150,
+   "hours": 1050.0
+  }
+ },
+ "LIFE extra running cost per year (upkeep 1 day instead of 2 h per month)": 5400,
+ "LIFE extension: first year and following years, change against today": {
+  "4 at 20k": {
+   "first_year_fixed": -25800,
+   "first_year_expected": 14200,
+   "later_fixed": -10800,
+   "later_expected": 29200
+  },
+  "4 at 25k": {
+   "first_year_fixed": -5800,
+   "first_year_expected": 34200,
+   "later_fixed": 9200,
+   "later_expected": 49200
+  },
+  "4 at 35k": {
+   "first_year_fixed": 34200,
+   "first_year_expected": 74200,
+   "later_fixed": 49200,
+   "later_expected": 89200
+  },
+  "6 at 20k": {
+   "first_year_fixed": -12250,
+   "first_year_expected": 67750,
+   "later_fixed": 2750,
+   "later_expected": 82750
+  }
+ },
+ "LIFE price at which 4 applications match today's margin (2 at 35k)": {
+  "fixed_fees_only": 21350,
+  "incl_expected_success_fees": 11350
+ },
+ "staged plan, base case (change against today)": {
+  "year1_erfurt_zim": -8980,
+  "year2_erfurt_zim_life": {
+   "fixed_fees_only": -16780,
+   "expected": 23220
+  },
+  "year3_firmwide_zim_plus_erfurt_life": {
+   "fixed_fees_only": 90720,
+   "expected": 130720
+  },
+  "cumulative": {
+   "after_year1": -8980,
+   "after_year2_fixed": -25760,
+   "after_year2_expected": 14240,
+   "after_year3_fixed": 64960,
+   "after_year3_expected": 144960
+  }
+ },
+ "staged plan with 6 LIFE applications, cumulative after year 2": {
+  "fixed": -12210,
+  "expected": 67790
+ },
+ "Erfurt consultant hours per year": {
+  "today_10_zim_2_life": 1100,
+  "today_if_4_life": 1600,
+  "with_copilot_10_zim_4_life": 1120.0,
+  "with_copilot_10_zim_6_life": 1470.0,
+  "one_consultant_year": 1600
+ },
+ "freed hours per year (base case)": {
+  "1 Erfurt ZIM": {
+   "hours": 180,
+   "positions": 0.11,
+   "value_if_used": 13500,
+   "value_if_idle": 0
+  },
+  "2 Erfurt ZIM + 4 LIFE": {
+   "hours": 480,
+   "positions": 0.3,
+   "value_if_used": 36000,
+   "value_if_idle": 0
+  },
+  "3 firm-wide ZIM + Erfurt LIFE": {
+   "hours": 1812,
+   "positions": 1.13,
+   "value_if_used": 135900,
+   "value_if_idle": 0
+  }
+ }
+}

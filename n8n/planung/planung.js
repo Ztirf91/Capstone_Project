@@ -139,6 +139,14 @@ const Planung = (function () {
     const kalender = m => { if (!ps) return { jahr: null, label: 'M' + m }; const t = (ps.y * 12 + ps.m - 1) + (m - 1); return { jahr: Math.floor(t / 12), monat: t % 12 + 1, label: MON[t % 12] + ' ' + String(Math.floor(t / 12)).slice(2) }; };
 
     // ---------- Personal ----------
+    // Namen der Mitarbeitenden (vom Kunden) gehören zur Rolle: "Leitung Entwicklung (Tobias Brandt)"
+    P.personal = (P.personal || []).map(p => ({ ...p, rolle: p.name && !String(p.rolle || '').includes(p.name) ? `${p.rolle || 'Mitarbeiter/in'} (${p.name})` : p.rolle }));
+    (P.personal || []).filter(p => !p.name && !/\(.+\)/.test(p.rolle || '')).forEach(p =>
+      frage('Kunde', `Wer übernimmt im Projekt die Rolle „${p.rolle || p.id}“ – Name und Qualifikation?`, 'Personal wird im Antrag mit Qualifikation benannt; Grundlage für Gehalt und Verfügbarkeit', 2, rw.personal.fundstelle));
+    // Qualifikation je Person: steht im Antrag (Teil C) und kann geprüft werden – immer beim Kunden erfragen
+    R.personen_info = (P.personal || []).map(p => ({ id: p.id, rolle: p.rolle || p.id, qualifikation: p.qualifikation || '' }));
+    (P.personal || []).filter(p => !String(p.qualifikation || '').trim()).forEach(p =>
+      frage('Kunde', `Kurz zur Qualifikation von ${p.rolle || p.id}: Abschluss, Berufserfahrung und Aufgabe im Projekt?`, 'Die Qualifikation des Personals steht im Antrag (Teil C) und kann später geprüft werden', 2, rw.personal.fundstelle));
     const personen = (P.personal || []).map(p => {
       const ids = (P.personal || []).filter(q => q.id === p.id).length;
       if (ids > 1) chk('fehler', `Person ${p.id} mehrfach in der Personalliste`, '', p.id);
@@ -212,6 +220,10 @@ const Planung = (function () {
         if (!p.begruendung) chk('warnung', `${a.id}: „${k.bezeichnung}“ ohne projektspezifische Begründung`, 'Nr. 6.1.1 d', a.id);
         if (k.kategorie === 'auftrag' && art !== 'beratung' && !p.angebot) chk('warnung', `${a.id}: Für Auftrag „${k.bezeichnung}“ liegt kein Angebot vor – Angemessenheit belegen`, 'Nr. 6.1.1 d', a.id);
         if (p.status === 'Benchmark') chk('warnung', `${a.id}: „${k.bezeichnung}“ nur als Benchmark – nicht in der Berechnung`, 'AN8', a.id);
+        // Vorgeschlagene oder offene Posten (z. B. Vorschlag des Co-Piloten) immer mit dem Kunden abklären
+        if (p.status === 'Benchmark' || p.status === 'offen')
+          frage('Kunde', `Bitte bestätigen: ${a.id} „${k.bezeichnung}“${betrag != null ? ' – angesetzt ' + eur(betrag) : ''}${herleitung ? ' (' + herleitung + ')' : (p.begruendung ? ' (' + p.begruendung.replace(/ – Vorschlag Co-Pilot.*$/, '') + ')' : '')}. Fällt das so an? Gibt es ein Angebot oder einen Richtpreis?`,
+            'Sach- und Fremdkosten nur mit Bestätigung des Kunden ansetzen (Projektbezug und Angemessenheit belegen)', 2, 'Nr. 6.1.1 d');
         posten.push(p);
       });
       return { id: a.id, titel: a.titel, ziel: a.ziel || '', taetigkeiten: a.taetigkeiten || [], start: s, ende: en, monate, meilensteine: a.meilensteine || [], ergebnisse: a.ergebnisse || [],
@@ -344,7 +356,7 @@ const Planung = (function () {
     // ---------- Finanzierung ----------
     const fin = P.finanzierung || {};
     const mittel = ['eigenmittel_eur', 'gesellschafterdarlehen_eur', 'bankdarlehen_eur', 'sonstige_eur'].map(k => num(fin[k])).filter(v => v != null);
-    if (!mittel.length) { chk('offen', 'Finanzierung des Eigenanteils nicht beziffert', 'Nr. 6.1.1 d', 'Finanzierung'); frage('Kunde', `Wie wird der Eigenanteil von ca. ${eur(R.kosten.eigenanteil_eur)} finanziert (Eigenmittel, Darlehen) – mit Nachweis?`, 'Bonität und Finanzierung des Eigenanteils', 1, 'Nr. 6.1.1 d'); }
+    if (!mittel.length) { chk('offen', 'Finanzierung des Eigenanteils nicht beziffert', 'Nr. 6.1.1 d', 'Finanzierung'); frage('Kunde', `Wie wird der Eigenanteil${R.kosten.eigenanteil_eur != null ? ' von ca. ' + eur(R.kosten.eigenanteil_eur) : ''} finanziert (Eigenmittel, Darlehen) – mit Nachweis?`, 'Bonität und Finanzierung des Eigenanteils', 1, 'Nr. 6.1.1 d'); }
     else if (R.kosten.eigenanteil_eur != null && mittel.reduce((n, v) => n + v, 0) < R.kosten.eigenanteil_eur) chk('warnung', `Finanzierungsmittel ${eur(mittel.reduce((n, v) => n + v, 0))} < Eigenanteil ${eur(R.kosten.eigenanteil_eur)}`, 'Nr. 6.1.1 d', 'Finanzierung');
     if (fin.nachweis_vorhanden !== true) chk('offen', 'Nachweis zu Bonität/Finanzierung des Eigenanteils fehlt', 'Nr. 6.1.1 d', 'Finanzierung');
     const jMax = R.jahresplan.reduce((m, j) => Math.max(m, j.eigenanteil_eur || 0), 0);
@@ -396,7 +408,7 @@ const Planung = (function () {
         const fill = c.fill || (kopf ? FARBE.kopf : null);
         const tcPr = '<w:tcW w:w="' + w + '" w:type="dxa"/>' + (span > 1 ? '<w:gridSpan w:val="' + span + '"/>' : '') + (fill ? '<w:shd w:val="clear" w:color="auto" w:fill="' + fill + '"/>' : '') + '<w:vAlign w:val="center"/>';
         const txt = c.t == null ? '' : String(c.t);
-        const absaetze = txt.split('\n').map(z => wp(z, { eng: true, sz: c.sz || o.sz || 18, b: c.b || kopf, c: c.c, jc: c.jc || (!kopf && istZahl(z) ? 'right' : null) })).join('');
+        const absaetze = txt.split('\n').map(z => wp(z, { eng: true, sz: c.sz || o.sz || 18, b: c.b || kopf, c: c.c, jc: c.jc || (!kopf && istZahl(z) ? 'right' : 'left') })).join('');
         return '<w:tc><w:tcPr>' + tcPr + '</w:tcPr>' + absaetze + '</w:tc>';
       }).join('') + '</w:tr>';
     });
@@ -426,7 +438,7 @@ const Planung = (function () {
     return wt([z1, z2].concat(zeilen), { breiten, kopfzeilen: 2 }) + notiz('Blau = Bearbeitungszeitraum, ◆ = Meilenstein (' + (quartal ? 'Quartale' : 'Monate') + ' ab Projektstart' + (g.start ? ' ' + g.start : '') + ').');
   }
 
-  function wordAntrag(R) {
+  function wordAntrag(R, opts) {
     if (!R || !R.kosten) return '';
     const K = R.kosten;
     const sum = k => R.ap_kosten.reduce((n, z) => n + (z[k] || 0), 0);
@@ -436,6 +448,26 @@ const Planung = (function () {
       (a.start != null ? 'M' + a.start + '–M' + a.ende : '[OFFEN]'), pmTxt(a.pm), (a.meilensteine.map(m => 'M' + m.monat + ': ' + m.text).concat(a.ergebnisse || [])).join('\n') || '[OFFEN]'])),
       { breiten: [600, 2300, 2700, 1000, 600, 2000] });
     x += H3('Zeitplan') + zeitplanTabelle(R);
+    // Personalplanung: wer arbeitet wie viel in welchem Arbeitspaket (Grafik, sonst Tabelle) und mit welcher Qualifikation
+    const apIds = R.arbeitspakete.map(a => a.id), info = R.personen_info || [];
+    const pmVon = (pid, a) => a.personal.filter(z => z.person === pid).reduce((n, z) => n + (z.pm || 0), 0);
+    const mitEinsatz = info.filter(pi => R.arbeitspakete.some(a => pmVon(pi.id, a) > 0));
+    const pmSumme = pi => R.arbeitspakete.reduce((n, a) => n + pmVon(pi.id, a), 0);
+    if (mitEinsatz.length) {
+      x += H3('Personalplanung');
+      x += wp('Das Vorhaben wird mit ' + mitEinsatz.length + ' Mitarbeitenden und insgesamt ' + pmTxt(mitEinsatz.reduce((n, pi) => n + pmSumme(pi), 0))
+        + ' Personenmonaten umgesetzt. Die folgende Übersicht zeigt, wer in welchem Arbeitspaket wie viel Zeit einbringt; darunter steht die Qualifikation der beteiligten Personen.');
+      if (opts && opts.personalBild) x += opts.personalBild;
+      else {
+        const apBreite = Math.max(450, Math.floor(6000 / (apIds.length + 1)));
+        x += wt([['Person / Funktion'].concat(apIds, ['Summe PM'])]
+          .concat(mitEinsatz.map(pi => [pi.rolle].concat(R.arbeitspakete.map(a => pmTxt(pmVon(pi.id, a) || null)), [{ t: pmTxt(pmSumme(pi)), b: true }])),
+            [[{ t: 'Summe', b: true }].concat(R.arbeitspakete.map(a => ({ t: pmTxt(a.pm), b: true })), [{ t: pmTxt(R.arbeitspakete.reduce((n, a) => n + (a.pm || 0), 0)), b: true }])]),
+          { breiten: [3000].concat(Array(apIds.length + 1).fill(apBreite)) });
+      }
+      x += wt([['Person / Funktion', 'Qualifikation', 'Einsatz']].concat(mitEinsatz.map(pi => [pi.rolle, pi.qualifikation || '[OFFEN: Qualifikation – Angabe des Unternehmens]',
+        pmTxt(pmSumme(pi)) + ' PM in ' + R.arbeitspakete.filter(a => pmVon(pi.id, a) > 0).map(a => a.id).join(', ')])), { breiten: [2600, 4800, 1800] });
+    }
     const jahreK = [...new Set(R.personalmatrix.flatMap(p => Object.keys(p.je_jahr)))].sort();
     x += H3('Personaleinsatz (Personenmonate je Kalenderjahr)');
     x += wt([['Person / Funktion'].concat(jahreK, ['Summe PM'])].concat(R.personalmatrix.map(p => [p.rolle].concat(jahreK.map(y => pmTxt(p.je_jahr[y])), [{ t: pmTxt(p.pm_gesamt), b: true }])),
