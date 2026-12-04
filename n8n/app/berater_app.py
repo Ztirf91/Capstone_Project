@@ -58,7 +58,11 @@ h1, h2, h3 { color: #12312e; }
 .nr-vorschlag { background: #0e9f9f; } .nr-quelle { background: #2563eb; } .nr-hinweis { background: #d97706; }
 .gb-schritt { border: 1px solid #dde4e8; border-radius: 12px; padding: 12px 14px; background: #f8fbfb; height: 100%; }
 .gb-schritt b { color: #0f766e; } .gb-pfeil { text-align: center; font-size: 1.6rem; color: #94a3b8; padding-top: 28px; }
-.gb-prozess { display: grid; grid-template-columns: 1fr 28px 2.1fr 28px 1fr 28px 1fr; align-items: stretch; margin: 6px 0 4px 0; }
+.gb-prozess { display: grid; grid-template-columns: 1fr 26px 2fr 26px 1.15fr 26px 1fr 26px 1fr; align-items: stretch; margin: 6px 0 4px 0; }
+.gb-phase.ziel { background: linear-gradient(160deg, #0f766e, #115e59); border-color: #0f766e; }
+.gb-phase.ziel .gb-ph-titel, .gb-phase.ziel .gb-ph-text { color: #fff; } .gb-phase.ziel .gb-wer { background: #fff; color: #0f766e; }
+.gb-punkte { display: flex; gap: 4px; justify-content: center; margin: 4px 0 2px; } .gb-punkte i { width: 11px; height: 11px; border-radius: 50%; background: #0f766e; display: inline-block; }
+.gb-punkte i.gelb { background: #eab308; } .gb-punkte i.leer { background: #e2e8f0; }
 .gb-phase { border-radius: 14px; padding: 14px 12px 12px; background: #fff; border: 1px solid #dde4e8; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .gb-phase.ki { background: linear-gradient(160deg, #f0fdfa, #ecfeff); border-color: #99d5cf; }
 .gb-icon { font-size: 1.7rem; line-height: 1; }
@@ -72,8 +76,8 @@ h1, h2, h3 { color: #12312e; }
 .gb-stufe div { display: flex; flex-wrap: wrap; gap: 4px; }
 .gb-stufe b { text-align: right; font-size: .72rem; color: #0f766e; text-transform: uppercase; letter-spacing: .03em; margin-right: 4px; }
 .gb-stufe span { font-size: .76rem; background: #fff; border: 1px solid #b7dcd7; border-radius: 99px; padding: 2px 8px; color: #134e4a; white-space: nowrap; }
-.gb-schleife { margin: 8px 3% 0; border: 2px dashed #b7dcd7; border-top: none; border-radius: 0 0 18px 18px; height: 16px; position: relative; }
-.gb-schleife-text { text-align: center; color: #0f766e; font-size: .85rem; font-weight: 600; margin-top: 6px; }
+.gb-schleife { margin: 8px 19% 0 3%; border: 2px dashed #b7dcd7; border-top: none; border-radius: 0 0 18px 18px; height: 16px; position: relative; }
+.gb-schleife-text { text-align: center; margin-right: 16%; color: #0f766e; font-size: .85rem; font-weight: 600; margin-top: 6px; }
 .gb-vertrauen { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
 .gb-vertrauen div { flex: 1 1 200px; background: #f8fbfb; border-radius: 10px; padding: 8px 12px; font-size: .84rem; color: #334155; border-left: 3px solid #0f766e; }
 .lv { display: flex; flex-direction: column; gap: 2px; border-left: 2px solid #dde4e8; margin-left: 10px; padding-left: 4px; }
@@ -131,10 +135,12 @@ def seite_projekte():
 <div class="gb-phase ki"><div class="gb-icon">🤖</div><div class="gb-ph-titel">Co-Pilot schreibt den Antrag</div><div class="gb-ph-text">ca. 10 Minuten</div>
 <div class="gb-kette">{kette}</div><div class="gb-wer">KI + Prüfcode</div></div>
 <div class="gb-verb">➜</div>
-<div class="gb-phase"><div class="gb-icon">✔️</div><div class="gb-ph-titel">Prüfen</div><div class="gb-ph-text">Vorschläge, Quellen und Hinweise abhaken</div><div class="gb-wer">Berater</div></div>
+<div class="gb-phase"><div class="gb-icon">⚖️</div><div class="gb-ph-titel">Gutachter-Sicht</div><div class="gb-ph-text">Alle 7 Kriterien erfüllt?</div><div class="gb-punkte"><i></i><i></i><i></i><i class="gelb"></i><i class="gelb"></i><i class="leer"></i><i class="leer"></i></div><div class="gb-ph-text">Punkte sammeln, Einwände und Hinweise abhaken</div><div class="gb-wer">Berater</div></div>
 <div class="gb-verb">➜</div>
-<div class="gb-phase"><div class="gb-icon">✉️</div><div class="gb-ph-titel">Fragen klären</div><div class="gb-ph-text">per E-Mail, Telefon oder im Treffen – wie der Kunde es möchte</div><div class="gb-wer">Kunde</div></div>
-</div><div class="gb-schleife"></div><div class="gb-schleife-text">↻ neuer Input → Antrag aktualisieren – so oft wie nötig, bis er einreichungsreif ist</div>
+<div class="gb-phase"><div class="gb-icon">❓</div><div class="gb-ph-titel">Offene Fragen klären</div><div class="gb-ph-text">per E-Mail, Telefon oder im Treffen – wie der Kunde es möchte</div><div class="gb-wer">Kunde</div></div>
+<div class="gb-verb">➜</div>
+<div class="gb-phase ziel"><div class="gb-icon">📨</div><div class="gb-ph-titel">Einreichen</div><div class="gb-ph-text">Alle Kriterien erfüllt, keine Fragen offen, Checkliste grün</div><div class="gb-wer">Berater + Kunde</div></div>
+</div><div class="gb-schleife"></div><div class="gb-schleife-text">↻ neuer Input → Antrag aktualisieren – mit jeder Runde mehr Punkte und weniger offene Fragen</div>
 <div class="gb-vertrauen"><div>🔒 <b>Nichts erfunden</b> – keine Fakten, Zahlen oder Quellen</div><div>🔗 <b>Alles belegt</b> – jede Quelle vom Code geprüft, jeder Satz nachvollziehbar</div><div>🧑‍💼 <b>Sie entscheiden</b> – Vorschläge sind markiert, nichts wird ohne Sie eingereicht</div></div>""", unsafe_allow_html=True)
     alle = pj.projekte()
     if not alle:
@@ -507,6 +513,30 @@ def verlauf_ansicht(verlauf_kz):
                 f"<th style='text-align:right'>Wörter</th></tr>{zeilen}</table>", unsafe_allow_html=True)
 
 
+def verlauf_graph(verlauf_kz, maximal):
+    """Liniengraph: Kriterien-Punkte je Stand – zeigt, wie der Antrag mit jeder Runde Input besser wird."""
+    import altair as alt
+    import pandas as pd
+    df = pd.DataFrame([{"Stand": f"Stand {x['nr']}", "nr": x["nr"], "Punkte": x["punkte"], "stark": x["n_stark"],
+                        "Input": ", ".join(x["input"]) or "–", "Datum": str(x["datum"])} for x in verlauf_kz])
+    reihenfolge = list(df["Stand"])
+    x_ = alt.X("Stand:N", sort=reihenfolge, title=None, axis=alt.Axis(labelAngle=0, labelFontSize=12))
+    y_ = alt.Y("Punkte:Q", scale=alt.Scale(domain=[0, maximal]), title="Kriterien-Punkte", axis=alt.Axis(tickCount=4, grid=True, gridColor="#eef2f6"))
+    tip = [alt.Tooltip("Stand:N"), alt.Tooltip("Datum:N"), alt.Tooltip("Punkte:Q", title=f"Punkte von {maximal}"),
+           alt.Tooltip("stark:Q", title="Kriterien „stark“"), alt.Tooltip("Input:N", title="Neuer Input")]
+    basis = alt.Chart(df).encode(x=x_, y=y_)
+    ziel = alt.Chart(pd.DataFrame({"y": [maximal]})).mark_rule(color="#94a3b8", strokeDash=[4, 4]).encode(y="y:Q")
+    ziel_txt = alt.Chart(pd.DataFrame({"y": [maximal], "t": ["Ziel: alle stark"]})).mark_text(align="left", dx=4, dy=-7, color="#64748b", fontSize=11).encode(
+        y="y:Q", text="t:N", x=alt.value(0))
+    flaeche = basis.mark_area(color="#14b8a6", opacity=0.12)
+    linie = basis.mark_line(color="#0f766e", strokeWidth=2.5)
+    punkte = basis.mark_circle(color="#0f766e", size=110, opacity=1, stroke="white", strokeWidth=2).encode(tooltip=tip)
+    werte = basis.mark_text(dy=-14, fontWeight="bold", fontSize=13, color="#0f172a").encode(text="Punkte:Q")
+    grafik = (flaeche + ziel + ziel_txt + linie + punkte + werte).properties(height=210, title=alt.TitleParams(
+        "Verlauf: Kriterien-Punkte je Stand", anchor="start", fontSize=14, color="#0f172a", subtitle="Nach jeder Runde Input vom Kunden neu bewertet", subtitleColor="#64748b"))
+    st.altair_chart(grafik.configure_view(strokeWidth=0), use_container_width=True)
+
+
 def personalplanung_ansicht(pl, bild, k):
     """Teil C, Unterabschnitt Personalplanung: Grafik Personaleinsatz je Person und AP, darunter die Qualifikationen."""
     zeilen = pj.personal_zeilen(pl)
@@ -822,74 +852,16 @@ def gutachter_sicht(k, p, e, stand):
         (f"Umfang rund {SEITEN_ZIEL} Seiten", jetzt["seiten"] >= SEITEN_ZIEL - 2, f"≈ {jetzt['seiten']} Seiten"),
     ]
     einreichbar = all(ok for _, ok, _ in pflicht)
-    bg, fg_, sym = FF_STIL.get(ff.get("einschaetzung"), ("#f1f5f9", "#334155", "❔"))
     kopf_l, kopf_r = st.columns([2, 3], gap="medium")
     kopf_l.markdown(f"""<div class="gb-karte" style="text-align:center">
 <div class="gb-klein">Kriterien-Punkte des Gutachter-Assistenten</div>
 <div style="font-size:2.6rem;font-weight:800;color:#0f766e;line-height:1.1">{punkte}<span style="font-size:1.2rem;color:#94a3b8"> / {maximal}</span></div>{veraendert}
 <div style="background:#e2e8f0;border-radius:99px;height:10px;margin:8px 0"><div style="width:{anteil * 100:.0f}%;background:linear-gradient(90deg,#14b8a6,#0f766e);height:10px;border-radius:99px"></div></div>
 <div style="font-size:1.15rem;font-weight:700">{level[0]}</div><div class="gb-klein">{level[1]}</div></div>""", unsafe_allow_html=True)
-    kopf_r.markdown(f"""<div class="gb-karte" style="background:{bg};border-color:{fg_}33">
-<div class="gb-klein">Förderfähigkeit – Einschätzung des Gutachter-Assistenten</div>
-<div style="font-size:1.2rem;font-weight:700;color:{fg_};margin:2px 0 6px 0">{sym} {html.escape(ff.get("einschaetzung", "–"))}</div>
-<div style="line-height:1.5">{html.escape(ff.get("begruendung", ""))}</div></div>""", unsafe_allow_html=True)
+    with kopf_r:
+        verlauf_graph(verlauf_kz or [jetzt], maximal)
 
-    # ---- Einreichung: wann ist der Antrag fertig? ----
-    n_ok = sum(ok for _, ok, _ in pflicht)
-    st.markdown(f"#### 📨 Bereit zur Einreichung? · {n_ok} von {len(pflicht)}")
-    if einreichbar:
-        st.success("✅ **Einreichbar.** Alle Pflichtpunkte sind erfüllt. Ob der Antrag zusätzlich exzellent ist, zeigt der Weg zur Exzellenz darunter.")
-    else:
-        st.caption("Pflichtpunkte, bevor der Antrag eingereicht werden kann: Inhalt, Abstimmung mit dem Kunden, Formales und Umfang. Exzellenz ist das Ziel darüber hinaus.")
-    seiten_anteil = min(1.0, jetzt["seiten"] / SEITEN_ZIEL)
-    st.markdown(f"""<div class="gb-karte" style="margin-bottom:10px;padding:10px 14px"><div style="display:flex;justify-content:space-between"><b>📏 Umfang</b>
-<span class="gb-klein">≈ {jetzt['seiten']} von rund {SEITEN_ZIEL} Seiten · {jetzt['woerter']:,} Wörter{' · ohne Planungstabellen (Projektplanung fehlt)' if not pl else ''}</span></div>
-<div style="background:#e2e8f0;border-radius:99px;height:10px;margin-top:6px"><div style="width:{seiten_anteil * 100:.0f}%;background:{'#0f766e' if jetzt['seiten'] >= SEITEN_ZIEL - 2 else '#ca8a04'};height:10px;border-radius:99px"></div></div></div>""".replace(",", "."),
-                unsafe_allow_html=True)
-    ez = st.columns(3, gap="small")
-    for i, (name, ok, wert) in enumerate(pflicht):
-        ez[i % 3].markdown(f"""<div class="gb-karte" style="margin-bottom:8px;padding:9px 12px;{'background:#ecfdf5;border-color:#99d8cd' if ok else ''}">
-<div style="font-weight:600;font-size:.95rem">{'✅' if ok else '⬜'} {html.escape(name)}</div><div class="gb-klein">{html.escape(str(wert))}</div></div>""", unsafe_allow_html=True)
-
-    st.markdown(f"#### Weg zur Exzellenz · {erfuellt} von {len(stufen)} Stufen")
-    st.caption("Merkmale eines exzellenten Antrags. Fünf misst die App, das sechste ist dein Urteil – deine Erfahrung entscheidet, ob der Antrag wirklich überzeugt. Exzellent ist er erst, wenn alle sechs erfüllt sind.")
-    pz = st.columns(3, gap="small")
-    for i, (name, ok, wert) in enumerate(stufen):
-        pz[i % 3].markdown(f"""<div class="gb-karte" style="margin-bottom:8px;padding:10px 12px;{'background:#ecfdf5;border-color:#99d8cd' if ok else ''}">
-<div style="font-weight:600">{'✅' if ok else '⬜'} {html.escape(name)}</div><div class="gb-klein">{html.escape(str(wert))}</div></div>""", unsafe_allow_html=True)
-    with st.container(border=True):
-        st.markdown("**🧑‍💼 Dein Urteil als Berater**")
-        st.caption("Würdest du diese Fassung so einreichen? Die KI bewertet nur, was im Text steht – ob der Antrag den Gutachter wirklich überzeugt, beurteilst du. "
-                   "**Wirkung:** „Exzellent“ ist die sechste Stufe – ohne sie gibt es kein 🏆. Deine Notiz geht beim nächsten Lauf als Arbeitsauftrag an den Lektor "
-                   "(z. B. „Innovation in A7 schärfer gegen Hersteller-Heizkurven abgrenzen“). Beides gilt nur für die aktuelle Fassung.")
-        wahl = st.radio("Urteil", ["Noch nicht exzellent", "Exzellent – so würde ich einreichen"], horizontal=True, label_visibility="collapsed",
-                        index=1 if berater_ok else 0, key=f"bu_{k}_{fassung}")
-        notiz = st.text_area("Was fehlt noch? – geht beim nächsten Lauf als Arbeitsauftrag an den Lektor", urteil.get("notiz", "") if urteil_gilt else "", height=80, key=f"bun_{k}_{fassung}",
-                             placeholder="z. B. A1 zu lang, Marktbedarf früher bringen; A7: Abgrenzung zu adaptiven Heizkurven mit den Feldtest-Werten belegen")
-        if (wahl.startswith("Exzellent") != bool(berater_ok)) or (notiz != (urteil.get("notiz", "") if urteil_gilt else "")):
-            if st.button("Urteil speichern", key=f"bus_{k}"):
-                p["berater_urteil"] = {"fassung": fassung, "exzellent": wahl.startswith("Exzellent"), "notiz": notiz.strip(),
-                                       "am": dt.datetime.now().isoformat(timespec="minutes")}
-                pj.speichere_projekt(k, p); st.rerun()
-        elif urteil_gilt:
-            st.caption(f"Gespeichert am {urteil.get('am', '').replace('T', ' um ')}." + (" Die Notiz geht beim nächsten Lauf an den Lektor." if urteil.get("notiz") else ""))
-
-    # ---- Erfolge ----
-    abz = erfolge(verlauf_kz or [jetzt], einreichbar, erfuellt == len(stufen))
-    st.markdown(f"#### 🏅 Erfolge · {sum(a[3] for a in abz)} von {len(abz)}")
-    st.markdown('<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px">' + "".join(
-        f'<div title="{html.escape(beschr)}" style="border:1px solid {"#99d8cd" if an else "#e2e8f0"};background:{"#ecfdf5" if an else "#f8fafc"};'
-        f'border-radius:12px;padding:8px 12px;min-width:150px;{"" if an else "filter:grayscale(1);opacity:.55"}">'
-        f'<div style="font-size:1.4rem;line-height:1">{sym_}</div><div style="font-weight:700;font-size:.9rem;margin-top:4px">{html.escape(name)}</div>'
-        f'<div class="gb-klein" style="font-size:.75rem">{html.escape(beschr) if an else "🔒 " + html.escape(beschr)}</div></div>'
-        for sym_, name, beschr, an in abz) + "</div>", unsafe_allow_html=True)
-
-    # ---- Verlauf ----
-    st.markdown("#### 📈 Verlauf")
-    st.caption("Nach jeder Aktualisierung mit neuem Input: Gutachter-Punkte und Wortzahl, mit Veränderung zum Stand davor.")
-    verlauf_ansicht(verlauf_kz or [jetzt])
-
-    st.markdown("#### Kriterien")
+    st.markdown(f"#### Die {len(bew) or 7} Kriterien · {n_stark} von {len(bew) or 7} „stark“")
     st.caption("So bewertet der Gutachter-Assistent den aktuellen Stand. Je Kriterium bis zu 3 Punkte: stark ●●● · ausreichend ●●○ · schwach ●○○ · fehlt ○○○.")
     spalten = st.columns(2, gap="medium")
     reihenfolge = sorted(bew, key=lambda b: NOTE_PUNKTE.get(b.get("note"), 0))  # Baustellen zuerst
@@ -909,7 +881,7 @@ def gutachter_sicht(k, p, e, stand):
 
     einw = e.get("einwaende") or []
     if einw:
-        st.markdown("#### Einwände – Aufgabenliste")
+      with st.expander(f"Einwände des Gutachters – Aufgabenliste ({einw_offen} offen)"):
         erledigt = set(p.get("einwaende_erledigt") or [])
         schl = lambda x: (x.get("abschnitt_id", "") + "|" + x.get("einwand", ""))[:200]
         fertig = sum(schl(x) in erledigt for x in einw)
@@ -1555,6 +1527,17 @@ def seite_planung():
                     "Namen und Gehälter fragt der Co-Pilot nach.")
             if st.button("🧩 Arbeitsplan aus dem Antragsentwurf übernehmen", type="primary"):
                 pj.arbeitsplan_aus_antrag(k); st.rerun()
+        abw = pj.pm_abweichungen(k) if pl.get("arbeitspakete") else []
+        if abw:
+            with st.container(border=True):
+                st.markdown(f"**⚠ {len(abw)} Personenmonate-Angaben des Kunden stehen anders oder gar nicht in der Planung**")
+                st.dataframe([{"Arbeitspaket": z["ap"], "Person": z["person"], "Laut Kunde (PM)": z["kunde"],
+                               "In der Planung (PM)": "fehlt" if z["planung"] is None else z["planung"], "Quelle": pj.dok_name(k, z["dok"]) if hasattr(pj, "dok_name") else z["dok"]} for z in abw],
+                             hide_index=True, use_container_width=True)
+                if st.button("Werte des Kunden in die Planung übernehmen", type="primary", key="pm_kunde"):
+                    n = pj.pm_aus_kundenangaben(k)
+                    pj.antrag_aktualisieren(k)
+                    st.success(f"{n} Einträge übernommen."); st.rerun()
         if pl.get("arbeitspakete"):
             g = grafik.gantt(pl)
             if g is not None:
@@ -1595,6 +1578,7 @@ def seite_planung():
             dfp = pd.DataFrame(pl.get("personal") or [], columns=["id", "name", "rolle", "qualifikation", "jahresgehalt_eur", "ag_beitraege_eur", "status", "verfuegbarkeit_pm_pro_monat", "produktive_jahresstunden", "ist_geschaeftsfuehrung"])
             for spalte_ in ("name", "qualifikation"):  # leere Spalten wären sonst Zahlen (NaN) – Textfelder brauchen Text
                 dfp[spalte_] = dfp[spalte_].where(dfp[spalte_].notna(), "").astype(str)
+            dfp["ist_geschaeftsfuehrung"] = dfp["ist_geschaeftsfuehrung"].map(lambda v: bool(v) if v == v and v is not None else False).astype(bool)  # Kästchen braucht wahr/falsch, nicht leer
             dfp = st.data_editor(dfp, num_rows="dynamic", use_container_width=True, key="ed_personal", column_config={
                 "id": "Kürzel (z. B. P1)", "name": "Name (vom Kunden)", "rolle": "Rolle / Funktion", "qualifikation": st.column_config.TextColumn("Qualifikation (Abschluss, Erfahrung)", width="large"), "jahresgehalt_eur": st.column_config.NumberColumn("Bruttogehalt €/Jahr"),
                 "ag_beitraege_eur": st.column_config.NumberColumn("AG-Anteile €/Jahr"), "status": st.column_config.SelectboxColumn("Status", options=STATUS),

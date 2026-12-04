@@ -634,6 +634,45 @@ def arbeitsplan_aus_antrag(k):
     return len(aps)
 
 
+def pm_abweichungen(k):
+    """Personenmonate, die der Kunde je Person und Arbeitspaket genannt hat, gegen die Projektplanung: Liste der Abweichungen.
+    Jede Zeile: {ap, person, kunde (PM laut Kunde), planung (PM in der Planung oder None), dok}."""
+    e, pl = ergebnis(k) or {}, planung(k) or {}
+    if not pl.get("arbeitspakete"):
+        return []
+    nach = lambda n: (n or "").strip().lower().split(" ")[-1] if (n or "").strip() else ""
+    pid = {nach(p.get("name") or p.get("rolle")): p["id"] for p in pl.get("personal") or []}
+    aus = []
+    for z in e.get("arbeitsplan_kunde") or []:
+        ap = next((a for a in pl["arbeitspakete"] if str(a.get("id", "")).upper().replace(" ", "") == z["ap"]), None)
+        if not ap:
+            continue
+        ist = next((x.get("pm") for x in ap.get("personal") or [] if x.get("person") == pid.get(nach(z["person"]))), None)
+        if ist is None or abs(float(ist or 0) - float(z["pm"])) > 0.01:
+            aus.append({"ap": z["ap"], "person": z["person"], "kunde": z["pm"], "planung": ist, "dok": z.get("dok", "")})
+    return aus
+
+
+def pm_aus_kundenangaben(k):
+    """Die vom Kunden genannten Personenmonate in die Projektplanung übernehmen (fehlende Einträge ergänzen, abweichende korrigieren)."""
+    pl = dict(planung(k) or {})
+    offen = pm_abweichungen(k)
+    if not offen:
+        return 0
+    nach = lambda n: (n or "").strip().lower().split(" ")[-1] if (n or "").strip() else ""
+    personal = list(pl.get("personal") or [])
+    for z in offen:
+        p_ = next((p for p in personal if nach(p.get("name") or p.get("rolle")) == nach(z["person"])), None)
+        if not p_:
+            p_ = {"id": f"P{len(personal) + 1}", "rolle": z["person"], "name": z["person"], "status": "offen"}
+            personal.append(p_)
+        ap = next(a for a in pl["arbeitspakete"] if str(a.get("id", "")).upper().replace(" ", "") == z["ap"])
+        ap["personal"] = [x for x in ap.get("personal") or [] if x.get("person") != p_["id"]] + [{"person": p_["id"], "pm": z["kunde"]}]
+    pl["personal"] = personal
+    speichere_planung(k, pl)
+    return len(offen)
+
+
 # ---------------- Unterlagen (Text aus Dateien) ----------------
 def text_aus_datei(name, daten):
     n = name.lower()

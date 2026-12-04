@@ -67,6 +67,9 @@ AUFGABE: Prüfe JEDE Frage.
 - fundstelle: bei beantwortet/teilweise die Textstelle WÖRTLICH aus dem Input (eine oder mehrere Zeilen, unverändert kopiert, mehrere Stellen mit " … " getrennt). Bei offen leer.
 - dok: die Dokument-Nummer des Inputs (z. B. N2).
 Streng sein: Eine Absicht oder Ankündigung ist keine Antwort. Lieber "teilweise" als "beantwortet", wenn etwas fehlt.
+REST-FRAGE: Sie fragt nur nach dem, was die URSPRÜNGLICHE Frage wissen wollte und was noch fehlt – nichts Neues. Sie fragt nur nach Dingen, die allein der Kunde weiß.
+Was die Beratung selbst berechnet oder festlegt, wird NIE gefragt: Höhe des Eigenanteils, Fördersatz, Förderquote, Zuwendung, förderfähige Kosten, Aufteilung der Kosten auf Kostenarten. Hat der Kunde gesagt, WIE er den Eigenanteil trägt (z. B. aus Eigenmitteln, mit Bankbestätigung), ist dieser Teil beantwortet.
+Fehlt nichts mehr, was der Kunde liefern muss, ist der Status "beantwortet".
 Antworte ausschließlich im JSON-Format."""
 
 SCHEMA_ABGLEICH = {"type": "json_schema", "json_schema": {"name": "abgleich", "strict": True, "schema": {
@@ -106,6 +109,9 @@ def _finden(teil, text, kern, pos):
     return re.sub(r"\s+", " ", text[pos[i]:pos[i + n - 1] + 1]).strip()
 
 
+BERATER_RECHNET = re.compile(r"(wie hoch|in welcher höhe|welche[rn]? (betrag|höhe|anteil))[^?]*(eigenanteil|fördersatz|förderquote|zuwendung|fördersumme|förderfähige[nr]? kosten)", re.I)
+
+
 def abgleichen(client, cfg, ergebnis):
     """→ (fragen_abgleich für das Formular oder None, Bericht). Fundstellen prüft der Code: nur was im Input des Kunden steht, zählt (tolerant gegenüber Zeilenumbrüchen und Aufzählungszeichen)."""
     runde = (ergebnis.get("projektmanagement") or {}).get("runde")
@@ -139,6 +145,9 @@ def abgleichen(client, cfg, ergebnis):
             zaehl["verworfen"] += 1
             verworfen.append(x["id"])
             continue
+        # Rest-Fragen nach Werten, die die Beratung selbst rechnet, sind keine offenen Punkte beim Kunden
+        if x["status"] == "teilweise" and (not str(x["rest_frage"]).strip() or BERATER_RECHNET.search(x["rest_frage"])):
+            x["status"] = "beantwortet"
         aus.append({"id": x["id"], "status": x["status"], "fundstelle": " … ".join(dict.fromkeys(beste)), "dok": bestes_dok,
                     "rest_frage": x["rest_frage"] if x["status"] == "teilweise" else ""})
         zaehl[x["status"]] += 1

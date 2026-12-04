@@ -31,7 +31,45 @@ def chip(text, farbe, grund):
     return f"<span style='display:inline-block;background:{grund};color:{farbe};font-weight:700;font-size:.82rem;padding:2px 10px;border-radius:99px;border:1px solid {farbe}33'>{esc(text)}</span>"
 
 
-def kennzahlen_kompakt(k, h, mit_link=True):
+NOTE_FARBE = {"stark": "#0f766e", "ausreichend": "#eab308", "schwach": "#f97316", "fehlt": "#dc2626"}
+def reise_html(s, kz):
+    """Der Weg eines Antrags als Spielstand: Antrag → Gutachter-Sicht → Offene Fragen → Einreichen."""
+    noten = kz["noten"]
+    alle_ok = bool(noten) and all(n in ("stark", "ausreichend") for n in noten.values())
+    alle_stark = bool(noten) and kz["n_stark"] == kz["n_krit"]
+    fragen = s["fragen_offen"]
+    gesamt_fragen = fragen + kz["fragen_beantwortet"]
+    bereit = alle_ok and fragen == 0 and kz["offene_stellen"] == 0
+    anteil_punkte = kz["punkte"] / kz["maximal"] if kz["maximal"] else 0
+    anteil_fragen = kz["fragen_beantwortet"] / gesamt_fragen if gesamt_fragen else 1
+    reife = round(100 * (0.2 + 0.5 * anteil_punkte + 0.3 * anteil_fragen))
+    punkte_kreise = "".join(f"<span title='{esc(str(kr))}: {esc(str(n))}' style='display:inline-block;width:13px;height:13px;border-radius:50%;margin:0 2px;background:{NOTE_FARBE.get(n, '#cbd5e1')}'></span>"
+                            for kr, n in noten.items())
+    fehlt = [t for t, ok in ((f"{kz['n_krit'] - kz['n_stark']} Kriterien noch nicht „stark“", alle_stark), (f"{fragen} Fragen offen", fragen == 0),
+                            (f"{kz['offene_stellen']} offene Stellen im Text", kz["offene_stellen"] == 0)) if not ok]
+
+    def station(sym, titel, wert, detail, zustand):  # zustand: fertig | laeuft | gesperrt
+        farbe = {"fertig": "#0f766e", "laeuft": "#ca8a04", "gesperrt": "#94a3b8"}[zustand]
+        grund = {"fertig": "#ecfdf5", "laeuft": "#fefce8", "gesperrt": "#f1f5f9"}[zustand]
+        marke = {"fertig": "✓", "laeuft": "●", "gesperrt": "🔒"}[zustand]
+        return (f"<div style='flex:1;min-width:150px;background:{grund};border:1px solid {farbe}55;border-radius:12px;padding:10px 12px'>"
+                f"<div style='display:flex;justify-content:space-between;font-size:.82rem;color:{farbe};font-weight:700'><span>{sym} {esc(titel)}</span><span>{marke}</span></div>"
+                f"<div style='font-size:1.35rem;font-weight:800;line-height:1.3'>{wert}</div><div style='font-size:.82rem;color:#475569'>{detail}</div></div>")
+
+    pfeil = "<div style='align-self:center;color:#94a3b8;font-weight:700'>→</div>"
+    stationen = pfeil.join([
+        station("✍️", "Antrag", f"Stand {s['stand']}", f"≈ {kz['seiten']} Seiten", "fertig"),
+        station("⚖️", "Gutachter-Sicht", f"{kz['punkte']} <span style='font-size:.9rem;color:#64748b'>/ {kz['maximal']} Punkte</span>",
+                f"{punkte_kreise}<br>{kz['n_stark']} von {kz['n_krit']} Kriterien „stark“", "fertig" if alle_stark else "laeuft"),
+        station("❓", "Offene Fragen", str(fragen), f"{kz['fragen_beantwortet']} schon beantwortet" if fragen else "alles geklärt", "fertig" if fragen == 0 else "laeuft"),
+        station("📨", "Einreichen", "bereit 🚀" if bereit else "noch nicht", "alle Kriterien erfüllt, keine Fragen offen" if bereit else esc(" · ".join(fehlt[:2])), "fertig" if bereit else "gesperrt"),
+    ])
+    return (f"<div style='margin:10px 0 6px 0'><div style='display:flex;justify-content:space-between;font-size:.85rem;color:#475569'><span>Weg zur Einreichung</span><span style='font-weight:700;color:#0f766e'>{reife} %</span></div>"
+            f"<div style='background:#e2e8f0;border-radius:99px;height:9px;margin:4px 0 10px 0'><div style='width:{reife}%;background:linear-gradient(90deg,#14b8a6,#0f766e);height:9px;border-radius:99px'></div></div>"
+            f"<div style='display:flex;gap:8px;flex-wrap:wrap'>{stationen}</div></div>")
+
+
+def kennzahlen_kompakt(k, h, mit_link=True, reise=None):
     """Die wichtigsten Werte aus Gutachter-Sicht in einer Zeile; Details in der Gutachter-Sicht."""
     e, p = pj.ergebnis(k), pj.projekt(k)
     if not e:
@@ -41,12 +79,14 @@ def kennzahlen_kompakt(k, h, mit_link=True):
             st.switch_page(h["SEITEN"]["treffen"])
         return
     kz = h["stand_kennzahlen"](k, p, e)
-    c = st.columns(5)
-    c[0].metric("Gutachter-Punkte", f"{kz['punkte']} / {kz['maximal']}")
-    c[1].metric("Kriterien „stark“", f"{kz['n_stark']} / {kz['n_krit']}")
-    c[2].metric("Förderfähigkeit", {"voraussichtlich förderfähig": "✅ ja", "unklar": "🟡 unklar", "kritisch": "⛔ kritisch"}.get(kz["ff"], "–"))
-    c[3].metric("Umfang", f"≈ {kz['seiten']} Seiten", help=f"{kz['woerter']:,} Wörter".replace(",", "."))
-    c[4].metric("Offene Stellen im Text", kz["offene_stellen"])
+    if reise is not None:  # offene Anträge: der Weg zur Einreichung als Spielstand
+        st.markdown(reise_html(reise, kz), unsafe_allow_html=True)
+    else:
+        c = st.columns(4)
+        c[0].metric("Gutachter-Punkte", f"{kz['punkte']} / {kz['maximal']}")
+        c[1].metric("Kriterien „stark“", f"{kz['n_stark']} / {kz['n_krit']}")
+        c[2].metric("Umfang", f"≈ {kz['seiten']} Seiten", help=f"{kz['woerter']:,} Wörter".replace(",", "."))
+        c[3].metric("Offene Stellen im Text", kz["offene_stellen"])
     if mit_link and st.button("→ Antrag und Gutachter-Sicht öffnen", key=f"pm_auf_{k}"):
         st.session_state["projekt"] = k
         st.switch_page(h["SEITEN"]["ergebnis"])
@@ -138,13 +178,6 @@ def uebersicht(h):
     if not stats:
         st.info("Keine offenen Anträge.")
         return
-    naechste = sorted([s for s in stats if s["tage_bis_frist"] is not None], key=lambda s: s["tage_bis_frist"])
-    m = st.columns(5)
-    m[0].metric("Offene Anträge", len(stats))
-    m[1].metric("Wir warten auf den Kunden", sum(s["ball"] == "Kunde" for s in stats))
-    m[2].metric("Du bist am Zug", sum(s["ball"] == "Berater" for s in stats))
-    m[3].metric("Nachfassen fällig", sum(bool(s["nachfassen"]) for s in stats), help=f"Anträge mit Fragen, die seit mindestens {pm.NACHFASSEN_TAGE} Tagen beim Kunden liegen")
-    m[4].metric("Nächste Frist", f"{naechste[0]['tage_bis_frist']} Tage" if naechste else "–", help=naechste[0]["firma"] if naechste else "Kein Antrag mit Termin")
     rang = {"Berater": 0, "Kunde": 1, "App": 2}
     for s in sorted(stats, key=lambda s: (rang[s["ball"]], s["tage_bis_frist"] if s["tage_bis_frist"] is not None else 9999)):
         k = s["k"]
@@ -157,7 +190,7 @@ def uebersicht(h):
             b.markdown(f"<div class='gb-klein'>Frist / Zieltermin</div><div style='font-weight:600'>{esc(frist_text(s))}</div>"
                        f"<div class='gb-klein' style='margin-top:4px'>in Arbeit seit {s['dauer_tage'] if s['dauer_tage'] is not None else '–'} Tagen · {s['fragen_offen']} Fragen offen"
                        + (f" · nächster Termin {_datum(min(t['datum'] for t in s['termine_offen']))}" if s["termine_offen"] else "") + "</div>", unsafe_allow_html=True)
-            kennzahlen_kompakt(k, h)
+            kennzahlen_kompakt(k, h, reise=s)
             with st.expander("Details: Tagesordnung, offene Punkte, Termine, Kontakte"):
                 projekt_ansicht(k, h)
 

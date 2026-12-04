@@ -285,11 +285,52 @@ rohAbschnitte.forEach(r => {
 
 // Projekttreue: Stellen, die der Reviewer als Abweichung vom Steckbrief meldet und die im Endtext noch stehen
 const projekttreue = (gutachten.projekttreue || []).filter(p => norm(p.textstelle).length >= 12);
+// Der Reviewer meldet auch Stellen, die der Kunde selbst so gesagt hat. Deshalb prüft der Code nach:
+// Stehen die Fachbegriffe des Satzes überwiegend in den Kundenunterlagen, gehört der Satz zum Projekt (keine Abweichung).
+const PT_STAEMME = new Set(docs.filter(d => /^(M|N|U|P|S|B)/.test(d.id)).flatMap(d => norm(d.text).split(/[^a-zäöüß0-9]+/).filter(w => w.length >= 5).map(w => w.slice(0, 6))));
+const ptDeckung = satz => { const w = [...new Set(norm(satz).split(/[^a-zäöüß0-9]+/).filter(v => v.length >= 5).map(v => v.slice(0, 6)))]; return w.length ? w.filter(v => PT_STAEMME.has(v)).length / w.length : 0; };
 rohAbschnitte.forEach(r => r.aussagen.forEach(x => {
   if ((x.herkunft === 'Kundenangabe' || x.herkunft === 'Quelle') && !x.befunde.length) return; // belegte Kundenaussage = Projekt des Kunden, nie Abweichung
   const p = projekttreue.find(p => (p.abschnitt_id === r.g.id || !p.abschnitt_id) && (norm(x.satz).includes(norm(p.textstelle)) || norm(p.textstelle).includes(norm(x.satz))));
-  if (p) { x.befunde.push('Weicht vom Projekt-Steckbrief ab' + (p.art ? ' (' + p.art + ')' : '') + ': ' + p.abweichung); x.abweichung_projekt = true; }
+  if (!p) return;
+  if (ptDeckung(x.satz) >= 0.6) return; // steht inhaltlich in den Kundenunterlagen
+  // Vorschlag der Beratung („Zur Bestätigung“) und neue Ziele ohne erfundene Zahl: Hinweis statt Streichung – erfundene Zahlen sperrt die Zahlenprüfung ohnehin
+  const vorschlag = x.herkunft === 'Zur Bestätigung' || /neues Ziel/.test(p.art || '');
+  x.befunde.push((vorschlag ? 'Steht so nicht im Projekt-Steckbrief' : 'Weicht vom Projekt-Steckbrief ab') + (p.art ? ' (' + p.art + ')' : '') + ': ' + p.abweichung
+    + (vorschlag ? ' – mit dem Kunden abstimmen und den Steckbrief ergänzen' : ''));
+  x.abweichung_projekt = true;
 }));
+
+// Arbeitsplan-Vorschlag gegen die Kundenangaben prüfen (kein KI-Schritt): Nennt der Kunde Personenmonate je Person und Arbeitspaket
+// (z. B. „Tobias Brandt: AP1 1,5 / AP2 1 …“), gelten SEINE Werte – fehlende Einträge werden ergänzt, abweichende korrigiert.
+const AP_VORSCHLAG = (() => {
+  const plan = JSON.parse(JSON.stringify((fach.arbeitsplan_vorschlag || []).filter(x => x && x.id)));
+  const abgleich = [];
+  if (!plan.length) return { plan, abgleich, kunde: [] };
+  const kunde = {}; // nachname → { name, dok, ap: { AP1: 1.5 } } – spätere Dokumente überschreiben frühere
+  docs.filter(d => /^(N|U|P)/.test(d.id)).forEach(d => String(d.text || '').split(String.fromCharCode(10)).forEach(zeile => {
+    const nm = /^[\s•*–-]*([A-ZÄÖÜ][a-zäöüß]+(?:[ -][A-ZÄÖÜ][a-zäöüß]+)+)/.exec(zeile);
+    const paare = [...zeile.matchAll(/AP\s*([0-9]{1,2})\s*[:=]?\s*([0-9]+(?:,[0-9]+)?)(?![0-9]|\s*(?:%|Monat|EUR|€))/g)];
+    if (!nm || paare.length < 2) return;
+    const nach = nm[1].split(/[ -]/).pop().toLowerCase();
+    kunde[nach] = { name: nm[1], dok: d.id, ap: Object.fromEntries(paare.map(m => ['AP' + Number(m[1]), Number(m[2].replace(',', '.'))])) };
+  }));
+  const trifft = (z, nach) => norm((z.name || '') + ' ' + (z.rolle || '')).split(/[^a-zäöüß]+/).includes(nach);
+  Object.entries(kunde).forEach(([nach, k]) => {
+    const muster = plan.flatMap(a => a.personal || []).find(z => trifft(z, nach)) || {};
+    plan.forEach(a => {
+      a.personal = a.personal || [];
+      const z = a.personal.find(v => trifft(v, nach)), soll = k.ap[String(a.id).toUpperCase().replace(/\s+/g, '')];
+      if (soll === undefined) {
+        if (z) { a.personal = a.personal.filter(v => v !== z); abgleich.push({ ap: a.id, person: k.name, art: 'entfernt', alt: z.pm, neu: null, dok: k.dok }); }
+      } else if (!z) {
+        a.personal.push({ rolle: muster.rolle || k.name, name: k.name, qualifikation: muster.qualifikation || '', pm: soll }); abgleich.push({ ap: a.id, person: k.name, art: 'ergänzt', alt: null, neu: soll, dok: k.dok });
+      } else if (Math.abs(Number(z.pm || 0) - soll) > 0.01) { abgleich.push({ ap: a.id, person: k.name, art: 'korrigiert', alt: z.pm, neu: soll, dok: k.dok }); z.pm = soll; }
+    });
+    Object.keys(k.ap).filter(id => !plan.some(a => String(a.id).toUpperCase().replace(/\s+/g, '') === id)).forEach(id => abgleich.push({ ap: id, person: k.name, art: 'Arbeitspaket fehlt im Vorschlag', alt: null, neu: k.ap[id], dok: k.dok }));
+  });
+  return { plan, abgleich, kunde: Object.values(kunde).flatMap(k => Object.entries(k.ap).map(([ap, pm]) => ({ ap, person: k.name, pm, dok: k.dok }))) };
+})();
 
 // HART (Satz wird gelöscht) nur bei echtem Erfindungs- oder Haftungsrisiko; alles andere WEICH: Satz bleibt, Hinweis für den Berater
 const ALLE_ZAHLEN = new Set(docs.flatMap(d => zahlen(d.text).map(z => z.wert)).concat([...RECHENWERTE]));
@@ -1286,6 +1327,6 @@ ${planung ? Planung.kurzHtml(planung) : ''}<h3>Projekt-Steckbrief (Gate A)</h3>$
 
 return [{
   json: { status, einreichungsreif, quellenverzeichnis, nachrecherche, steckbrief, steckbrief_bestaetigt: steckbriefBestaetigt, foerderfaehigkeit: ff, bewertung, menschlich_pruefen: menschlichPruefen, editor_aenderungen: editor.aenderungen || [],
-          spannungen, luecken, research, strategy, expert_gates: expertGates, kopf, checks, hinweise, checkliste, kalkulation, kostenvorschlaege: (fach.kostenvorschlaege || []).filter(x => x && x.bezeichnung), arbeitsplan_vorschlag: (fach.arbeitsplan_vorschlag || []).filter(x => x && x.id), planung, projektmanagement, projektakte: akteNeu, leitfaden, abschnitte, einwaende, fragen, dokumente: docs, rest_platzhalter: restPlatzhalter, dateiname, html },
+          spannungen, luecken, research, strategy, expert_gates: expertGates, kopf, checks, hinweise, checkliste, kalkulation, kostenvorschlaege: (fach.kostenvorschlaege || []).filter(x => x && x.bezeichnung), arbeitsplan_vorschlag: AP_VORSCHLAG.plan, arbeitsplan_abgleich: AP_VORSCHLAG.abgleich, arbeitsplan_kunde: AP_VORSCHLAG.kunde, planung, projektmanagement, projektakte: akteNeu, leitfaden, abschnitte, einwaende, fragen, dokumente: docs, rest_platzhalter: restPlatzhalter, dateiname, html },
   binary: { antrag: { data: docxB64, mimeType: MIME, fileName: dateiname, fileExtension: 'docx' }, projektakte: { data: akteB64, mimeType: 'application/json', fileName: akteDateiname, fileExtension: 'json' }, beraterbericht: { data: berichtB64, mimeType: MIME, fileName: berichtDateiname, fileExtension: 'docx' } },
 }];
